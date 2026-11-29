@@ -913,6 +913,14 @@ await run('103. Pause filtering retirement — a running pause ends at the updat
     execFileSync(process.execPath, [ 'tools/test-pause-filtering-retirement.mjs' ], { stdio: 'inherit', cwd: ROOT });
 });
 
+// ── 104. Cookie banners in real Chrome (11.1.8, owner's reports 2026-11-29: nu.nl's DPG gate, bbc.com) ──
+// DPG Media's gate in a late OPEN shadow root (built-in rule), Sourcepoint's message frame and BBC's own cookie bar
+// accepted by the Ad & cookie leftover cleaner, the bundle in the page's own world (fault-verified: all three cases fail
+// on the first 11.1.8 build). Skipped without Chrome or openssl.
+await run('104. Cookie banners in real Chrome — DPG gate (shadow root), Sourcepoint frame, BBC bar (11.1.8; skipped without Chrome)', () => {
+    execFileSync(process.execPath, [ 'tools/e2e-cookie-banners.mjs' ], { stdio: 'inherit', cwd: ROOT });
+});
+
 // ── Summary ───────────────────────────────────────────────────────────
 console.log(`\n${'═'.repeat(70)}\nSUMMARY\n${'═'.repeat(70)}`);
 for ( const r of results ) {

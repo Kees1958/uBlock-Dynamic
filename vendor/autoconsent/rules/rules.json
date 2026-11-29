@@ -128,7 +128,7 @@
       "name": "Sourcepoint",
       "detect": {
         "global": "_sp_",
-        "selector": "[id^='sp_message_container_'], iframe[id^='sp_message_iframe_']"
+        "selector": "[id^='sp_message_container_'], iframe[id^='sp_message_iframe_'], button[class*='sp_choice_type_']"
       },
       "hideSelector": "[id^='sp_message_container_'], iframe[id^='sp_message_iframe_'], .message-overlay, .message-container",
       "action": "EVAL_SOURCEPOINT_REJECT",
@@ -140,7 +140,8 @@
           "button[title=\"Accept all\"]",
           "button[title=\"Accept\"]"
         ]
-      }
+      },
+      "_comment_11_1_8": "(11.1.8, owner's report 2026-11-29: bbc.com) Sourcepoint's buttons live in its own message frame (cdn.privacy-mgmt.com), where neither `_sp_` nor the container exists, so the rule never matched there: no click, only the top-frame hide. `button[class*='sp_choice_type_']` (Sourcepoint-only class prefix) now detects the message frame itself, so Accept (sp_choice_type_11, else the exact-label text fallback, e.g. 'I agree') and the reject action run where the buttons are."
     },
     {
       "name": "Fides",
@@ -658,6 +659,21 @@
       "accept": {
         "selectors": [
           ".fc-cta-consent"
+        ]
+      }
+    },
+    {
+      "name": "BBC cookie banner",
+      "detect": {
+        "selector": "#bbccookies"
+      },
+      "hideSelector": "#bbccookies",
+      "action": "EVAL_HIDE_ONLY",
+      "_source": "hand-authored",
+      "_comment": "(11.1.8, owner's report 2026-11-29) bbc.com's own first-party cookie bar (bottom of the page), shown beside Sourcepoint's TCF dialog. Verified live 2026-11-29: #bbccookies holds #bbccookies-continue-button ('Yes, I agree') and a 'No, take me to settings' link (not a reject). Accept: the continue button. Decline: HIDE only (no safe one-click reject).",
+      "accept": {
+        "selectors": [
+          "#bbccookies-continue-button"
         ]
       }
     }

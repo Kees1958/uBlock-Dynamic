@@ -25,6 +25,10 @@ import { browser } from '../data/ext.js';
 import { getFilteringMode, MODE_NONE } from './mode-manager.js';
 
 const LOG_PREFIX = '[uBlock-Dynamic] cookie banner apply:';
+// (11.1.8 fix, owner's report 2026-11-29) The bundles are MAIN-world scripts (they call the CMPs' own page APIs, e.g.
+// window.OneTrust, and read page globals such as `_sp_` to detect them) — the same world their registration uses
+// (js/core/scripting-manager.js). Injected without a world they ran ISOLATED, where those APIs and globals do not exist.
+const BUNDLE_WORLD = 'MAIN';
 
 function hostnameOf(url) {
     try { return new URL(url).hostname; } catch { return ''; }   // benign: an unparsable URL has no hostname
@@ -57,6 +61,7 @@ export async function applyCookieBannerBundle(tabId, pageUrl, bundlePath) {
         const perFrame = await browser.scripting.executeScript({
             files: [ bundlePath ],
             target: { tabId, allFrames: true },
+            world: BUNDLE_WORLD,
         });
         return summarize(perFrame);
     } catch (reason) {

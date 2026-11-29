@@ -45,6 +45,23 @@ convention and are kept as they are.
    routes (a route file may not import another). The number of banners accepted travels in the cleaner's data
    (`cookieBannersAccepted`); the panel shows "Cookie banner accepted." Name changed in `ui-names.js` (+ its page-script
    mirror). A saved Cookie consent clicker rule still wins (the bundle's own precedence check).
+3b. *Fixes after the owner's live test (nu.nl / bbc.com, 2026-11-29), same version (not published):*
+   - `js/core/cookie-banner-apply.js` injected the bundle without a world — ISOLATED — while the bundles are MAIN-world
+     (CMP page APIs, page globals like `_sp_`): now `world: 'MAIN'` (also fixes Seamless surfing's immediate apply,
+     which had the same call before it was moved).
+   - DPG Media's gate now lives in an OPEN shadow root (`#pg-dom-shadow-host`, verified live): the built-in rule in
+     `cookie-clicker-click.js` got that `shadowHostSelector`; the clicker now also observes each rule's open shadow root
+     and, because `attachShadow()` is no DOM mutation, polls every `SHADOW_POLL_MS` (400 ms) while a shadow-host rule is
+     unmatched, cleared in `stopObserving()` with the rest (bounded by `WAIT_TIMEOUT_MS`).
+   - Sourcepoint: its buttons are in its own frame (cdn.privacy-mgmt.com), where neither `_sp_` nor the container
+     exists, so the rule never matched there. `detect.selector` gains `button[class*='sp_choice_type_']`
+     (Sourcepoint-only class prefix): accept and reject now run in the frame itself.
+   - New rule "BBC cookie banner" (`#bbccookies`, accept `#bbccookies-continue-button`, decline by hiding — verified
+     live). Bundles regenerated (`tools/build-autodeny-bundle.mjs`).
+   - New `tools/e2e-cookie-banners.mjs` (complete check 104), real Chrome, local stand-ins of the three hosts;
+     fault-verified (all three cases fail on the first 11.1.8 build). Sourcepoint's real frame only renders with its
+     parent's message data, so its stand-in uses Sourcepoint's documented button classes.
+
 4. *Seamless default for simple users*: already "accept, else decline" (default and on unticking advanced) — verified,
    no code change; a stale header comment in `cookie-banner-action.js` corrected.
 
@@ -56,7 +73,7 @@ guides, ARCHITECTURE.md, tools (test-pause-refresh, test-power-tools, check-crud
 gating), comments in nine modules. Cookie apply: both callers, the site-mode-gating classification (moved to the new
 module), tools/test-ad-cleaner.mjs.
 
-**tools 3.0.14:** new `tools/test-pause-filtering-retirement.mjs`; updated test-power-tools, test-ad-cleaner, test-pause-refresh, e2e-live-smoke (popup menu), check-crud-lifecycle, check-scripting-site-mode-gating, complete-check (step 103).
+**tools 3.0.14:** new `tools/test-pause-filtering-retirement.mjs` and `tools/e2e-cookie-banners.mjs`; updated test-power-tools, test-ad-cleaner, test-pause-refresh, e2e-live-smoke (popup menu), check-crud-lifecycle, check-scripting-site-mode-gating, complete-check (step 103).
 
 **Tests.** New `tools/test-pause-filtering-retirement.mjs` (complete check 103; old storage shape, restore, job
 release, idempotence, failure retry, wiring). Updated: test-power-tools (owner's new classification, toggle, state),

@@ -122,7 +122,9 @@ const BUILTIN_SITE_RULES = {
         {
             frameHostname: 'myprivacy.dpgmedia.nl',
             selector: '#pg-accept-btn',
-            shadowHostSelector: null,
+            // (11.1.8 fix, owner's report 2026-11-29) DPG Media moved the privacy gate into an OPEN shadow root
+            // (verified live 2026-11-29: #pg-dom-shadow-host > #pg-accept-btn "Akkoord", #pg-configure-btn "Instellen").
+            shadowHostSelector: '#pg-dom-shadow-host',
             textFilter: resolveDpgMediaAcceptTextFilter(),
             enabled: true,
         },
@@ -527,6 +529,10 @@ function stopObserving() {
         clearTimeout(debounceHandle);
         debounceHandle = undefined;
     }
+    if ( shadowPollHandle !== undefined ) {   // (11.1.8) RELEASE: the shadow-root poll
+        clearInterval(shadowPollHandle);
+        shadowPollHandle = undefined;
+    }
 }
 
 function sleep(ms) {
@@ -601,6 +607,34 @@ async function tryRulesOnce(rules) {
 
 let debounceHandle; // the pending MUTATION_DEBOUNCE_MS re-check timer, or undefined
 
+// What the observer watches — the document and (11.1.8) every open shadow root a rule targets.
+const OBSERVE_OPTIONS = Object.freeze({
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: VISIBILITY_ATTRIBUTES,
+});
+// (11.1.8 fix) Changes INSIDE a shadow root never reach an observer on the document, so a banner rendered there after
+// the first pass (DPG Media's gate, a Svelte app) was never re-checked. Each rule's open shadow root is observed once
+// with the same observer — disconnect() in stopObserving() releases all of them together. RELEASE: the WeakSet holds
+// no strong references to the roots.
+const observedShadowRoots = new WeakSet();
+// (11.1.8 fix) attachShadow() itself is no DOM mutation, so a shadow root created after the first pass (DPG Media: the
+// host is in the HTML, the app attaches its root later) is noticed by a light poll instead — only while a rule with a
+// shadow host is still unmatched, and never past WAIT_TIMEOUT_MS (stopObserving() clears it).
+const SHADOW_POLL_MS = 400;
+let shadowPollHandle;   // the poll interval, or undefined
+function observeShadowScopes(rules) {
+    if ( observer === undefined ) { return; }
+    for ( const rule of rules ) {
+        if ( !rule.shadowHostSelector ) { continue; }
+        const scope = resolveRuleScope(rule);
+        if ( scope === null || scope === document || observedShadowRoots.has(scope) ) { continue; }
+        observedShadowRoots.add(scope);
+        observer.observe(scope, OBSERVE_OPTIONS);
+    }
+}
+
 async function waitAndClick(rules) {
     // INIT guard: immediate attempt first — the common case, since
     // cookie-consent DOMs are frequently already present by the time a
@@ -637,13 +671,19 @@ async function waitAndClick(rules) {
         }, MUTATION_DEBOUNCE_MS);
     }
 
-    observer = new MutationObserver(scheduleRecheck);
-    observer.observe(document.documentElement, {
-        childList: true,
-        subtree: true,
-        attributes: true,
-        attributeFilter: VISIBILITY_ATTRIBUTES,
+    observer = new MutationObserver(( ) => {
+        observeShadowScopes(remaining);   // (11.1.8) a shadow root that appeared since: watch it too
+        scheduleRecheck();
     });
+    observer.observe(document.documentElement, OBSERVE_OPTIONS);
+    observeShadowScopes(remaining);
+    if ( remaining.some(r => r.shadowHostSelector) ) {
+        shadowPollHandle = self.setInterval(( ) => {
+            observeShadowScopes(remaining);
+            if ( remaining.some(r => r.shadowHostSelector) === false ) { return; }
+            scheduleRecheck();
+        }, SHADOW_POLL_MS);
+    }
 
     timeoutHandle = self.setTimeout(( ) => {
         if ( remaining.length > 0 ) {

@@ -707,7 +707,7 @@
         "name": "Sourcepoint",
         "detect": {
             "global": "_sp_",
-            "selector": "[id^='sp_message_container_'], iframe[id^='sp_message_iframe_']"
+            "selector": "[id^='sp_message_container_'], iframe[id^='sp_message_iframe_'], button[class*='sp_choice_type_']"
         },
         "hideSelector": "[id^='sp_message_container_'], iframe[id^='sp_message_iframe_'], .message-overlay, .message-container",
         "action": "EVAL_SOURCEPOINT_REJECT"
@@ -1028,6 +1028,14 @@
         },
         "hideSelector": ".fc-consent-root",
         "action": "EVAL_GOOGLEFC_REJECT"
+    },
+    {
+        "name": "BBC cookie banner",
+        "detect": {
+            "selector": "#bbccookies"
+        },
+        "hideSelector": "#bbccookies",
+        "action": "EVAL_HIDE_ONLY"
     }
 ];
 

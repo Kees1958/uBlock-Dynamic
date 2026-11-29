@@ -1,0 +1,146 @@
+#!/usr/bin/env node
+// tools/e2e-cookie-banners.mjs — (11.1.8) cookie-banner handling in REAL Chrome with the REAL extension (C42), owner's
+// reports 2026-11-29 (the Ad & cookie leftover cleaner found no accept button on nu.nl's DPG Media gate or on bbc.com).
+// Local HTTPS pages stand in for the three hosts (no outside site is contacted); their markup copies what was read on the
+// live sites on 2026-11-29:
+//   1. DPG Media privacy gate (myprivacy.dpgmedia.nl): "Akkoord" (#pg-accept-btn) inside an OPEN shadow root on
+//      #pg-dom-shadow-host, rendered late (after the clicker's first pass) → the built-in rule clicks it by itself
+//      (failed before 11.1.8: no shadow host in the rule, and no observer inside the shadow root)
+//   2. bbc.com: Sourcepoint's dialog in its own frame (cdn.privacy-mgmt.com) and BBC's own cookie bar (#bbccookies) —
+//      with Seamless surfing OFF, nothing is clicked until the cleaner runs; then both are accepted: "I agree"
+//      (sp_choice_type_11) inside the frame (failed before 11.1.8: the rule never matched inside the frame) and
+//      "Yes, I agree" on the bar (no rule before 11.1.8), and the bundle ran in the page's own world (MAIN)
+// Sourcepoint's real frame only renders when its parent posts the message data, so the frame here is a static stand-in
+// with Sourcepoint's documented button classes; the live frame itself could not be read from outside.
+// Chrome: the first of CHROME_CANDIDATES that exists, and openssl for a throw-away certificate; without either the step
+// is SKIPPED (exit 0) and says so. Exit 0 = pass or skipped, 1 = failed assertion, 2 = could not run (C38).
+/* global document, chrome -- these callbacks run inside Chrome pages (page.evaluate), where they exist */
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import https from 'node:https';
+import { execFileSync } from 'node:child_process';
+import puppeteer from 'puppeteer-core';
+
+// ── Config ────────────────────────────────────────────────────────────────────────────────────────
+const ROOT = path.resolve(import.meta.dirname, '..');
+const CHROME_CANDIDATES = Object.freeze([ '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser' ]);
+const HOSTS = Object.freeze({ DPG: 'myprivacy.dpgmedia.nl', BBC: 'www.bbc.com', SP: 'cdn.privacy-mgmt.com' });
+const DPG_RENDER_DELAY_MS = 1500;      // the gate renders after the clicker's first (document_idle) pass
+const INSTALL_SETTLE_MS = 8000;        // rulesets + content-script registration after install
+const CLICK_WAIT_MS = 6000;            // the built-in clicker's wait window is 8 s; the click comes well before
+const PAGE_SETTLE_MS = 2500;
+const SETTING_SETTLE_MS = 1500;
+const PROTOCOL_TIMEOUT_MS = 60_000;
+const ACCEPTED_ATTR = 'data-accepted'; // each fake button marks its own document when clicked
+const EXIT_PASS = 0, EXIT_FAIL = 1, EXIT_DID_NOT_RUN = 2;
+
+let failures = 0;
+function check(name, ok, detail = '') {
+    console.log(`${ok ? 'OK  ' : 'FAIL'} ${name}${detail ? ' — ' + detail : ''}`);
+    if ( !ok ) { failures += 1; }
+}
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+function mark(value) { return `document.documentElement.setAttribute('${ACCEPTED_ATTR}','${value}')`; }
+
+const chromePath = CHROME_CANDIDATES.find(p => fs.existsSync(p));
+if ( chromePath === undefined ) { console.log('SKIPPED: no Chrome found — cookie banners were NOT checked in a real browser.'); process.exit(EXIT_PASS); }
+const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ubd-cookie-'));
+try {
+    execFileSync('openssl', [ 'req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-keyout', path.join(tmpDir, 'k.pem'),
+        '-out', path.join(tmpDir, 'c.pem'), '-days', '1', '-subj', `/CN=${HOSTS.BBC}`,
+        '-addext', `subjectAltName=${Object.values(HOSTS).map(h => `DNS:${h}`).join(',')}` ], { stdio: 'ignore' });
+} catch {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+    console.log('SKIPPED: openssl not available — cookie banners were NOT checked in a real browser.');
+    process.exit(EXIT_PASS);
+}
+
+// ── The local pages (shapes as read live on 2026-11-29) ───────────────────────────────────────────
+const DPG_PAGE = `<!doctype html><html><head><title>DPG Media Privacy Gate</title></head><body>
+<div id="pg-dom-shadow-host"></div>
+<script>setTimeout(() => {
+  const root = document.getElementById('pg-dom-shadow-host').attachShadow({ mode: 'open' });
+  root.innerHTML = '<div class="pg-modal"><h1>Jouw privacy-instellingen</h1>'
+    + '<button id="pg-accept-btn" class="pg-btn pg-btn-primary svelte-157vc5b">Akkoord</button>'
+    + '<button id="pg-configure-btn" class="pg-btn pg-btn-secondary svelte-157vc5b">Instellen</button></div>';
+  root.getElementById('pg-accept-btn').addEventListener('click', () => ${mark('dpg')});
+  root.getElementById('pg-configure-btn').addEventListener('click', () => ${mark('configure')});
+}, ${DPG_RENDER_DELAY_MS});</script></body></html>`;
+const BBC_PAGE = `<!doctype html><html><head><title>BBC Home</title><script>window._sp_ = { config: {} };</script></head><body>
+<p>news</p>
+<div id="sp_message_container_1489022"><iframe id="sp_message_iframe_1489022" src="https://${HOSTS.SP}/index.html?message_id=1489022" style="width:600px;height:400px"></iframe></div>
+<div id="bbccookies"><p>Let us know you agree to cookies</p>
+<button type="button" id="bbccookies-continue-button" class="continue-button banner-button" onclick="${mark('bbc-bar')}">Yes, I agree</button>
+<a href="#settings" id="bbccookies-settings">No, take me to settings</a></div></body></html>`;
+const SP_FRAME = `<!doctype html><html><head><title>Notice Message App</title></head><body><div class="message-container">
+<p>Let us know you agree to advertising cookies</p>
+<button title="I do not agree" class="message-component message-button no-children focusable sp_choice_type_13" onclick="${mark('sp-reject')}">I do not agree</button>
+<button title="I agree" class="message-component message-button no-children focusable sp_choice_type_11" onclick="${mark('sp-accept')}">I agree</button>
+<button title="Manage options" class="message-component message-button no-children focusable sp_choice_type_12">Manage options</button>
+</div></body></html>`;
+const PAGES = Object.freeze({ [HOSTS.DPG]: DPG_PAGE, [HOSTS.BBC]: BBC_PAGE, [HOSTS.SP]: SP_FRAME });
+
+let server = null, browser = null;
+try {
+    server = https.createServer({ key: fs.readFileSync(path.join(tmpDir, 'k.pem')), cert: fs.readFileSync(path.join(tmpDir, 'c.pem')) }, (req, res) => {
+        const body = PAGES[String(req.headers.host ?? '').split(':')[0]];
+        if ( body === undefined ) { res.writeHead(404); res.end(); return; }
+        res.writeHead(200, { 'content-type': 'text/html' });
+        res.end(body);
+    });
+    await new Promise(r => server.listen(0, '127.0.0.1', r));
+    const port = server.address().port;
+    browser = await puppeteer.launch({
+        executablePath: chromePath, headless: 'new', pipe: true, enableExtensions: true, protocolTimeout: PROTOCOL_TIMEOUT_MS,
+        args: [ `--disable-extensions-except=${ROOT}`, `--load-extension=${ROOT}`, '--no-first-run', '--no-default-browser-check',
+            `--host-resolver-rules=${Object.values(HOSTS).map(h => `MAP ${h} 127.0.0.1:${port}`).join(', ')}`,
+            '--ignore-certificate-errors', '--no-proxy-server', ...(process.getuid?.() === 0 ? [ '--no-sandbox' ] : []) ],
+    });
+    await sleep(INSTALL_SETTLE_MS);
+    const swTarget = browser.targets().find(t => t.type() === 'service_worker' && t.url().startsWith('chrome-extension://'));
+    if ( swTarget === undefined ) { throw new Error('the extension service worker did not start'); }
+    const extId = new URL(swTarget.url()).host;
+    const ext = await browser.newPage();
+    await ext.goto(`chrome-extension://${extId}/dashboard/dashboard.html`);
+    function send(msg) { return ext.evaluate(m => chrome.runtime.sendMessage(m), msg); }
+    const page = await browser.newPage();
+    function accepted(frame) { return frame.evaluate(a => document.documentElement.getAttribute(a), ACCEPTED_ATTR); }
+
+    // 1. DPG Media gate — the built-in rule, by itself
+    if ( process.env.DEBUG_CLICKER ) {
+        page.on('console', m => console.log('PAGE:', m.text()));
+        await page.setCookie({ name: 'uBolCookieClickerDebug', value: '1', domain: HOSTS.DPG });
+        console.log(JSON.stringify(await ext.evaluate(async () => (await chrome.scripting.getRegisteredContentScripts()).map(s => s.id + ':' + s.matches.length + ':' + (s.excludeMatches||[]).length))));
+    }
+    await page.goto(`https://${HOSTS.DPG}/consent`, { waitUntil: 'load' });
+    await sleep(DPG_RENDER_DELAY_MS + CLICK_WAIT_MS);
+    check('DPG Media gate: "Akkoord" in the late shadow root is clicked by itself', await accepted(page) === 'dpg', String(await accepted(page)));
+
+    // 2. bbc.com — Seamless surfing OFF (advanced user), so only the cleaner can act
+    await send({ what: 'setSecurityConfig', key: 'advancedUser', value: true });
+    await send({ what: 'setSecurityConfig', key: 'seamlessSurfingEnabled', value: false });
+    await sleep(SETTING_SETTLE_MS);
+    await page.goto(`https://${HOSTS.BBC}/`, { waitUntil: 'load' });
+    await sleep(PAGE_SETTLE_MS);
+    const spFrame = page.frames().find(f => f.url().includes(HOSTS.SP));
+    if ( spFrame === undefined ) { throw new Error('the Sourcepoint stand-in frame did not load'); }
+    check('bbc.com before the cleaner: nothing clicked', await accepted(page) === null && await accepted(spFrame) === null);
+    const tabId = await ext.evaluate(async u => (await chrome.tabs.query({ url: `${u}*` }))[0]?.id, `https://${HOSTS.BBC}/`);
+    const launch = await send({ what: 'adCleanerLaunch', tabId });
+    await sleep(PAGE_SETTLE_MS);
+    check('cleaner launches', launch?.ok === true, JSON.stringify(launch));
+    check('cleaner: Sourcepoint "I agree" clicked inside its own frame', await accepted(spFrame) === 'sp-accept', String(await accepted(spFrame)));
+    check('cleaner: BBC cookie bar "Yes, I agree" clicked', await accepted(page) === 'bbc-bar', String(await accepted(page)));
+    const panel = await page.evaluate(() => [ ...document.querySelectorAll('[popover]') ].map(h => h.shadowRoot === null).length);
+    check('cleaner panel shown', panel >= 1);
+} catch ( err ) {
+    console.log(`DID NOT RUN: ${err.message}`);
+    process.exitCode = EXIT_DID_NOT_RUN;
+} finally {
+    // Release: browser, server and the throw-away certificate, on every exit path.
+    if ( browser !== null ) { await browser.close().catch(() => {}); }
+    if ( server !== null ) { server.close(); }
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+}
+if ( process.exitCode === undefined ) { process.exitCode = failures === 0 ? EXIT_PASS : EXIT_FAIL; }

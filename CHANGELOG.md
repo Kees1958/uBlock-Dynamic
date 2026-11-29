@@ -14,7 +14,11 @@ extension). The full technical account is CHANGELOG_HISTORY.md.
   and your filtering comes back as it was before the pause.
 - **Ad leftover cleaner is now the Ad & cookie leftover cleaner.** It first accepts the page's cookie banner where uBD
   knows how (a Cookie consent clicker rule you saved for the site still wins), then removes the ad leftovers; its
-  panel says when a banner was accepted.
+  panel says when a banner was accepted. It now also accepts bbc.com's Sourcepoint dialog and BBC's own cookie bar.
+- **Fixed: DPG Media's privacy gate (nu.nl, ad.nl, volkskrant.nl, tweakers.net…) was no longer accepted
+  automatically** — DPG moved its "Akkoord" button into a separate part of the page that uBD did not look in.
+- **Fixed: cookie banners that need the site's own consent functions were not handled** when Seamless surfing is
+  started from its prompt or when the cleaner runs on the page you are on.
 - Without "I am an advanced user", Seamless surfing keeps "accept, else decline" as its default (unchanged).
 - **All filter lists refreshed** (full update by the pre-zip gate, 2026-11-29).
 

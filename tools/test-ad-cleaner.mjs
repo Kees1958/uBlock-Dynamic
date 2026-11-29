@@ -286,8 +286,9 @@ try {
     const r = await routes.handleAdCleanerLaunch({ tabId: 7 });
     const cookieCall = injected[0];
     const [ first, second ] = cleanerInjections();
-    check('launch (11.1.8): the cookie banner is accepted first — ACCEPT bundle, every frame',
-        isCookieInjection(cookieCall) && JSON.stringify(cookieCall.files) === JSON.stringify([ action.COOKIE_BANNER_BUNDLES[action.COOKIE_BANNER_ACTIONS.ACCEPT] ]));
+    check('launch (11.1.8): the cookie banner is accepted first — ACCEPT bundle, every frame, MAIN world (the bundle calls page APIs)',
+        isCookieInjection(cookieCall) && JSON.stringify(cookieCall.files) === JSON.stringify([ action.COOKIE_BANNER_BUNDLES[action.COOKIE_BANNER_ACTIONS.ACCEPT] ])
+        && cookieCall.world === 'MAIN', JSON.stringify({ world: cookieCall?.world }));
     check('launch (11.1.8): the page is told how many banners were accepted (each CMP once)', first?.args?.[1]?.cookieBannersAccepted === 2,
         JSON.stringify(first?.args?.[1]?.cookieBannersAccepted));
     cookieFrameResults = [];
