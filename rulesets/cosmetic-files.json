@@ -9,13 +9,13 @@
     "id": "ruleset_annoyances",
     "specificDataFile": "rulesets/ruleset_annoyances-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_annoyances-cosmetic-loader.js",
-    "v": "vvj97i"
+    "v": "1f9u8cc"
   },
   {
     "id": "ruleset_adguard_base",
     "specificDataFile": "rulesets/ruleset_adguard_base-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_adguard_base-cosmetic-loader.js",
-    "v": "1rbe5ph"
+    "v": "1bln46u"
   },
   {
     "id": "ruleset_agbase_overflow_dutch",
@@ -111,7 +111,7 @@
     "id": "ruleset_adguard_french",
     "specificDataFile": "rulesets/ruleset_adguard_french-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_adguard_french-cosmetic-loader.js",
-    "v": "ewanp7"
+    "v": "5gaom6"
   },
   {
     "id": "ruleset_adguard_spanish",

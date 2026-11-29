@@ -16,7 +16,7 @@ extension). The full technical account is CHANGELOG_HISTORY.md.
   knows how (a Cookie consent clicker rule you saved for the site still wins), then removes the ad leftovers; its
   panel says when a banner was accepted.
 - Without "I am an advanced user", Seamless surfing keeps "accept, else decline" as its default (unchanged).
-- No filter lists were refreshed; they are the same as in 11.1.7.
+- **All filter lists refreshed** (full update by the pre-zip gate, 2026-11-29).
 
 ## 11.1.7
 - **CNN video ads stopped.** CNN's clips now get their ads stitched into the video by CNN's own server; the filter

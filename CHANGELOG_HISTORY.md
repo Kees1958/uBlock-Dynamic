@@ -56,9 +56,14 @@ guides, ARCHITECTURE.md, tools (test-pause-refresh, test-power-tools, check-crud
 gating), comments in nine modules. Cookie apply: both callers, the site-mode-gating classification (moved to the new
 module), tools/test-ad-cleaner.mjs.
 
+**tools 3.0.14:** new `tools/test-pause-filtering-retirement.mjs`; updated test-power-tools, test-ad-cleaner, test-pause-refresh, e2e-live-smoke (popup menu), check-crud-lifecycle, check-scripting-site-mode-gating, complete-check (step 103).
+
 **Tests.** New `tools/test-pause-filtering-retirement.mjs` (complete check 103; old storage shape, restore, job
 release, idempotence, failure retry, wiring). Updated: test-power-tools (owner's new classification, toggle, state),
 test-ad-cleaner (cookie apply order, bundle, count, panel line, exempt site), test-pause-refresh (per-site only).
+
+**Filter data.** The pre-zip gate rebuilt every list from its live source (2026-11-29): a one-day drift from 11.1.7's
+data (17 ruleset files changed); all checks passed on the rebuilt data.
 
 **Known limitations.** The cleaner accepts only banners uBD's accept bundle knows (the same coverage as Seamless
 surfing in accept mode); cookie *leftovers* beyond what the bundle removes (dimmed backdrops, scroll lock) and empty ad

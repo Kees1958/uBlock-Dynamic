@@ -29655,6 +29655,17 @@
   },
   {
     "hostnames": [
+      "polybuzz.ai"
+    ],
+    "name": "abort-current-inline-script",
+    "args": [
+      "String.prototype.slice",
+      "/\\.join\\(String\\.fromCharCode.*?\\(async\\(\\)=>\\{var/"
+    ],
+    "ruleset": "ruleset_adguard_base"
+  },
+  {
+    "hostnames": [
       "leeds-live.co.uk"
     ],
     "name": "abort-current-inline-script",
@@ -94820,6 +94831,7 @@
       "foxnews.com",
       "huskermax.com",
       "iphoneincanada.ca",
+      "kiiitv.com",
       "premierguitar.com",
       "techcrunch.com"
     ],
@@ -95452,6 +95464,17 @@
     "args": [
       "script",
       "/__adblocker|html-load/"
+    ],
+    "ruleset": "ruleset_antiadmiral"
+  },
+  {
+    "hostnames": [
+      "kiiitv.com"
+    ],
+    "name": "ubo-rmnt",
+    "args": [
+      "script",
+      "_abtest"
     ],
     "ruleset": "ruleset_antiadmiral"
   },

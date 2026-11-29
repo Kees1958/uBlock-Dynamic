@@ -13254,21 +13254,6 @@
     }
   },
   {
-    "id": 455772,
-    "priority": 8002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "officedepot.com",
-        "shop.lego.com"
-      ],
-      "urlFilter": "||static.atgsvcs.com/js/atgsvcs.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
     "id": 1378151,
     "priority": 8002,
     "action": {
@@ -13778,28 +13763,6 @@
     }
   },
   {
-    "id": 165544,
-    "priority": 8002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "urlFilter": "|https://api.attentivemobile.com^",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 1509585,
-    "priority": 8002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "urlFilter": "|http://api.attentivemobile.com^",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
     "id": 1017744,
     "priority": 8002,
     "action": {
@@ -13906,50 +13869,6 @@
     },
     "condition": {
       "urlFilter": "|http://blogroll.livedoor.net^",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 859871,
-    "priority": 8002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "urlFilter": "|https://brand-sdk.kmsmep.com^",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 1811968,
-    "priority": 8002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "urlFilter": "|http://brand-sdk.kmsmep.com^",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 1359345,
-    "priority": 8002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "urlFilter": "|https://brands.kmsmep.com^",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 55792,
-    "priority": 8002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "urlFilter": "|http://brands.kmsmep.com^",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -14918,28 +14837,6 @@
     },
     "condition": {
       "urlFilter": "|http://rcom-eu.dynamicyield.com^",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 36261,
-    "priority": 8002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "urlFilter": "|https://rcom.dynamicyield.com^",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 391680,
-    "priority": 8002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "urlFilter": "|http://rcom.dynamicyield.com^",
       "isUrlFilterCaseSensitive": false
     }
   },
