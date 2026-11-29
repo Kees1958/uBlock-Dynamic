@@ -97,6 +97,9 @@ const DOC_FILES = [
     // Geographic scope reference (10.4.9): which countries, territories and generic-use ccTLDs
     // the filters keep or drop, and how to change it. Describes GEO_SCOPE (tools/build/tld-scope.mjs).
     'GEOGRAPHIC_SCOPE.md',
+    // (11.2.0) Unresolved issues seen on live sites, with what is known and the next step. Project documentation,
+    // never part of the extension upload; fixed entries move to CHANGELOG.md.
+    'KNOWN_ISSUES.md',
     // DISCONNECT_GHOSTERY_INTEGRATION_PLAN.md REMOVED entirely — its
     // content was fully implemented (v8.6.12) and the person decided the
     // decision-record no longer needed to be kept around, unlike this

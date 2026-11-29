@@ -19,6 +19,8 @@ convention and are kept as they are.
 
 ## 11.2.0 — Empty ad placeholders; cookie banners (DPG gate, OneTrust late banners, Sourcepoint frame, BBC bar); scriptlet error reports (owner's live tests 2026-11-29)
 
+**Re-zip, same version (tools 3.0.16, docs 11.2.0):** new `KNOWN_ISSUES.md` (unresolved live-site issues: first entry is the Reuters reload loop / DataDome lock, not fixed) added to `DOC_FILES` in `tools/package-release.mjs`. Extension zip unchanged, filter lists not refreshed.
+
 **What / why** (owner tested 11.1.8 on nu.nl, bbc.com and edition.cnn.com; pages read live in the owner's Chrome, no
 consent button clicked there):
 1. `js/core/cookie-banner-apply.js` injected the bundle without a world — ISOLATED — while the bundles are MAIN-world
