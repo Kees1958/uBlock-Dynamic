@@ -4,7 +4,7 @@ uBLOCK DYNAMIC — SMART, LEAN AD AND TRACKER BLOCKER
 
 Blocks advertisements and  trackers. Your browser stays fast and does this without requiring user script permissions.  Secure by default. Want to know what happens behind the scenes of a website. Tick "I am an advanced user" in Options to show the power tools.
 
-It brings AdGuard's power with the speed of uBlock Origin Lite. And it adds tools you won't find in other adblockers. Seamless surfing, Ad leftover cleaner, Cookie consent clicker, DNR tracking filter and Fingerprint inspector.
+It brings AdGuard's power with the speed of uBlock Origin Lite. And it adds tools you won't find in other adblockers. Seamless surfing, Ad % cookie leftover cleaner, Cookie consent clicker, DNR tracking filter and Fingerprint inspector.
 
 
 SEAMLESS SURFING
@@ -12,14 +12,15 @@ SEAMLESS SURFING
 Seamless surfing tries to click away cookie banners for you and turns on extra anti-tracking filters. It is on from the start. You choose the answer: accept, decline, or accept where it can and decline everywhere else. Inspired by Ghostery's Never-Consent.
 
 
+AD & COOKIE LEFTOVER CLEANER
+
+Blocked advertisements can leave empty boxes behind. The leftover cleans them with one click. See what it found. Undo it, or remove them on that site for good. Powered by heuristics and the general hiding rules of EasyList and AdGuard only applied smart per website.
+
+
 COOKIE CONSENT CLICKER
 
 Did a cookie prompt slipped through? Click its button once. The extension remembers. Next visit, the cookie prompt is gone. Inspired by Consent-O-Matic.
 
-
-AD LEFTOVER CLEANER
-
-Blocked advertisements can leave empty boxes behind. Ad leftover cleans them with one clock. See what it found. Undo it, or remove them on that site for good. Powered by the general hiding rules of EasyList and AdGuard only applied smart per website.
 
 
 COSMETIC ELEMENT PICKER
@@ -66,13 +67,14 @@ Chrome web store: https://chromewebstore.google.com/detail/ublock-dynamic-%E2%80
 # IMAGES
 
 ICON POPUP
-<img width="1256" height="438" alt="image" src="https://github.com/user-attachments/assets/62cfbc69-d48e-429d-8e2f-7737fdabbc14" />
+<img width="1280" height="800" alt="image" src="https://github.com/user-attachments/assets/56f67564-f4f3-4d5a-8ece-70548afb4ac6" />
 
 .
 
 SEAMLESS SURFING
 
-<img width="466" height="572" alt="image" src="https://github.com/user-attachments/assets/7f5aae7e-9e9a-4852-b971-aa64387c4a5e" />
+<img width="1280" height="800" alt="image" src="https://github.com/user-attachments/assets/95852aa1-951c-4028-addc-57a11476f4e8" />
+
 
 .
 
