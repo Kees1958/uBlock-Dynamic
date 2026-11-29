@@ -4,7 +4,7 @@ uBLOCK DYNAMIC — SMART, LEAN AD AND TRACKER BLOCKER
 
 Blocks advertisements and  trackers. Your browser stays fast and does this without requiring user script permissions.  Secure by default. Want to know what happens behind the scenes of a website. Tick "I am an advanced user" in Options to show the power tools.
 
-It brings AdGuard's power with the speed of uBlock Origin Lite. And it adds tools you won't find in other adblockers. Seamless surfing, Ad % cookie leftover cleaner, Cookie consent clicker, DNR tracking filter and Fingerprint inspector.
+It brings AdGuard's power with the speed of uBlock Origin Lite. And it adds tools you won't find in other adblockers. Seamless surfing, Ad & cookie leftover cleaner, Cookie consent clicker, DNR tracking filter and Fingerprint inspector.
 
 
 SEAMLESS SURFING
