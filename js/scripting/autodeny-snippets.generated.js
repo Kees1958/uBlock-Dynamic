@@ -1126,7 +1126,14 @@
                 continue;
             }
             logDebug(`matched CMP "${rule.name}" — firing ${rule.action}`);
-            try { fn(rule); } catch (reason) { logDebug(`${rule.action} threw:`, reason); }
+            let outcome;
+            try { outcome = fn(rule); } catch (reason) { logDebug(`${rule.action} threw:`, reason); }
+            // (11.1.9) An action that returns false found the CMP (e.g. its global) but not its banner yet: not a
+            // match — the retries go on until the banner is there. Every other result (undefined included) is a match.
+            if ( outcome === false ) {
+                logDebug(`"${rule.name}" detected, banner not on the page yet — retrying`);
+                continue;
+            }
             const cosmeticHide = hideBannerContainer(rule);
             if ( cosmeticHide ) { logDebug(`also cosmetically hid "${rule.name}"'s banner container (Option A fallback)`); }
             matched.push({ name: rule.name, cosmeticHide });

@@ -4,6 +4,17 @@ Short, per-release summary of what changed — no implementation detail.
 Lives in the project's docs (since 10.1.4 it is no longer shipped inside the
 extension). The full technical account is CHANGELOG_HISTORY.md.
 
+## 11.1.9
+- **Fixed: DPG Media's privacy gate (nu.nl, ad.nl, volkskrant.nl, tweakers.net…) was no longer accepted
+  automatically** — DPG moved its "Akkoord" button into a separate part of the page that uBD did not look in.
+- **Fixed: OneTrust cookie banners that appear a moment after the page (e.g. edition.cnn.com) stayed on screen.**
+  uBD now waits for the banner and clicks its own "Accept All" button.
+- **Fixed: bbc.com's cookie dialog and BBC's own cookie bar** are now accepted (by Seamless surfing in an accepting
+  mode, and by the Ad & cookie leftover cleaner).
+- **Fixed: the Ad & cookie leftover cleaner, and Seamless surfing right after you pick a mode in its prompt, could
+  not use a site's own consent functions** — they ran apart from the page's own scripts.
+- Filter lists are the same as in 11.1.8.
+
 ## 11.1.8
 - **New popup menu.** Everyone sees three lines: Seamless surfing (with the chosen option), the Ad & cookie leftover
   cleaner and the Settings dashboard. With "I am an advanced user" on, a fourth line, "Show power tools", opens the
@@ -14,11 +25,7 @@ extension). The full technical account is CHANGELOG_HISTORY.md.
   and your filtering comes back as it was before the pause.
 - **Ad leftover cleaner is now the Ad & cookie leftover cleaner.** It first accepts the page's cookie banner where uBD
   knows how (a Cookie consent clicker rule you saved for the site still wins), then removes the ad leftovers; its
-  panel says when a banner was accepted. It now also accepts bbc.com's Sourcepoint dialog and BBC's own cookie bar.
-- **Fixed: DPG Media's privacy gate (nu.nl, ad.nl, volkskrant.nl, tweakers.net…) was no longer accepted
-  automatically** — DPG moved its "Akkoord" button into a separate part of the page that uBD did not look in.
-- **Fixed: cookie banners that need the site's own consent functions were not handled** when Seamless surfing is
-  started from its prompt or when the cleaner runs on the page you are on.
+  panel says when a banner was accepted.
 - Without "I am an advanced user", Seamless surfing keeps "accept, else decline" as its default (unchanged).
 - **All filter lists refreshed** (full update by the pre-zip gate, 2026-11-29).
 

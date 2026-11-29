@@ -57,10 +57,14 @@
             // (10.7.16, owner's decision 2026-11-19) hideOnly: never click this CMP, not even to accept — the
             // accept bundle then only hides its banner (hideBannerContainer() right after this). For a CMP whose
             // buttons navigate away and back (XenForo) and whose own default without an answer is safe.
-            if ( accept.hideOnly === true ) { return; }
-            if ( accept.api && ACCEPT_APIS[accept.api] ) {
-                try { ACCEPT_APIS[accept.api](); return; } catch {}   // API absent/changed: fall through to the DOM
-            }
+            // (11.1.9, owner's report 2026-11-29: edition.cnn.com) Returns false = "this CMP's banner is not on the page
+            // yet": the bundle then does not count the match and keeps retrying. Before, OneTrust was matched by its
+            // global alone, AllowAll() ran before the banner existed (no effect), nothing was there to hide, the match
+            // ended the retries — and the banner that rendered a moment later stayed. Order now: the CMP's own accept
+            // BUTTON first (its own flow, which also closes its UI), the documented API only once the banner is there
+            // (or for a CMP without known buttons), then the exact-label text fallback.
+            if ( accept.hideOnly === true ) { return true; }
+            const selectors = accept.selectors || [];
             const scopes = [];
             if ( accept.scope === 'document' ) {
                 scopes.push(document);
@@ -72,18 +76,24 @@
                 }
             }
             for ( const scope of scopes ) {
-                for ( const sel of (accept.selectors || []) ) {
+                for ( const sel of selectors ) {
                     const btn = scope.querySelector(sel);
-                    if ( btn ) { btn.click(); return; }
+                    if ( btn ) { btn.click(); return true; }
                 }
+            }
+            if ( accept.api && ACCEPT_APIS[accept.api] && (scopes.length > 0 || selectors.length === 0) ) {
+                try { ACCEPT_APIS[accept.api](); return true; } catch {}   // API absent/changed: fall through to the text
             }
             for ( const scope of scopes ) {
                 for ( const el of scope.querySelectorAll('button, a, [role="button"], input[type="button"], input[type="submit"]') ) {
                     const label = (el.textContent || el.value || el.getAttribute('aria-label') || el.getAttribute('title') || '').replace(/\s+/g, ' ').trim();
-                    if ( ACCEPT_LABEL_RE.test(label) ) { el.click(); return; }
+                    if ( ACCEPT_LABEL_RE.test(label) ) { el.click(); return true; }
                 }
             }
+            // Banner on the page but nothing to click: done (the bundle hides it). No banner yet: not ready.
+            return scopes.length > 0;
         } catch {}
+        return true;   // an unexpected failure must not keep the bundle retrying forever
     
     },
     };
@@ -833,7 +843,14 @@
                 continue;
             }
             logDebug(`matched CMP "${rule.name}" — firing ${rule.action}`);
-            try { fn(rule); } catch (reason) { logDebug(`${rule.action} threw:`, reason); }
+            let outcome;
+            try { outcome = fn(rule); } catch (reason) { logDebug(`${rule.action} threw:`, reason); }
+            // (11.1.9) An action that returns false found the CMP (e.g. its global) but not its banner yet: not a
+            // match — the retries go on until the banner is there. Every other result (undefined included) is a match.
+            if ( outcome === false ) {
+                logDebug(`"${rule.name}" detected, banner not on the page yet — retrying`);
+                continue;
+            }
             const cosmeticHide = hideBannerContainer(rule);
             if ( cosmeticHide ) { logDebug(`also cosmetically hid "${rule.name}"'s banner container (Option A fallback)`); }
             matched.push({ name: rule.name, cosmeticHide });

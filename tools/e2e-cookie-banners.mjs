@@ -6,6 +6,9 @@
 //   1. DPG Media privacy gate (myprivacy.dpgmedia.nl): "Akkoord" (#pg-accept-btn) inside an OPEN shadow root on
 //      #pg-dom-shadow-host, rendered late (after the clicker's first pass) → the built-in rule clicks it by itself
 //      (failed before 11.1.8: no shadow host in the rule, and no observer inside the shadow root)
+//   1b. edition.cnn.com (owner's report 2026-11-29): OneTrust's global exists at load, its banner arrives later; with
+//      Seamless surfing in its default "accept, else decline" the banner's own "Accept All" is clicked (failed before:
+//      the global alone counted as a match, AllowAll() ran before the banner existed, and the retries stopped)
 //   2. bbc.com: Sourcepoint's dialog in its own frame (cdn.privacy-mgmt.com) and BBC's own cookie bar (#bbccookies) —
 //      with Seamless surfing OFF, nothing is clicked until the cleaner runs; then both are accepted: "I agree"
 //      (sp_choice_type_11) inside the frame (failed before 11.1.8: the rule never matched inside the frame) and
@@ -25,7 +28,8 @@ import puppeteer from 'puppeteer-core';
 // ── Config ────────────────────────────────────────────────────────────────────────────────────────
 const ROOT = path.resolve(import.meta.dirname, '..');
 const CHROME_CANDIDATES = Object.freeze([ '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser' ]);
-const HOSTS = Object.freeze({ DPG: 'myprivacy.dpgmedia.nl', BBC: 'www.bbc.com', SP: 'cdn.privacy-mgmt.com' });
+const HOSTS = Object.freeze({ DPG: 'myprivacy.dpgmedia.nl', BBC: 'www.bbc.com', SP: 'cdn.privacy-mgmt.com', CNN: 'edition.cnn.com' });
+const CNN_BANNER_DELAY_MS = 3000;      // OneTrust builds its banner after its own config/geo lookups
 const DPG_RENDER_DELAY_MS = 1500;      // the gate renders after the clicker's first (document_idle) pass
 const INSTALL_SETTLE_MS = 8000;        // rulesets + content-script registration after install
 const CLICK_WAIT_MS = 6000;            // the built-in clicker's wait window is 8 s; the click comes well before
@@ -79,7 +83,19 @@ const SP_FRAME = `<!doctype html><html><head><title>Notice Message App</title></
 <button title="I agree" class="message-component message-button no-children focusable sp_choice_type_11" onclick="${mark('sp-accept')}">I agree</button>
 <button title="Manage options" class="message-component message-button no-children focusable sp_choice_type_12">Manage options</button>
 </div></body></html>`;
-const PAGES = Object.freeze({ [HOSTS.DPG]: DPG_PAGE, [HOSTS.BBC]: BBC_PAGE, [HOSTS.SP]: SP_FRAME });
+// OneTrust as read live on edition.cnn.com (2026-11-29): #onetrust-consent-sdk > #onetrust-banner-sdk with
+// #onetrust-accept-btn-handler "Accept All" and #onetrust-pc-btn-handler "Show Purposes"; window.OneTrust.AllowAll().
+// The stand-in's AllowAll() before the banner exists does nothing, like a CMP that is not ready yet.
+const CNN_PAGE = `<!doctype html><html><head><title>CNN</title><script>
+window.OneTrust = { AllowAll() { if ( document.getElementById('onetrust-banner-sdk') ) { ${mark('cnn-api')}; } } };
+</script></head><body><p>news</p><script>setTimeout(() => {
+  const sdk = document.createElement('div'); sdk.id = 'onetrust-consent-sdk';
+  sdk.innerHTML = '<div id="onetrust-banner-sdk"><p>Our Use of Cookies</p>'
+    + '<button id="onetrust-accept-btn-handler">Accept All</button><button id="onetrust-pc-btn-handler">Show Purposes</button></div>';
+  document.body.appendChild(sdk);
+  document.getElementById('onetrust-accept-btn-handler').addEventListener('click', () => ${mark('cnn-button')});
+}, ${CNN_BANNER_DELAY_MS});</script></body></html>`;
+const PAGES = Object.freeze({ [HOSTS.DPG]: DPG_PAGE, [HOSTS.BBC]: BBC_PAGE, [HOSTS.SP]: SP_FRAME, [HOSTS.CNN]: CNN_PAGE });
 
 let server = null, browser = null;
 try {
@@ -116,6 +132,11 @@ try {
     await page.goto(`https://${HOSTS.DPG}/consent`, { waitUntil: 'load' });
     await sleep(DPG_RENDER_DELAY_MS + CLICK_WAIT_MS);
     check('DPG Media gate: "Akkoord" in the late shadow root is clicked by itself', await accepted(page) === 'dpg', String(await accepted(page)));
+
+    // 1b. CNN-like OneTrust, banner late — Seamless surfing on (default mode), nothing else
+    await page.goto(`https://${HOSTS.CNN}/`, { waitUntil: 'load' });
+    await sleep(CNN_BANNER_DELAY_MS + CLICK_WAIT_MS);
+    check('OneTrust with a late banner (CNN): its own "Accept All" clicked by Seamless surfing', await accepted(page) === 'cnn-button', String(await accepted(page)));
 
     // 2. bbc.com — Seamless surfing OFF (advanced user), so only the cleaner can act
     await send({ what: 'setSecurityConfig', key: 'advancedUser', value: true });

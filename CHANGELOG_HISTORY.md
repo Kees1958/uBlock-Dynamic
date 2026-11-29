@@ -17,6 +17,38 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
+## 11.1.9 — Cookie banners: DPG gate in a shadow root, OneTrust late banners, Sourcepoint frame, BBC bar (owner's live tests 2026-11-29)
+
+**What / why** (owner tested 11.1.8 on nu.nl, bbc.com and edition.cnn.com; pages read live in the owner's Chrome, no
+consent button clicked there):
+1. `js/core/cookie-banner-apply.js` injected the bundle without a world — ISOLATED — while the bundles are MAIN-world
+   (CMP page APIs, page globals like `_sp_`): now `world: 'MAIN'` (also fixes Seamless surfing's immediate apply, which
+   had the same call before it was moved in 11.1.8).
+2. DPG Media's gate now lives in an OPEN shadow root (`#pg-dom-shadow-host`): the built-in rule in
+   `cookie-clicker-click.js` got that `shadowHostSelector`; the clicker now also observes each rule's open shadow root
+   and, because `attachShadow()` is no DOM mutation, polls every `SHADOW_POLL_MS` (400 ms) while a shadow-host rule is
+   unmatched, cleared in `stopObserving()` with the rest (bounded by `WAIT_TIMEOUT_MS`).
+3. OneTrust (edition.cnn.com): the rule matched on the `OneTrust` global alone, `AllowAll()` ran before the banner
+   existed, nothing was there to hide, and the match ended the retries — the banner rendered a moment later and stayed.
+   `EVAL_ACCEPT_ALL` (vendor/autoconsent/eval-snippets.js, hash re-recorded) now clicks the CMP's own accept button
+   first, calls the documented API only once the banner is on the page (or for a CMP without known buttons), then the
+   exact-label fallback, and returns false while the banner is not there yet; the bundle template
+   (`tools/build-autodeny-bundle.mjs` tryOnce) does not count such a match and keeps retrying. Decline actions return
+   nothing and are unaffected.
+4. Sourcepoint: its buttons are in its own frame (cdn.privacy-mgmt.com), where neither `_sp_` nor the container
+   exists, so the rule never matched there. `detect.selector` gains `button[class*='sp_choice_type_']`
+   (Sourcepoint-only class prefix): accept and reject now run in the frame itself.
+5. New rule "BBC cookie banner" (`#bbccookies`, accept `#bbccookies-continue-button`, decline by hiding).
+
+**tools 3.0.15:** new `tools/e2e-cookie-banners.mjs` (complete check 104): real Chrome, local stand-ins of the four
+hosts; fault-verified (every case fails on the 11.1.8 code). Sourcepoint's real frame only renders with its parent's
+message data, so its stand-in uses Sourcepoint's documented button classes. test-ad-cleaner checks the MAIN world.
+
+**Consumer inventory.** The bundle's accept action is used by the registered Seamless bundle (accept modes), the
+Seamless immediate apply and the cleaner (both via cookie-banner-apply.js); the decline bundle shares the template
+change (no effect: decline actions return undefined). The built-in clicker rule list is mirrored in
+scripting-manager.js `BUILTIN_COOKIE_CLICKER_SITES` (unchanged site).
+
 ## 11.1.8 — Popup menu redesign, Pause filtering removed, cleaner accepts cookie banners (owner's decisions 2026-11-29)
 
 **What / why.**
@@ -45,23 +77,6 @@ convention and are kept as they are.
    routes (a route file may not import another). The number of banners accepted travels in the cleaner's data
    (`cookieBannersAccepted`); the panel shows "Cookie banner accepted." Name changed in `ui-names.js` (+ its page-script
    mirror). A saved Cookie consent clicker rule still wins (the bundle's own precedence check).
-3b. *Fixes after the owner's live test (nu.nl / bbc.com, 2026-11-29), same version (not published):*
-   - `js/core/cookie-banner-apply.js` injected the bundle without a world — ISOLATED — while the bundles are MAIN-world
-     (CMP page APIs, page globals like `_sp_`): now `world: 'MAIN'` (also fixes Seamless surfing's immediate apply,
-     which had the same call before it was moved).
-   - DPG Media's gate now lives in an OPEN shadow root (`#pg-dom-shadow-host`, verified live): the built-in rule in
-     `cookie-clicker-click.js` got that `shadowHostSelector`; the clicker now also observes each rule's open shadow root
-     and, because `attachShadow()` is no DOM mutation, polls every `SHADOW_POLL_MS` (400 ms) while a shadow-host rule is
-     unmatched, cleared in `stopObserving()` with the rest (bounded by `WAIT_TIMEOUT_MS`).
-   - Sourcepoint: its buttons are in its own frame (cdn.privacy-mgmt.com), where neither `_sp_` nor the container
-     exists, so the rule never matched there. `detect.selector` gains `button[class*='sp_choice_type_']`
-     (Sourcepoint-only class prefix): accept and reject now run in the frame itself.
-   - New rule "BBC cookie banner" (`#bbccookies`, accept `#bbccookies-continue-button`, decline by hiding — verified
-     live). Bundles regenerated (`tools/build-autodeny-bundle.mjs`).
-   - New `tools/e2e-cookie-banners.mjs` (complete check 104), real Chrome, local stand-ins of the three hosts;
-     fault-verified (all three cases fail on the first 11.1.8 build). Sourcepoint's real frame only renders with its
-     parent's message data, so its stand-in uses Sourcepoint's documented button classes.
-
 4. *Seamless default for simple users*: already "accept, else decline" (default and on unticking advanced) — verified,
    no code change; a stale header comment in `cookie-banner-action.js` corrected.
 
@@ -73,7 +88,7 @@ guides, ARCHITECTURE.md, tools (test-pause-refresh, test-power-tools, check-crud
 gating), comments in nine modules. Cookie apply: both callers, the site-mode-gating classification (moved to the new
 module), tools/test-ad-cleaner.mjs.
 
-**tools 3.0.14:** new `tools/test-pause-filtering-retirement.mjs` and `tools/e2e-cookie-banners.mjs`; updated test-power-tools, test-ad-cleaner, test-pause-refresh, e2e-live-smoke (popup menu), check-crud-lifecycle, check-scripting-site-mode-gating, complete-check (step 103).
+**tools 3.0.14:** new `tools/test-pause-filtering-retirement.mjs`; updated test-power-tools, test-ad-cleaner, test-pause-refresh, e2e-live-smoke (popup menu), check-crud-lifecycle, check-scripting-site-mode-gating, complete-check (step 103).
 
 **Tests.** New `tools/test-pause-filtering-retirement.mjs` (complete check 103; old storage shape, restore, job
 release, idempotence, failure retry, wiring). Updated: test-power-tools (owner's new classification, toggle, state),
