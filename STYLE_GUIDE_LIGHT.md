@@ -58,9 +58,9 @@ background:
 | `--sfp-rejected-ink` (dashboard editor) | `rgb(176,42,30)` | 5.77:1 (6.57:1 vs white) | ✅ passes 4.5:1. Same value as `--color-red-text`, ported into `dashboard/filter-editor.css` for the red "! Rejected: …" lines in the Import ABP editor (the dashboard loads neither panel-shared.css nor popup.css). Added 10.7.5 (first built in the separate 10.7.2 branch) |
 | `--mode-off-color` (popup, `#e55`) | `#ee5555` | 3.04:1 | ⚠️ fills/borders only (3:1 UI bar): status-off icon fill, active pause-button border. **Fails as text**. This was the 10.6.4 audit finding: it had been used as small text |
 
-**Solid button (popup):** `--mode-off-button-bg` `rgb(176,42,30)` with white text: **6.57:1** (hover `color-mix(black 12%)`: 7.86:1), the same in both modes. This replaced white on `#e55` (3.46:1 ✗) on `#tempDisableConfirmBtn`. Added audit 10.6.4.
+*(11.1.8) The popup's solid button token `--mode-off-button-bg` was removed with "Pause filtering…" (its only user).*
 
-**Selected duration chip (popup):** `--mode-indicator-color` `#2259df` with `--on-solid-ink` (white) text: **5.89:1**, the same in both modes. Both raw `#fff` text values in `popup.css` now use `--on-solid-ink`. Added audit 10.7.8.
+*(11.1.8) The selected-duration chip tokens `--mode-indicator-color` / `--on-solid-ink` were removed with "Pause filtering…" (their only user).*
 
 If a new component needs this pattern, define the same two tokens
 locally (see `matrix-panel.css`'s own `:root` block) rather than changing

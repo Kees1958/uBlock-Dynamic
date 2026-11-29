@@ -5,8 +5,7 @@
 //      never touched), THEN the tab is reloaded from the network
 //   2. not a web page (extension/browser page), a closed tab, or no / a bad tab id: nothing is cleared or reloaded
 //   3. a failed clear is logged and the tab is still reloaded
-//   4. wiring: both pause entry points use it (global pause with the popup's tab, per-site switch set OFF), the popup
-//      sends its tab id with both pause messages
+//   4. wiring: the per-site switch set OFF uses it ((11.1.8) the global pause, its other user, was removed)
 // Exit 0 = pass, 1 = failed assertion, 2 = could not run (C38).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -94,19 +93,8 @@ try {
 }
 check('failed clear — logged, tab still reloaded', logged === 1 && calls.at(-1)?.op === 'reload', JSON.stringify(calls));
 
-// 4. Wiring — every pause entry point goes through the ONE refresh.
-const temp = read('js/core/temp-disable-manager.js');
-check('global pause (timed and until restart) refreshes the popup\'s tab',
-    (temp.match(/await refreshTabAfterPause\(tabId\);/g) ?? []).length === 2
-        && /export async function startTempDisable\(minutes, tabId\)/.test(temp)
-        && /export async function startTempDisableUntilRestart\(tabId\)/.test(temp));
+// 4. Wiring — the per-site switch set OFF goes through the ONE refresh.
 const siteMode = read('js/core/site-mode-manager.js');
 check('per-site switch set OFF uses the pause refresh', /mode === SITE_MODE_OFF[\s\S]{0,80}refreshTabAfterPause\(tabId\)/.test(siteMode));
-const routes = read('js/workflow/temp-disable-routes.js');
-check('routes pass the tab id on', /startTempDisable\(request\.minutes, request\.tabId\)/.test(routes)
-    && /startTempDisableUntilRestart\(request\.tabId\)/.test(routes));
-const popupUi = read('popup/temp-disable-ui.js');
-check('popup sends its tab id with both pause messages',
-    (popupUi.match(/tabId: getCurrentTabId\(\)/g) ?? []).length === 2);
 
 process.exit(failures === 0 ? EXIT_PASS : EXIT_FAIL);

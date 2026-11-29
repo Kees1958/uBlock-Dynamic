@@ -24,7 +24,7 @@
  * banner is auto-denied, using DDG's vendored eval-snippets action layer
  * (see js/scripting/autodeny-snippets.generated.js).
  *
- * Directly modeled on js/core/temp-disable-manager.js — same state-vector
+ * Directly modeled on the former temp-disable-manager.js (removed 11.1.8) — same state-vector
  * shape, same guarded init/clear/release lifecycle, same four-independent-
  * paths resilience against MV3 service-worker restarts (see §6.3 of the
  * design doc). Reused, not reinvented — see each section below for the
@@ -46,7 +46,7 @@
  *
  * Persisted: chrome.storage.local[STORAGE_KEY] -> { active: true, untilMs: null,
  * startedAtMs } | absent (absent = inactive — see getAutoDenyState()). `untilMs` stays in the
- * record, always null: js/util/persisted-timed-state.js (shared with temp-disable-manager.js) reads it
+ * record, always null: js/util/persisted-timed-state.js reads it
  * as "no expiry".
  *
  * Precedence (D5): a saved per-site cookie-clicker rule ALWAYS wins over
@@ -54,8 +54,7 @@
  * click.js's own precedence check, which reads getAutoDenyState() itself.
  * This module owns the session lifecycle only, never the precedence
  * decision — that stays where the two candidate actions actually meet,
- * same separation-of-concerns temp-disable-manager.js's own header
- * documents for its filtering-mode lever.
+ * same separation of concerns as the rest of this module.
  */
 
 
@@ -108,8 +107,7 @@ const RESUME_FALLBACK_DELAY_MS = 5 * MS_PER_MINUTE;
 // picker-resume fallback uses the js/data/alarms.js deferred-jobs queue, which survives that.
 
 /******************************************************************************/
-// State — in-memory mirror of storage, same convention as temp-disable-
-// manager.js's own `cache` (module-scoped, populated lazily, re-assigned
+// State — in-memory mirror of storage (module-scoped, populated lazily, re-assigned
 // directly on every write, never separately invalidated since every write
 // is immediately authoritative).
 //
@@ -121,7 +119,7 @@ const RESUME_FALLBACK_DELAY_MS = 5 * MS_PER_MINUTE;
 /******************************************************************************/
 
 // (audit 10.6.4, B15/C21) readState()/writeState() and the public-state + self-heal block now come
-// from the ONE shared js/util/persisted-timed-state.js (same code as temp-disable-manager.js /
+// from the ONE shared js/util/persisted-timed-state.js (same code as the former temp-disable-manager.js /
 // cookie-clicker-autodeny-manager.js used to keep in two copies). Same guards as before: init in
 // readState(), release in writeState(null), mirror and storage written together.
 const timedState = createPersistedTimedState({
@@ -205,8 +203,7 @@ export async function retireTimedSession() {
 // Called once from background.js's browser.runtime.onStartup listener —
 // which fires only on a genuine browser launch, never on the routine
 // service-worker sleep/wake cycles MV3 does constantly within a single
-// browser session. Mirrors temp-disable-manager.js's own
-// clearTempDisableOnBrowserStartup() exactly, same reasoning: Worry-free
+// browser session. Same reasoning as every restart-only action: Worry-free
 // is meant to last only as long as the browsing session it was started
 // in — if the browser itself restarts, protection should come back to
 // normal browsing, not silently keep counting down on whatever time was

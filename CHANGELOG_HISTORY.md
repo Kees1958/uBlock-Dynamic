@@ -17,6 +17,53 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
+## 11.1.8 — Popup menu redesign, Pause filtering removed, cleaner accepts cookie banners (owner's decisions 2026-11-29)
+
+**What / why.**
+1. *Popup menu* (owner's redesign): always visible — Seamless surfing line (was a power tool), Ad & cookie leftover
+   cleaner, Settings dashboard. Advanced users get `#gotoPowerToolsToggle` ("Show power tools" / "Hide power tools"),
+   which opens the four power tools: Cosmetic element picker and Cookie consent clicker (both "always" tools until now,
+   an owner reversal of the 11.0.0 "never power tools" decision), DNR tracking filter, Fingerprint inspector. The state
+   is remembered in `securityConfig.powerToolsExpanded` (default false; set through `setSecurityConfig`, boolean-only,
+   persisted only — `POPUP_STATE_KEYS`). Classification stays in ONE place, `js/data/power-tools.js`
+   (`POPUP_TOOL_IDS`, `CONTEXT_MENU_TOOL_IDS`, `POPUP_POWER_TOOLS_TOGGLE_ID`, `POWER_TOOLS_TOGGLE_LABELS`,
+   `arePowerToolsExpanded()`); the right-click menu follows "I am an advanced user" only (no show/hide there). All
+   power-tool lines and the toggle start hidden in `popup.html`, so nothing flashes before the popup data arrives.
+2. *Pause filtering removed* (owner: it did not work completely), with all its code: `js/core/temp-disable-manager.js`,
+   `js/workflow/temp-disable-routes.js`, `popup/temp-disable-ui.js`, the popup button and duration modal (HTML, CSS
+   sections 6b/6c and the three colour tokens only they used), the five `tempDisable*` routes, the browser-start end
+   of a pause, and the "untick advanced ends a pause" step. `js/core/pause-refresh.js` stays (the per-site OFF switch
+   uses it). **Upgrade step** `js/core/pause-filtering-retirement.js` (called from `runVersionMigration()`): a pause
+   still running at the update restores its saved default filtering mode (invalid value → BASIC), removes its
+   `tempDisableExpire` job and the `tempDisable` key (LAST, so a failure is retried), re-registers content scripts. The
+   key is deliberately not in `RETIRED_STORAGE_KEYS` (cleared on every load, before the step could read it). A failed
+   step now leaves the version unsaved (`retryAtNextStart`; `rulesetConfig.version` is set only right before the save)
+   so the whole idempotent migration runs again at the next start.
+3. *Ad & cookie leftover cleaner* (owner): the launch first runs the ACCEPT cookie-banner bundle in every frame, then the
+   cleaner. Reuse, not a copy: Seamless surfing's immediate apply (site-mode gate + per-frame summary) moved out of
+   `cookie-clicker-routes.js` into `js/core/cookie-banner-apply.js` `applyCookieBannerBundle()`, now used by both
+   routes (a route file may not import another). The number of banners accepted travels in the cleaner's data
+   (`cookieBannersAccepted`); the panel shows "Cookie banner accepted." Name changed in `ui-names.js` (+ its page-script
+   mirror). A saved Cookie consent clicker rule still wins (the bundle's own precedence check).
+4. *Seamless default for simple users*: already "accept, else decline" (default and on unticking advanced) — verified,
+   no code change; a stale header comment in `cookie-banner-action.js` corrected.
+
+**Consumer inventory checked.** Power-tool classification: popup.html/popup.js, background.js context menu (build +
+click guard), security-routes.js, config.js defaults, dashboard tooltip, tools/test-power-tools.mjs,
+tools/check-crud-lifecycle.mjs (`NO_CHECKBOX_BY_DESIGN`). Pause: message-routes.js, background.js (imports, route table,
+restart-only actions, migration), security-routes.js, popup (HTML/JS/CSS), deferred-jobs queue, storage key, style
+guides, ARCHITECTURE.md, tools (test-pause-refresh, test-power-tools, check-crud-lifecycle, check-scripting-site-mode-
+gating), comments in nine modules. Cookie apply: both callers, the site-mode-gating classification (moved to the new
+module), tools/test-ad-cleaner.mjs.
+
+**Tests.** New `tools/test-pause-filtering-retirement.mjs` (complete check 103; old storage shape, restore, job
+release, idempotence, failure retry, wiring). Updated: test-power-tools (owner's new classification, toggle, state),
+test-ad-cleaner (cookie apply order, bundle, count, panel line, exempt site), test-pause-refresh (per-site only).
+
+**Known limitations.** The cleaner accepts only banners uBD's accept bundle knows (the same coverage as Seamless
+surfing in accept mode); cookie *leftovers* beyond what the bundle removes (dimmed backdrops, scroll lock) and empty ad
+placeholders are a separate design, not built.
+
 ## 11.1.7 — CNN SSAI video ads; Quick-fixes-only filter update (owner's report 2026-11-28)
 **Source version.** Working from 11.1.6 as committed (extension 11.1.6 / tools 3.0.12 / docs 11.1.6, GitHub
 Kees1958/uBlock-Dynamic 8dc0d3e). **tools 3.0.13:** `stepScriptletAssets()` (tools/build/build-steps.mjs) now adds the

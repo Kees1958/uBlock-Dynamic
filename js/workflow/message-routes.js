@@ -481,33 +481,6 @@ export const MESSAGE_ROUTES = Object.freeze({
         requiresInit: true,
         allowedSenders: SENDER_KINDS.EXTENSION_PAGE,
     }),
-    // "Buying, booking, banking mode" — timed global filtering pause.
-    // tempDisableExpire is dispatched internally by js/data/alarms.js's
-    // processDueJobs() with no `sender` at all (same as the existing
-    // 'pruneCSSCache' job above) — dispatchRoutedMessage()'s
-    // isTrustedOrigin() check treats a missing sender as trusted, so
-    // EXTENSION_PAGE here is correct for that internal call too, not just
-    // for genuine popup-initiated tempDisableGet/Start/Cancel calls.
-    tempDisableGet: Object.freeze({
-        requiresInit: true,
-        allowedSenders: SENDER_KINDS.EXTENSION_PAGE,
-    }),
-    tempDisableStart: Object.freeze({
-        requiresInit: true,
-        allowedSenders: SENDER_KINDS.EXTENSION_PAGE,
-    }),
-    tempDisableStartUntilRestart: Object.freeze({
-        requiresInit: true,
-        allowedSenders: SENDER_KINDS.EXTENSION_PAGE,
-    }),
-    tempDisableCancel: Object.freeze({
-        requiresInit: true,
-        allowedSenders: SENDER_KINDS.EXTENSION_PAGE,
-    }),
-    tempDisableExpire: Object.freeze({
-        requiresInit: true,
-        allowedSenders: SENDER_KINDS.EXTENSION_PAGE,
-    }),
     // "Never consent for 60 minutes" (v8.2) — timed global auto-deny
     // session. FIX (8.2.3): MSG_COOKIE_CLICKER_AUTODENY_START is sent
     // from js/scripting/cookie-clicker-picker.js — a CONTENT SCRIPT

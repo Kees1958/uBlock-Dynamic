@@ -31,7 +31,9 @@ import { openOrFocusPanel } from '../js/core/panel-window.js';
 /******************************************************************************/
 
 import { dom, qs$ } from '../js/ui/dom.js';
-import { POPUP_PAUSE_CONTROL_ID, POPUP_TOOL_IDS } from '../js/data/power-tools.js';
+import {
+    POPUP_POWER_TOOLS_TOGGLE_ID, POPUP_TOOL_IDS, POWER_TOOLS_EXPANDED_SETTING_KEY, POWER_TOOLS_TOGGLE_LABELS,
+} from '../js/data/power-tools.js';
 import { AD_CLEANER_NAME, DNR_TRACKING_FILTER_NAME } from '../js/data/ui-names.js';
 
 /******************************************************************************/
@@ -47,36 +49,17 @@ function displayHostname(hostname) {
 
 /******************************************************************************/
 
-// ── Combined status-bar state ──────────────────────────────────────────────
-// Two independent inputs feed the single #statusText/#statusIcon display:
-//   1. `lastIsOff`       — the current SITE's own on/off state (set by
-//                          site-mode-ui.js's render(), and by init() below
-//                          from the initial popupPanelData fetch).
-//   2. `tempDisableActive` — the GLOBAL temporary-pause state (set by
-//                          temp-disable-ui.js), which is independent of any
-//                          single site and, while active, overrides the
-//                          displayed text regardless of the current site's
-//                          own setting.
-// Both are tracked here (not recomputed from scratch on every call) so
-// either module can update its own input at any time — e.g. the countdown
-// panel expiring — without needing to know or re-fetch the other one.
-let lastIsOff = false;
-let tempDisableActive = false;
-
+// ── Status-bar state ───────────────────────────────────────────────────────
+// One input feeds #statusText/#statusIcon: the current SITE's own on/off state (set by site-mode-ui.js's render(), and
+// by init() below from the initial popupPanelData fetch). (11.1.8) The global "Pause filtering…" state that used to
+// override it was removed with that feature.
 function renderState(isOff = false) {
-    lastIsOff = isOff;
     const isHTTP = tabURL.protocol === 'http:' || tabURL.protocol === 'https:';
     const statusText = qs$('#statusText');
     const statusIcon = qs$('#statusIcon');
     if ( !isHTTP ) {
         if ( statusText ) { statusText.textContent = 'Not applicable'; }
         if ( statusIcon ) { statusIcon.classList.remove('status-off'); }
-    } else if ( tempDisableActive ) {
-        // Same OFF icon as the plain "Filtering off" case below — visually
-        // it IS off — but distinct text: this is a timed pause, not the
-        // user having deliberately turned filtering off for this site.
-        if ( statusText ) { statusText.textContent = 'Filtering temporarily disabled'; }
-        if ( statusIcon ) { statusIcon.classList.add('status-off'); }
     } else if ( isOff ) {
         if ( statusText ) { statusText.textContent = 'Filtering off'; }
         if ( statusIcon ) { statusIcon.classList.add('status-off'); }
@@ -84,20 +67,6 @@ function renderState(isOff = false) {
         if ( statusText ) { statusText.textContent = 'Filtering active'; }
         if ( statusIcon ) { statusIcon.classList.remove('status-off'); }
     }
-}
-
-// Called by temp-disable-ui.js whenever the global pause starts, ends
-// early, or expires — re-renders using whatever the current site's own
-// isOff state already was, so this never has to re-fetch it.
-// (11.1.6) The tab this popup was opened on — sent with a pause so the background can refresh that page
-// (js/core/pause-refresh.js). undefined until init() has read the tab; the background ignores a missing id.
-export function getCurrentTabId() {
-    return currentTab.id;
-}
-
-export function setTempDisableActive(active) {
-    tempDisableActive = active;
-    renderState(lastIsOff);
 }
 
 /******************************************************************************/
@@ -238,18 +207,63 @@ async function init() {
     // ESLint no-unused-vars). MODE_NONE (0) is mode-manager.js's own
     // "no filtering" value — see its MODE_NONE/MODE_BASIC definitions.
     renderState(response?.level === MODE_NONE);
-    renderPowerTools(response?.powerTools === true);
+    powerToolsView.advanced = response?.powerTools === true;
+    powerToolsView.expanded = response?.powerToolsExpanded === true;
+    renderPowerTools();
     return true;
 }
 
-// (11.0.0) "I am an advanced user (unhide power tools)": the power-tool lines (js/data/power-tools.js) are hidden while it
-// is off. An older background without the field reads as hidden — the same as the default for a new install.
-function renderPowerTools(shown) {
-    for ( const id of [ ...POPUP_TOOL_IDS.power, POPUP_PAUSE_CONTROL_ID ] ) {
+// ── Power tools (js/data/power-tools.js) ───────────────────────────────────
+// (11.0.0) "I am an advanced user (unhide power tools)" off: no power-tool line and no toggle line. (11.1.8) On: the
+// "Show / Hide power tools" line, and the power-tool lines only while it is open. A missing field (an older background)
+// reads as hidden — the same as the default for a new install. The view state lives here; the background keeps the
+// remembered `expanded` (setSecurityConfig), so the next popup opens the same way.
+const powerToolsView = {
+    advanced: false,   // "I am an advanced user" is on
+    expanded: false,   // the power tools are open
+    saving: false,     // GUARD (race): one save at a time — a second click while saving is ignored
+};
+
+function renderPowerTools() {
+    const open = powerToolsView.advanced && powerToolsView.expanded;
+    for ( const id of POPUP_TOOL_IDS.power ) {
         const el = qs$(`#${id}`);
-        if ( el !== null ) { dom.cl.toggle(el, 'powerToolHidden', shown === false); }
+        if ( el !== null ) { dom.cl.toggle(el, 'powerToolHidden', open === false); }
+    }
+    const toggle = qs$(`#${POPUP_POWER_TOOLS_TOGGLE_ID}`);
+    if ( toggle === null ) { return; }
+    dom.cl.toggle(toggle, 'powerToolHidden', powerToolsView.advanced === false);
+    toggle.setAttribute('aria-expanded', String(open));
+    qs$('#powerToolsToggleLabel').textContent = open ? POWER_TOOLS_TOGGLE_LABELS.hide : POWER_TOOLS_TOGGLE_LABELS.show;
+}
+
+async function togglePowerTools() {
+    if ( powerToolsView.advanced === false || powerToolsView.saving ) { return; }
+    powerToolsView.saving = true;
+    const before = powerToolsView.expanded;
+    powerToolsView.expanded = before === false;
+    renderPowerTools();
+    try {
+        await sendMessage({ what: 'setSecurityConfig', key: POWER_TOOLS_EXPANDED_SETTING_KEY, value: powerToolsView.expanded });
+    } catch (reason) {
+        // Not remembered: show the state that is stored, so the next popup does not surprise.
+        console.warn('[uBlock-Dynamic] power tools state not saved:', reason);
+        powerToolsView.expanded = before;
+        renderPowerTools();
+    } finally {
+        powerToolsView.saving = false;
     }
 }
+
+dom.on(`#${POPUP_POWER_TOOLS_TOGGLE_ID}`, 'click', ev => {
+    if ( ev.isTrusted !== true || ev.button !== 0 ) { return; }
+    togglePowerTools();
+});
+dom.on(`#${POPUP_POWER_TOOLS_TOGGLE_ID}`, 'keydown', ev => {
+    if ( ev.isTrusted !== true || (ev.key !== 'Enter' && ev.key !== ' ') ) { return; }
+    ev.preventDefault();
+    togglePowerTools();
+});
 
 export { renderState };
 const INIT_RETRY_MAX_ATTEMPTS = 20;

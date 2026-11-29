@@ -166,11 +166,9 @@ export const MSG_CLEAR_COOKIE_CLICKER_RULES        = 'clearCookieClickerRules';
 
 // ── Never-consent / cookie-clicker auto-deny (v8.2) ──────────────────────
 // Popup ->SW
-// get/start/cancel triad, same shape as the existing tempDisableGet/
-// Start/Cancel triad (js/core/temp-disable-manager.js) this feature is
-// directly modeled on. 'cookieClickerAutoDenyExpire' is dispatched
-// internally by js/data/alarms.js's processDueJobs() (no MSG_* constant
-// needed for it — same convention 'tempDisableExpire' already follows,
+// get/start/cancel triad (modeled on the timed global pause, removed in
+// 11.1.8). 'cookieClickerAutoDenyExpire' is dispatched internally by
+// js/data/alarms.js's processDueJobs() (no MSG_* constant needed for it:
 // a plain string literal used only at its two route-table/dispatch-table
 // call sites, never imported elsewhere).
 export const MSG_COOKIE_CLICKER_AUTODENY_GET    = 'cookieClickerAutoDenyGet';

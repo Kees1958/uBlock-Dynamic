@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 // tools/test-power-tools.mjs — (11.0.0) "I am an advanced user (unhide power tools)", HARD check.
+// (11.1.8) Owner's redesign 2026-11-29: "Show / Hide power tools" popup line (remembered state); the picker and the
+// clicker became power tools; Pause filtering removed.
 // What it is: js/data/power-tools.js. Three parts:
 //   1. Classification (C25-style, static): every popup tool line (popup/popup.html #goto*), every right-click menu id
-//      (js/workflow/background.js CONTEXT_MENU_IDS) is classified power / always exactly once; the simple-mode tools
-//      are never power tools; popup.js and background.js read the classification from power-tools.js (no copies); the
+//      (js/workflow/background.js CONTEXT_MENU_IDS) is classified power / always exactly once, as the owner decided; popup.js and background.js read the classification from power-tools.js (no copies); the
 //      dashboard hides nothing (owner, second pass).
 //   2. Default (real js/data/config.js, chrome mocked): a new install -> hidden; saved settings without the key (an
 //      existing user) -> shown, and written back once; a saved explicit false stays false.
 //   3. Untick (real js/workflow/security-routes.js): switching it off sets Seamless surfing to "accept, else decline";
-//      switching it on leaves the mode alone; a non-boolean value is refused.
+//      switching it on leaves the mode alone; a non-boolean value is refused; the remembered "Show power tools" state
+//      is saved and only takes a boolean.
 // Outcomes (C38): PASS / FINDINGS (fails) / DID NOT RUN (fails).
 
 import fs from 'fs';
@@ -20,8 +22,12 @@ function read(rel) { return fs.readFileSync(path.join(ROOT, rel), 'utf8'); }
 
 // ── Settings ──────────────────────────────────────────────────────────────────
 const CONFIG = Object.freeze({
-    NEVER_POWER_POPUP: [ 'gotoAdCleaner', 'gotoPicker', 'gotoCookieClicker', 'gotoSettingsDashboard' ],   // owner's decisions 2026-11-19
-    NEVER_POWER_MENU:  [ 'uBolStrippedDynamic.adLeftoverCleaner', 'uBolStrippedDynamic.cosmeticElementPicker', 'uBolStrippedDynamic.cookieConsentClicker' ],
+    // Owner's decisions 2026-11-29 (11.1.8): what every user sees, and what only an advanced user sees.
+    POPUP: { always: [ 'gotoWorryFree', 'gotoAdCleaner', 'gotoSettingsDashboard' ],
+             power:  [ 'gotoPicker', 'gotoCookieClicker', 'gotoMatrixPanel', 'gotoPrivacyInspector' ] },
+    MENU:  { always: [ 'uBolStrippedDynamic.adLeftoverCleaner' ],
+             power:  [ 'uBolStrippedDynamic.cosmeticElementPicker', 'uBolStrippedDynamic.cookieConsentClicker',
+                       'uBolStrippedDynamic.dynamicDnrFiltering', 'uBolStrippedDynamic.privacyInspector' ] },
     POPUP_LINE_RE:     /<span id="(goto\w+)" class="menuItem/g,                     // popup/popup.html tool lines
     MENU_BLOCK_RE:     /const CONTEXT_MENU_IDS = Object\.freeze\(\{([\s\S]*?)\}\);/, // js/workflow/background.js
     MENU_VALUE_RE:     /'([^']+)'/g,
@@ -85,7 +91,8 @@ const KEY = pt.POWER_TOOLS_SETTING_KEY;
 
 // ── 1. Classification ─────────────────────────────────────────────────────────
 console.log('--- 1. classification ---');
-function classify(label, found, table, neverPower) {
+function sameSet(a, b) { return JSON.stringify([ ...a ].sort()) === JSON.stringify([ ...b ].sort()); }
+function classify(label, found, table, decided) {
     const all = [ ...table.power, ...table.always ];
     const unclassified = found.filter(id => !all.includes(id));
     const stale = all.filter(id => !found.includes(id));
@@ -93,18 +100,20 @@ function classify(label, found, table, neverPower) {
     check(`${label}: every item classified`, found.length !== 0 && unclassified.length === 0, unclassified.join(', '));
     check(`${label}: no classified item that does not exist`, stale.length === 0, stale.join(', '));
     check(`${label}: no item classified twice`, twice.length === 0, twice.join(', '));
-    const wrong = neverPower.filter(id => table.power.includes(id) || !table.always.includes(id));
-    check(`${label}: the simple-mode tools (Ad leftover cleaner, Cosmetic element picker, Cookie consent clicker, Settings) never hidden`, wrong.length === 0, wrong.join(', '));
+    check(`${label}: always / power as the owner decided`, sameSet(table.always, decided.always) && sameSet(table.power, decided.power),
+        `always ${table.always.join(',')} / power ${table.power.join(',')}`);
 }
 const popupHtml = read('popup/popup.html');
-const popupIds = [ ...popupHtml.matchAll(CONFIG.POPUP_LINE_RE) ].map(m => m[1]);
-classify('popup', popupIds, pt.POPUP_TOOL_IDS, CONFIG.NEVER_POWER_POPUP);
+// The "Show / Hide power tools" line is the switch itself, not a tool line: checked on its own below.
+const popupIds = [ ...popupHtml.matchAll(CONFIG.POPUP_LINE_RE) ].map(m => m[1]).filter(id => id !== pt.POPUP_POWER_TOOLS_TOGGLE_ID);
+classify('popup', popupIds, pt.POPUP_TOOL_IDS, CONFIG.POPUP);
 
+const popupJs = read('popup/popup.js');
 const bg = read('js/workflow/background.js');
 const menuBlock = bg.match(CONFIG.MENU_BLOCK_RE);
 if ( menuBlock === null ) { didNotRun('CONTEXT_MENU_IDS not found in js/workflow/background.js'); }
 const menuIds = [ ...menuBlock[1].matchAll(CONFIG.MENU_VALUE_RE) ].map(m => m[1]);
-classify('context menu', menuIds, pt.CONTEXT_MENU_TOOL_IDS, CONFIG.NEVER_POWER_MENU);
+classify('context menu', menuIds, pt.CONTEXT_MENU_TOOL_IDS, CONFIG.MENU);
 
 // (11.0.0, owner — second pass) The dashboard always shows every tab: nothing there reads the option any more.
 check('dashboard: no tab is hidden by the option', pt.DASHBOARD_PANES === undefined
@@ -122,15 +131,26 @@ const popupOrder = popupIds.filter(id => Object.hasOwn(POPUP_TO_MENU, id)).map(i
 check('right-click menu order = popup order', menuOrder.length !== 0 && JSON.stringify(menuOrder) === JSON.stringify(popupOrder),
     `menu ${menuOrder.join(',')} / popup ${popupOrder.join(',')}`);
 
-const popupJs = read('popup/popup.js');
-check('the Pause filtering control exists and is hidden with the power tools',
-    popupHtml.includes(`id="${pt.POPUP_PAUSE_CONTROL_ID}"`) && /POPUP_PAUSE_CONTROL_ID/.test(read('popup/popup.js')));
+check('the "Show / Hide power tools" line exists and starts hidden',
+    new RegExp(`<span id="${pt.POPUP_POWER_TOOLS_TOGGLE_ID}" class="[^"]*\\bpowerToolHidden\\b`).test(popupHtml));
+check('every power-tool line starts hidden (no flash before the popup data arrives)', pt.POPUP_TOOL_IDS.power.every(id =>
+    new RegExp(`<span id="${id}" class="[^"]*\\bpowerToolHidden\\b`).test(popupHtml)));
+check('popup.js takes the toggle id, labels and setting key from power-tools.js',
+    [ 'POPUP_POWER_TOOLS_TOGGLE_ID', 'POWER_TOOLS_TOGGLE_LABELS', 'POWER_TOOLS_EXPANDED_SETTING_KEY' ].every(n => popupJs.includes(n)));
+check('Pause filtering is gone from the popup', /tempDisable/.test(popupHtml + popupJs + read('popup/popup.css')) === false
+    && fs.existsSync(path.join(ROOT, 'popup/temp-disable-ui.js')) === false
+    && fs.existsSync(path.join(ROOT, 'js/core/temp-disable-manager.js')) === false
+    && fs.existsSync(path.join(ROOT, 'js/workflow/temp-disable-routes.js')) === false);
 check('popup.js reads POPUP_TOOL_IDS from power-tools.js', /from '\.\.\/js\/data\/power-tools\.js'/.test(popupJs) && popupJs.includes('POPUP_TOOL_IDS'));
 check('background.js reads CONTEXT_MENU_TOOL_IDS from power-tools.js', /from '\.\.\/data\/power-tools\.js'/.test(bg) && bg.includes('CONTEXT_MENU_TOOL_IDS.power'));
 const dashHtml = read('dashboard/dashboard.html');
 check('Options holds the checkbox bound to the setting', dashHtml.includes(`data-setting="${KEY}"`));
 check('arePowerToolsShown: only an explicit true shows', pt.arePowerToolsShown({ [KEY]: true }) === true
     && pt.arePowerToolsShown({}) === false && pt.arePowerToolsShown(undefined) === false && pt.arePowerToolsShown({ [KEY]: 'yes' }) === false);
+const EXP = pt.POWER_TOOLS_EXPANDED_SETTING_KEY;
+check('arePowerToolsExpanded: only advanced AND an explicit true opens', pt.arePowerToolsExpanded({ [KEY]: true, [EXP]: true }) === true
+    && pt.arePowerToolsExpanded({ [KEY]: false, [EXP]: true }) === false && pt.arePowerToolsExpanded({ [KEY]: true }) === false
+    && pt.arePowerToolsExpanded({ [KEY]: true, [EXP]: 'yes' }) === false && pt.arePowerToolsExpanded(undefined) === false);
 
 // ── 2. Default (real config.js, one fresh module instance per case) ───────────
 console.log('--- 2. default for new and existing users ---');
@@ -171,12 +191,12 @@ try {
     cfg.securityConfig[MODE] = A.ACCEPT;
     await routes.handleSetSecurityConfig({ key: KEY, value: true });
     check('tick: mode left alone', cfg.securityConfig[MODE] === A.ACCEPT, cfg.securityConfig[MODE]);
-    const temp = await import(path.join(ROOT, 'js/core/temp-disable-manager.js'));
-    cfg.securityConfig[KEY] = true;
-    await temp.startTempDisableUntilRestart();
-    const pausedBefore = (await temp.getTempDisableState())?.active === true;
-    await routes.handleSetSecurityConfig({ key: KEY, value: false });
-    check('untick: a running pause is ended', pausedBefore && (await temp.getTempDisableState())?.active !== true);
+    const EXPANDED = pt.POWER_TOOLS_EXPANDED_SETTING_KEY;
+    check('a new install starts with the power tools closed', cfg.securityConfig[EXPANDED] === false);
+    await routes.handleSetSecurityConfig({ key: EXPANDED, value: true });
+    check('"Show power tools" state saved', cfg.securityConfig[EXPANDED] === true && local.get(CONFIG.SECURITY_KEY)?.[EXPANDED] === true);
+    await routes.handleSetSecurityConfig({ key: EXPANDED, value: 'yes' });
+    check('"Show power tools" state: non-boolean refused', cfg.securityConfig[EXPANDED] === true);
     cfg.securityConfig[KEY] = true;
     cfg.securityConfig[MODE] = A.ACCEPT;
     await routes.handleSetSecurityConfig({ key: KEY, value: 'false' });

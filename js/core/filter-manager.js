@@ -753,8 +753,8 @@ export async function registerCustomFilters(context) {
         // treated a fresh/default `basic` — with ZERO real per-site pins —
         // as "everything is pinned to basic", which meant every sandbox/
         // picker custom cosmetic rule kept being registered (and therefore
-        // applied via css-user.js) during a full site-off or temp-disable
-        // pause, no matter which hostname it targeted. Strip the sentinel
+        // applied via css-user.js) during a full site-off (filtering off by
+        // default), no matter which hostname it targeted. Strip the sentinel
         // before this call so only genuine per-site pins survive.
         const realBasicHostnames = [ ...basic ].filter(hn => hn !== 'all-urls');
         hostnames = intersectHostnameIters(hostnames, realBasicHostnames);

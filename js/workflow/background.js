@@ -248,14 +248,6 @@ import {
 } from './settings-routes.js';
 
 import {
-    handleTempDisableGet,
-    handleTempDisableStart,
-    handleTempDisableStartUntilRestart,
-    handleTempDisableCancel,
-    handleTempDisableExpire,
-} from './temp-disable-routes.js';
-
-import {
     browser,
     localRead, localRemove, localWrite,
     runtime,
@@ -277,7 +269,7 @@ import {
     saveSecurityConfig,
     securityConfig,
 } from '../data/config.js';
-import { CONTEXT_MENU_TOOL_IDS, POWER_TOOLS_SETTING_KEY, arePowerToolsShown } from '../data/power-tools.js';
+import { CONTEXT_MENU_TOOL_IDS, POWER_TOOLS_SETTING_KEY, arePowerToolsExpanded, arePowerToolsShown } from '../data/power-tools.js';
 
 import {
     DEFERRED_JOBS_ALARM_NAME,
@@ -432,11 +424,8 @@ import {
     reconcilePrivacyInspectorDeadline,
 } from '../core/privacy-inspector.js';
 
-import {
-    clearTempDisableOnBrowserStartup,
-} from '../core/temp-disable-manager.js';
-
 import { clearBrowsingDataOnBrowserStartup } from '../core/history-cleaner.js';
+import { retirePauseFiltering } from '../core/pause-filtering-retirement.js';
 import { registerBlockedPopupCloser } from '../core/blocked-popup-closer.js';
 import { applySeamlessSwitch, clearAutoDenyOnBrowserStartup, getAutoDenyState, retireTimedSession, startAutoDeny } from '../core/cookie-clicker-autodeny-manager.js';
 import { reconcileWorryFreeExtraSuppressionRule } from '../core/worry-free-extra-manager.js';
@@ -548,6 +537,8 @@ async function handlePopupPanelData(request) {
         autoReload: rulesetConfig.autoReload,
         // (11.0.0) "I am an advanced user (unhide power tools)" — the popup hides the power-tool lines when false.
         powerTools: arePowerToolsShown(securityConfig),
+        // (11.1.8) The "Show / Hide power tools" line's remembered state (false whenever powerTools is false).
+        powerToolsExpanded: arePowerToolsExpanded(securityConfig),
     };
 }
 
@@ -575,7 +566,6 @@ async function handleKeepAlive() {
 //   security-routes.js          security config
 //   ruleset-routes.js           dynamic/session/user DNR rules, enabled rulesets, language-filter countries
 //   mode-routes.js              site modes, filtering modes (+ refreshToolbarIconsForOpenTabs()), $worryfree lists
-//   temp-disable-routes.js      "Buying, booking, banking mode" (timed global pause)
 //   cookie-clicker-routes.js    cookie consent clicker rules, auto-deny, pickers, Seamless prompt
 //   settings-routes.js          Save/Restore/Reset settings, custom-rules export/import, Delete rules, Import ABP save
 //   this file                   config/options/popup data, prune, keepAlive (section 4)
@@ -650,11 +640,6 @@ const ROUTE_HANDLERS = {
     setSandboxFilters: handleSetSandboxFilters,
     pruneCSSCache: handlePruneCSSCache,
     keepAlive: handleKeepAlive,
-    tempDisableGet: handleTempDisableGet,
-    tempDisableStart: handleTempDisableStart,
-    tempDisableStartUntilRestart: handleTempDisableStartUntilRestart,
-    tempDisableCancel: handleTempDisableCancel,
-    tempDisableExpire: handleTempDisableExpire,
     [MSG_COOKIE_CLICKER_AUTODENY_GET]: handleCookieClickerAutoDenyGet,
     [MSG_COOKIE_CLICKER_AUTODENY_START]: handleCookieClickerAutoDenyStart,
     [MSG_SEAMLESS_COOKIE_PROMPT_DISMISS]: handleSeamlessCookiePromptDismiss,
@@ -740,7 +725,6 @@ async function onMessage(request, sender) {
 // isVersionOlderThan() lives in js/util/version-compare.js — one comparator, not two copies (C21/B15).
 
 async function runVersionMigration(currentVersion) {
-    rulesetConfig.version = currentVersion;
     // (11.0.0) The 10.5.0 "Worry-free surfing at browser startup: ON once per install" step is REMOVED with that
     // option: Seamless surfing is always on (js/data/seamless-switch.js). Its stored marker is released by
     // js/data/config.js RETIRED_STORAGE_KEYS.
@@ -768,10 +752,25 @@ async function runVersionMigration(currentVersion) {
     } catch (reason) {
         console.error('[uBlock-Dynamic] runVersionMigration: 10.7.1 timed-session retirement failed:', reason);
     }
+    // (11.1.8) "Pause filtering…" removed: a pause still running at the update ends and its saved filtering mode goes
+    // back (js/core/pause-filtering-retirement.js). Idempotent, so no marker is needed.
+    // GUARD: a failure here would leave filtering off everywhere, so the version is then NOT saved and the whole
+    // migration runs again at the next start (every step is idempotent).
+    let retryAtNextStart = false;
+    try {
+        await retirePauseFiltering();
+    } catch (reason) {
+        retryAtNextStart = true;
+        console.error('[uBlock-Dynamic] runVersionMigration: 11.1.8 pause-filtering retirement failed (retried at the next start):', reason);
+    }
     // (10.5.0, audit finding) Persist the version the steps above ran for. It used to be set in memory
     // only, so after every browser restart rulesetConfig.version was '' again: every browser start was
     // treated as an update (migrations + full content-script re-registration each time). Saved LAST, so
     // a crash halfway leaves the old version and the steps are retried on the next start.
+    // (11.1.8) The new version is set here, not at the top: a step that asks for a retry must not have it saved by an
+    // unrelated settings write later in this session.
+    if ( retryAtNextStart ) { return; }
+    rulesetConfig.version = currentVersion;
     await saveRulesetConfig();
 }
 
@@ -964,7 +963,7 @@ async function start() {
     await reconcileMatrixCaches();
 
     // Fallback trigger for the restart-only actions below (history/downloads/cookies/etc. "clear at
-    // browser start", temp-disable, Worry-free startup) — see RESTART_ONLY_ACTIONS_RAN_KEY's own
+    // browser start", Worry-free startup) — see RESTART_ONLY_ACTIONS_RAN_KEY's own
     // comment for why this exists alongside the onStartup listener rather than relying on that event
     // alone. Fire-and-forget: start()'s own caller (isFullyInitialized) must not wait on this.
     runBrowserRestartOnlyActionsOnce();
@@ -1286,14 +1285,10 @@ browser.alarms.onAlarm.addListener(alarm => {
    onStartup, with the storage.session fallback
    ══════════════════════════════════════════════════════════════ */
 
-// "Buying, booking, banking mode" is meant to last only as long as the
-// browsing session it was started in. onStartup fires only on a genuine
-// browser launch — never on the routine service-worker sleep/wake cycles
-// MV3 triggers constantly within one continuous session — so this is the
-// correct, narrow hook for "the browser restarted, end any leftover
-// pause immediately" without accidentally cutting a pause short just
-// because the SW went idle and woke back up minutes later in the same
-// session.
+// Some actions are meant to last only as long as the browsing session they were started in. onStartup fires only on a
+// genuine browser launch — never on the routine service-worker sleep/wake cycles MV3 triggers constantly within one
+// continuous session — so this is the correct, narrow hook for "the browser restarted". ((11.1.8) The "Pause
+// filtering" pause that used to end here was removed with that feature.)
 //
 // REDUNDANCY (fault-tolerance, C25): browser.runtime.onStartup is DOCUMENTED to fire only on a
 // genuine browser launch — but it has been observed, via direct trace logging, to not fire AT ALL
@@ -1311,12 +1306,11 @@ const RESTART_ONLY_ACTIONS_RAN_KEY = 'restartOnlyActionsRanThisSession';
 async function runBrowserRestartOnlyActionsOnce() {
     if ( await sessionRead(RESTART_ONLY_ACTIONS_RAN_KEY) === true ) { return; }
     await sessionWrite(RESTART_ONLY_ACTIONS_RAN_KEY, true);   // set FIRST — never retried even if an action below throws
-    clearTempDisableOnBrowserStartup();
     // "Clear ... at browser start" toggles (history, + opt-in downloads/form-data/cache/cookies/
     // cacheStorage/indexedDB/localStorage/serviceWorkers) — same restart-only guard, same reasoning
     // as the line above: a genuine browser launch, not a routine SW wakeup. See history-cleaner.js.
     clearBrowsingDataOnBrowserStartup();
-    // Worry-free session — like temp-disable above, meant to last only
+    // Worry-free session — like the browsing-data clean-up above, meant to last only
     // as long as the browsing session it was started in. A genuine
     // restart ends any leftover session outright (clearAutoDenyOnBrowserStartup()
     // handles storage, the deferred alarm job, content-script
@@ -1450,7 +1444,7 @@ const CONTEXT_MENU_ITEMS = Object.freeze([
 ]);
 
 // (11.0.0) The items shown: every item when the power tools are shown, else only those js/data/power-tools.js keeps
-// for everyone (the Cookie consent clicker). Rebuilt here at install/update and whenever the stored setting changes
+// for everyone ((11.1.8) the Ad leftover cleaner). Rebuilt here at install/update and whenever the stored setting changes
 // (storage listener below) — the context menu stays in this file (owner's decision 2026-11-16), no route imports it.
 function visibleContextMenuItems() {
     if ( arePowerToolsShown(securityConfig) ) { return CONTEXT_MENU_ITEMS; }

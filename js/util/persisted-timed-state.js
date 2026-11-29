@@ -1,7 +1,7 @@
 // ── persisted-timed-state.js ─────────────────────────────────────────────────
 // (audit 10.6.4) One storage-mirrored, optionally-expiring state record for every timed feature
-// (temporary global disable, cookie-clicker auto-deny) — replaces two near-identical copies of
-// readState()/writeState() and the public-state/self-heal block in temp-disable-manager.js and
+// (cookie-clicker auto-deny; the temporary global disable that also used it was removed in 11.1.8) — replaced two
+// near-identical copies of readState()/writeState() and the public-state/self-heal block in temp-disable-manager.js and
 // cookie-clicker-autodeny-manager.js (audit 10.6.4: B15 near-duplicates, C21 one proven solution).
 //
 // State record shape (owned by the caller, only these fields are read here):

@@ -299,7 +299,7 @@ proves the behaviour for `$worryfree`.
 Four separate, previously-undetected bugs (see `CHANGELOG.md`) were all the
 exact same mistake in different files: a call into the `browser.scripting`
 API that ran unconditionally, with no awareness of per-site filtering mode
-at all — so turning a site OFF (or a temp-disable pause) stopped DNR
+at all — so turning a site OFF (or, until 11.1.8, a temp-disable pause) stopped DNR
 network blocking but left that call's own JS injection running anyway.
 
 - `registerScriptletContentScriptsImpl()` and
@@ -593,11 +593,11 @@ entry in that script's `NAMESPACE_TO_PERMISSION` (or
 | `declarativeNetRequest` | All network blocking: the static filter-list rulesets and every dynamic/session rule. | `js/data/ext-compat.js` (`dnr`), `js/core/*-manager.js` |
 | `scripting` | Registering/injecting content scripts (scriptlets, cosmetic rules, security scriptlets, cookie-clicker, custom filters). Every call site is site-mode-gated — see that HARD CONSTRAINT. | `js/core/scripting-manager.js`, `js/workflow/*-routes.js` |
 | `storage` | Settings, custom rules, per-site modes, ruleset overrides, session state. | `js/data/ext.js` |
-| `alarms` | The `deferredJobs` alarm behind the deferred-jobs queue: timed jobs that must survive a service-worker restart (temporary-disable expiry, cookie-clicker auto-deny expiry). | `js/data/alarms.js`, `js/core/temp-disable-manager.js`, `js/core/cookie-clicker-autodeny-manager.js` |
+| `alarms` | The `deferredJobs` alarm behind the deferred-jobs queue: timed jobs that must survive a service-worker restart (cookie-clicker auto-deny expiry; the temporary-disable expiry went with "Pause filtering…" in 11.1.8). | `js/data/alarms.js`, `js/core/cookie-clicker-autodeny-manager.js` |
 | `webNavigation` | `onCommitted` per navigation: toolbar icon for the site mode, and dispatch of custom scriptlets to each committed frame. `onCreatedNavigationTarget` + `onErrorOccurred` (10.7.3): close a tab a page opened when Chrome blocks its page load. | `js/workflow/background.js`, `js/core/blocked-popup-closer.js` |
 | `contextMenus` | The extension's context-menu entries. | `js/workflow/background.js` |
 | `offscreen` | An offscreen document (reason `WORKERS`) that compiles custom/imported filters, because a service worker cannot dynamically import modules. | `js/data/ext-offscreen.js`, `js/offscreen/compile-filters.js` |
-| `browsingData` | The "Clear browsing data at browser start" options (history, and only the data types the user ticks; never passwords). (11.1.6) When a pause starts (global pause or a site switched OFF): the paused page's OWN origin's HTTP cache and Cache Storage only — never cookies, logins or other sites; service workers only behind a switch, off by default. | `js/core/history-cleaner.js`, `js/core/pause-refresh.js` |
+| `browsingData` | The "Clear browsing data at browser start" options (history, and only the data types the user ticks; never passwords). (11.1.6) When a site is switched OFF (the global pause that also did this was removed in 11.1.8): that page's OWN origin's HTTP cache and Cache Storage only — never cookies, logins or other sites; service workers only behind a switch, off by default. | `js/core/history-cleaner.js`, `js/core/pause-refresh.js` |
 | `webRequest` | **Observation only, never blocking** (there is no `webRequestBlocking`): one `onBeforeRequest` listener that lets the Matrix panel list the third-party hosts a page contacts during its timed session. It returns immediately unless a Matrix session is running for that exact tab. The DNR match-feedback APIs cannot do this job — they are unpacked-only (see the HARD CONSTRAINT above). | `js/core/matrix-panel.js` |
 
 `host_permissions` is `<all_urls>`: filtering and content-script

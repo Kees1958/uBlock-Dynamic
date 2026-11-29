@@ -409,7 +409,7 @@ async function registerScriptletContentScriptsImpl(precomputedScope, bypassAlway
     // filter bug fixed just below, and to the one buildSiteModeMatchScope()
     // was originally introduced to fix for security scriptlets (see that
     // function's own comment in compiled-filters.js). Turning a site OFF
-    // (or pausing filtering everywhere via temp-disable-manager.js) never
+    // (or, until 11.1.8, pausing filtering everywhere) never
     // actually stopped AdGuard-style scriptlet filters from running on
     // that site — only DNR network blocking and the Privacy & Security
     // sec-* toggles were ever gated by filtering mode. Reusing the same
@@ -727,8 +727,8 @@ async function registerCosmeticContentScriptsImpl(precomputedScope, bypassAlways
     // BUG FIXED: same class of bug as registerScriptletContentScriptsImpl()
     // just above — matches: ['*://*/*'] with no site-mode awareness meant
     // cosmetic (CSS-hiding) filters kept running on a site the user had
-    // explicitly turned OFF, and kept running everywhere during a
-    // temp-disable-manager.js pause. See that function's comment for the
+    // explicitly turned OFF, and kept running everywhere while filtering
+    // was off by default. See that function's comment for the
     // full history; same fix, same shared buildSiteModeMatchScope().
     const { matches: siteModeMatches, excludeMatches: siteModeExcludes } = precomputedScope ?? await buildSiteModeMatchScope();
     if ( siteModeMatches.length === 0 ) {
@@ -947,9 +947,9 @@ export async function registerCookieClickerContentScripts() {
     });
 }
 async function registerCookieClickerContentScriptsImpl(precomputedScope) {
-    // Same site-mode / temp-disable gating as scriptlets and cosmetic
-    // rules just above — a site the user turned OFF, or a global
-    // temp-disable pause, must stop the consent-clicker too, not just
+    // Same site-mode gating as scriptlets and cosmetic
+    // rules just above — a site the user turned OFF, or filtering
+    // off by default, must stop the consent-clicker too, not just
     // DNR network blocking.
     const { matches: siteModeMatches, excludeMatches: siteModeExcludes } = precomputedScope ?? await buildSiteModeMatchScope();
 

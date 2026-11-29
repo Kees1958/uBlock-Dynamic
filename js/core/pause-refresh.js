@@ -7,9 +7,8 @@
 // that storage is cleared). So, when a pause starts, the site's cached copies are cleared first and the tab is then
 // reloaded from the network, so the user sees the page as it really loads without filtering.
 //
-// Used by BOTH pause entry points (the same fact — "filtering just went off for this page" — in one place):
-//   - the global pause ("Pause filtering…", js/core/temp-disable-manager.js), for the tab the popup was opened on;
-//   - the per-site switch set to OFF (js/core/site-mode-manager.js's applySiteMode()), which already reloaded.
+// Used by the per-site switch set to OFF (js/core/site-mode-manager.js's applySiteMode()), which already reloaded.
+// (11.1.8) The global "Pause filtering…" that also used it was removed.
 //
 // Only the tab's OWN site (its origin) is cleared — never other sites, never cookies or logins, never local storage.
 // Service workers are NOT removed by default (switch below): removing one also ends the site's push notifications.

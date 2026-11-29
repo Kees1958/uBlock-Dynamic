@@ -46,7 +46,7 @@ import {
     sessionRead, sessionWrite,
 } from './ext.js';
 import { createLock } from '../util/async-lock.js';
-import { POWER_TOOLS_SETTING_KEY } from './power-tools.js';
+import { POWER_TOOLS_EXPANDED_SETTING_KEY, POWER_TOOLS_SETTING_KEY } from './power-tools.js';
 import { SEAMLESS_ENABLED_SETTING_KEY } from './seamless-switch.js';
 
 /******************************************************************************/
@@ -130,6 +130,9 @@ export const securityConfig = {
     // (11.0.0) "I am an advanced user (unhide power tools)" — js/data/power-tools.js. OFF for a new install; an existing
     // user's saved settings predate the key, so it is switched ON for them once (upgradePowerToolsDefault() below).
     [POWER_TOOLS_SETTING_KEY]: false,
+    // (11.1.8) The popup's "Show / Hide power tools" line remembers its state here (js/data/power-tools.js). Closed by
+    // default; only read while "I am an advanced user" is on.
+    [POWER_TOOLS_EXPANDED_SETTING_KEY]: false,
 };
 
 // (audit 10.6.4, owner's decision) securityAllowlist — the per-security-scriptlet hostname allowlists —

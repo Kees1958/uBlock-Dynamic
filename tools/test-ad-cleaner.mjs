@@ -143,11 +143,15 @@ function makePage(html) {
     w.console = { info() {}, warn() {}, log() {}, error() {} };
     return { dom, w, sent, inserted, roots, timers, clickHandlers };
 }
-function launch(page, exceptions = []) {
-    page.w[ac.AD_CLEANER_DATA_GLOBAL] = { hashes: shipped.hashes, unkeyed: shipped.unkeyed, exceptions };
+function launch(page, exceptions = [], cookieBannersAccepted = 0) {
+    page.w[ac.AD_CLEANER_DATA_GLOBAL] = { hashes: shipped.hashes, unkeyed: shipped.unkeyed, exceptions, cookieBannersAccepted };
     page.w.eval(pageSource);
 }
 function panelText(page) { return page.roots.at(-1)?.querySelector('.message')?.textContent ?? ''; }
+function cookieLine(page) {
+    const el = page.roots.at(-1)?.querySelector('.cookie');
+    return el === null || el === undefined || el.hidden ? '' : el.textContent;
+}
 function click(page, action, trusted = true) {
     const btn = page.roots.at(-1)?.querySelector(`button[data-action="${action}"]`);
     if ( !btn ) { return false; }
@@ -168,11 +172,19 @@ try {
     check('hides a keyed match and an unkeyed match', css.includes(knownKeyed) && css.includes(knownUnkeyed), css.slice(0, 120));
     check('hides nothing that is not on the page', page.inserted.join('').split(',').length <= 4);
     check('panel reports the count', panelText(page) === 'Found 2 ad leftovers.', panelText(page));
+    check('(11.1.8) no banner accepted: no cookie line', cookieLine(page) === '', cookieLine(page));
     check('untrusted click is ignored', click(page, 'stop', false) && page.timers.size > 0);
     click(page, 'undo');
     const removed = page.sent.filter(m => m.what === 'removeCSS').map(m => m.css);
     check('Undo removes exactly what was inserted', JSON.stringify(removed) === JSON.stringify(page.inserted));
     check('Undo releases every timer and the panel', page.timers.size === 0 && page.w.document.querySelector('[popover]') === null);
+
+    const ck = makePage('<p>no ads</p>');
+    launch(ck, [], 1);
+    check('(11.1.8) a banner accepted at launch: the panel says so', cookieLine(ck) === 'Cookie banner accepted.', cookieLine(ck));
+    click(ck, 'stop');
+    check('(11.1.8) the cookie line stays after the run ends', cookieLine(ck) === 'Cookie banner accepted.', cookieLine(ck));
+    click(ck, 'close');
 
     const exc = makePage(`<div id="${keyedId}">ad</div>`);
     launch(exc, [ knownKeyed ]);
@@ -238,6 +250,12 @@ const registered = [];   // section 6: content scripts registered
 const insertedCss = [];  // section 6: CSS inserted into a page
 let tabUrl = CONFIG.TAB_URL;
 globalThis.self = globalThis;
+// (11.1.8) The cookie-banner injection (allFrames, the ACCEPT bundle) answers with this per-frame result; the cleaner's
+// own injections (frame 0) answer with nothing.
+let cookieFrameResults = [];
+function isCookieInjection(d) { return d?.target?.allFrames === true; }
+function cookieResultFor(d) { return isCookieInjection(d) ? cookieFrameResults : []; }
+function cleanerInjections() { return injected.filter(d => isCookieInjection(d) === false); }
 globalThis.chrome = globalThis.browser = {
     runtime: { getManifest: () => ({ version: '11.0.0' }), getURL: p => p, lastError: null, id: 'test', onMessage: { addListener() {} } },
     storage: { local: mkArea(local), session: mkArea(new Map()), onChanged: { addListener() {} } },
@@ -248,7 +266,7 @@ globalThis.chrome = globalThis.browser = {
     },
     scripting: {
         getRegisteredContentScripts: async () => [], registerContentScripts: async d => { registered.push(...d); }, updateContentScripts: async d => { registered.push(...d); },
-        unregisterContentScripts: async () => {}, executeScript: async d => { injected.push(d); return []; },
+        unregisterContentScripts: async () => {}, executeScript: async d => { injected.push(d); return cookieResultFor(d); },
         insertCSS: async d => { insertedCss.push(d); },
     },
     tabs: { query: async () => [], get: async () => ({ url: tabUrl }), sendMessage: async () => {} },
@@ -263,8 +281,16 @@ try {
     const exceptionSelector = shipped.exceptions[exceptionSite][0];
 
     tabUrl = `https://${exceptionSite}/`;
+    const action = await import(path.join(ROOT, 'js/data/cookie-banner-action.js'));
+    cookieFrameResults = [ { result: { matched: [ { name: 'cmp-a' } ] } }, { result: { matched: [ { name: 'cmp-a' }, { name: 'cmp-b' } ] } } ];
     const r = await routes.handleAdCleanerLaunch({ tabId: 7 });
-    const [ first, second ] = injected;
+    const cookieCall = injected[0];
+    const [ first, second ] = cleanerInjections();
+    check('launch (11.1.8): the cookie banner is accepted first — ACCEPT bundle, every frame',
+        isCookieInjection(cookieCall) && JSON.stringify(cookieCall.files) === JSON.stringify([ action.COOKIE_BANNER_BUNDLES[action.COOKIE_BANNER_ACTIONS.ACCEPT] ]));
+    check('launch (11.1.8): the page is told how many banners were accepted (each CMP once)', first?.args?.[1]?.cookieBannersAccepted === 2,
+        JSON.stringify(first?.args?.[1]?.cookieBannersAccepted));
+    cookieFrameResults = [];
     check('launch: ok, data first then scripts, both into frame 0 only', r.ok === true && first?.func !== undefined
         && JSON.stringify(second?.files) === JSON.stringify(ac.AD_CLEANER_SCRIPT_FILES)
         && first.target.frameIds?.[0] === 0 && second.target.frameIds?.[0] === 0);
@@ -312,8 +338,10 @@ try {
     injected.length = 0;
     tabUrl = `https://www.${exemptSite}/`;
     await routes.handleAdCleanerLaunch({ tabId: 7 });
-    check('launch on an exempt site: no list is sent, the page is told why', injected[0]?.args?.[1]?.exempt === true
-        && Object.keys(injected[0].args[1].hashes).length === 0);
+    const exemptData = cleanerInjections()[0];
+    check('launch on an exempt site: no list is sent, the page is told why', exemptData?.args?.[1]?.exempt === true
+        && Object.keys(exemptData.args[1].hashes).length === 0);
+    check('launch on an exempt site (11.1.8): the cookie banner is still accepted', isCookieInjection(injected[0]));
     const exemptSender = { ...sender, url: `https://${exemptSite}/`, tab: { url: `https://${exemptSite}/` } };
     check('keep: refused on an exempt site', (await routes.handleAdCleanerKeep({ selectors: [ knownKeyed ] }, exemptSender)).ok === false);
     const exSender = { ...sender, url: `https://${exceptionSite}/`, tab: { url: `https://${exceptionSite}/` } };

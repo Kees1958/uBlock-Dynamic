@@ -938,7 +938,7 @@ export const RESPONSE_HEADERS_SUPPORT_PROBE_RULE_ID = 16_500_000;
 // Adult-site Permissions-Policy headers (session rules). 9.9.1 ladder: 900 — BELOW the default lists
 // (10 000) and the security toggles (1 000), ABOVE the whole Medium tier (<= 320), so a safe-domain
 // exemption cannot cancel the header but a deliberate filter-list `@@` exception can (owner's call,
-// same stance as the security toggles). A person's own Allow-list entry or "Pause filtering" still
+// same stance as the security toggles). A person's own Allow-list entry or a site switched off still
 // wins outright, as does any of their own rules. Outside the 100-199 Worry-free/SCP band on
 // purpose: these rules have no per-item suppression rule at all (the checkbox adds/removes the rules
 // themselves), so there is no priority window to protect — the simplification that avoids the 9.6.0

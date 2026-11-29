@@ -47,6 +47,8 @@ const NO_CHECKBOX_BY_DESIGN = Object.freeze({
     // (11.0.0, owner's decision) Seamless surfing is always on; an advanced user turns it off (and back on) from the
     // Seamless surfing prompt's own choices, not from an Options checkbox (js/data/seamless-switch.js).
     seamlessSurfingEnabled: 'switched from the Seamless surfing prompt (advanced users only), not an Options checkbox',
+    // (11.1.8, owner's decision) The popup's "Show / Hide power tools" line is the switch (js/data/power-tools.js).
+    powerToolsExpanded: 'switched from the popup\'s "Show / Hide power tools" line, not an Options checkbox',
 });
 // The test file + label substring proving each lifecycle step of each process (Part 4). One entry per process module.
 const PROCESS_REGISTRY = Object.freeze({
@@ -75,7 +77,7 @@ const PROCESS_REGISTRY = Object.freeze({
 // with the retired Privacy & Security protections.
 const LEGACY_UNAUDITED = Object.freeze([
     'js/core/cookie-clicker-autodeny-manager.js', 'js/core/filter-manager.js', 'js/core/mode-manager.js',
-    'js/core/ruleset-manager.js', 'js/core/scripting-manager.js', 'js/core/site-mode-manager.js', 'js/core/temp-disable-manager.js',
+    'js/core/ruleset-manager.js', 'js/core/scripting-manager.js', 'js/core/site-mode-manager.js',
     'js/core/worry-free-extra-manager.js',
 ]);
 const PROCESS_MODULE_RE = /(-manager\.js|^exempt-domains\.js)$/;

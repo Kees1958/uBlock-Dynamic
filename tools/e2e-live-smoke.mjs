@@ -7,7 +7,8 @@
 // fails on any uncaught error or console error/warning:
 //   1. Load the extension in a fresh profile; Seamless surfing must start by itself (always on, 11.0.0).
 //   2. Open the popup and the dashboard.
-//   3. On a local test page: popup data, Ad leftover cleaner, element picker, Seamless picker, Cookie consent clicker.
+//   2b. (11.1.8) The popup menu: "Show / Hide power tools" for advanced users only, remembered across popups.
+//   3. On a local test page: popup data, Ad & cookie leftover cleaner, element picker, Seamless picker, Cookie consent clicker.
 //   4. Stop the service worker (Chrome does this after ~30 s idle): it must answer again with the same session rules.
 //   5. Reload the extension under an open page with the Ad leftover cleaner running, then change the page.
 //
@@ -159,10 +160,62 @@ try {
     await sleep(SETTLE_MS);
     const tabId = await ext.evaluate(async url => (await chrome.tabs.query({ url: `${url}*` }))[0]?.id, pageUrl);
     check('the local test page is open in a tab', typeof tabId === 'number');
+
+    // ── 2b. (11.1.8) Popup menu: "Show / Hide power tools" for advanced users only, remembered across popups ────────
+    // Read by class (a popup opened as a tab is not a web page, so the needHTTP lines are hidden by CSS anyway). The popup
+    // reads the ACTIVE tab, and Chrome reports the URL of web pages only: the local page is kept in front for it.
+    const MENU = Object.freeze({ toggle: '#gotoPowerToolsToggle', label: '#powerToolsToggleLabel',
+        power: [ '#gotoPicker', '#gotoCookieClicker', '#gotoMatrixPanel', '#gotoPrivacyInspector' ],
+        always: [ '#gotoWorryFree', '#gotoAdCleaner', '#gotoSettingsDashboard' ] });
+    function menuState() {
+        return popup.evaluate(m => {
+            function hidden(sel) { return document.querySelector(sel)?.classList.contains('powerToolHidden') ?? null; }
+            return { toggleHidden: hidden(m.toggle), label: document.querySelector(m.label)?.textContent ?? '',
+                powerHidden: m.power.map(hidden), alwaysHidden: m.always.map(hidden),
+                pause: document.querySelector('#tempDisableSelector') !== null };
+        }, MENU);
+    }
+    // A trusted click needs the popup tab in front (a background tab's input stalls); the click only re-renders the
+    // menu and saves the state, it reads no tab.
+    async function clickToggle() {
+        await popup.bringToFront();
+        await popup.click(MENU.toggle);
+        await sleep(SETTLE_MS);
+    }
+    async function reopenPopup() {
+        await page.bringToFront();
+        await popup.reload({ waitUntil: 'domcontentloaded' });
+        await sleep(SETTLE_MS);
+    }
+    await reopenPopup();
+    const simple = await menuState();
+    check('popup, simple user: no toggle, no power tools, the three lines shown, no Pause',
+        simple.toggleHidden === true && simple.powerHidden.every(h => h === true) && simple.alwaysHidden.every(h => h === false)
+            && simple.pause === false, JSON.stringify(simple));
+    await ext.evaluate(() => chrome.runtime.sendMessage({ what: 'setSecurityConfig', key: 'advancedUser', value: true }));
+    await reopenPopup();
+    const closed = await menuState();
+    check('popup, advanced user: "Show power tools", tools still closed',
+        closed.toggleHidden === false && closed.label === 'Show power tools' && closed.powerHidden.every(h => h === true), JSON.stringify(closed));
+    await clickToggle();
+    const opened = await menuState();
+    check('popup: clicking it opens the four power tools and says "Hide power tools"',
+        opened.label === 'Hide power tools' && opened.powerHidden.every(h => h === false), JSON.stringify(opened));
+    await reopenPopup();
+    const remembered = await menuState();
+    check('popup: the next popup opens the same way (remembered)',
+        remembered.label === 'Hide power tools' && remembered.powerHidden.every(h => h === false), JSON.stringify(remembered));
+    await clickToggle();
+    await ext.evaluate(() => chrome.runtime.sendMessage({ what: 'setSecurityConfig', key: 'advancedUser', value: false }));
+    await reopenPopup();
+    const backToSimple = await menuState();
+    check('popup: advanced switched off again — toggle and tools hidden', backToSimple.toggleHidden === true
+        && backToSimple.powerHidden.every(h => h === true), JSON.stringify(backToSimple));
+
     function send(msg) { return ext.evaluate(m => chrome.runtime.sendMessage(m), msg); }
     const panel = await send({ what: 'popupPanelData', tabId });
     check('popup data answers for the page', panel !== undefined && panel !== null && typeof panel === 'object', JSON.stringify(panel));
-    check('Ad leftover cleaner launches', (await send({ what: 'adCleanerLaunch', tabId }))?.ok === true);
+    check('Ad & cookie leftover cleaner launches', (await send({ what: 'adCleanerLaunch', tabId }))?.ok === true);
     await sleep(SETTLE_MS);
     const pickerOk = await ext.evaluate(async t => {
         await chrome.scripting.executeScript({

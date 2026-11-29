@@ -25,7 +25,8 @@
 */
 
 // ── ad-cleaner.js ────────────────────────────────────────────────────────────
-// (11.0.0) "Ad leftover cleaner" — page script, injected ON DEMAND into a tab's top frame (ISOLATED world) by
+// (11.0.0) "Ad leftover cleaner" ((11.1.8) "Ad & cookie leftover cleaner": the launch accepts the cookie banner first and
+// this panel says so) — page script, injected ON DEMAND into a tab's top frame (ISOLATED world) by
 // js/workflow/ad-cleaner-routes.js, after css-api.js and after the launch set the data global (js/data/ad-cleaner.js).
 // Repurposed from uBOL's generic cosmetic filter (css-generic.js): the same id/class survey, hash lookup and
 // mutation-driven re-survey — now run once on request, verifying each candidate, reporting what it hid, and ending
@@ -53,7 +54,7 @@ if ( window.top !== window.self ) { return; }   // top frame only (the launch ta
 
 // MIRROR of js/data/ad-cleaner.js (a content script cannot import) — proven equal by tools/test-ad-cleaner.mjs.
 const AD_CLEANER_DATA_GLOBAL = '__usd_ad_cleaner_data_7c41e2';
-const AD_CLEANER_NAME = 'Ad leftover cleaner';            // MIRROR of js/data/ui-names.js AD_CLEANER_NAME
+const AD_CLEANER_NAME = 'Ad & cookie leftover cleaner';  // MIRROR of js/data/ui-names.js AD_CLEANER_NAME
 const RUN_GLOBAL = '__usd_ad_cleaner_run_7c41e2';         // the running instance in this page (isolated world)
 const MSG_KEEP = 'adCleanerKeep';                          // MIRROR of js/data/message-types.js MSG_AD_CLEANER_KEEP
 const HASH_TYPE_ID = 0x23;                                 // '#'
@@ -73,6 +74,12 @@ const PANEL_TOP_PX = 16;            // panel position / size / layer — same va
 const PANEL_MAX_WIDTH_PX = 460;
 const PANEL_Z_INDEX = 2147483647;
 const LOG_PREFIX = '[uBlock-Dynamic] ad leftover cleaner:';
+// (11.1.8) The panel's cookie line, by outcome. The launch accepted the banner(s) BEFORE this script ran
+// (js/workflow/ad-cleaner-routes.js → js/core/cookie-banner-apply.js) and sends the count as data.cookieBannersAccepted.
+const COOKIE_TEXT = Object.freeze({
+    accepted: 'Cookie banner accepted.',
+    none:     '',   // no banner uBD knows how to accept: nothing to say (only show what happened)
+});
 
 // ── (11.0.2) GUARD: the extension was reloaded or updated under this page ─────────────────────────────────────────────
 // Scripts left in an open page then lose their connection: chrome.runtime.id becomes undefined and
@@ -168,6 +175,7 @@ const run = {
     matched: new Set(),            // selectors that really matched — what Keep saves
     insertedCss: [],               // every CSS text inserted — what Undo removes
     hiddenCount: 0,
+    cookieBannersAccepted: 0,      // (11.1.8) from the launch; shown on the panel
     // resources (released by stopRun / closePanel)
     observer: null,
     processTimer: undefined,
@@ -409,7 +417,7 @@ function buildPanel() {
                 font: inherit;
                 padding: 4px 12px;
             }
-            button[hidden] { display: none; }
+            button[hidden], .cookie[hidden] { display: none; }
             @media (prefers-color-scheme: dark) {
                 .panel {
                     --surface-1: 27 27 35;
@@ -420,6 +428,7 @@ function buildPanel() {
         </style>
         <div class="panel" role="status">
             <div class="title"></div>
+            <div class="cookie" hidden></div>
             <div class="message"></div>
             <div class="status"></div>
             <div class="row">
@@ -447,8 +456,18 @@ function showButton(action, visible) {
     if ( el !== null ) { el.hidden = visible === false; }
 }
 
+// (11.1.8) The cookie line is shown once the launch reported an accepted banner; it stays on every later render.
+function renderCookieLine() {
+    const el = run.panel.root.querySelector('.cookie');
+    if ( el === null ) { return; }
+    const text = run.cookieBannersAccepted > 0 ? COOKIE_TEXT.accepted : COOKIE_TEXT.none;
+    el.textContent = text;
+    el.hidden = text === '';
+}
+
 function renderPanel() {
     if ( run.panel === null || run.panel.done ) { return; }
+    renderCookieLine();
     const n = run.hiddenCount;
     setText('.message', n === 0 ? 'No ad leftovers found.' : `Found ${n} ad leftover${n === 1 ? '' : 's'}.`);
     const stopped = run.phase === PHASES.STOPPED;
@@ -463,6 +482,7 @@ function renderPanel() {
 function renderDone(message) {
     if ( run.panel === null ) { return; }
     run.panel.done = true;
+    renderCookieLine();
     setText('.message', message);
     setText('.status', '');
     for ( const action of [ 'keep', 'undo', 'stop' ] ) { showButton(action, false); }
@@ -521,6 +541,9 @@ function isValidData(d) {
 
 function start() {
     self[RUN_GLOBAL] = instance;
+    // (11.1.8) Read before any early end, so even "not used on this website" still reports the accepted banner.
+    const accepted = data?.cookieBannersAccepted;
+    run.cookieBannersAccepted = Number.isInteger(accepted) && accepted > 0 ? accepted : 0;
     buildPanel();
     listen(self, 'pagehide', onPageHide);
     if ( isValidData(data) === false || self.cssAPI === undefined || document.documentElement === null ) {

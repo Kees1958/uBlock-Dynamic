@@ -37,9 +37,8 @@ import { applySeamlessSwitch, getAutoDenyState } from '../core/cookie-clicker-au
 import { reconcileWorryFreeExtraSuppressionRule } from '../core/worry-free-extra-manager.js';
 import { registerCookieClickerAutoDenyContentScripts } from '../core/scripting-manager.js';
 import { COOKIE_BANNER_ACTIONS, COOKIE_BANNER_SETTING_KEY } from '../data/cookie-banner-action.js';
-import { POWER_TOOLS_SETTING_KEY, arePowerToolsShown } from '../data/power-tools.js';
+import { POWER_TOOLS_EXPANDED_SETTING_KEY, POWER_TOOLS_SETTING_KEY, arePowerToolsShown } from '../data/power-tools.js';
 import { SEAMLESS_ENABLED_SETTING_KEY } from '../data/seamless-switch.js';
-import { cancelTempDisable, getTempDisableState } from '../core/temp-disable-manager.js';
 
 /******************************************************************************/
 // Key → re-apply dispatch, declared once (every key in securityConfig belongs to exactly one set;
@@ -68,18 +67,18 @@ const SECURITY_STARTUP_ONLY_KEYS = new Set([
     'clearLocalStorageOnStart', 'clearServiceWorkersOnStart',
 ]);
 
-// (11.0.0) "I am an advanced user (unhide power tools)" (js/data/power-tools.js). Its own re-apply: switching it OFF ends
-// a running pause and sets Seamless surfing to "accept, else decline" (owner's decisions); a running session follows. The
+// (11.0.0) "I am an advanced user (unhide power tools)" (js/data/power-tools.js). Its own re-apply: switching it OFF sets
+// Seamless surfing to "accept, else decline" (owner's decisions; the pause it also ended was removed in 11.1.8); a running
+// session follows. The
 // context menu follows by itself: background.js rebuilds it when the stored securityConfig changes.
 const POWER_TOOLS_KEYS = new Set([ POWER_TOOLS_SETTING_KEY ]);
+// (11.1.8) The popup's "Show / Hide power tools" state — boolean, persisted only: the popup re-renders itself.
+const POPUP_STATE_KEYS = new Set([ POWER_TOOLS_EXPANDED_SETTING_KEY ]);
 // (11.0.0) Seamless surfing on/off (js/data/seamless-switch.js) — boolean; turning it off needs advanced mode.
 const SEAMLESS_SWITCH_KEYS = new Set([ SEAMLESS_ENABLED_SETTING_KEY ]);
 
 async function applyPowerToolsChange(shown) {
     if ( shown !== false ) { return; }
-    // (owner 2026-11-19) Simple mode has no Pause filtering control, so a running pause is ended here — otherwise an
-    // indefinite pause could not be ended until the option is switched on again.
-    if ( (await getTempDisableState())?.active === true ) { await cancelTempDisable(); }
     // (owner 2026-11-19) Simple mode = Seamless surfing always on, in "accept, else decline".
     let changed = false;
     if ( securityConfig[COOKIE_BANNER_SETTING_KEY] !== COOKIE_BANNER_ACTIONS.PREFER_ACCEPT ) {
@@ -109,7 +108,7 @@ export async function handleSetSecurityConfig(request) {
         return;
     }
     // Input validation (C6): a boolean key only takes a boolean (the Options checkboxes send booleans).
-    if ( (POWER_TOOLS_KEYS.has(key) || SEAMLESS_SWITCH_KEYS.has(key)) && typeof value !== 'boolean' ) {
+    if ( (POWER_TOOLS_KEYS.has(key) || SEAMLESS_SWITCH_KEYS.has(key) || POPUP_STATE_KEYS.has(key)) && typeof value !== 'boolean' ) {
         console.warn(`[uBlock-Dynamic] setSecurityConfig: '${key}' must be a boolean — ignored`);
         return;
     }
@@ -126,7 +125,7 @@ export async function handleSetSecurityConfig(request) {
     } else if ( WORRY_FREE_LIST_KEYS.has(key) ) {
         const autoDenyState = await getAutoDenyState();
         await reconcileWorryFreeExtraSuppressionRule(autoDenyState?.active === true, 'setSecurityConfig');
-    } else if ( SECURITY_STARTUP_ONLY_KEYS.has(key) === false ) {
+    } else if ( SECURITY_STARTUP_ONLY_KEYS.has(key) === false && POPUP_STATE_KEYS.has(key) === false ) {
         console.warn(`[uBlock-Dynamic] setSecurityConfig: '${key}' has no re-apply route — saved only`);
     }
     return securityConfig;

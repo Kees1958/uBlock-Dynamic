@@ -30,8 +30,6 @@ for large/bold text and non-text UI components.
 | `--mode-off-text-color` (popup) | `#ff7070` | 6.36:1 | 4.91:1 | ✅ text-safe. The dark value of the popup's off-state text token (`popup/popup.css`, set via `prefers-color-scheme` and `:root.dark`). Added audit 10.6.4 |
 | `--sfp-rejected-ink` (dashboard editor) | `#ff7070` | 6.36:1 | 4.91:1 | ✅ text-safe. Dark value of the Import ABP editor's red "! Rejected: …" lines (`dashboard/filter-editor.css`, set via `prefers-color-scheme` and `:root.dark`). Added 10.7.5 |
 | `--mode-off-color` (popup, `#e55`) | `#ee5555` | 4.94:1 | — | fills/borders only by convention (it fails 4.5:1 as text in light mode; see the light guide) |
-| `--mode-off-button-bg` (popup) + white text | `rgb(176,42,30)` | 6.57:1 (white on it) | — | ✅ same in both modes; hover 7.86:1. Added audit 10.6.4 |
-| `--mode-indicator-color` (popup) + `--on-solid-ink` (white) text | `#2259df` | 5.89:1 (white on it) | — | ✅ same in both modes (selected duration chip). Added audit 10.7.8 |
 | `--border-1` | `rgb(81,81,98)` | 2.20:1 | 1.70:1 | decorative divider only |
 | `--border-3` | `rgb(105,105,121)` | 3.17:1 | 2.45:1 | passes 3:1 vs surface-1 only |
 | `--border-4` | `rgb(118,118,133)` | 3.83:1 | 2.96:1 | strongest border tier, passes 3:1 vs surface-1 |

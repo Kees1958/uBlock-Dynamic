@@ -876,7 +876,7 @@ await run('97. uBO scriptlet arguments — translated for AdGuard, same decision
 // ── 98. Pause refresh (11.1.6, owner's request 2026-11-28) ────────────
 // The page the user pauses on: its own site's caches cleared, then reloaded — for the global pause and the per-site
 // OFF switch alike (fault-verified: fails without the clear, the reload, or either entry point's call).
-await run('98. Pause refresh — paused page\'s site caches cleared, then reloaded; both pause entry points (11.1.6)', () => {
+await run('98. Pause refresh — a site switched off: its caches cleared, then reloaded (11.1.6; global pause removed 11.1.8)', () => {
     execFileSync(process.execPath, [ 'tools/test-pause-refresh.mjs' ], { stdio: 'inherit', cwd: ROOT });
 });
 
@@ -904,6 +904,13 @@ await run('101. Scriptlets in real Chrome — split inline script, late script, 
 // writer round trip (fault-verified: without the escape branch, the real-rule checks fail).
 await run('102. Scriptlet arguments — escaped quotes, one shared reader for build and custom rules (11.1.6)', () => {
     execFileSync(process.execPath, [ 'tools/test-scriptlet-args.mjs' ], { stdio: 'inherit', cwd: ROOT });
+});
+
+// ── 103. Pause filtering retirement (11.1.8, owner's decision 2026-11-29) ──
+// "Pause filtering…" removed: a pause still running at the update ends — saved default mode back, expiry job and state
+// released, tested against the OLD storage shape (C32); a failed step leaves the version unsaved for a retry.
+await run('103. Pause filtering retirement — a running pause ends at the update, old storage shape, retry on failure (11.1.8)', () => {
+    execFileSync(process.execPath, [ 'tools/test-pause-filtering-retirement.mjs' ], { stdio: 'inherit', cwd: ROOT });
 });
 
 // ── Summary ───────────────────────────────────────────────────────────

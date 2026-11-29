@@ -17,17 +17,12 @@
     /* Site mode dot colours */
     --mode-off-color:           #e55;   /* fills/borders only (UI component, 3:1 bar): 3.04:1 light / 4.94:1 dark vs --surface-1 */
 
-    /* (audit 10.6.4, A8/A9) Off-state TEXT and the solid confirm button. #e55 as 11-12px text was
-       3.04:1 in light mode and white-on-#e55 was 3.46:1 — both under 4.5:1. Values ported from
-       css/panel-shared.css's proven --color-red-text (the popup does not load that file).
+    /* (audit 10.6.4, A8/A9) Off-state TEXT. #e55 as 11-12px text was 3.04:1 in light mode — under 4.5:1. Value ported
+       from css/panel-shared.css's proven --color-red-text (the popup does not load that file).
        Text: 5.77:1 light vs --surface-1 (5.08:1 vs --surface-2); 6.36:1 / 4.91:1 dark (dark block below).
-       Button: white on rgb(176,42,30) 6.57:1 in both modes (hover 7.86:1). */
+       (11.1.8) --mode-off-button-bg, --mode-indicator-color and --on-solid-ink were used only by the removed
+       "Pause filtering…" confirm button and duration chips — removed with them (A5). */
     --mode-off-text-color:      rgb(176, 42, 30);
-    --mode-off-button-bg:       rgb(176, 42, 30);
-    --mode-indicator-color:    #2259df;  /* generic indicator blue; no longer tied to an "optimal" mode */
-    /* (10.7.9, audit 10.7.8 — A2/A9) Text on the two solid fills above. White on --mode-indicator-color 5.89:1,
-       on --mode-off-button-bg 6.57:1 — both fills are the same in light and dark mode, so this holds in both. */
-    --on-solid-ink:             #fff;
 
     /* Status colours */
     --status-active-color:      #27ae60;
@@ -173,10 +168,7 @@ body.busy aside {
     padding-bottom: 0.75em;
     }
 
-/* ── Shared action-button box (site mode + temp-disable buttons) ──
-   Both #siteModeButton and #tempDisableButton use this class so they stay
-   the same size/box by construction, not by separately-maintained copies
-   of the same rules that could drift apart. */
+/* ── Action-button box (the site mode button; the Pause filtering button that shared it was removed in 11.1.8) ── */
 .uBolActionButton {
     align-items: center;
     border: 1px solid var(--border-1);
@@ -219,182 +211,8 @@ body.busy aside {
     color: var(--mode-off-text-color);
     }
 
-/* ══════════════════════════════════════════════════════════════
-   6b. TEMPORARY GLOBAL DISABLE
-   ══════════════════════════════════════════════════════════════ */
-
-#tempDisableSelector {
-    border-bottom: 1px solid var(--surface-2);
-    margin-bottom: 0.5em;
-    padding-bottom: 0.75em;
-    }
-
-#tempDisableButtonLabel {
-    color: var(--ink-2);
-    flex: 1;
-    font-size: 12px;
-    font-weight: 600;
-    }
-
-/* Without this, .uBolActionButton's own `display: flex` (an author-
-   stylesheet rule) would beat the browser's default UA `[hidden] {
-   display: none }` rule — author styles always outrank user-agent
-   styles regardless of selector specificity — so the button would stay
-   visible even after JS sets its `hidden` property. Same reason
-   #tempDisableModal below needs its own explicit override too. */
-#tempDisableButton[hidden] { display: none; }
-
-/* Active state ("Enable filtering again" + countdown) — same is-off
-   convention #siteModeButton already uses just above, not a separate
-   color scheme. */
-#tempDisableButton.is-active {
-    border-color: var(--mode-off-color);
-    color: var(--mode-off-text-color);
-    }
-
-#tempDisableButton.is-active #tempDisableButtonLabel {
-    color: var(--mode-off-text-color);
-    }
-
-/* Countdown — lives inside the button itself now (not a separate panel
-   below it): empty/absent while inactive, filled with a live mm:ss
-   readout while a pause is active. tabular-nums keeps the digits from
-   shifting the button's width slightly on every tick as they change. */
-#tempDisableButtonCountdown {
-    color: var(--mode-off-text-color);
-    font-size: 12px;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-    }
-
-/* ══════════════════════════════════════════════════════════════
-   6c. DURATION-PICKER MODAL
-   ══════════════════════════════════════════════════════════════ */
-
-#tempDisableModal {
-    align-items: center;
-    background: color-mix(in srgb, black 45%, transparent);
-    bottom: 0;
-    display: flex;
-    justify-content: center;
-    left: 0;
-    position: absolute;
-    right: 0;
-    top: 0;
-    z-index: 2000;
-    }
-
-#tempDisableModal[hidden] { display: none; }
-
-#tempDisableModalPanel {
-    background: var(--surface-1);
-    border-radius: 8px;
-    box-shadow: 0 4px 16px color-mix(in srgb, black 25%, transparent);
-    padding: 1em;
-    width: calc(100% - 2.5em);
-    }
-
-#tempDisableModalTitle {
-    color: var(--ink-1);
-    font-size: 0.9em;
-    font-weight: 600;
-    margin-bottom: 0.75em;
-    text-align: center;
-    }
-
-#tempDisableDurationChoices {
-    display: grid;
-    gap: 0.5em;
-    grid-template-columns: repeat(3, 1fr);
-    margin-bottom: 1em;
-    }
-
-.tempDisableDurationChoice {
-    background: var(--surface-2);
-    border: 1px solid var(--border-1);
-    border-radius: 6px;
-    color: var(--ink-1);
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 0.85em;
-    min-height: unset;
-    padding: 0.5em 0;
-    }
-
-.tempDisableDurationChoice:hover {
-    background: var(--surface-3);
-    }
-
-.tempDisableDurationChoice.is-selected {
-    background: var(--mode-indicator-color);
-    border-color: var(--mode-indicator-color);
-    color: var(--on-solid-ink);
-    }
-
-/* Indefinite-pause button — deliberately distinct from the duration
-   chips above (full-width, its own row) since it's a direct action, not
-   a selectable option that still needs a separate Pause click. */
-#tempDisableUntilRestartBtn {
-    background: var(--surface-2);
-    border: 1px solid var(--border-1);
-    border-radius: 6px;
-    color: var(--ink-1);
-    cursor: pointer;
-    display: block;
-    font-family: inherit;
-    font-size: 0.85em;
-    font-weight: 600;
-    margin-bottom: 1em;
-    min-height: unset;
-    padding: 0.6em 0;
-    width: 100%;
-    }
-
-#tempDisableUntilRestartBtn:hover {
-    background: var(--surface-3);
-    }
-
-#tempDisableModalActions {
-    display: flex;
-    gap: 0.5em;
-    }
-
-#tempDisableModalActions > button {
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    flex: 1;
-    font-family: inherit;
-    font-size: 0.85em;
-    font-weight: 600;
-    min-height: unset;
-    padding: 0.5em 0;
-    }
-
-#tempDisableCancelBtn {
-    background: var(--surface-2);
-    color: var(--ink-1);
-    }
-
-#tempDisableCancelBtn:hover {
-    background: var(--surface-3);
-    }
-
-#tempDisableConfirmBtn {
-    background: var(--mode-off-button-bg);
-    color: var(--on-solid-ink);
-    }
-
-#tempDisableConfirmBtn:hover {
-    background: color-mix(in srgb, black 12%, var(--mode-off-button-bg));
-    }
-
-/* Disabled (no duration chosen yet) — kept visually distinct from the
-   active/hover states above so it's clear a choice is still required. */
-#tempDisableConfirmBtn:disabled {
-    cursor: not-allowed;
-    opacity: 0.5;
-    }
+/* 6b. TEMPORARY GLOBAL DISABLE and 6c. DURATION-PICKER MODAL — REMOVED 11.1.8 with "Pause filtering…" (owner's
+   decision: it did not work completely). */
 
 /* 6d. WORRY-FREE SURFING MODE MODAL — REMOVED v8.3.19.
    The duration-picker UI moved to an in-page overlay (js/scripting/
@@ -439,10 +257,14 @@ body.busy aside {
     padding: 0.45em 0.5em 0.45em 0;
     unicode-bidi: embed;
 }
-#tempDisableSelector.powerToolHidden,
 .simpleMenu .menuItem.powerToolHidden {
-    /* (11.0.0) "I am an advanced user (unhide power tools)" is off — js/data/power-tools.js, popup.js */
+    /* (11.0.0) A power-tool line while "I am an advanced user" is off, or (11.1.8) while the power tools are closed;
+       also the "Show / Hide power tools" line itself for a simple user — js/data/power-tools.js, popup.js */
     display: none;
+}
+/* (11.1.8) The open power-tool lines sit indented under their "Hide power tools" line. */
+.simpleMenu .menuItem.powerTool {
+    padding-inline-start: 1em;
 }
 .simpleMenu .menuItem:hover {
     background-color: color-mix(in srgb, var(--dashboard-happy-green) 16%, var(--surface-1));

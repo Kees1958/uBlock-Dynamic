@@ -86,7 +86,7 @@ async function clearBrowsingData(dataToRemove) {
 // Called once from background.js's browser.runtime.onStartup listener —
 // which fires only on a genuine browser launch, never on the routine
 // service-worker sleep/wake cycles MV3 does constantly within a single
-// browser session (see temp-disable-manager.js's own onStartup comment
+// browser session (see background.js's runBrowserRestartOnlyActionsOnce()
 // for the identical reasoning — "at start" means browser start, not every
 // SW wakeup, or this would silently wipe data on an unpredictable,
 // far-more-frequent schedule than the checkboxes' labels promise).

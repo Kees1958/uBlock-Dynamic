@@ -4,6 +4,20 @@ Short, per-release summary of what changed — no implementation detail.
 Lives in the project's docs (since 10.1.4 it is no longer shipped inside the
 extension). The full technical account is CHANGELOG_HISTORY.md.
 
+## 11.1.8
+- **New popup menu.** Everyone sees three lines: Seamless surfing (with the chosen option), the Ad & cookie leftover
+  cleaner and the Settings dashboard. With "I am an advanced user" on, a fourth line, "Show power tools", opens the
+  Cosmetic element picker, Cookie consent clicker, DNR tracking filter and Fingerprint inspector; it turns into
+  "Hide power tools" and the popup remembers which way you left it. The right-click menu shows those four tools only
+  for advanced users.
+- **Pause filtering removed** — it did not work completely. A pause still running when this update arrives is ended
+  and your filtering comes back as it was before the pause.
+- **Ad leftover cleaner is now the Ad & cookie leftover cleaner.** It first accepts the page's cookie banner where uBD
+  knows how (a Cookie consent clicker rule you saved for the site still wins), then removes the ad leftovers; its
+  panel says when a banner was accepted.
+- Without "I am an advanced user", Seamless surfing keeps "accept, else decline" as its default (unchanged).
+- No filter lists were refreshed; they are the same as in 11.1.7.
+
 ## 11.1.7
 - **CNN video ads stopped.** CNN's clips now get their ads stitched into the video by CNN's own server; the filter
   lists only removed the ad bookkeeping, so the ad still played. Two new Bad filter fixes rules block the

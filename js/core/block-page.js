@@ -11,9 +11,9 @@
 // rule.
 //
 // Coordination (10.7.5 — the ONE onErrorOccurred decision for a blocked top-level load, in this order):
-//   0. (11.1.6) a page whose filtering is OFF (site switched off, or the global pause) is left alone: uBD's rules
-//      cannot have blocked it, so the failure came from elsewhere (Brave, another extension, a browser feature
-//      cancelling the navigation) and uBD's page would wrongly claim it — and keep reappearing during a pause.
+//   0. (11.1.6) a page whose filtering is OFF (site switched off, or filtering off by default) is left alone: uBD's
+//      rules cannot have blocked it, so the failure came from elsewhere (Brave, another extension, a browser feature
+//      cancelling the navigation) and uBD's page would wrongly claim it — and keep reappearing while it is off.
 //      The browser's own error page shows instead;
 //   1. a tab the tab-under guard (js/core/tab-under-guard.js) is sending back to its site is left alone —
 //      isTabBeingSentBack() waits for the guard's decision first;

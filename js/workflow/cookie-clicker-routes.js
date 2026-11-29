@@ -37,7 +37,7 @@ import { COOKIE_BANNER_SETTING_KEY, cookieBannerActionFor, cookieBannerBundleFor
 import { markCookiePromptAnswered } from '../core/seamless-cookie-prompt.js';
 import { SEAMLESS_ENABLED_SETTING_KEY, SEAMLESS_OFF_ACTION, SEAMLESS_PROMPT_OFFER_OFF_GLOBAL, isSeamlessSurfingEnabled } from '../data/seamless-switch.js';
 import { arePowerToolsShown } from '../data/power-tools.js';
-import { getFilteringMode, MODE_NONE } from '../core/mode-manager.js';
+import { applyCookieBannerBundle } from '../core/cookie-banner-apply.js';
 
 import {
     getAllCookieClickerRules,
@@ -195,10 +195,8 @@ export async function handleClearCookieClickerRules() {
 
 /******************************************************************************/
 // Never-consent / cookie-clicker auto-deny (v8.2) — popup -> SW triad,
-// same get/start/cancel shape as temp-disable-routes.js's own handlers.
-// handleCookieClickerAutoDenyExpire is dispatched internally by
-// js/data/alarms.js's processDueJobs() with no `sender` at all — same
-// convention handleTempDisableExpire already follows.
+// get/start/cancel shape. handleCookieClickerAutoDenyExpire is dispatched
+// internally by js/data/alarms.js's processDueJobs() with no `sender` at all.
 /******************************************************************************/
 
 // (10.7.1) Adds `cookieBannerAction` (decline | accept) for the popup's hover text — derived here, not in the popup,
@@ -276,78 +274,11 @@ export async function handleCookieClickerAutoDenyStart(request, sender) {
     // second half of the real bug behind "doesn't work on nbcnews.com /
     // CNN" (the first half was the dropped-message bug fixed in
     // message-routes.js, see that file's own comment on this route).
-    const tabId = sender?.tab?.id;
-    // SITE-MODE GATE (fix, this pass) — ARCHITECTURE.md's HARD CONSTRAINT:
-    // every imperative executeScript() call site must consult the current
-    // per-site filtering mode before running. registerCookieClickerAutoDeny-
-    // ContentScriptsImpl() (called inside startAutoDeny() above) already
-    // gates the FUTURE-page-load registration via buildSiteModeMatchScope(),
-    // but this immediate-apply call for the tab the user is ALREADY on had
-    // no equivalent guard — turning filtering off for a site (or the same
-    // per-hostname MODE_NONE a temp-disable pause also produces) would not
-    // have stopped the auto-deny bundle from running immediately on that
-    // exact tab. Same pattern already proven at custom-scriptlets.js's
-    // injectCustomScriptletsForFrame() and privacy-inspector.js's
-    // recordPrivacyInspectorEvent() — sender.url || sender.tab?.url for the
-    // frame's own URL (never trust tabId alone), then getFilteringMode().
+    // SITE-MODE GATE (ARCHITECTURE.md HARD CONSTRAINT) and the per-frame outcome summary live in the ONE shared
+    // immediate apply, js/core/cookie-banner-apply.js (11.1.8 — the Ad & cookie leftover cleaner uses it too). The URL is
+    // the sender frame's own (never trust tabId alone).
     const tabUrl = sender?.url || sender?.tab?.url || '';
-    let tabHostname = '';
-    try { tabHostname = new URL(tabUrl).hostname; } catch {} // benign: an unparsable tab URL leaves tabHostname empty
-    const siteModeAllows = tabHostname === ''
-        || await getFilteringMode(tabHostname) !== MODE_NONE;
-    let autodenyOutcome = { checked: false };
-    if ( siteModeAllows && typeof tabId === 'number' && browser.scripting !== undefined ) {
-        try {
-            const perFrame = await browser.scripting.executeScript({
-                files: [ cookieBannerBundleFor(securityConfig) ],
-                target: { tabId, allFrames: true },
-            });
-            // console.info('[uBlock-Dynamic] autodeny immediate-apply executeScript succeeded, tabId=', tabId);
-            // (8.2.7/8.2.8) — collapse every frame's own { precedence,
-            // matched } completion value (see autodeny-snippets.
-            // generated.js's own tail comment) into one summary the
-            // on-page toast can show directly — the actual gap earlier
-            // rounds needed console log-hunting to close. `matched`
-            // entries are `{ name, cosmeticHide }` (8.2.8 — Option A:
-            // cosmeticHide reports whether a cosmetic-only fallback hide
-            // was ALSO applied after the real reject attempt, for
-            // notice-only banner configurations with no real reject
-            // action to invoke — see that file's own comment on why this
-            // is a hide, never a fake accept).
-            const matchedEntries = [];
-            const seenNames = new Set();
-            let precedenceHit = false;
-            for ( const frameResult of perFrame ?? [] ) {
-                const r = frameResult?.result;
-                if ( !r ) { continue; }
-                if ( r.precedence ) { precedenceHit = true; }
-                for ( const entry of r.matched ?? [] ) {
-                    if ( seenNames.has(entry.name) ) { continue; }
-                    seenNames.add(entry.name);
-                    matchedEntries.push(entry);
-                }
-            }
-            autodenyOutcome = { checked: true, matchedEntries, precedenceHit };
-        } catch (reason) {
-            // FIX (8.2.5): this was a silent, empty catch — a real
-            // failure here (e.g. a permissions/target error) would
-            // previously vanish with zero trace anywhere, in either
-            // console. Logged loudly now specifically because this is
-            // the exact call site the nbcnews.com investigation needs
-            // visibility into; still non-fatal (the session itself IS
-            // active either way — see comment above).
-            // KEPT ACTIVE (not commented out): this specific error log is
-            // what closed the "does not work at all" class of report
-            // earlier — a real failure here silently vanishing was the
-            // actual bug for several rounds of debugging. Non-fatal
-            // either way (the session itself IS active regardless — see
-            // comment above).
-            console.error('[uBlock-Dynamic] autodeny immediate-apply executeScript FAILED, tabId=', tabId, reason);
-            autodenyOutcome = { checked: true, error: String(reason?.message ?? reason) };
-        }
-    } else {
-        // console.info('[uBlock-Dynamic] autodeny immediate-apply SKIPPED — no numeric tabId on sender or browser.scripting unavailable. sender.tab=', sender?.tab);
-    }
+    const autodenyOutcome = await applyCookieBannerBundle(sender?.tab?.id, tabUrl, cookieBannerBundleFor(securityConfig));
     return { ...result, autodenyOutcome };
 }
 

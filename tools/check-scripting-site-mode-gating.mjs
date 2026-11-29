@@ -3,7 +3,7 @@
 // class documented in ARCHITECTURE.md's "HARD CONSTRAINT — every
 // browser.scripting call site must be site-mode-gated": a call into the
 // browser.scripting API that runs with no awareness of per-site filtering
-// mode at all, so turning a site OFF (or a temp-disable pause) stops DNR
+// mode at all, so turning a site OFF stops DNR
 // network blocking but leaves that call's own JS/CSS injection running
 // anyway. Found and fixed FOUR separate times in this codebase before this
 // check existed — see CHANGELOG.md.
@@ -139,11 +139,13 @@ export const CLASSIFIED = new Map([
             why: '(11.0.0) Ad leftover cleaner: a deliberate, single-click, user-initiated tool (popup line or right-click item) on the page the person is looking at — the same established convention as the picker and handleCookieClickerLaunchPicker. It hides nothing until asked, only in that tab\'s top frame, and only for that page view; what the person keeps is saved as custom cosmetic rules, which ARE site-mode-gated by their own registration.',
         } ],
     ]) ],
-    [ 'js/workflow/cookie-clicker-routes.js', new Map([
-        [ 'handleCookieClickerAutoDenyStart', {
+    [ 'js/core/cookie-banner-apply.js', new Map([
+        [ 'applyCookieBannerBundle', {
             status: 'gated',
-            why: 'immediate-apply executeScript for the tab that triggered "Never consent" — FIXED this pass (previously unclassified/ungated, a real instance of the HARD CONSTRAINT bug class: the future-load registration was already gated via buildSiteModeMatchScope() inside startAutoDeny(), but this immediate-tab call was not). Now guarded with getFilteringMode(hostname) === MODE_NONE, same pattern as custom-scriptlets.js injectCustomScriptletsForFrame() and privacy-inspector.js recordPrivacyInspectorEvent() (sender.url || sender.tab?.url for the frame URL, never tabId alone).',
+            why: '(11.1.8) the ONE immediate cookie-banner apply, moved here out of cookie-clicker-routes.js handleCookieClickerAutoDenyStart() (which keeps calling it) and also used by the Ad & cookie leftover cleaner launch. getFilteringMode(hostname) === MODE_NONE guard before the executeScript, hostname from the caller-supplied frame/tab URL (sender.url || sender.tab?.url, or the tab URL Chrome reports), never tabId alone.',
         } ],
+    ]) ],
+    [ 'js/workflow/cookie-clicker-routes.js', new Map([
         [ 'handleCookieClickerLaunchPicker', {
             status: 'exempt',
             why: 'deliberate, single-click, user-initiated detection + picker launch (button in the popup) — moved here from popup.js\'s own #gotoCookieClicker click handler in 8.2.17 (see this function\'s own file-header note). The pre-existing popup.js picker launches (#gotoPicker for the cosmetic element picker, and the original #gotoCookieClicker before the 8.2.17 move) were never site-mode-gated either — established project convention for manual, one-shot authoring/detection tools the user explicitly triggers on the page they are already looking at, as distinct from automatic per-navigation injection.',

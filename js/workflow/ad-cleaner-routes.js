@@ -22,7 +22,10 @@
 
 // ── ad-cleaner-routes.js ─────────────────────────────────────────────────────
 // (11.0.0) Service-worker side of the "Ad leftover cleaner" (js/data/ad-cleaner.js): starts it in a tab and saves
-// what the person keeps.
+// what the person keeps. (11.1.8, owner 2026-11-29) "Ad & cookie leftover cleaner": a launch first accepts the page's
+// cookie banner where uBD knows how (the same immediate apply Seamless surfing uses, js/core/cookie-banner-apply.js,
+// with the ACCEPT bundle; a Cookie consent clicker rule saved for the site still wins), then hides the ad leftovers —
+// so leftovers of the banner are gone before the survey starts. The page script reports the accepted banners.
 //
 // Public interface:
 //   handleAdCleanerLaunch({ tabId })             — MSG_AD_CLEANER_LAUNCH (popup) and the right-click item
@@ -32,7 +35,9 @@
 //   launch — a numeric tab id; an http(s) page; a data file of the expected shape; failures are console warnings
 //            only (same posture as the picker launch). User-started, so not site-mode-gated ('exempt' in
 //            tools/check-scripting-site-mode-gating.mjs, like the picker): it hides nothing until asked.
-//   both   — (11.0.0) a site on the lists' whole-site exception list: the cleaner does not run, nothing is kept.
+//   both   — (11.0.0) a site on the lists' whole-site exception list: the cleaner does not run, nothing is kept
+//            (the cookie banner is still accepted: that exception is about generic hiding only).
+//   cookie — site-mode-gated inside js/core/cookie-banner-apply.js (a site with filtering OFF gets no click).
 //   keep   — this extension's own content script, top frame only; 1..AD_CLEANER_KEEP_MAX strings, each one of the
 //            shipped list's selectors, not exempted for this site by EasyList, and passing the stylesheet guard; the
 //            hostname comes from the sender (Chrome's record), never from the message.
@@ -45,12 +50,16 @@ import {
     AD_CLEANER_DATA_FILE, AD_CLEANER_DATA_GLOBAL, AD_CLEANER_KEEP_MAX, AD_CLEANER_SCRIPT_FILES,
     adCleanerExceptionsFor, isAdCleanerData, isAdCleanerSiteExempt,
 } from '../data/ad-cleaner.js';
+import { COOKIE_BANNER_ACTIONS, COOKIE_BANNER_BUNDLES } from '../data/cookie-banner-action.js';
+import { applyCookieBannerBundle } from '../core/cookie-banner-apply.js';
 import { isSafePickedSelector } from '../util/css-selector-guard.js';
 // (11.0.3, C15) Both helpers moved down out of filter-routes.js: a route file never imports another route file.
 import { saveCustomCosmeticSelectors } from '../core/cosmetic-rule-save.js';
 import { trustedHostnameFromSender } from '../util/trusted-sender.js';
 
 const LOG_PREFIX = '[uBlock-Dynamic] ad leftover cleaner:';
+// (11.1.8, owner) The cleaner always chooses Accept, whatever Seamless surfing's own mode is.
+const CLEANER_COOKIE_BUNDLE = COOKIE_BANNER_BUNDLES[COOKIE_BANNER_ACTIONS.ACCEPT];
 const PAGE_PROTOCOLS = Object.freeze([ 'http:', 'https:' ]);
 
 async function readAdCleanerData() {
@@ -84,11 +93,15 @@ export async function handleAdCleanerLaunch(request) {
         const tab = await browser.tabs.get(tabId);
         const hostname = hostnameOfPage(tab?.url ?? '');
         if ( hostname === '' ) { return { ok: false }; }
+        // (11.1.8) Cookie banner first (awaited: its outcome goes into the panel's report).
+        const cookie = await applyCookieBannerBundle(tabId, tab.url, CLEANER_COOKIE_BUNDLE);
+        const cookieBannersAccepted = Array.isArray(cookie.matchedEntries) ? cookie.matchedEntries.length : 0;
         const data = await readAdCleanerData();
         // (11.0.0) A site where generic hiding is known to break it: the page script only says it does not run here.
         const payload = isAdCleanerSiteExempt(hostname, data.exemptSites)
-            ? { exempt: true, hashes: {}, unkeyed: [], exceptions: [] }
-            : { hashes: data.hashes, unkeyed: data.unkeyed, exceptions: adCleanerExceptionsFor(hostname, data.exceptions) };
+            ? { exempt: true, hashes: {}, unkeyed: [], exceptions: [], cookieBannersAccepted }
+            : { hashes: data.hashes, unkeyed: data.unkeyed, exceptions: adCleanerExceptionsFor(hostname, data.exceptions),
+                cookieBannersAccepted };
         const target = { tabId, frameIds: [ 0 ] };
         await browser.scripting.executeScript({ func: setPageData, args: [ AD_CLEANER_DATA_GLOBAL, payload ], target });
         await browser.scripting.executeScript({ files: [ ...AD_CLEANER_SCRIPT_FILES ], target });

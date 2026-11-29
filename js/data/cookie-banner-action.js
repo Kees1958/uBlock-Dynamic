@@ -14,7 +14,7 @@
 //   COOKIE_BANNER_BUNDLES             — mode -> the generated MAIN-world bundle that performs it
 //   COOKIE_BANNER_SETTING_KEY         — the securityConfig key holding the choice
 //   isCookieBannerAction(value)       — input guard for a choice arriving in a message (C6)
-//   cookieBannerActionFor(config)     — securityConfig -> mode (an unknown stored value reads as DECLINE)
+//   cookieBannerActionFor(config)     — securityConfig -> mode (an unknown stored value reads as the default)
 //   cookieBannerBundleFor(config)     — securityConfig -> bundle path
 //
 // Read by: js/core/scripting-manager.js (session registration), js/workflow/cookie-clicker-routes.js (immediate

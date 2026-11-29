@@ -29,26 +29,8 @@
         </div>
     </div>
 
-    <!-- ── 2b. TEMPORARY GLOBAL DISABLE ──
-         Same box/size as #siteModeButton above (both share the
-         .uBolActionButton class — see popup.css). Deliberately its own
-         wrapper, NOT nested inside #siteModeSelector: unlike the site
-         mode button, this isn't scoped to the current site or gated by
-         needHTTP — it pauses filtering everywhere, for a fixed duration,
-         regardless of what kind of page the popup happened to be opened
-         on. See js/core/temp-disable-manager.js for the backend.
-         Single control, same principle as the site mode turn-off/turn-on
-         button: label and countdown both live in this one element and
-         flip with the current state — "Pause filtering…" normally;
-         "Enable filtering again" plus a live mm:ss countdown while
-         active. Clicking it ends the pause directly when active, or
-         opens the duration picker when not. -->
-    <div id="tempDisableSelector">
-        <div id="tempDisableButton" class="uBolActionButton">
-            <span id="tempDisableButtonLabel">Pause filtering…</span>
-            <span id="tempDisableButtonCountdown"></span>
-        </div>
-    </div>
+    <!-- ── 2b. TEMPORARY GLOBAL DISABLE — REMOVED 11.1.8 ("Pause filtering…", owner's decision: it did not work
+         completely; js/core/pause-filtering-retirement.js ends a pause still running at the update). ── -->
 
     <!-- ── 1. WORRY-FREE SURFING MODE ──
          A plain menu item (same shape/styling as every other item in
@@ -87,15 +69,21 @@
         </span>
         <!-- (11.0.0) Ad leftover cleaner, directly under Seamless surfing (owner) — on demand, this page only (js/data/ad-cleaner.js). Fire-and-forget launch
              (popup closes at once), same shape as #gotoCookieClicker. Label set by popup.js from ui-names.js. -->
-        <span id="gotoAdCleaner" class="menuItem enabled needHTTP" tabindex="0" title="Remove ad leftovers on this page">
+        <span id="gotoAdCleaner" class="menuItem enabled needHTTP" tabindex="0" title="Accept the cookie banner and remove ad leftovers on this page">
             <span id="adCleanerLabel"></span>
         </span>
-        <!-- The remaining four power tools each still need an actual
+        <!-- (11.1.8, owner's redesign) "Show power tools" / "Hide power tools" — only for an advanced user; opens and
+             closes the four power-tool lines below and remembers its state (js/data/power-tools.js). Label and
+             visibility set by popup.js. No needHTTP: it only changes this menu. -->
+        <span id="gotoPowerToolsToggle" class="menuItem enabled powerToolHidden" tabindex="0" role="button" aria-expanded="false">
+            <span id="powerToolsToggleLabel"></span>
+        </span>
+        <!-- The four power tools each still need an actual
              HTTP(S) page to act on (content-script injection or a
              tabId-scoped session) — needHTTP now lives directly on each
              one, since the #powerToolsSection wrapper that used to carry
              it for all of them together is gone. -->
-        <span id="gotoPicker" class="menuItem enabled needHTTP" tabindex="0">
+        <span id="gotoPicker" class="menuItem enabled needHTTP powerTool powerToolHidden" tabindex="0">
             <span>Cosmetic element picker</span>
         </span>
         <!-- v8.5.1 — plain, static menu item; no live countdown or
@@ -105,11 +93,11 @@
              #gotoCookieClicker's own click handler (popup.js) always
              just launches the one-off Cancel/Automate picker,
              unconditionally — no session-state branching here. -->
-        <span id="gotoCookieClicker" class="menuItem enabled needHTTP" tabindex="0">
+        <span id="gotoCookieClicker" class="menuItem enabled needHTTP powerTool powerToolHidden" tabindex="0">
             <span id="cookieClickerAutoDenyLabel">Cookie consent clicker</span>
         </span>
         <!-- (10.3.0) Tooltip states the per-website scope, matching the Matrix panel's own capitalised intro line. -->
-        <span id="gotoMatrixPanel" class="menuItem enabled needHTTP" tabindex="0" title="Block or allow third-party domains on the current website only">
+        <span id="gotoMatrixPanel" class="menuItem enabled needHTTP powerTool powerToolHidden" tabindex="0" title="Block or allow third-party domains on the current website only">
             <span id="dnrTrackingFilterLabel"></span>
         </span>
         <!-- v8.5.2 — plain, static menu item; the dynamic
@@ -119,7 +107,7 @@
              just opens Privacy Inspector unconditionally, and this
              note was the only remaining state-dependent text on this
              item. -->
-        <span id="gotoPrivacyInspector" class="menuItem enabled needHTTP" tabindex="0">
+        <span id="gotoPrivacyInspector" class="menuItem enabled needHTTP powerTool powerToolHidden" tabindex="0">
             <span data-ui-name="fingerprintInspector"></span>
         </span>
         <!-- No needHTTP: opens the dashboard in its own tab, no page
@@ -130,39 +118,6 @@
         </span>
     </div>
 </main>
-
-<!-- ── DURATION-PICKER MODAL ──
-     Hidden by default; shown as a full-popup overlay when
-     #tempDisableButton is clicked. See popup/temp-disable-ui.js. -->
-<div id="tempDisableModal" hidden>
-    <div id="tempDisableModalPanel">
-        <div id="tempDisableModalTitle">Pause filtering for…</div>
-        <div id="tempDisableDurationChoices">
-            <!-- Populated by popup/temp-disable-ui.js's renderDurationChoices()
-                 from the backend's getAllowedDurationsMinutes() (temp-disable-
-                 manager.js) — was 3 hardcoded buttons here, a real B2a-class
-                 duplication (this exact list already existed as a named backend
-                 constant, ALLOWED_DURATIONS_MINUTES, that nothing rendered from).
-                 Currently safe only by coincidence (both copies happened to say
-                 5/15/30) — the file's own top comment listing "5/10/15/30/60"
-                 already having drifted from BOTH copies (the real list was
-                 trimmed in 6.1.9, this comment never was) was the concrete
-                 sign a manually-kept-in-sync pair like this doesn't reliably
-                 stay in sync. -->
-        </div>
-        <!-- Indefinite pause — its own direct-action button, not a chip:
-             clicking it commits immediately (no separate Pause click
-             needed afterward), since there's no duration to also select
-             first. Ended only by a genuine browser restart — see
-             js/core/temp-disable-manager.js's
-             clearTempDisableOnBrowserStartup(). -->
-        <button type="button" id="tempDisableUntilRestartBtn">Until browser restart</button>
-        <div id="tempDisableModalActions">
-            <button type="button" id="tempDisableCancelBtn">Cancel</button>
-            <button type="button" id="tempDisableConfirmBtn" disabled>Pause</button>
-        </div>
-    </div>
-</div>
 
 <!-- #worryFreeModal (in-popup duration picker) REMOVED v8.3.19 — the
      duration-choosing UI moved to an in-page overlay instead, injected
@@ -177,7 +132,6 @@
 <script src="../js/ui/i18n.js" type="module"></script>
 <script src="popup.js" type="module"></script>
 <script src="site-mode-ui.js" type="module"></script>
-<script src="temp-disable-ui.js" type="module"></script>
 <script src="cookie-clicker-autodeny-ui.js" type="module"></script>
 <script src="worry-free-ui.js" type="module"></script>
 

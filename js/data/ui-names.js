@@ -24,7 +24,7 @@ export const WORRY_FREE_NAME = 'Seamless surfing';
 export const COOKIE_CLICKER_NAME = 'Cookie consent clicker';
 // (11.0.0, owner 2026-11-19) The on-demand cleanup tool's name (js/data/ad-cleaner.js).
 /** @public read by the popup (data-ui-name), the context menu, and the forced copy in js/scripting/ad-cleaner.js, proven equal by tools/check-ui-name-copies.mjs */
-export const AD_CLEANER_NAME = 'Ad leftover cleaner';
+export const AD_CLEANER_NAME = 'Ad & cookie leftover cleaner';   // (11.1.8, owner) was 'Ad leftover cleaner'
 // (11.0.0, owner 2026-11-19) Was "Dynamic DNR filtering" — renamed everywhere in the UI. Internal names (matrix*, ids,
 // storage keys, file names) keep the old wording on purpose: they are contracts, not user text.
 /** @public read by the popup, the right-click menu, the panel, Manage custom rules and settings import/export */
