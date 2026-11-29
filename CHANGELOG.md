@@ -13,6 +13,7 @@ extension). The full technical account is CHANGELOG_HISTORY.md.
   mode, and by the Ad & cookie leftover cleaner).
 - **Fixed: the Ad & cookie leftover cleaner, and Seamless surfing right after you pick a mode in its prompt, could
   not use a site's own consent functions** — they ran apart from the page's own scripts.
+- **Fixed: the Fingerprint inspector line in the popup's power tools was empty** (no name shown).
 - Filter lists are the same as in 11.1.8.
 
 ## 11.1.8

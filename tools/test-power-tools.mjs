@@ -141,6 +141,10 @@ check('Pause filtering is gone from the popup', /tempDisable/.test(popupHtml + p
     && fs.existsSync(path.join(ROOT, 'popup/temp-disable-ui.js')) === false
     && fs.existsSync(path.join(ROOT, 'js/core/temp-disable-manager.js')) === false
     && fs.existsSync(path.join(ROOT, 'js/workflow/temp-disable-routes.js')) === false);
+// (11.1.9) Every popup line shows a name: a [data-ui-name] placeholder needs applyUiNames() in popup.js (the Fingerprint
+// inspector line was empty without it), any other line a fixed text or a label set by popup.js.
+check('popup.js fills the [data-ui-name] placeholders (applyUiNames)', /data-ui-name=/.test(popupHtml) === false
+    || (/import \{ applyUiNames \} from '\.\.\/js\/ui\/ui-names-apply\.js'/.test(popupJs) && /\napplyUiNames\(\);/.test(popupJs)));
 check('popup.js reads POPUP_TOOL_IDS from power-tools.js', /from '\.\.\/js\/data\/power-tools\.js'/.test(popupJs) && popupJs.includes('POPUP_TOOL_IDS'));
 check('background.js reads CONTEXT_MENU_TOOL_IDS from power-tools.js', /from '\.\.\/data\/power-tools\.js'/.test(bg) && bg.includes('CONTEXT_MENU_TOOL_IDS.power'));
 const dashHtml = read('dashboard/dashboard.html');

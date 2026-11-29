@@ -35,6 +35,7 @@ import {
     POPUP_POWER_TOOLS_TOGGLE_ID, POPUP_TOOL_IDS, POWER_TOOLS_EXPANDED_SETTING_KEY, POWER_TOOLS_TOGGLE_LABELS,
 } from '../js/data/power-tools.js';
 import { AD_CLEANER_NAME, DNR_TRACKING_FILTER_NAME } from '../js/data/ui-names.js';
+import { applyUiNames } from '../js/ui/ui-names-apply.js';
 
 /******************************************************************************/
 
@@ -153,6 +154,9 @@ dom.on('#gotoCookieClicker', 'click', ( ) => {
 
 // (11.0.0) Ad leftover cleaner — the background injects it (js/workflow/ad-cleaner-routes.js), so closing the popup at
 // once cannot abandon the launch. Label from js/data/ui-names.js (one source).
+// (11.1.9 fix, owner's report 2026-11-29) The [data-ui-name] placeholders (the Fingerprint inspector line) were never
+// filled in the popup — only the dashboard called applyUiNames() — so that power tool showed as an empty line.
+applyUiNames();
 qs$('#adCleanerLabel').textContent = AD_CLEANER_NAME;
 qs$('#dnrTrackingFilterLabel').textContent = DNR_TRACKING_FILTER_NAME;   // (11.0.0) renamed from "Dynamic DNR filtering"
 dom.on('#gotoAdCleaner', 'click', ev => {

@@ -39,6 +39,9 @@ consent button clicked there):
    exists, so the rule never matched there. `detect.selector` gains `button[class*='sp_choice_type_']`
    (Sourcepoint-only class prefix): accept and reject now run in the frame itself.
 5. New rule "BBC cookie banner" (`#bbccookies`, accept `#bbccookies-continue-button`, decline by hiding).
+6. Popup (owner's report): the `[data-ui-name]` placeholders were never filled in the popup (only the dashboard called
+   `applyUiNames()`), so the Fingerprint inspector power-tool line was empty; popup.js now calls it. Checked by
+   test-power-tools (static) and e2e-live-smoke (every opened power-tool line has a name), both fault-verified.
 
 **tools 3.0.15:** new `tools/e2e-cookie-banners.mjs` (complete check 104): real Chrome, local stand-ins of the four
 hosts; fault-verified (every case fails on the 11.1.8 code). Sourcepoint's real frame only renders with its parent's

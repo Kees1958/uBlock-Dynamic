@@ -171,6 +171,7 @@ try {
         return popup.evaluate(m => {
             function hidden(sel) { return document.querySelector(sel)?.classList.contains('powerToolHidden') ?? null; }
             return { toggleHidden: hidden(m.toggle), label: document.querySelector(m.label)?.textContent ?? '',
+                powerNames: m.power.map(sel => document.querySelector(sel)?.textContent.trim() ?? ''),
                 powerHidden: m.power.map(hidden), alwaysHidden: m.always.map(hidden),
                 pause: document.querySelector('#tempDisableSelector') !== null };
         }, MENU);
@@ -201,6 +202,8 @@ try {
     const opened = await menuState();
     check('popup: clicking it opens the four power tools and says "Hide power tools"',
         opened.label === 'Hide power tools' && opened.powerHidden.every(h => h === false), JSON.stringify(opened));
+    check('popup: every power tool line shows its name (11.1.9: the Fingerprint inspector line was empty)',
+        opened.powerNames.every(n => n !== ''), JSON.stringify(opened.powerNames));
     await reopenPopup();
     const remembered = await menuState();
     check('popup: the next popup opens the same way (remembered)',
