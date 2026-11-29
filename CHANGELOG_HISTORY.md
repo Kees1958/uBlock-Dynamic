@@ -43,7 +43,17 @@ consent button clicked there):
    `applyUiNames()`), so the Fingerprint inspector power-tool line was empty; popup.js now calls it. Checked by
    test-power-tools (static) and e2e-live-smoke (every opened power-tool line has a name), both fault-verified.
 
-**tools 3.0.15:** new `tools/e2e-cookie-banners.mjs` (complete check 104): real Chrome, local stand-ins of the four
+7. Unload permissions policy (owner's report, www.foxnews.com): AdGuard's `prevent-addEventListener` wrapper forwards
+   every listener it does not block to the native `addEventListener`; on a page whose Permissions-Policy forbids
+   `unload` (Chrome 153 also forbids it by default) the page's own unload listener raised "Permissions policy violation:
+   unload is not allowed in this document" with uBD's scriptlet library as the reporting frame. New build step
+   `applyProjectPatches()` (tools/build/scriptlet-corelibs.mjs, applied to the corelibs every library file is generated
+   from): an exact-text patch that drops such an unload listener when `allowsFeature('unload')` is false — the browser
+   would never run it there; the build STOPS if the expected AdGuard text is missing or found twice. Same patch for
+   `log-addEventListener` (same wrapper). Rebuilt: scriptlet-library(-entity).js, cookie-notice-library.js,
+   custom-scriptlets s37/s48, ag-scriptlets-corelibs.json; no filter rule changed.
+
+**tools 3.0.15:** new `tools/e2e-unload-policy.mjs` (complete check 105; real Chrome, control case proves it can fail) and `tools/e2e-cookie-banners.mjs` (complete check 104): real Chrome, local stand-ins of the four
 hosts; fault-verified (every case fails on the 11.1.8 code). Sourcepoint's real frame only renders with its parent's
 message data, so its stand-in uses Sourcepoint's documented button classes. test-ad-cleaner checks the MAIN world.
 

@@ -14,6 +14,9 @@ extension). The full technical account is CHANGELOG_HISTORY.md.
 - **Fixed: the Ad & cookie leftover cleaner, and Seamless surfing right after you pick a mode in its prompt, could
   not use a site's own consent functions** — they ran apart from the page's own scripts.
 - **Fixed: the Fingerprint inspector line in the popup's power tools was empty** (no name shown).
+- **Fixed: "Permissions policy violation: unload is not allowed in this document" listed as a uBD error** (e.g. on
+  foxnews.com). It was the website's own unload code passing through a filter-list tool; uBD now leaves that code out
+  where the site forbids it anyway — nothing changes on the page.
 - Filter lists are the same as in 11.1.8.
 
 ## 11.1.8

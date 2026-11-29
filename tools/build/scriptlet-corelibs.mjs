@@ -6,7 +6,7 @@
 // build-state.mjs, and two data-file URLs. A replayed build is byte-identical
 // (tools/verify-build-unchanged.mjs).
 //
-// Public interface: buildTrimmedCorelibs, selectProjectScriptlets, applyProjectReplacements (11.1.6), fetchCorelibsFromNpm (10.6.0 — see that
+// Public interface: buildTrimmedCorelibs, selectProjectScriptlets, applyProjectReplacements (11.1.6), applyProjectPatches (11.1.9), fetchCorelibsFromNpm (10.6.0 — see that
 // export's own comment at its declaration for why a 3rd caller needs it directly)
 // Dependencies: see the imports below (strictly acyclic; no module imports one that imports it).
 import { corelibsCreditFields } from './third-party-credits.mjs';
@@ -122,7 +122,54 @@ export async function fetchCorelibsFromNpm() {
     }
     // (11.1.6) The ONE place a project scriptlet replaces an AdGuard one — every consumer (list rules, custom-rule
     // dispatch, cookie-notice step) starts from this object. The lock file above still records AdGuard's own names.
-    return applyProjectReplacements(corelibs);
+    // (11.1.9) ...and the ONE place a small, verified patch is applied to an AdGuard scriptlet (applyProjectPatches()).
+    return applyProjectPatches(applyProjectReplacements(corelibs));
+}
+
+// (11.1.9, owner's report 2026-11-29: www.foxnews.com) Exact-text patches of AdGuard scriptlet bodies — for a change too
+// small to justify a whole project replacement. Each one names the scriptlet, the exact text it expects and what replaces
+// it; a patch whose text is no longer found STOPS the build (a new AdGuard version must be looked at, never silently
+// shipped unpatched).
+//   prevent-addEventListener (and log-addEventListener, same wrapper): the wrapper forwards every listener it does not block to the native addEventListener. On a
+//   page whose Permissions-Policy forbids `unload` (Fox News; Chrome is also turning unload off by default), the page's own
+//   unload listener then raised "Permissions policy violation: unload is not allowed in this document" with the
+//   EXTENSION's wrapper as the reporting frame — listed as an error of uBD on the extensions page. Such a listener can
+//   never run there, so the wrapper now drops it silently: same outcome for the page, no report.
+const UNLOAD_POLICY_GUARD = 'if("unload"===String(type)&&((document.permissionsPolicy||document.featurePolicy||{}).allowsFeature||function(){return!0}).call(document.permissionsPolicy||document.featurePolicy,"unload")===!1)return;';
+const AG_SCRIPTLET_PATCHES = Object.freeze([
+    Object.freeze({
+        name: 'prevent-addEventListener',
+        find: 'return nativeAddEventListener.apply(context,[type,listener,...args])',
+        replace: UNLOAD_POLICY_GUARD + 'return nativeAddEventListener.apply(context,[type,listener,...args])',
+    }),
+    // Same forwarding wrapper, same report (debug scriptlet that logs every addEventListener call).
+    Object.freeze({
+        name: 'log-addEventListener',
+        find: 'return nativeAddEventListener.apply(context,[type,listener,...args])',
+        replace: UNLOAD_POLICY_GUARD + 'return nativeAddEventListener.apply(context,[type,listener,...args])',
+    }),
+]);
+
+// Pure: returns a new object, keeps nothing. Throws when a patch's text is missing or found more than once.
+export function applyProjectPatches(corelibs, patches = AG_SCRIPTLET_PATCHES) {
+    const scriptlets = corelibs.scriptlets.map(entry => {
+        let code = entry.scriptlet;
+        for ( const patch of patches ) {
+            if ( entry.names.includes(patch.name) === false ) { continue; }
+            const at = code.indexOf(patch.find);
+            if ( at === -1 || code.indexOf(patch.find, at + 1) !== -1 ) {
+                throw new Error(`AdGuard scriptlet patch for '${patch.name}': expected text found ${at === -1 ? 'nowhere' : 'more than once'} — review the new AdGuard version`);
+            }
+            code = code.slice(0, at) + patch.replace + code.slice(at + patch.find.length);
+        }
+        return code === entry.scriptlet ? entry : { ...entry, scriptlet: code };
+    });
+    for ( const patch of patches ) {
+        if ( corelibs.scriptlets.some(entry => entry.names.includes(patch.name)) === false ) {
+            throw new Error(`AdGuard scriptlet patch for '${patch.name}': no such scriptlet in this AdGuard version`);
+        }
+    }
+    return { ...corelibs, scriptlets };
 }
 
 // (11.1.6) The `.js` suffix AdGuard adds to many uBO aliases; a name and its bare form are the same scriptlet.

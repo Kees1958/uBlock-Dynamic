@@ -921,6 +921,13 @@ await run('104. Cookie banners in real Chrome — DPG gate (shadow root), OneTru
     execFileSync(process.execPath, [ 'tools/e2e-cookie-banners.mjs' ], { stdio: 'inherit', cwd: ROOT });
 });
 
+// ── 105. Unload permissions policy (11.1.9, owner's report 2026-11-29: www.foxnews.com) ──
+// AdGuard's prevent-addEventListener / log-addEventListener wrapper patched at build time so a page's own unload listener
+// on a page that forbids unload raises no "Permissions policy violation" in uBD's name; control: the unpatched text does.
+await run('105. Unload permissions policy — patched addEventListener wrapper, no violation in uBD\'s name (11.1.9; skipped without Chrome)', () => {
+    execFileSync(process.execPath, [ 'tools/e2e-unload-policy.mjs' ], { stdio: 'inherit', cwd: ROOT });
+});
+
 // ── Summary ───────────────────────────────────────────────────────────
 console.log(`\n${'═'.repeat(70)}\nSUMMARY\n${'═'.repeat(70)}`);
 for ( const r of results ) {
