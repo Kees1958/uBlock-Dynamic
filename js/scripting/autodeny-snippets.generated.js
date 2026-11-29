@@ -1128,7 +1128,7 @@
             logDebug(`matched CMP "${rule.name}" — firing ${rule.action}`);
             let outcome;
             try { outcome = fn(rule); } catch (reason) { logDebug(`${rule.action} threw:`, reason); }
-            // (11.1.9) An action that returns false found the CMP (e.g. its global) but not its banner yet: not a
+            // (11.2.0) An action that returns false found the CMP (e.g. its global) but not its banner yet: not a
             // match — the retries go on until the banner is there. Every other result (undefined included) is a match.
             if ( outcome === false ) {
                 logDebug(`"${rule.name}" detected, banner not on the page yet — retrying`);

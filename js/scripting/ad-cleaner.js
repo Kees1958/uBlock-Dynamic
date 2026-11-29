@@ -74,6 +74,34 @@ const PANEL_TOP_PX = 16;            // panel position / size / layer — same va
 const PANEL_MAX_WIDTH_PX = 460;
 const PANEL_Z_INDEX = 2147483647;
 const LOG_PREFIX = '[uBlock-Dynamic] ad leftover cleaner:';
+
+// ── (11.2.0) Empty ad placeholders — config ───────────────────────────────────────────────────────────────────────────
+// MIRROR of js/data/ad-cleaner.js AD_PLACEHOLDER_WORDS / AD_PLACEHOLDER_LABELS — proven equal by tools/test-ad-cleaner.mjs.
+const AD_PLACEHOLDER_WORDS = Object.freeze([
+    'ad', 'ads', 'adv', 'advert', 'adverts', 'advertisement', 'advertising', 'advertentie', 'advertenties',
+    'adslot', 'adunit', 'adcontainer', 'adwrapper', 'adbox', 'adspace', 'dfp', 'gpt', 'sponsor', 'sponsored',
+    'anzeige', 'werbung', 'reklame', 'reklama', 'publicite', 'publicidad', 'pubblicita',
+]);
+const AD_PLACEHOLDER_LABELS = Object.freeze([
+    'ad', 'ads', 'advertisement', 'advertising', 'advertentie', 'advertenties', 'ad feedback', 'sponsored',
+    'gesponsord', 'gesponsert', 'anzeige', 'werbung', 'publicité', 'publicidad', 'pubblicità', 'reklama', 'reklame',
+    'annonse', 'annons', 'mainos', 'annonce',
+]);
+const PLACEHOLDER_MIN_WIDTH_PX = 100;     // a box narrower than this is no reserved ad space
+const PLACEHOLDER_MIN_HEIGHT_PX = 40;     // ...nor one lower than this
+const PLACEHOLDER_MAX_HEIGHT_PX = 1200;   // a taller box is page layout, never one ad space
+const PLACEHOLDER_MAX_DESCENDANTS = 60;   // a box with more elements inside is no empty placeholder (also bounds the cost)
+const PLACEHOLDER_MAX_SCAN = 20000;       // elements looked at per pass, at most
+const PLACEHOLDER_DELAY_MS = 400;         // after a pass hid list matches: their CSS is inserted asynchronously
+const PLACEHOLDER_MARK_ATTR = 'data-usd-ad-placeholder';   // marks a hidden placeholder for this page view
+const PLACEHOLDER_HIDE_CSS = `[${PLACEHOLDER_MARK_ATTR}]{display:none!important;}`;
+// Never a placeholder: the page itself and its landmarks (a header with an empty ad slot still holds the menu).
+const PLACEHOLDER_NEVER_TAGS = Object.freeze(new Set([ 'HTML', 'BODY', 'MAIN', 'HEADER', 'NAV', 'FOOTER', 'FORM', 'ARTICLE', 'DIALOG' ]));
+// Rendered elements that are content, not an empty box.
+const PLACEHOLDER_CONTENT_TAGS = Object.freeze(new Set([
+    'IMG', 'PICTURE', 'VIDEO', 'AUDIO', 'IFRAME', 'CANVAS', 'SVG', 'OBJECT', 'EMBED', 'INPUT', 'SELECT', 'TEXTAREA', 'BUTTON',
+]));
+const PLACEHOLDER_PSEUDOS = Object.freeze([ '::before', '::after' ]);
 // (11.1.8) The panel's cookie line, by outcome. The launch accepted the banner(s) BEFORE this script ran
 // (js/workflow/ad-cleaner-routes.js → js/core/cookie-banner-apply.js) and sends the count as data.cookieBannersAccepted.
 const COOKIE_TEXT = Object.freeze({
@@ -175,12 +203,16 @@ const run = {
     matched: new Set(),            // selectors that really matched — what Keep saves
     insertedCss: [],               // every CSS text inserted — what Undo removes
     hiddenCount: 0,
+    placeholders: new Set(),       // (11.2.0) the empty ad placeholders hidden in this page view (elements)
+    placeholderSelectors: new Set(),   // (11.2.0) ...and the ones of them that can be kept for the site (ad-word selectors)
+    placeholderCssInserted: false,
     cookieBannersAccepted: 0,      // (11.1.8) from the launch; shown on the panel
     // resources (released by stopRun / closePanel)
     observer: null,
     processTimer: undefined,
     idleTimer: undefined,
     maxTimer: undefined,
+    placeholderTimer: undefined,   // (11.2.0) the delayed placeholder pass
     panel: null,                   // { host, root, listeners: [ [ target, type, fn, opts ] ] }
 };
 
@@ -293,8 +325,139 @@ function survey() {
     } else {
         hide(found);
     }
+    schedulePlaceholderPass();
     if ( run.phase === PHASES.SCANNING ) { run.phase = PHASES.WATCHING; }
     renderPanel();
+}
+
+/******************************************************************************/
+// (11.2.0, owner's reports 2026-11-29: volkskrant.nl, edition.cnn.com) Empty ad placeholders — the space a site keeps
+// for an ad after the ad itself is hidden. A box qualifies when it:
+//   - is rendered and at least PLACEHOLDER_MIN_WIDTH_PX x PLACEHOLDER_MIN_HEIGHT_PX, at most PLACEHOLDER_MAX_HEIGHT_PX
+//     tall, and not a landmark (PLACEHOLDER_NEVER_TAGS);
+//   - shows nothing: no rendered content element (PLACEHOLDER_CONTENT_TAGS), no link, no text and no CSS ::before /
+//     ::after content other than an ad label (AD_PLACEHOLDER_LABELS), at most PLACEHOLDER_MAX_DESCENDANTS elements;
+//   - has an ad signal on its SPINE — the box itself and, while an element has exactly one child element, that child:
+//     an AD_PLACEHOLDER_WORDS token in id / class / data-*, or an ad label as CSS content. Never from a child among
+//     siblings: a lazily loaded section (CNN's headline "stack": an empty ad slot beside headlines not rendered yet) is
+//     no ad space although it is empty for a moment.
+// The outermost such box is hidden (one CSS rule on a marker attribute, released by Undo). A box whose ad word is its
+// own (or its direct child's) id / class / data-* also gets a selector "Remove them" can keep for the site.
+
+function adWordTokens(text) {
+    return String(text).replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+}
+function hasAdWord(text) { return adWordTokens(text).some(t => AD_PLACEHOLDER_WORDS.includes(t)); }
+function isAdLabel(text) {
+    const t = String(text).replace(/^["']|["']$/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+    return t === '' || AD_PLACEHOLDER_LABELS.includes(t);
+}
+function pseudoText(el, pseudo) {
+    const c = getComputedStyle(el, pseudo).content;
+    return c === 'none' || c === 'normal' || c === '' ? '' : c;
+}
+function isRendered(el) { return el.getClientRects().length !== 0; }
+
+// The ad word of an element's own id / class / data-*, as a keepable selector part — or null.
+function adWordSelectorPart(el) {
+    const tag = el.tagName.toLowerCase();
+    if ( el.id && hasAdWord(el.id) && /^-?[A-Za-z_][\w-]*$/.test(el.id) ) { return `#${el.id}`; }
+    for ( const cls of el.classList ) {
+        if ( hasAdWord(cls) && /^-?[A-Za-z_][\w-]*$/.test(cls) ) { return `${tag}.${cls}`; }
+    }
+    for ( const attr of el.attributes ) {
+        if ( attr.name.startsWith('data-') === false || /^data-[a-z0-9-]+$/.test(attr.name) === false ) { continue; }
+        if ( attr.name === PLACEHOLDER_MARK_ATTR ) { continue; }   // our own marker is no signal of the site's
+        if ( hasAdWord(attr.name) ) { return `${tag}[${attr.name}]`; }
+        if ( hasAdWord(attr.value) && /^[\w -]{1,64}$/.test(attr.value) ) { return `${tag}[${attr.name}="${attr.value}"]`; }
+    }
+    return null;
+}
+function hasAdSignal(el) {
+    if ( adWordSelectorPart(el) !== null ) { return true; }
+    return PLACEHOLDER_PSEUDOS.some(p => { const t = pseudoText(el, p); return t !== '' && isAdLabel(t); });
+}
+
+// The ad signal on the box's spine (see the section comment).
+function hasSpineAdSignal(box) {
+    for ( let el = box; el !== null; el = el.childElementCount === 1 ? el.firstElementChild : null ) {
+        if ( hasAdSignal(el) ) { return true; }
+    }
+    return false;
+}
+
+// Shows nothing but ad labels? Also reports whether the box carries an ad signal.
+function emptyBoxInfo(box) {
+    const inside = box.querySelectorAll('*');
+    if ( inside.length > PLACEHOLDER_MAX_DESCENDANTS ) { return null; }
+    for ( const node of box.childNodes ) {
+        if ( node.nodeType === 3 && isAdLabel(node.textContent) === false ) { return null; }
+    }
+    for ( const p of PLACEHOLDER_PSEUDOS ) { if ( isAdLabel(pseudoText(box, p)) === false ) { return null; } }
+    for ( const el of inside ) {
+        if ( isRendered(el) === false ) { continue; }
+        if ( PLACEHOLDER_CONTENT_TAGS.has(el.tagName) || (el.tagName === 'A' && el.textContent.trim() !== '') ) { return null; }
+        for ( const node of el.childNodes ) {
+            if ( node.nodeType === 3 && isAdLabel(node.textContent) === false ) { return null; }
+        }
+        for ( const p of PLACEHOLDER_PSEUDOS ) { if ( isAdLabel(pseudoText(el, p)) === false ) { return null; } }
+    }
+    return { signal: hasSpineAdSignal(box) };
+}
+function isPlaceholderBox(el) {
+    if ( PLACEHOLDER_NEVER_TAGS.has(el.tagName) || PLACEHOLDER_CONTENT_TAGS.has(el.tagName) ) { return false; }   // a frame or picture is content
+    if ( el.hasAttribute(PLACEHOLDER_MARK_ATTR) ) { return false; }
+    if ( run.panel !== null && el.contains(run.panel.host) ) { return false; }
+    const r = el.getBoundingClientRect();
+    if ( r.width < PLACEHOLDER_MIN_WIDTH_PX || r.height < PLACEHOLDER_MIN_HEIGHT_PX || r.height > PLACEHOLDER_MAX_HEIGHT_PX ) { return false; }
+    const info = emptyBoxInfo(el);
+    return info !== null && info.signal;
+}
+// A keepable selector: the box's own ad word, else its only child's (as `tag:has(> …)`), else none.
+function placeholderSelector(box) {
+    const own = adWordSelectorPart(box);
+    if ( own !== null ) { return own; }
+    if ( box.childElementCount !== 1 ) { return null; }
+    const part = adWordSelectorPart(box.firstElementChild);
+    return part !== null ? `${box.tagName.toLowerCase()}:has(> ${part})` : null;
+}
+
+function placeholderPass() {
+    run.placeholderTimer = undefined;
+    if ( run.phase === PHASES.STOPPED || document.body === null ) { return; }
+    const found = [];
+    const all = document.body.getElementsByTagName('*');
+    const limit = Math.min(all.length, PLACEHOLDER_MAX_SCAN);
+    for ( let i = 0; i < limit; i++ ) {
+        const el = all[i];
+        if ( found.some(f => f.contains(el)) ) { continue; }   // inside a box already found: the outer one counts
+        if ( isPlaceholderBox(el) ) { found.push(el); }
+    }
+    if ( found.length === 0 ) { return; }
+    for ( const box of found ) {
+        box.setAttribute(PLACEHOLDER_MARK_ATTR, '');
+        run.placeholders.add(box);
+        const selector = placeholderSelector(box);
+        if ( selector !== null ) { run.placeholderSelectors.add(selector); }
+    }
+    run.hiddenCount += found.length;
+    if ( run.placeholderCssInserted === false ) {
+        run.placeholderCssInserted = true;
+        run.insertedCss.push(PLACEHOLDER_HIDE_CSS);
+        self.cssAPI.insert(PLACEHOLDER_HIDE_CSS);
+    }
+    renderPanel();
+}
+function schedulePlaceholderPass() {
+    if ( run.placeholderTimer !== undefined || run.phase === PHASES.STOPPED ) { return; }
+    run.placeholderTimer = self.setTimeout(placeholderPass, PLACEHOLDER_DELAY_MS);
+}
+// Undo / release: the markers go with the CSS rule.
+function releasePlaceholders() {
+    for ( const box of run.placeholders ) { box.removeAttribute(PLACEHOLDER_MARK_ATTR); }
+    run.placeholders.clear();
+    run.placeholderSelectors.clear();
+    run.placeholderCssInserted = false;
 }
 
 function scheduleSurvey() {
@@ -335,7 +498,7 @@ function stopRun(reason) {
     if ( run.phase === PHASES.STOPPED ) { return; }
     run.phase = PHASES.STOPPED;
     run.stopReason = reason;
-    for ( const key of [ 'processTimer', 'idleTimer', 'maxTimer' ] ) {
+    for ( const key of [ 'processTimer', 'idleTimer', 'maxTimer', 'placeholderTimer' ] ) {
         if ( run[key] !== undefined ) { self.clearTimeout(run[key]); run[key] = undefined; }
     }
     if ( run.observer !== null ) {
@@ -364,6 +527,7 @@ function undoHiding() {
         });
     }
     run.insertedCss.length = 0;
+    releasePlaceholders();   // (11.2.0)
 }
 
 // Release everything: the run, its panel, and this page's pointer to it.
@@ -371,6 +535,8 @@ function finish() {
     stopRun(run.stopReason ?? STOP_REASONS.USER);
     closePanel();
     run.matched.clear();
+    run.placeholderSelectors.clear();   // (11.2.0) the markers stay while the page keeps the hidden boxes (no Undo)
+    run.placeholders.clear();
     if ( self[RUN_GLOBAL] === instance ) { self[RUN_GLOBAL] = undefined; }
 }
 
@@ -472,7 +638,7 @@ function renderPanel() {
     setText('.message', n === 0 ? 'No ad leftovers found.' : `Found ${n} ad leftover${n === 1 ? '' : 's'}.`);
     const stopped = run.phase === PHASES.STOPPED;
     setText('.status', stopped ? (STATUS_TEXT[run.stopReason] ?? '') : STATUS_TEXT.watching);
-    showButton('keep', run.matched.size !== 0);
+    showButton('keep', run.matched.size !== 0 || run.placeholderSelectors.size !== 0);
     showButton('undo', run.insertedCss.length !== 0);
     showButton('stop', stopped === false);
     showButton('close', true);
@@ -499,10 +665,11 @@ function closePanel() {
 
 async function keepForSite() {
     const selectors = [ ...run.matched ];
+    const placeholders = [ ...run.placeholderSelectors ];   // (11.2.0) checked by the background (isAdPlaceholderSelector)
     stopRun(STOP_REASONS.KEPT);
     let response;
     try {
-        response = await sendToExtension({ what: MSG_KEEP, selectors });
+        response = await sendToExtension({ what: MSG_KEEP, selectors, placeholders });
     } catch (reason) {
         console.warn(`${LOG_PREFIX} keep failed:`, reason);
     }

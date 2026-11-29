@@ -4,7 +4,14 @@ Short, per-release summary of what changed — no implementation detail.
 Lives in the project's docs (since 10.1.4 it is no longer shipped inside the
 extension). The full technical account is CHANGELOG_HISTORY.md.
 
-## 11.1.9
+## 11.2.0
+- **The Ad & cookie leftover cleaner now also removes empty ad spaces** — the room a site keeps for an ad after the
+  ad itself is gone (for example the large empty bar at the top of edition.cnn.com, and the "Advertentie" boxes on
+  volkskrant.nl). It only takes a box that shows nothing but an ad label and is marked as an ad space by the site
+  itself; menus, articles and sections still loading are left alone. "Remove them" keeps the ones the site names as
+  an ad space (CNN's), the others are removed for that visit.
+- **Fixed: "Uncaught (in promise) ReferenceError: …" listed as a uBD error** (e.g. on nbcnews.com). It was uBD
+  stopping an ad script on purpose; that stop is no longer reported as an error.
 - **Fixed: DPG Media's privacy gate (nu.nl, ad.nl, volkskrant.nl, tweakers.net…) was no longer accepted
   automatically** — DPG moved its "Akkoord" button into a separate part of the page that uBD did not look in.
 - **Fixed: OneTrust cookie banners that appear a moment after the page (e.g. edition.cnn.com) stayed on screen.**

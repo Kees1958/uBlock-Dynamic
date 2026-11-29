@@ -38,9 +38,11 @@
 //   both   — (11.0.0) a site on the lists' whole-site exception list: the cleaner does not run, nothing is kept
 //            (the cookie banner is still accepted: that exception is about generic hiding only).
 //   cookie — site-mode-gated inside js/core/cookie-banner-apply.js (a site with filtering OFF gets no click).
-//   keep   — this extension's own content script, top frame only; 1..AD_CLEANER_KEEP_MAX strings, each one of the
+//   keep   — this extension's own content script, top frame only; 1..AD_CLEANER_KEEP_MAX strings in all, each one of the
 //            shipped list's selectors, not exempted for this site by EasyList, and passing the stylesheet guard; the
-//            hostname comes from the sender (Chrome's record), never from the message.
+//            hostname comes from the sender (Chrome's record), never from the message. (11.2.0) `placeholders`: empty
+//            ad placeholders the page script found — each must have one of the ad-word shapes of
+//            js/data/ad-cleaner.js isAdPlaceholderSelector() and pass the same stylesheet guard.
 //
 // State owned: none. The data file is read per call and dropped when the call ends — nothing to clear or release.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -48,7 +50,7 @@
 import { browser } from '../data/ext.js';
 import {
     AD_CLEANER_DATA_FILE, AD_CLEANER_DATA_GLOBAL, AD_CLEANER_KEEP_MAX, AD_CLEANER_SCRIPT_FILES,
-    adCleanerExceptionsFor, isAdCleanerData, isAdCleanerSiteExempt,
+    adCleanerExceptionsFor, isAdCleanerData, isAdCleanerSiteExempt, isAdPlaceholderSelector,
 } from '../data/ad-cleaner.js';
 import { COOKIE_BANNER_ACTIONS, COOKIE_BANNER_BUNDLES } from '../data/cookie-banner-action.js';
 import { applyCookieBannerBundle } from '../core/cookie-banner-apply.js';
@@ -115,8 +117,10 @@ export async function handleAdCleanerLaunch(request) {
 export async function handleAdCleanerKeep(request, sender) {
     if ( sender?.id !== browser.runtime.id ) { return { ok: false }; }
     if ( sender?.frameId !== 0 ) { return { ok: false }; }
-    const selectors = request?.selectors;
-    if ( Array.isArray(selectors) === false || selectors.length === 0 || selectors.length > AD_CLEANER_KEEP_MAX ) {
+    const selectors = request?.selectors ?? [];
+    const placeholders = request?.placeholders ?? [];   // (11.2.0) optional; older page scripts send none
+    if ( Array.isArray(selectors) === false || Array.isArray(placeholders) === false
+        || selectors.length + placeholders.length === 0 || selectors.length + placeholders.length > AD_CLEANER_KEEP_MAX ) {
         console.warn(`${LOG_PREFIX} keep refused: expected 1..${AD_CLEANER_KEEP_MAX} selectors`);
         return { ok: false };
     }
@@ -140,8 +144,12 @@ export async function handleAdCleanerKeep(request, sender) {
         console.warn(`${LOG_PREFIX} keep refused: a selector is not one of the list's for this site`);
         return { ok: false };
     }
+    if ( placeholders.every(s => isAdPlaceholderSelector(s) && isSafePickedSelector(s)) === false ) {
+        console.warn(`${LOG_PREFIX} keep refused: a placeholder selector has no allowed shape`);
+        return { ok: false };
+    }
     try {
-        await saveCustomCosmeticSelectors(hostname, [ ...new Set(selectors) ]);
+        await saveCustomCosmeticSelectors(hostname, [ ...new Set([ ...selectors, ...placeholders ]) ]);
         return { ok: true };
     } catch (reason) {
         console.warn(`${LOG_PREFIX} keep failed for`, hostname, reason);

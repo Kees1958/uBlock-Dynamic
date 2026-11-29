@@ -1,5 +1,8 @@
 #!/usr/bin/env node
-// tools/e2e-unload-policy.mjs — (11.1.9, owner's report 2026-11-29: www.foxnews.com) the shipped prevent-addEventListener
+// tools/e2e-scriptlet-patches.mjs — (11.2.0) the build's patches of AdGuard scriptlets (tools/build/scriptlet-corelibs.mjs
+// applyProjectPatches()) in REAL Chrome. Part A (owner's report 2026-11-29: www.nbcnews.com): an abort scriptlet's
+// ReferenceError thrown inside the page's async code no longer shows as "Uncaught (in promise)" — and the page's own
+// rejections still do. Part B (www.foxnews.com): the shipped prevent-addEventListener
 // (and log-addEventListener) wrapper in REAL Chrome, on a page whose Permissions-Policy forbids `unload` (C42).
 // Why: Chrome reported "Permissions policy violation: unload is not allowed in this document" on the extensions page,
 // with uBD's scriptlet library as the reporting frame — the page's own unload listener, forwarded by AdGuard's wrapper.
@@ -30,6 +33,10 @@ const LOG_SCRIPTLET_FN = 'function logAddEventListener(';
 const PATCH_MARK = 'allowsFeature';                       // present only in the patched text
 const UNPATCH_RE = /if\("unload"===String\(type\)[^;]*\)return;/;   // removes the guard again, for the control case
 const VIOLATION_RE = /Permissions policy violation: unload/i;
+const ABORT_SCRIPTLET = 'abort-on-property-read';
+const ABORT_UNPATCH_RE = /window\.addEventListener\("unhandledrejection",function\(ev\)\{[^}]*\}catch\(_\)\{\}\}\),/;
+const UNCAUGHT_RE = /Uncaught \(in promise\)/;
+const PAGE_OWN_REJECTION = 'page-own-rejection';   // the page's own unhandled rejection: must still be reported
 const PROTOCOL_TIMEOUT_MS = 60_000;
 const SETTLE_MS = 600;
 const EXIT_PASS = 0, EXIT_FAIL = 1, EXIT_DID_NOT_RUN = 2;
@@ -47,7 +54,7 @@ check('build: a patch whose text is gone stops the build',
 check('build: a scriptlet missing from AdGuard stops the build', throwsOn({ scriptlets: [] }));
 
 const chromePath = CHROME_CANDIDATES.find(p => fs.existsSync(p));
-if ( chromePath === undefined ) { console.log('SKIPPED: no Chrome found — the unload-policy patch was NOT checked in a real browser.'); process.exit(EXIT_PASS); }
+if ( chromePath === undefined ) { console.log('SKIPPED: no Chrome found — the scriptlet patches were NOT checked in a real browser.'); process.exit(EXIT_PASS); }
 
 const corelibs = JSON.parse(fs.readFileSync(path.join(ROOT, CORELIBS_FILE), 'utf8'));
 const shipped = Object.fromEntries(SCRIPTLETS.map(n => [ n, corelibs.scriptlets.find(s => s.names.includes(n))?.scriptlet ]));
@@ -58,6 +65,18 @@ function pageHtml(scriptletText) {
 (${scriptletText})({ name: 'x', uniqueId: '', verbose: false }, [ 'zzz-no-match', 'zzz-no-match' ]);
 window.__loaded = false;
 window.addEventListener('unload', function pageUnload() {});
+window.addEventListener('load', function pageLoad() { window.__loaded = true; });
+</script></head><body>x</body></html>`;
+}
+
+// Part A page: the abort scriptlet guards window.adProbe; the page reads it inside an async function (a rejection), and
+// also rejects a promise of its own.
+function abortPageHtml(scriptletText) {
+    return `<!doctype html><html><head><title>t</title><script>
+(${scriptletText})({ name: 'x', uniqueId: '', verbose: false }, [ 'adProbe' ]);
+(async () => { await null; return window.adProbe; })();
+Promise.reject(new Error('${PAGE_OWN_REJECTION}'));
+window.__loaded = false;
 window.addEventListener('load', function pageLoad() { window.__loaded = true; });
 </script></head><body>x</body></html>`;
 }
@@ -95,6 +114,9 @@ try {
         const cdp = await page.createCDPSession();
         await cdp.send('Log.enable');
         cdp.on('Log.entryAdded', e => messages.push(e.entry.text));
+        // Uncaught exceptions and unhandled rejections arrive as Runtime.exceptionThrown, not as console messages.
+        await cdp.send('Runtime.enable');
+        cdp.on('Runtime.exceptionThrown', e => messages.push(`${e.exceptionDetails.text} ${e.exceptionDetails.exception?.description ?? ''}`));
         page.on('console', m => messages.push(m.text()));
         await page.goto(`${base}/${key}`, { waitUntil: 'load' });
         await new Promise(r => setTimeout(r, SETTLE_MS));
@@ -102,9 +124,22 @@ try {
         const { result } = await cdp.send('Runtime.evaluate', { expression: 'window' });
         const { listeners } = await cdp.send('DOMDebugger.getEventListeners', { objectId: result.objectId });
         await page.close();
-        return { violation: messages.some(t => VIOLATION_RE.test(t)), loaded, unloadAdded: listeners.some(l => l.type === 'unload') };
+        return { violation: messages.some(t => VIOLATION_RE.test(t)), loaded, unloadAdded: listeners.some(l => l.type === 'unload'),
+            ownRejection: messages.some(t => t.includes(PAGE_OWN_REJECTION)),
+            abortRejection: messages.some(t => UNCAUGHT_RE.test(t) && t.includes(PAGE_OWN_REJECTION) === false) };
     }
 
+    // Part A — the abort scriptlet's rejection
+    const abortText = corelibs.scriptlets.find(s => s.names.includes(ABORT_SCRIPTLET))?.scriptlet;
+    if ( typeof abortText !== 'string' ) { throw new Error(`${ABORT_SCRIPTLET} missing from ${CORELIBS_FILE}`); }
+    check(`${ABORT_SCRIPTLET}: the shipped text carries the rejection patch`, ABORT_UNPATCH_RE.test(abortText));
+    const abortPatched = await visit('abort', abortPageHtml(abortText), false);
+    check('abort scriptlet in async page code: no "Uncaught (in promise)" for its own error; the page\'s own rejection still reported',
+        abortPatched.abortRejection === false && abortPatched.ownRejection && abortPatched.loaded, JSON.stringify(abortPatched));
+    const abortControl = await visit('abort-control', abortPageHtml(abortText.replace(ABORT_UNPATCH_RE, '')), false);
+    check('control: the unpatched abort scriptlet does show "Uncaught (in promise)"', abortControl.abortRejection, JSON.stringify(abortControl));
+
+    // Part B — unload policy
     for ( const name of SCRIPTLETS ) {
         const withPolicy = await visit(`${name}-policy`, pageHtml(shipped[name]), true);
         check(`${name}, unload forbidden: no violation, other listeners still work`, withPolicy.violation === false && withPolicy.loaded, JSON.stringify(withPolicy));

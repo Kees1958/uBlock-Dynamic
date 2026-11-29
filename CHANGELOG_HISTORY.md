@@ -17,7 +17,7 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
-## 11.1.9 — Cookie banners: DPG gate in a shadow root, OneTrust late banners, Sourcepoint frame, BBC bar (owner's live tests 2026-11-29)
+## 11.2.0 — Empty ad placeholders; cookie banners (DPG gate, OneTrust late banners, Sourcepoint frame, BBC bar); scriptlet error reports (owner's live tests 2026-11-29)
 
 **What / why** (owner tested 11.1.8 on nu.nl, bbc.com and edition.cnn.com; pages read live in the owner's Chrome, no
 consent button clicked there):
@@ -53,7 +53,29 @@ consent button clicked there):
    `log-addEventListener` (same wrapper). Rebuilt: scriptlet-library(-entity).js, cookie-notice-library.js,
    custom-scriptlets s37/s48, ag-scriptlets-corelibs.json; no filter rule changed.
 
-**tools 3.0.15:** new `tools/e2e-unload-policy.mjs` (complete check 105; real Chrome, control case proves it can fail) and `tools/e2e-cookie-banners.mjs` (complete check 104): real Chrome, local stand-ins of the four
+8. Empty ad placeholders (owner's reports, edition.cnn.com and volkskrant.nl; owner's decision: hide the wrapper /
+   container generically, then bump to 11.2): after the list selectors hide an ad, sites keep its reserved space —
+   CNN's `div.ad-slot-header__wrapper` (min-height 276 px, only "Ad Feedback" text left), Volkskrant's
+   `div.h1-container` (min-height 120 px, an empty slot `#h1` whose "Advertentie" is drawn by `::before`). New pass in
+   `js/scripting/ad-cleaner.js` (400 ms after each survey, so the list CSS is in place): a box qualifies when it is
+   rendered, ≥ 100 × 40 px and ≤ 1200 px tall, not a landmark or a content element, has ≤ 60 elements inside, shows no
+   content element, link, text or CSS content other than an ad label (`AD_PLACEHOLDER_LABELS`), and carries an ad
+   signal on its SPINE — itself and, while an element has exactly one child element, that child (an
+   `AD_PLACEHOLDER_WORDS` token in id / class / data-*, or an ad label as CSS content). The spine rule came from a live
+   dry run on edition.cnn.com: two lazily loaded headline "stack" sections were empty for a moment and held an empty ad
+   slot BESIDE their headlines; a signal from any descendant would have hidden them. Live dry runs (read-only): CNN →
+   only the header wrapper; theguardian.com → only its empty `top-fronts-banner-ad-container` boxes; bbc.com → none.
+   Hidden through one CSS rule on a marker attribute (Undo removes both). "Remove them" sends `placeholders` beside the
+   list selectors; the route accepts only the ad-word shapes of `isAdPlaceholderSelector()` (js/data/ad-cleaner.js:
+   `tag.class`, `#id`, `tag[data-…]`, or one of these as `tag:has(> …)`) — never a generated class or a CSS label, so
+   Volkskrant's box is hidden per visit. Words and labels are declared in js/data/ad-cleaner.js and mirrored in the page
+   script (equality checked by test-ad-cleaner).
+9. Abort scriptlets (owner's report, www.nbcnews.com): their own random ReferenceError, thrown inside the page's async
+   code, became a promise rejection that their window.onerror handler never sees — "Uncaught (in promise)
+   ReferenceError: …" in uBD's name. `applyProjectPatches()` adds to the eight abort/debug scriptlets an
+   unhandledrejection listener that cancels only a rejection carrying THEIR id; the page's own rejections still report.
+
+**tools 3.0.15:** new `tools/e2e-scriptlet-patches.mjs` (complete check 105; real Chrome, control cases prove it can fail) `tools/e2e-ad-placeholders.mjs` (complete check 106; real Chrome, fault-verified: fails without the pass) and `tools/e2e-cookie-banners.mjs` (complete check 104): real Chrome, local stand-ins of the four
 hosts; fault-verified (every case fails on the 11.1.8 code). Sourcepoint's real frame only renders with its parent's
 message data, so its stand-in uses Sourcepoint's documented button classes. test-ad-cleaner checks the MAIN world.
 

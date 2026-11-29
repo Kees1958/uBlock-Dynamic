@@ -913,19 +913,27 @@ await run('103. Pause filtering retirement — a running pause ends at the updat
     execFileSync(process.execPath, [ 'tools/test-pause-filtering-retirement.mjs' ], { stdio: 'inherit', cwd: ROOT });
 });
 
-// ── 104. Cookie banners in real Chrome (11.1.9, owner's reports 2026-11-29: nu.nl's DPG gate, bbc.com, edition.cnn.com) ──
+// ── 104. Cookie banners in real Chrome (11.2.0, owner's reports 2026-11-29: nu.nl's DPG gate, bbc.com, edition.cnn.com) ──
 // DPG Media's gate in a late OPEN shadow root (built-in rule), a OneTrust banner that arrives after its global (CNN),
 // Sourcepoint's message frame and BBC's own cookie bar accepted by the Ad & cookie leftover cleaner, the bundle in the
 // page's own world (fault-verified: every case fails on the 11.1.8 code). Skipped without Chrome or openssl.
-await run('104. Cookie banners in real Chrome — DPG gate (shadow root), OneTrust late banner, Sourcepoint frame, BBC bar (11.1.9; skipped without Chrome)', () => {
+await run('104. Cookie banners in real Chrome — DPG gate (shadow root), OneTrust late banner, Sourcepoint frame, BBC bar (11.2.0; skipped without Chrome)', () => {
     execFileSync(process.execPath, [ 'tools/e2e-cookie-banners.mjs' ], { stdio: 'inherit', cwd: ROOT });
 });
 
-// ── 105. Unload permissions policy (11.1.9, owner's report 2026-11-29: www.foxnews.com) ──
-// AdGuard's prevent-addEventListener / log-addEventListener wrapper patched at build time so a page's own unload listener
-// on a page that forbids unload raises no "Permissions policy violation" in uBD's name; control: the unpatched text does.
-await run('105. Unload permissions policy — patched addEventListener wrapper, no violation in uBD\'s name (11.1.9; skipped without Chrome)', () => {
-    execFileSync(process.execPath, [ 'tools/e2e-unload-policy.mjs' ], { stdio: 'inherit', cwd: ROOT });
+// ── 105. AdGuard scriptlet patches (11.2.0, owner's reports 2026-11-29: www.nbcnews.com, www.foxnews.com) ──
+// abort-* scriptlets: their own ReferenceError in the page's async code shows no "Uncaught (in promise)" (the page's own
+// rejections still do); prevent-/log-addEventListener: no unload "Permissions policy violation" in uBD's name. Each with
+// a control case on the unpatched text.
+await run('105. AdGuard scriptlet patches — abort rejections, unload policy (11.2.0; skipped without Chrome)', () => {
+    execFileSync(process.execPath, [ 'tools/e2e-scriptlet-patches.mjs' ], { stdio: 'inherit', cwd: ROOT });
+});
+
+// ── 106. Empty ad placeholders (11.2.0, owner's reports 2026-11-29: edition.cnn.com, volkskrant.nl) ──
+// The cleaner hides CNN's header wrapper and Volkskrant's ad container (stand-ins of the live markup) but no look-alike,
+// keeps only the ad-word selector, and the saved one holds on the next visit (fault-verified: fails without the pass).
+await run('106. Empty ad placeholders — CNN wrapper, Volkskrant container, look-alikes kept (11.2.0; skipped without Chrome)', () => {
+    execFileSync(process.execPath, [ 'tools/e2e-ad-placeholders.mjs' ], { stdio: 'inherit', cwd: ROOT });
 });
 
 // ── Summary ───────────────────────────────────────────────────────────

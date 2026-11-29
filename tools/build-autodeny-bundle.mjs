@@ -50,7 +50,7 @@ const BUNDLES = Object.freeze([
 // RECORDED_HASH — the sha256 of eval-snippets.js at the last conscious,
 // reviewed re-vendor. Update ONLY via `--update-hash`, never by hand —
 // see this file's own header for why the trip-wire exists at all.
-const RECORDED_HASH = 'b7c5d55edf0097b417fa303fcf6bd11929a1bfd905310f889c9631cad43d54fb'; // vendor/autoconsent/eval-snippets.js @ 11.1.9 (EVAL_ACCEPT_ALL: own button first, API once the banner is there, returns false while the banner is not on the page yet — owner's edition.cnn.com report; no other function changed). Previous: 41ecaf63… @ 11.0.0 (added EVAL_GOOGLEFC_REJECT — Google Funding Choices, owner's bbc.com report; no other function changed). Previous: f9e63bd8… @ 10.7.16 (EVAL_HIDE_ONLY, accept.hideOnly)
+const RECORDED_HASH = 'd65aa6c18750064792fac7aed25b65897cbb228434090fa11e782df837950ebe'; // vendor/autoconsent/eval-snippets.js @ 11.2.0 (EVAL_ACCEPT_ALL: own button first, API once the banner is there, returns false while the banner is not on the page yet — owner's edition.cnn.com report; no other function changed). Previous: 41ecaf63… @ 11.0.0 (added EVAL_GOOGLEFC_REJECT — Google Funding Choices, owner's bbc.com report; no other function changed). Previous: f9e63bd8… @ 10.7.16 (EVAL_HIDE_ONLY, accept.hideOnly)
 
 // Must match js/scripting/cookie-clicker-click.js's own
 // PRECEDENCE_MARKER_ATTR constant exactly (D5) — the DOM attribute the
@@ -340,7 +340,7 @@ ${fnsBody}
             logDebug(\`matched CMP "\${rule.name}" — firing \${rule.action}\`);
             let outcome;
             try { outcome = fn(rule); } catch (reason) { logDebug(\`\${rule.action} threw:\`, reason); }
-            // (11.1.9) An action that returns false found the CMP (e.g. its global) but not its banner yet: not a
+            // (11.2.0) An action that returns false found the CMP (e.g. its global) but not its banner yet: not a
             // match — the retries go on until the banner is there. Every other result (undefined included) is a match.
             if ( outcome === false ) {
                 logDebug(\`"\${rule.name}" detected, banner not on the page yet — retrying\`);

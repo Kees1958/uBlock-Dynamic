@@ -23,6 +23,9 @@
 //   adCleanerExceptionsFor(host, map)   — the exception selectors for a hostname and its parent domains
 //   isAdCleanerSiteExempt(host, list)   — the hostname or a parent domain is on the whole-site exception list
 //   isAdCleanerData(data)               — shape check of a parsed data file
+//   AD_PLACEHOLDER_WORDS, AD_PLACEHOLDER_LABELS — (11.2.0) the empty-ad-placeholder heuristic's words (MIRRORED in the
+//                                         page script, proven equal by tools/test-ad-cleaner.mjs)
+//   isAdPlaceholderSelector(selector)   — (11.2.0) a selector the page script may ask to keep for an empty placeholder
 //
 // Pure data + pure functions: nothing to initialise, clear or release.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -87,6 +90,42 @@ export function isAdCleanerSiteExempt(hostname, exemptSites) {
         if ( dot === -1 ) { return false; }
         h = h.slice(dot + 1);
     }
+}
+
+// ── (11.2.0, owner's reports 2026-11-29: volkskrant.nl, edition.cnn.com) Empty ad placeholders ─────────────────────
+// After the list selectors have hidden the ads themselves, sites keep the space they reserved for them: CNN's
+// div.ad-slot-header__wrapper (276 px tall, its ad slot hidden, only "Ad Feedback" text), Volkskrant's
+// div.h1-container (120 px, its slot #h1 empty, "Advertentie" drawn by CSS). The page script finds such a box: it takes
+// space, shows nothing but an ad label, and an ad word is in its own or a descendant's id / class / data-* — or an ad
+// label is. Keeping one for the site saves a selector of one of the shapes below, built from that ad word, never from a
+// generated class name.
+// Whole tokens of id / class / data-* names and values (split at every non-letter-or-digit and at camelCase humps).
+export const AD_PLACEHOLDER_WORDS = Object.freeze([
+    'ad', 'ads', 'adv', 'advert', 'adverts', 'advertisement', 'advertising', 'advertentie', 'advertenties',
+    'adslot', 'adunit', 'adcontainer', 'adwrapper', 'adbox', 'adspace', 'dfp', 'gpt', 'sponsor', 'sponsored',
+    'anzeige', 'werbung', 'reklame', 'reklama', 'publicite', 'publicidad', 'pubblicita',
+]);
+// Whole visible texts (text or CSS ::before/::after content, lower case, spaces collapsed) that only LABEL an ad space.
+/** @public the one source the page script's copy mirrors — js/scripting/ad-cleaner.js cannot import; proven equal by tools/test-ad-cleaner.mjs */
+export const AD_PLACEHOLDER_LABELS = Object.freeze([
+    'ad', 'ads', 'advertisement', 'advertising', 'advertentie', 'advertenties', 'ad feedback', 'sponsored',
+    'gesponsord', 'gesponsert', 'anzeige', 'werbung', 'publicité', 'publicidad', 'pubblicità', 'reklama', 'reklame',
+    'annonse', 'annons', 'mainos', 'annonce',
+]);
+// The selector shapes a kept placeholder may have: `tag.class`, `#id`, `tag[data-x="v"]`, and the same three inside
+// `tag:has(> …)` for a box whose ad signal sits on its direct child. Identifiers: CSS name characters only.
+const PLACEHOLDER_IDENT = '-?[A-Za-z_][\\w-]*';
+const PLACEHOLDER_INNER = `(?:[a-z][a-z0-9]*\\.${PLACEHOLDER_IDENT}|#${PLACEHOLDER_IDENT}|[a-z][a-z0-9]*\\[data-[a-z0-9-]+(?:="[\\w -]{1,64}")?\\])`;
+const PLACEHOLDER_SELECTOR_RE = new RegExp(`^(?:${PLACEHOLDER_INNER}|[a-z][a-z0-9]*:has\\(> ${PLACEHOLDER_INNER}\\))$`);
+const PLACEHOLDER_SELECTOR_MAX_LEN = 160;
+function adWordTokens(text) {
+    return String(text).replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+}
+export function isAdPlaceholderSelector(selector) {
+    if ( typeof selector !== 'string' || selector.length > PLACEHOLDER_SELECTOR_MAX_LEN ) { return false; }
+    if ( PLACEHOLDER_SELECTOR_RE.test(selector) === false ) { return false; }
+    // The ad word must be in the selector itself — the reason it may be kept.
+    return adWordTokens(selector).some(t => AD_PLACEHOLDER_WORDS.includes(t));
 }
 
 export function isAdCleanerData(data) {

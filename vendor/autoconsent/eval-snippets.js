@@ -945,7 +945,7 @@ const FNS = {
             // (10.7.16, owner's decision 2026-11-19) hideOnly: never click this CMP, not even to accept — the
             // accept bundle then only hides its banner (hideBannerContainer() right after this). For a CMP whose
             // buttons navigate away and back (XenForo) and whose own default without an answer is safe.
-            // (11.1.9, owner's report 2026-11-29: edition.cnn.com) Returns false = "this CMP's banner is not on the page
+            // (11.2.0, owner's report 2026-11-29: edition.cnn.com) Returns false = "this CMP's banner is not on the page
             // yet": the bundle then does not count the match and keeps retrying. Before, OneTrust was matched by its
             // global alone, AllowAll() ran before the banner existed (no effect), nothing was there to hide, the match
             // ended the retries — and the banner that rendered a moment later stayed. Order now: the CMP's own accept

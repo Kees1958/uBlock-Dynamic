@@ -202,7 +202,7 @@ try {
     const opened = await menuState();
     check('popup: clicking it opens the four power tools and says "Hide power tools"',
         opened.label === 'Hide power tools' && opened.powerHidden.every(h => h === false), JSON.stringify(opened));
-    check('popup: every power tool line shows its name (11.1.9: the Fingerprint inspector line was empty)',
+    check('popup: every power tool line shows its name (11.2.0: the Fingerprint inspector line was empty)',
         opened.powerNames.every(n => n !== ''), JSON.stringify(opened.powerNames));
     await reopenPopup();
     const remembered = await menuState();

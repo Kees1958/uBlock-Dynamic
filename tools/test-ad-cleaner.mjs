@@ -61,6 +61,17 @@ const T = ac.AD_CLEANER_HASH_TYPES;
 const hashOk = CONFIG.HASH_SAMPLES.every(s => pageHash(T.ID, s) === ac.adCleanerHash(T.ID, s) && pageHash(T.CLASS, s) === ac.adCleanerHash(T.CLASS, s));
 check('page script hash = js/data/ad-cleaner.js hash', hashOk);
 check('page script data global = AD_CLEANER_DATA_GLOBAL', pageSource.includes(`const AD_CLEANER_DATA_GLOBAL = '${ac.AD_CLEANER_DATA_GLOBAL}';`));
+// (11.2.0) The empty-placeholder words and labels: one list in js/data/ad-cleaner.js, mirrored in the page script.
+function mirroredList(name) {
+    const m = pageSource.match(new RegExp(`const ${name} = Object\\.freeze\\(\\[([\\s\\S]*?)\\]\\);`));
+    return m === null ? null : [ ...m[1].matchAll(/'([^']*)'/g) ].map(x => x[1]);
+}
+check('page script AD_PLACEHOLDER_WORDS = js/data/ad-cleaner.js', JSON.stringify(mirroredList('AD_PLACEHOLDER_WORDS')) === JSON.stringify(ac.AD_PLACEHOLDER_WORDS));
+check('page script AD_PLACEHOLDER_LABELS = js/data/ad-cleaner.js', JSON.stringify(mirroredList('AD_PLACEHOLDER_LABELS')) === JSON.stringify(ac.AD_PLACEHOLDER_LABELS));
+check('isAdPlaceholderSelector: ad-word shapes only', ac.isAdPlaceholderSelector('div.ad-slot-header__wrapper') && ac.isAdPlaceholderSelector('div:has(> div.ad-slot)')
+    && ac.isAdPlaceholderSelector('#ad-top') && ac.isAdPlaceholderSelector('div[data-ad-slot="top"]')
+    && ac.isAdPlaceholderSelector('div.h1-container') === false && ac.isAdPlaceholderSelector('div:has(> #h1)') === false
+    && ac.isAdPlaceholderSelector('div .ad') === false && ac.isAdPlaceholderSelector('div.ad-x{}') === false && ac.isAdPlaceholderSelector('body') === false);
 check('page script keep message = MSG_AD_CLEANER_KEEP', pageSource.includes(`const MSG_KEEP = '${msgs.MSG_AD_CLEANER_KEEP}';`));
 check('page script hash seeds = AD_CLEANER_HASH_TYPES', pageSource.includes(`HASH_TYPE_ID = 0x${T.ID.toString(16)};`) && pageSource.includes(`HASH_TYPE_CLASS = 0x${T.CLASS.toString(16).toUpperCase()};`));
 
@@ -334,6 +345,11 @@ try {
     check('keep: refuses a selector not in the list', (await routes.handleAdCleanerKeep({ selectors: [ 'body' ] }, sender)).ok === false);
     check('keep: refuses another extension', (await routes.handleAdCleanerKeep({ selectors: [ knownKeyed ] }, { ...sender, id: 'other' })).ok === false);
     check('keep: refuses a sub-frame', (await routes.handleAdCleanerKeep({ selectors: [ knownKeyed ] }, { ...sender, frameId: 3 })).ok === false);
+    check('keep (11.2.0): an ad-word placeholder selector is saved beside the list ones',
+        (await routes.handleAdCleanerKeep({ selectors: [], placeholders: [ 'div.ad-slot-header__wrapper' ] }, sender)).ok === true
+        && local.get('site.www.example.com')?.includes('div.ad-slot-header__wrapper') === true);
+    check('keep (11.2.0): a placeholder selector without an ad word is refused',
+        (await routes.handleAdCleanerKeep({ selectors: [ knownKeyed ], placeholders: [ 'div.h1-container' ] }, sender)).ok === false);
     check('keep: refuses too many', (await routes.handleAdCleanerKeep({ selectors: Array(ac.AD_CLEANER_KEEP_MAX + 1).fill(knownKeyed) }, sender)).ok === false);
     const exemptSite = shipped.exemptSites[0];
     injected.length = 0;

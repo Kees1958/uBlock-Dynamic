@@ -6,7 +6,7 @@
 // build-state.mjs, and two data-file URLs. A replayed build is byte-identical
 // (tools/verify-build-unchanged.mjs).
 //
-// Public interface: buildTrimmedCorelibs, selectProjectScriptlets, applyProjectReplacements (11.1.6), applyProjectPatches (11.1.9), fetchCorelibsFromNpm (10.6.0 — see that
+// Public interface: buildTrimmedCorelibs, selectProjectScriptlets, applyProjectReplacements (11.1.6), applyProjectPatches (11.2.0), fetchCorelibsFromNpm (10.6.0 — see that
 // export's own comment at its declaration for why a 3rd caller needs it directly)
 // Dependencies: see the imports below (strictly acyclic; no module imports one that imports it).
 import { corelibsCreditFields } from './third-party-credits.mjs';
@@ -122,11 +122,11 @@ export async function fetchCorelibsFromNpm() {
     }
     // (11.1.6) The ONE place a project scriptlet replaces an AdGuard one — every consumer (list rules, custom-rule
     // dispatch, cookie-notice step) starts from this object. The lock file above still records AdGuard's own names.
-    // (11.1.9) ...and the ONE place a small, verified patch is applied to an AdGuard scriptlet (applyProjectPatches()).
+    // (11.2.0) ...and the ONE place a small, verified patch is applied to an AdGuard scriptlet (applyProjectPatches()).
     return applyProjectPatches(applyProjectReplacements(corelibs));
 }
 
-// (11.1.9, owner's report 2026-11-29: www.foxnews.com) Exact-text patches of AdGuard scriptlet bodies — for a change too
+// (11.2.0, owner's report 2026-11-29: www.foxnews.com) Exact-text patches of AdGuard scriptlet bodies — for a change too
 // small to justify a whole project replacement. Each one names the scriptlet, the exact text it expects and what replaces
 // it; a patch whose text is no longer found STOPS the build (a new AdGuard version must be looked at, never silently
 // shipped unpatched).
@@ -136,7 +136,20 @@ export async function fetchCorelibsFromNpm() {
 //   EXTENSION's wrapper as the reporting frame — listed as an error of uBD on the extensions page. Such a listener can
 //   never run there, so the wrapper now drops it silently: same outcome for the page, no report.
 const UNLOAD_POLICY_GUARD = 'if("unload"===String(type)&&((document.permissionsPolicy||document.featurePolicy||{}).allowsFeature||function(){return!0}).call(document.permissionsPolicy||document.featurePolicy,"unload")===!1)return;';
+// (11.2.0, owner's report 2026-11-29: www.nbcnews.com) The abort scriptlets stop a page script by throwing a
+// ReferenceError with a random id; their own window.onerror handler hides it when the script was synchronous. Thrown
+// inside the page's async code it becomes a promise rejection, which window.onerror never sees: Chrome then listed
+// "Uncaught (in promise) ReferenceError: <id>" as an error of uBD. The same scriptlets now also cancel the
+// unhandledrejection event of THEIR OWN id — nothing else of the page's is touched.
+const ABORT_REJECTION_GUARD = 'window.addEventListener("unhandledrejection",function(ev){try{var x=ev&&ev.reason;'
+    + '("string"==typeof x?x:x&&x.message||"").includes(rid)&&ev.preventDefault()}catch(_){}}),';
+const ABORT_ONERROR_FIND = 'window.onerror=(r=rid,';
+const ABORT_SCRIPTLETS = Object.freeze([
+    'abort-current-inline-script', 'abort-on-property-read', 'abort-on-property-write', 'abort-on-stack-trace',
+    'debug-current-inline-script', 'debug-on-property-read', 'debug-on-property-write', 'prevent-popads-net',
+]);
 const AG_SCRIPTLET_PATCHES = Object.freeze([
+    ...ABORT_SCRIPTLETS.map(name => Object.freeze({ name, find: ABORT_ONERROR_FIND, replace: ABORT_REJECTION_GUARD + ABORT_ONERROR_FIND })),
     Object.freeze({
         name: 'prevent-addEventListener',
         find: 'return nativeAddEventListener.apply(context,[type,listener,...args])',
