@@ -17,6 +17,9 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
+## 11.3.0 (part) — panel windows 1000 wide (owner 2026-11-30)
+- js/core/panel-window.js PANEL_WINDOW_CONFIG.WIDTH 916 -> 1000 (Fingerprint inspector and Matrix panel).
+
 ## 11.3.0 (part) — cheap signals from ryanbr/fingerprint-detector (owner 2026-11-30)
 - probe: enumerateDevices (media-devices), SpeechSynthesis.getVoices (speech-voices), Keyboard.getLayoutMap
   (keyboard-layout), GPU.requestAdapter (webgpu), StorageManager.estimate (storage-quota), sensor constructors

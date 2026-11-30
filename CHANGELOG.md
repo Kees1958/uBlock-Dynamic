@@ -19,6 +19,7 @@ extension). The full technical account is CHANGELOG_HISTORY.md.
   fingerprint is the canvas readback row, which has the fake).
 - **"Block low risk", "Block medium" and "Block all"** apply each row's protection: the fake where there is one, else
   the block.
+- **Fingerprint inspector and Matrix panel windows are wider** (1000 instead of 916).
 - **Signal filter bar:** the signals are left-aligned in one flow, the "[all … risk]" markers are the only separators.
 - **Levels:** canvas drawing, audio fingerprint and "Device & network" move to the low-risk group (their fake is low
   risk; touch points, network and gamepads can still only be blocked and keep their red badge per row). Installed

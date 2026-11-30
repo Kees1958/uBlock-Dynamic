@@ -68,9 +68,11 @@ const PANEL_WINDOW_CONFIG = Object.freeze({
     //      Legitimate-signals merge) needs only ~771px minimum to stay
     //      at 2 lines — well under constraint 1's requirement, so it
     //      isn't the binding constraint here.
-    // 916px satisfies both (889px + ~3% margin). Re-measure both if
+    // 916px satisfied both (889px + ~3% margin). Re-measure both if
     // either #monitorHelp's text or SHORT_LABELS/FILTER_GROUPS changes.
-    WIDTH: 916,
+    // (11.3.0, owner) 1000px for both panels: more room for the Fingerprint
+    // inspector's longer filter bar (23 signals) and its help line.
+    WIDTH: 1000,
     HEIGHT: 540,
     // Delay before the second, belt-and-suspenders ghost-tab sweep (see
     // the BUG FIX comment below) — long enough for a late-arriving
