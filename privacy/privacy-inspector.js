@@ -14,7 +14,7 @@ import { ELEMENT_SRC_SCRIPTLET, isElementSrcRuleCovering, siteDomainOf } from '.
 import { DEFAULT_SESSION_TIMEOUT_MS } from '../js/data/timing-constants.js';
 import { LOGICAL_LABELS, getScriptletRuleRisk, RISK_HIGH, RISK_MEDIUM, RISK_LOW } from '../js/data/scriptlet-rule-labels.js';
 import { RISK_BADGE, RISK_UNKNOWN, UNKNOWN_RISK_REASON_SIGNAL } from '../js/data/risk-badge.js';
-import { FAKE_TECHNIQUES, IDENTIFIABILITY_MARKER, IDENTIFIABILITY_RANK, fakeRuleFor, identifiabilityOf } from '../js/data/fake-signals.js';
+import { FAKE_TECHNIQUES, fakeRuleFor } from '../js/data/fake-signals.js';
 import {
     MSG_STOP_PRIVACY_INSPECTOR,
     MSG_PAUSE_PRIVACY_INSPECTOR,
@@ -330,8 +330,9 @@ const host = document.querySelector('#monitorHost');
 const timer = document.querySelector('#monitorTimer');
 timer.textContent = format(TIMEOUT_MS);   // (10.5.0) derived start value — was a typed "5:00" in the HTML (C39a)
 const pauseButton = document.querySelector('#monitorPause');
-const fakeAllButton = document.querySelector('#monitorFakeAll');
-const sortIdentToggle = document.querySelector('#monitorSortIdent');
+const blockAllButton = document.querySelector('#monitorBlockAll');
+const blockLowButton = document.querySelector('#monitorBlockLow');
+const blockMediumButton = document.querySelector('#monitorBlockMedium');
 const exitButton = document.querySelector('#monitorExit');
 const resumeButton = document.querySelector('#monitorResume');
 const pausedBanner = document.querySelector('#monitorPausedBanner');
@@ -364,8 +365,8 @@ const active = new Set(
 // match, not an equality (isRowMitigated()).
 let appliedRules = [];
 
-// ── Fake all row registry ───────────────────────────────────────────────────
-// (11.3.0) Each entry is { entry, block, fake } (either may be null); "Fake all" acts on the rows with a fake.
+// ── Block buttons' row registry ─────────────────────────────────────────────
+// (11.3.0) Each entry is { entry, block, fake } (at most one is set); the risk buttons act on the offered one.
 // Maps each <tr class="monitor-row"> currently in the table to the
 // { entry, mapping } pair used to build its own "Select" rule (see
 // appendRow() below). This is the single source of truth blockAll() reads
@@ -409,29 +410,14 @@ for ( const [ index, group ] of FILTER_GROUPS.entries() ) {
     const text = group.label ?? SHORT_LABELS[group.categories[0]] ?? LOGICAL_LABELS[group.categories[0]];
     label.append(input, document.createTextNode(` ${text}`));
     typeFilters.append(label);
-    // (10.7.0) "[all … risk]" after the last group of a tier, then a line break so each tier gets its own row
-    // (a tier never shares a line with the next one; the last tier needs no break).
+    // (10.7.0) "[all … risk]" after the last group of a tier. (11.3.0, owner) No line break after it any more: the tiers
+    // follow each other in one left-aligned flow, the marker is the only separator.
     if ( FILTER_GROUPS[index + 1]?.tier !== group.tier && TIER_MARKERS[group.tier] ) {
         const marker = document.createElement('span');
         marker.className = 'type-filter-tier';
         marker.textContent = TIER_MARKERS[group.tier];
         typeFilters.append(marker);
-        if ( index + 1 < FILTER_GROUPS.length ) {
-            const rowBreak = document.createElement('span');
-            rowBreak.className = 'type-filter-row-break';
-            rowBreak.setAttribute('aria-hidden', 'true');
-            typeFilters.append(rowBreak);
-        }
     }
-}
-
-// (11.3.0) The "Most identifying first" switch: its own last line of the filter bar (it sat between the banner and the
-// table, outside the panel's flex layout, and pushed the table down). Moved, not recreated: its listener stays.
-{
-    const rowBreak = document.createElement('span');
-    rowBreak.className = 'type-filter-row-break';
-    rowBreak.setAttribute('aria-hidden', 'true');
-    typeFilters.append(rowBreak, document.querySelector('#monitorSortIdentLabel'));
 }
 
 // Most logical names above already restate their technical term plainly
@@ -478,7 +464,7 @@ typeFilters.addEventListener('change', event => {
     for ( const row of body.querySelectorAll('tr.monitor-row') ) {
         applyRowVisibility(row);
     }
-    updateEmpty(); updateFakeAllAvailability();
+    updateEmpty(); updateBlockButtons();
 });
 
 // Single source of truth for a row's hidden state — combines the two
@@ -589,16 +575,6 @@ function buildRow(entry) {
     riskCell.setAttribute('aria-label', riskBadge.srLabel + ': ' + (risk ? risk.reason : UNKNOWN_RISK_REASON_SIGNAL));
     row.append(riskCell);
 
-    // (11.3.0) Identifies — how much this signal on its own tells a tracker (js/data/fake-signals.js).
-    const ident = identifiabilityOf(entry.category);
-    const identCell = document.createElement('td');
-    identCell.className = 'col-ident';
-    identCell.textContent = ident ? IDENTIFIABILITY_MARKER[ident.level] : '';
-    identCell.title = ident ? ident.reason : '';
-    if ( ident ) { identCell.setAttribute('aria-label', `Identifies: ${ident.level}. ${ident.reason}`); }
-    row.append(identCell);
-    row.dataset.identRank = String(ident ? IDENTIFIABILITY_RANK[ident.level] : 0);
-    row.dataset.seq = String(nextRowSeq++);
 
     const detailsCell = document.createElement('td');
     detailsCell.className = 'col-details';
@@ -649,21 +625,9 @@ function actionButton(text, entry, mapping, purpose) {
 
 function appendRow(entry) {
     body.append(buildRow(entry));
-    if ( sortIdentToggle.checked ) { sortRows(); }
-    updateEmpty(); updateFakeAllAvailability();
+    updateEmpty(); updateBlockButtons();
 }
 
-// (11.3.0) "Most identifying first": by identifiability rank, high first; equal ranks keep their arrival order. Off:
-// arrival order. Rows are only re-ordered, never rebuilt (the registry keeps pointing at the same elements).
-let nextRowSeq = 0;
-function sortRows() {
-    const rows = [ ...body.querySelectorAll('tr.monitor-row') ];
-    rows.sort(sortIdentToggle.checked ? byIdentThenSeq : bySeq);
-    body.append(...rows);
-}
-function bySeq(a, b) { return Number(a.dataset.seq) - Number(b.dataset.seq); }
-function byIdentThenSeq(a, b) { return Number(b.dataset.identRank) - Number(a.dataset.identRank) || bySeq(a, b); }
-sortIdentToggle.addEventListener('change', sortRows);
 
 // Single point of contact with the background worker for writing one
 // Privacy-Inspector scriptlet rule — used by both the per-row "Select"
@@ -681,30 +645,41 @@ async function createScriptletRule(entry, mapping) {
     await resume();
 }
 
-// (11.3.0, owner's decision) The three bulk Block buttons are dropped: "Fake all" is the one bulk action. It is
-// actionable while paused AND at least one currently visible row (not filtered out, not already covered) has a fake.
-// Called after every row add / removal and every visibility change, so it never drifts from what it would act on.
-function fakeableTargets() {
+// (11.3.0, owner) "Block low risk" / "Block medium" / "Block all" — each applies the protection its row offers: the Fake
+// where a fake exists, else the Block (a row never offers both). Actionable while paused AND at least one currently
+// visible row (not filtered out, not already covered) qualifies. Cumulative by design: "Block medium" takes Low +
+// Medium (a risk THRESHOLD), "Block all" every row with a protection, whatever its risk. The risk is the offered
+// action's (computeRisk), the same rating the row's badge shows.
+const RISK_ORDER = { [RISK_LOW]: 0, [RISK_MEDIUM]: 1, [RISK_HIGH]: 2 };
+
+function offeredTargets(maxLevel = null) {
     const targets = [];
     for ( const [ row, target ] of rowRegistry ) {
-        if ( row.hidden || target.fake === null ) { continue; }
-        targets.push({ entry: target.entry, mapping: target.fake });
+        if ( row.hidden ) { continue; }
+        const mapping = target.fake ?? target.block;
+        if ( mapping === null || mapping === undefined ) { continue; }
+        if ( maxLevel !== null ) {
+            const risk = computeRisk(target.entry, mapping);
+            // No risk data never qualifies for a tiered button — only "Block all" acts on an unknown-risk row.
+            if ( !risk || RISK_ORDER[risk.level] > RISK_ORDER[maxLevel] ) { continue; }
+        }
+        targets.push({ entry: target.entry, mapping });
     }
     return targets;
 }
 
-function updateFakeAllAvailability() {
-    fakeAllButton.disabled = !paused || fakeableTargets().length === 0;
+function updateBlockButtons() {
+    blockAllButton.disabled = !paused || offeredTargets().length === 0;
+    blockLowButton.disabled = !paused || offeredTargets(RISK_LOW).length === 0;
+    blockMediumButton.disabled = !paused || offeredTargets(RISK_MEDIUM).length === 0;
 }
 
-// Writes a Fake rule for every visible row that has one, then refreshes the panel once. Sequential (not Promise.all):
-// each write is a storage read-modify-write in the background worker. Re-entrancy guard: the button is disabled for
-// the duration. After the batch, ONE MSG_APPLY_PRIVACY_EXTRAS for this session's host applies the auto-privacy extras
-// (custom-scriptlets.js applyPrivacyExtrasForHost), as "Block all" did before.
-async function fakeAll() {
-    if ( fakeAllButton.disabled ) { return; }
-    fakeAllButton.disabled = true;
-    const targets = fakeableTargets();
+// Writes the rules for one button in one batch, then refreshes the panel once. Sequential (not Promise.all): each write
+// is a storage read-modify-write in the background worker. Re-entrancy guard: the button is disabled meanwhile. After
+// the batch, ONE MSG_APPLY_PRIVACY_EXTRAS for this session's host applies the auto-privacy extras.
+async function protectTargets(targets, triggerButton) {
+    if ( triggerButton.disabled ) { return; }
+    triggerButton.disabled = true;
     try {
         for ( const { entry, mapping } of targets ) {
             await addScriptletRule(entry, mapping);
@@ -723,7 +698,7 @@ function setPaused(value) {
     pauseButton.hidden = value; actionHead.hidden = !value;
     for ( const cell of body.querySelectorAll('td.col-block') ) { cell.hidden = !value; }
     if ( value ) { clearInterval(clock); }
-    updateFakeAllAvailability();
+    updateBlockButtons();
 }
 async function pause() { await sendMessage({ what: MSG_PAUSE_PRIVACY_INSPECTOR }); setPaused(true); }
 async function resume() {
@@ -802,7 +777,9 @@ function stopPoll() {
 }
 
 pauseButton.addEventListener('click', pause);
-fakeAllButton.addEventListener('click', fakeAll);
+blockAllButton.addEventListener('click', ( ) => protectTargets(offeredTargets(), blockAllButton));
+blockLowButton.addEventListener('click', ( ) => protectTargets(offeredTargets(RISK_LOW), blockLowButton));
+blockMediumButton.addEventListener('click', ( ) => protectTargets(offeredTargets(RISK_MEDIUM), blockMediumButton));
 resumeButton.addEventListener('click', resume);
 exitButton.addEventListener('click', stopInspectorAndCloseWindow);
 
@@ -834,7 +811,7 @@ if ( !snapshot ) { window.close(); } else {
     const fragment = document.createDocumentFragment();
     for ( const entry of snapshot.entries ) { fragment.append(buildRow(entry)); }
     body.append(fragment);
-    updateEmpty(); updateFakeAllAvailability();
+    updateEmpty(); updateBlockButtons();
     setPaused(snapshot.session.phase === 'paused');
     if ( snapshot.session.phase === 'running' ) { startClock(snapshot.session.startTime, snapshot.session.timeElapsed); }
     startPoll();

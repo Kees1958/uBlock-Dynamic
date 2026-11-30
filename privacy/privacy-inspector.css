@@ -14,21 +14,11 @@
     text-align: center;
     width: 4em;
     }
-/* (11.3.0) Identifies: a three-step marker (●●● / ●●○ / ●○○) — shapes, not colours. */
-.col-ident {
-    letter-spacing: 0.05em;
-    text-align: center;
-    white-space: nowrap;
-    width: 5em;
-    }
 /* (11.3.0) Fake and Block side by side in one Action cell. */
 .col-block .cr-select-btn + .cr-select-btn {
     margin-inline-start: 0.4em;
     }
-/* Last line of the filter bar (moved there by privacy-inspector.js); same look as the filter checkboxes. */
-#monitorSortIdentLabel {
-    white-space: nowrap;
-    }
+
 
 /* ══════════════════════════════════════════════════════════════
    3. WARNING LINES  —  static caution line, legit-signals banner

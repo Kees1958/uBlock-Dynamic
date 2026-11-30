@@ -17,6 +17,16 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
+## 11.3.0 (part) — owner's corrections after the first 11.3.0 zip (2026-11-30, re-zipped as 11.3.0)
+- Bulk buttons back: "Block low risk" / "Block medium" / "Block all" (ids monitorBlockLow/Medium/All, .monitor-btn-blockall
+  restored); "Fake all" removed. offeredTargets(maxLevel): each row's offered mapping (fake ?? block), risk of that
+  mapping; protectTargets() + the auto-privacy extras once per batch.
+- Identifies column, "Most identifying first" sort, IDENTIFIABILITY_* and CATEGORY_IDENTIFIABILITY removed (owner: not
+  actionable).
+- Filter bar: no row break after a tier marker (one flow); `#monitorTypeFilters label { flex-grow: 0 }` — common.css
+  `:root.mobile label { flex-grow: 1 }` had stretched every label across its row (the spread-out rows).
+- Warning line 2 (owner's text): "Start with low risk fingerprint signals, then try medium, all often breaks websites".
+
 ## 11.3.0 — (tools 3.0.20) Fake values (phase 1), identifiability, same-site host scope, restored-rule conversion; Options row (owner's decisions 2026-11-30)
 - **Fake values, phase 1** (design doc "uBD — Fake values instead of blocking, with an identifiability indicator").
   Owner's answers: where a fake exists Block is dropped completely (row and bulk) — Block only for signals without a
@@ -37,6 +47,7 @@ convention and are kept as they are.
   - js/core/custom-scriptlets.js: the Fake name is a known name; injection runs FAKE_SCRIPTLET_FILE with args
     [ technique, seed for siteDomainOf(frame host) ]; no seed -> not injected.
   - js/data/scriptlet-rule-labels.js RULE_INFO: one Low entry per technique, from FAKE_TECHNIQUE_INFO.
+  - (Identifies column, sort and "Fake all" below were removed again — see the corrections entry above.)
   - privacy/privacy-inspector.*: CATEGORY_FAKE_MAP (canvas, audio, legit-signals hardwareConcurrency/deviceMemory,
     device getBattery); a row offers Fake OR (no fake) Block, the tooltip with its breakage rating; Break risk rates
     that action; a saved old Block rule still covers (hides) its row; Identifies column + "Most identifying first" sort (rows re-ordered, never rebuilt);

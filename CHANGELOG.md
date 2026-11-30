@@ -10,9 +10,9 @@ extension). The full technical account is CHANGELOG_HISTORY.md.
   so it keeps working: a few canvas pixels one step off, audio noise far below hearing, a common core count and memory
   size (never more than you have), "charging, fully charged". The fake values differ per site and change at every browser
   start, so they cannot link your visits. Rated low risk.
-- **"Fake all" replaces "Block low risk", "Block medium" and "Block all".**
-- **New "Identifies" column** (●●● / ●●○ / ●○○): how much a signal on its own tells a tracker about your device. Tick
-  "Most identifying first" to sort by it.
+- **"Block low risk", "Block medium" and "Block all"** apply each row's protection: the fake where there is one, else
+  the block.
+- **Signal filter bar:** the signals are left-aligned in one flow, the "[all … risk]" markers are the only separators.
 - **Levels:** canvas drawing, audio fingerprint and "Device & network" move to the low-risk group (their fake is low
   risk; touch points, network and gamepads can still only be blocked and keep their red badge per row). Installed
   plugins: no protection offered any more — Chrome reports the same list for everyone, so changing it makes you stand
@@ -30,10 +30,10 @@ extension). The full technical account is CHANGELOG_HISTORY.md.
 - **Element picker warns before hiding the whole page.** When the selection covers most of the page or its main
   content (like a page wrapper with "ads" in a data field), a warning shows and Create becomes "Hide anyway" — a second
   click is needed.
-- **Fingerprint inspector fixes:** a plain 2D canvas is no longer listed as "WebGL graphics access"; the "Most
-  identifying first" switch is the last line of the filter bar (it pushed the list down).
+- **Fingerprint inspector fix:** a plain 2D canvas is no longer listed as "WebGL graphics access".
 - **Filter lists refreshed** (2026-11-30).
-- **Inspector texts** say "fake or block" where they said "block" or "Select".
+- **Inspector texts** say "fake or block" where they said "block" or "Select"; the warning's second line reads "Start
+  with low risk fingerprint signals, then try medium, all often breaks websites".
 - **Options tab: "Exclude fingerprinting signals in Inspector which Brave already covers" is always shown** (power
   tools). In 11.2.2 it only appeared when Brave was detected, and on some Brave installs it never appeared. Untouched,
   it follows the detection; once you tick or untick it, your choice counts. Everyone starts untouched at this update.

@@ -26,24 +26,23 @@
 <!-- (11.1.0, owner) One yellow banner, two lines (was this line plus a separate red banner with the advice). -->
 <div id="monitorHelpWarning">
     <p>Only use the Fingerprint inspector on websites you visit often but never log in to.</p>
-    <p>Start with Fake where it is offered: the website gets a plausible value instead of an error. When a website breaks, remove rules one by one in Manage custom rules.</p>
+    <p>Start with low risk fingerprint signals, then try medium, all often breaks websites</p>
 </div>
 <div id="monitorTypeFilters"><span class="type-filter-label">Search for the fingerprint signals below. The color gives an indication of the website breakage risk of the protection offered: faking (the website gets a plausible value) where available, else blocking.</span></div>
 <div id="monitorPausedBanner" hidden>
-    <div class="monitor-paused-text"><p>Fingerprint inspector paused</p><p class="monitor-paused-note">Fake or block an individual signal, or fake every signal that can be faked.</p></div>
+    <div class="monitor-paused-text"><p>Fingerprint inspector paused</p><p class="monitor-paused-note">Fake or block an individual signal, or protect a risk category.</p></div>
     <div id="monitorPausedActions">
-        <!-- (11.1.0, owner) Resume first, then the bulk button; sentence-case labels. (11.3.0, owner's decision) The
-             three bulk Block buttons (low / medium / all) are dropped: bulk only fakes. Block stays per row. -->
+        <!-- (11.1.0, owner) Resume first, then the risk buttons; sentence-case labels. (11.3.0, owner) Each applies the
+             protection a row offers: Fake where a fake exists, else Block. -->
         <button id="monitorResume" class="monitor-btn monitor-btn-resume" type="button">Resume</button>
-        <button id="monitorFakeAll" class="monitor-btn monitor-btn-blocklow" type="button" title="Create a website-specific Fake rule for every currently visible signal that has a fake">Fake all</button>
+        <button id="monitorBlockLow" class="monitor-btn monitor-btn-blocklow" type="button" title="Create a website-specific rule for every currently visible low-risk signal — a fake where one exists, else a block">Block low risk</button>
+        <button id="monitorBlockMedium" class="monitor-btn monitor-btn-blockmedium" type="button" title="Create a website-specific rule for every currently visible low- or medium-risk signal — a fake where one exists, else a block">Block medium</button>
+        <button id="monitorBlockAll" class="monitor-btn monitor-btn-blockall" type="button" title="Create a website-specific rule for every listed signal that has a protection — a fake where one exists, else a block. Often breaks websites.">Block all</button>
     </div>
 </div>
-<!-- (11.3.0) Sort switch for the Identifies column (js/data/fake-signals.js IDENTIFIABILITY_RANK); moved by
-     privacy-inspector.js into the filter bar as its last line. -->
-<label id="monitorSortIdentLabel" title="Sort the list by the Identifies column: the signals that tell a tracker most about your device first"><input id="monitorSortIdent" type="checkbox"> Most identifying first</label>
 <div id="monitorTableWrap">
 <table id="monitorTable">
-<thead><tr><th class="col-elapsed">Elapsed</th><th class="col-type">Protection</th><th class="col-domain">API</th><th class="col-break-risk" id="colBreakRiskHeader" title="How likely the offered protection breaks the website — faking where available, else blocking: 🟢 low, 🟡 some, 🔴 higher. Hover a badge or the Fake / Block button for the reason.">Break risk</th><th class="col-ident" title="How much this signal on its own tells a tracker about your device: ●●● a lot, ●○○ almost nothing">Identifies</th><th class="col-details">Details</th><th class="col-block" title="Fake: the website gets a plausible value for this signal. Block (only for signals that cannot be faked): the signal is stopped. Both are saved for this site's domain and listed in Manage custom rules." hidden>Action</th></tr></thead>
+<thead><tr><th class="col-elapsed">Elapsed</th><th class="col-type">Protection</th><th class="col-domain">API</th><th class="col-break-risk" id="colBreakRiskHeader" title="How likely the offered protection breaks the website — faking where available, else blocking: 🟢 low, 🟡 some, 🔴 higher. Hover a badge or the Fake / Block button for the reason.">Break risk</th><th class="col-details">Details</th><th class="col-block" title="Fake: the website gets a plausible value for this signal. Block (only for signals that cannot be faked): the signal is stopped. Both are saved for this site's domain and listed in Manage custom rules." hidden>Action</th></tr></thead>
 <tbody id="monitorBody"></tbody>
 </table>
 <p id="monitorEmpty" class="monitor-empty">Waiting for privacy-related activity…</p>
@@ -79,7 +78,7 @@
 <tr><td>WebRTC IP address leak</td><td><code>nowebrtc</code></td><td><code>example.com##+js(nowebrtc)</code></td></tr>
 </tbody>
 </table>
-<p class="scriptlet-reference-note">Window (name) snooping and tab monitoring aren't detected events like the rows above — they're applied automatically the first time you click "Fake all" for a site (not on an individual Fake or Block). They still appear as ordinary rules in Manage custom rules → Privacy (scriptlet) rules once applied, and can be deleted by hand there like any other rule.</p>
+<p class="scriptlet-reference-note">Window (name) snooping and tab monitoring aren't detected events like the rows above — they're applied automatically the first time you click "Block all" (or low / medium) for a site (not on an individual Fake or Block). They still appear as ordinary rules in Manage custom rules → Privacy (scriptlet) rules once applied, and can be deleted by hand there like any other rule.</p>
 </div>
 </details>
 <footer id="privacyInspectorFooter" class="panel-footer">Fingerprinting signal list inspired by the JShelter project, user interface inspired by NoScript</footer>

@@ -1,14 +1,13 @@
 #!/usr/bin/env node
 // tools/test-fake-signals.mjs — (11.3.0, owner's decisions 2026-11-30) Fake values instead of blocking, phase 1.
-//   1. data: every Fingerprint inspector category has an identifiability level and reason; every fake technique has a
-//      Low breakage rating in the shared risk table; fakeRuleFor / fakeTechniqueOf round-trip, bad input -> null
+//   1. data: every fake technique has a Low breakage rating in the shared risk table; fakeRuleFor / fakeTechniqueOf round-trip, bad input -> null
 //   2. mirrors: the page file's technique names, seed pattern and argument slot equal the shared ones
 //   3. seed: stable per site + technique, different per site, per technique and per session key; the key is created
 //      once for concurrent callers, kept in session storage only; bad input / failing storage -> null, then a retry works
 //   4. page file in a page (jsdom): a missing or malformed seed changes nothing; CPU cores / memory answer a bucket never
 //      above the real value, the same one twice; battery answers "charging, 100 %"; a technique is applied once
 //   5. wiring: injection runs the own file with the seed, the name is a known name, Fake replaces Block where it exists,
-//      plugins are offered nothing, the bulk Block buttons are gone and "Fake all" fakes
+//      plugins are offered nothing, the three risk buttons apply the offered protection
 // The canvas / audio noise is checked in real Chrome by tools/e2e-fake-signals.mjs (jsdom has no canvas or audio).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -54,11 +53,6 @@ const inspector = read('privacy/privacy-inspector.js');
 const catBlock = /const CATEGORIES = \[([\s\S]*?)\];/.exec(inspector)?.[1] ?? '';
 const categories = [ ...catBlock.matchAll(/'([a-z-]+)'/g) ].map(m => m[1]);
 check('inspector categories found', categories.length >= 15, String(categories.length));
-const missing = categories.filter(c => F.identifiabilityOf(c) === null);
-check('every inspector category has an identifiability level', missing.length === 0, missing.join(', '));
-check('every level is known, every reason is a sentence', Object.values(F.CATEGORY_IDENTIFIABILITY)
-    .every(i => Object.hasOwn(F.IDENTIFIABILITY_RANK, i.level) && Object.hasOwn(F.IDENTIFIABILITY_MARKER, i.level) && i.reason.endsWith('.')));
-check('no identifiability for a category the inspector does not have', Object.keys(F.CATEGORY_IDENTIFIABILITY).every(c => categories.includes(c)));
 for ( const technique of Object.values(F.FAKE_TECHNIQUES) ) {
     const rule = F.fakeRuleFor(technique);
     check(`${technique}: rule round-trips, rated Low in the shared risk table`, F.fakeTechniqueOf(rule) === technique
@@ -144,9 +138,10 @@ check('where a fake exists Block is not offered (owner\'s decision)', inspector.
     && /actionButton\('Block', entry, blockMapping/.test(inspector));
 check('plugins: no protection offered', /\n\s+'navigator-plugins':\s*entry/.test(inspector) === false);
 const html = read('privacy/privacy-inspector.html');
-check('the bulk Block buttons are gone, "Fake all" is there', /monitorBlock(All|Low|Medium)/.test(html + inspector) === false
-    && html.includes('id="monitorFakeAll"') && inspector.includes("fakeAllButton.addEventListener('click', fakeAll)"));
-check('the Identifies column and the sort switch are there', html.includes('class="col-ident"') && html.includes('id="monitorSortIdent"'));
+check('(owner) Block low risk / Block medium / Block all are there, applying the offered protection; no "Fake all"',
+    [ 'monitorBlockLow', 'monitorBlockMedium', 'monitorBlockAll' ].every(id => html.includes(`id="${id}"`))
+    && inspector.includes('const mapping = target.fake ?? target.block;') && /monitorFakeAll|fakeAll/.test(html + inspector) === false);
+check('(owner) no Identifies column, no sort switch', /col-ident|Identifies|monitorSortIdent|sortRows/.test(html + inspector) === false);
 
 console.log(failures === 0 ? 'PASS: fake values — data, mirrors, seeds, page file and wiring.' : `FINDINGS: ${failures} failing check(s)`);
 process.exitCode = failures === 0 ? 0 : 1;
