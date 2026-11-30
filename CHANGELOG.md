@@ -4,7 +4,26 @@ Short, per-release summary of what changed — no implementation detail.
 Lives in the project's docs (since 10.1.4 it is no longer shipped inside the
 extension). The full technical account is CHANGELOG_HISTORY.md.
 
-## 11.2.3
+## 11.3.0
+- **Fingerprint inspector: Fake instead of Block.** Canvas drawing, audio fingerprint, CPU core count, device memory and
+  battery status now offer **Fake** instead of **Block** (Block stays only for signals that cannot be faked). The website gets a plausible answer instead of an error,
+  so it keeps working: a few canvas pixels one step off, audio noise far below hearing, a common core count and memory
+  size (never more than you have), "charging, fully charged". The fake values differ per site and change at every browser
+  start, so they cannot link your visits. Rated low risk.
+- **"Fake all" replaces "Block low risk", "Block medium" and "Block all".**
+- **New "Identifies" column** (●●● / ●●○ / ●○○): how much a signal on its own tells a tracker about your device. Tick
+  "Most identifying first" to sort by it.
+- **Levels:** canvas drawing, audio fingerprint and "Device & network" move to the low-risk group (their fake is low
+  risk; touch points, network and gamepads can still only be blocked and keep their red badge per row). Installed
+  plugins: no protection offered any more — Chrome reports the same list for everyone, so changing it makes you stand
+  out. Rules you already saved keep working.
+- **Your saved Block rules for canvas, audio, CPU cores, device memory and battery become Fake rules** at the update
+  (two audio rules for one site become one). WebGL, time zone, WebRTC and the other signals without a fake keep Block.
+- **Tracking frames and pixels of the site itself are now saved for the whole host** (https://www.nu.nl/ instead of
+  one rule per folder). Existing folder rules are merged at the update.
+- **Restored settings:** Fingerprint inspector rules from a settings backup are now widened to the site's domain and
+  merged too (they used to stay on www.nu.nl). Happens at the update and at every restore.
+- **Inspector texts** say "fake or block" where they said "block" or "Select".
 - **Options tab: "Exclude fingerprinting signals in Inspector which Brave already covers" is always shown** (power
   tools). In 11.2.2 it only appeared when Brave was detected, and on some Brave installs it never appeared. Untouched,
   it follows the detection; once you tick or untick it, your choice counts. Everyone starts untouched at this update.

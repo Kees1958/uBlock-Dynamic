@@ -30,6 +30,7 @@ import {
 } from '../data/config.js';
 
 import { getPrivacyInspectorScriptletRules, deletePrivacyScriptletRulesMatching, importCustomScriptletRules } from '../core/custom-scriptlets.js';
+import { rescopeFingerprintInspectorRules } from '../core/privacy-rule-rescope.js';
 import { getFilteringModeDetails } from '../core/mode-manager.js';
 import {
     deleteCustomFiltersMatching,
@@ -212,6 +213,16 @@ export async function handleImportCustomRules(request) {
             for ( const result of results ) {
                 if ( result.ok ) { counts.scriptletRules++; }
                 else if ( result.error ) { errors.push(result.error); }
+            }
+            // (11.3.0) A backup does not keep a rule's source: restored Fingerprint inspector rules are widened and
+            // merged here like at the update (js/core/privacy-rule-rescope.js), so a restore never brings back the
+            // old per-hostname / per-article form. A failure leaves the rules as imported (still working, just narrower).
+            if ( counts.scriptletRules > 0 ) {
+                try {
+                    await rescopeFingerprintInspectorRules();
+                } catch (reason) {
+                    console.error('[uBlock-Dynamic] import: Fingerprint inspector rule rescope failed (rules kept as imported):', reason);
+                }
             }
         }
     }

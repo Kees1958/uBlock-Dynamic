@@ -1,9 +1,8 @@
 # Chrome MV3 Extension — Engineering Manual
 
 *Programming principles, audit checklist and working agreement for uBlock-Stripped-Dynamic (shared with its sibling
-projects 3P Matrix and DownloadSentinel). Content version v15 — v14 plus a threat model, input limits, intake rules
-for third-party and new code, performance rules for page scripts and the worker, and generated-input tests; see
-Appendix B.*
+projects 3P Matrix and DownloadSentinel). Content version v16 — v15 plus A10, UI consistency after every functional change (v15: a threat model, input limits,
+intake rules for third-party and new code, performance rules, generated-input tests); see Appendix B.*
 
 > **Trigger phrase:** *"Full extension audit"* — then upload the extension zip. See [How to run a full audit](#how-to-run-a-full-audit).
 
@@ -22,7 +21,7 @@ Appendix B.*
 | **V — Cooperation** | 13 Working with the owner · 14 Release process | How do we work together and ship? |
 | **Appendices** | A ID index · B Version history of this manual | Where is rule X? What changed? |
 
-**Identifiers never change.** Every rule keeps the ID it has always had — A1–A9 (UI), B1–B15 (code quality),
+**Identifiers never change.** Every rule keeps the ID it has always had — A1–A10 (UI), B1–B15 (code quality),
 C1–C59 (architecture and process; C43–C46 unused here), F-* (forbidden practices), G1–G8 (pre-zip gate). Code comments, the changelogs and
 the check scripts cite these IDs, so the chapters regroup rules by topic but never renumber them. Appendix A maps every
 ID to its chapter. "Part D" (the automated check suite) and "the Ground Rules" are kept as names because other files
@@ -1042,6 +1041,28 @@ record.
 
 **Why a guide and not "the codebase is the reference":** grep finds *usage*, not *verification*. `--color-green` and
 `--color-amber` were used as text colours in several places before it turned out they passed WCAG only in dark mode.
+
+### A10. UI consistency after every functional change (owner's rule, 11.3.0)
+
+*Rule.* A change in what the extension does is not finished until everything the person **sees or hovers** says the
+same. After the code works, sweep every UI surface the change touches, and update it in the same change:
+
+- [ ] Visible text — headings, help lines, banners, button labels, column headers, empty-state lines, info dropdowns,
+      reference tables, Options rows.
+- [ ] Hover texts — every `title`, `aria-label` and tooltip on the changed elements **and their neighbours** (a header
+      that explains a column, a badge reason, a button's rating).
+- [ ] Wording that names an old action or button ("Select", "Block all", "block" where it now fakes) — grep the panel's
+      HTML and JS strings, and the dashboard pages that list the same rules (Manage custom rules).
+- [ ] Levels, groups and order shown to the person (risk tiers, sort order, badges) still match the new behaviour.
+- [ ] Data tables that feed the UI (risk table, labels) describe the new behaviour, not the old one.
+- [ ] The short CHANGELOG names what the person will notice.
+
+*Why.* The owner had to point out stale texts and hover texts after functional changes several times (11.3.0:
+the Fingerprint inspector still said "Select" and "breakage risk when blocking" after Fake was added; frame rules
+still said "this one address" after they became per host).
+
+*Check.* Manual, as a step of the pre-zip gate (G-checklist); strings that name removed buttons or ids are also
+asserted absent in the feature's own test (e.g. `tools/test-fake-signals.mjs`).
 
 ---
 
@@ -2426,6 +2447,7 @@ the moment the word "done" was used. The gate puts the check at the one moment e
 | A7 | CSS consistency | 5 |
 | A8 | Light/dark contrast is computed | 5 |
 | A9 | Light and dark style guides | 5 |
+| A10 | UI consistency after every functional change | 5 |
 | B1 | Centralise magic numbers | 4 |
 | B2 | Eliminate duplicated constants | 4 |
 | B2a | Constants hard-coded in HTML | 4 |
@@ -2521,6 +2543,8 @@ Since v13 the file is `Xplainer_Programming_principles_conscript.md` (owner's re
 `Xplainer_Programming_principles_audit_v5.md`, the name older changelog entries still use. `tools/package-release.mjs`
 (`DOC_FILES`) lists it.
 
+- **v16 (11.3.0)** — A10: UI consistency after every functional change — visible texts, hover texts, levels and
+  the data tables that feed them are swept in the same change (owner's rule, after repeated reminders).
 - **v15 (after the 11.0.2 audit)** — From an external review of v14, weighed against one condition: nothing may make
   the code less robust or less future-proof. Added: C48 threat model (attack sources mapped to existing rules); C49
   input limits checked before reading (real gap: three file imports read whole files unchecked); C50 logs disclose

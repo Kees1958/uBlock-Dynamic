@@ -44,7 +44,7 @@ async function main() {
     };
     // Seed what a pre-10.3.0 install leaves behind, BEFORE config.js loads it.
     storage.set('rulesetConfig', { version: '10.2.0' });
-    // (11.2.3) leaveSignalsToBrowser is 11.2.2's key (saved true for everyone), replaced by omitBrowserSignals.
+    // (11.3.0) leaveSignalsToBrowser is 11.2.2's key (saved true for everyone), replaced by omitBrowserSignals.
     storage.set('securityConfig', { deleteHistoryOnStart: false, [RETIRED_KEY]: true, seamlessSurfingEnabled: 'yes', leaveSignalsToBrowser: true });
     // (audit 10.6.4) securityAllowlist was removed outright — an old install still has the stored key.
     storage.set('securityAllowlist', { blockPings: 'a.com', [RETIRED_KEY]: 'b.com' });
@@ -59,7 +59,7 @@ async function main() {
     check('null / non-object input gives {}', Object.keys(config.pickKnownKeys(defaults, null)).length === 0
         && Object.keys(config.pickKnownKeys(defaults, 'x')).length === 0);
 
-    // (11.2.3) A null default is a boolean nobody has chosen yet (omitBrowserSignals): a saved boolean is kept for it.
+    // (11.3.0) A null default is a boolean nobody has chosen yet (omitBrowserSignals): a saved boolean is kept for it.
     check('null default: a saved boolean is kept', config.pickKnownKeys({ n: null }, { n: true }).n === true
         && config.pickKnownKeys({ n: null }, { n: false }).n === false);
     check('null default: a saved null (the default) is kept', config.pickKnownKeys({ n: null }, { n: null }).n === null);

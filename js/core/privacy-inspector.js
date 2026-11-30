@@ -69,7 +69,7 @@ async function unregisterProbe() {
     await unregisterContentScriptsByIds(PROBE_IDS);
 }
 
-// (11.2.2, owner's decision) The skip file that goes in front of the probe, or none. (11.2.3) The Options row decides:
+// (11.2.2, owner's decision) The skip file that goes in front of the probe, or none. (11.3.0) The Options row decides:
 // untouched it follows detection (the brands — the service worker has no navigator.brave), ticked / unticked it wins.
 function probeSkipFiles() {
     const browserKey = resolveSkipBrowserKey(securityConfig[OMIT_BROWSER_SIGNALS_SETTING_KEY], browserKeyFromBrands(self.navigator));

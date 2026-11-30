@@ -7,7 +7,7 @@
  * Why this exists (UX bug it fixes): the Monitor already shows every
  * signal using a layman's-term label ("WebGL Graphics access", "Hidden
  * canvas drawing test", etc.) — LOGICAL_LABELS below. But a rule created
- * via the Monitor's own "Select"/"Block All" buttons is stored as a raw
+ * via the Monitor's own Fake / Block / "Fake all" buttons (11.3.0; were "Select" / "Block All") is stored as a raw
  * scriptlet call — e.g. {name: 'abort-on-property-read',
  * args: ['navigator.clipboard.readText']} — and the dashboard's custom-
  * rules list used to render exactly that technical shape verbatim, with
@@ -65,6 +65,8 @@
  *                                  toDataURL, toBlob, getImageData'), or
  *                                  null for an unrecognized rule shape.
  */
+
+import { FAKE_SCRIPTLET_NAME, FAKE_TECHNIQUE_INFO } from './fake-signals.js';
 
 /******************************************************************************/
 // LOGICAL_LABELS — plain-language name for what's actually happening,
@@ -127,6 +129,15 @@ function lastSegment(args) { return arg0(args).split('.').pop(); }
 function arg1(args) { return (Array.isArray(args) && typeof args[1] === 'string') ? args[1] : ''; }
 
 const RULE_INFO = [
+    // (11.3.0, owner's decisions) Fake rules — the extension's own scriptlet (js/data/fake-signals.js). Low: the page
+    // gets a plausible value instead of an error. One entry per technique, from that module's table (declared once).
+    ...Object.entries(FAKE_TECHNIQUE_INFO).map(([ technique, info ]) => ({
+        name: FAKE_SCRIPTLET_NAME, match: a => arg0(a) === technique,
+        label: info.label,
+        risk: RISK_LOW,
+        reason: info.reason,
+        api: ( ) => info.api,
+    })),
     // (10.7.0) Tracking elements (privacy-inspector.js CATEGORY_SCRIPTLET_MAP: tracking-ping/-frame/-pixel).
     { name: 'remove-attr', match: a => arg0(a) === 'ping',
       label: LOGICAL_LABELS['tracking-ping'],
@@ -136,12 +147,12 @@ const RULE_INFO = [
     { name: 'prevent-element-src-loading', match: a => arg0(a) === 'img',
       label: LOGICAL_LABELS['tracking-pixel'],
       risk: RISK_LOW,
-      reason: 'Stops only images from this one address on this site. A 1x1 or 3x3 image is invisible, so nothing on the page changes.',
+      reason: 'Stops the images from this host on this site (the exact address for hosts websites need). A 1x1 or 3x3 tracking image is invisible; other images from that host stop too.',
       api: a => `img ${arg1(a)}` },
     { name: 'prevent-element-src-loading', match: a => arg0(a) === 'iframe',
       label: LOGICAL_LABELS['tracking-frame'],
       risk: RISK_MEDIUM,
-      reason: 'Stops only frames from this one address on this site. Usually tracking, but some sign-in services use a hidden frame to check whether you are still logged in.',
+      reason: 'Stops the frames from this host on this site (the exact address for hosts websites need). Usually tracking, but the site\'s own player or a sign-in check frame from that host stops too.',
       api: a => `iframe ${arg1(a)}` },
     { name: 'nowebrtc', match: ( ) => true,
       label: LOGICAL_LABELS.webrtc,

@@ -110,7 +110,7 @@ export const securityConfig = {
     // key is not a known key any more and is dropped on load, so everyone updating starts with Seamless surfing on.
     [SEAMLESS_ENABLED_SETTING_KEY]: true,
     // (11.2.2, owner's decision) Options tab, power tools: the Fingerprint inspector does not hook the signals the browser
-    // protects itself (js/data/browser-handled-signals.js). (11.2.3) "Exclude fingerprinting signals in Inspector which
+    // protects itself (js/data/browser-handled-signals.js). (11.3.0) "Exclude fingerprinting signals in Inspector which
     // Brave already covers", always shown: null = follow detection (default), true / false = the person's choice. Replaces
     // 11.2.2's leaveSignalsToBrowser (default true for everyone, so never a real choice): unknown now, dropped on load.
     [OMIT_BROWSER_SIGNALS_SETTING_KEY]: OMIT_BROWSER_SIGNALS_FOLLOW_DETECTION,
@@ -206,7 +206,7 @@ const rulesetConfigLock = createLock('ruleset-config');
 // that the in-memory defaults also have, with a value of the same type. Anything else — a setting that
 // no longer exists, a malformed value — is dropped. Used for stored settings (below) and for a
 // restored backup (background.js handleImportAllSettings()).
-// A saved value is kept when its type equals the default's. (11.2.3) A null default is a boolean nobody has chosen yet
+// A saved value is kept when its type equals the default's. (11.3.0) A null default is a boolean nobody has chosen yet
 // (omitBrowserSignals: null = follow detection), so a saved boolean is kept for it, and so is a saved null (the default
 // itself — dropping it would rewrite a clean store on every load).
 function isKnownValueType(defaultValue, value) {

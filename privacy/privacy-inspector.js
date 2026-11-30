@@ -14,6 +14,7 @@ import { ELEMENT_SRC_SCRIPTLET, isElementSrcRuleCovering, siteDomainOf } from '.
 import { DEFAULT_SESSION_TIMEOUT_MS } from '../js/data/timing-constants.js';
 import { LOGICAL_LABELS, getScriptletRuleRisk, RISK_HIGH, RISK_MEDIUM, RISK_LOW } from '../js/data/scriptlet-rule-labels.js';
 import { RISK_BADGE, RISK_UNKNOWN, UNKNOWN_RISK_REASON_SIGNAL } from '../js/data/risk-badge.js';
+import { FAKE_TECHNIQUES, IDENTIFIABILITY_MARKER, IDENTIFIABILITY_RANK, fakeRuleFor, identifiabilityOf } from '../js/data/fake-signals.js';
 import {
     MSG_STOP_PRIVACY_INSPECTOR,
     MSG_PAUSE_PRIVACY_INSPECTOR,
@@ -97,7 +98,8 @@ const CATEGORY_SCRIPTLET_MAP = {
     clipboard: entry => ({ name: 'abort-on-property-read', args: [ `navigator.clipboard.${entry.api}` ] }),
     'webgl-fingerprint': { name: 'prevent-canvas', args: [ 'webgl' ] },
     'tz-fingerprint': { name: 'abort-on-property-read', args: [ 'Intl.DateTimeFormat.prototype.resolvedOptions' ] },
-    'navigator-plugins': entry => ({ name: 'abort-on-property-read', args: [ `navigator.${entry.api}` ] }),
+    // (11.3.0, owner's decision) 'navigator-plugins': no protection offered any more — Chrome reports the same five PDF
+    // plugins for everyone, so blocking or faking the list only makes you stand out. Saved rules keep working.
 
     // device now only ever reports getBattery (see privacy-probe.js) —
     // hardwareConcurrency/deviceMemory/maxTouchPoints/connection/
@@ -120,6 +122,26 @@ const CATEGORY_SCRIPTLET_MAP = {
     'tracking-frame': entry => elementSrcRule('iframe', entry.details),
     'tracking-pixel': entry => elementSrcRule('img', entry.details),
 };
+
+// (11.3.0, owner's decisions) Fake — where a fake exists it is the only protection offered (Block is dropped for
+// that signal; js/data/fake-signals.js). The site gets a plausible, per-site-and-session value instead of an error. A
+// category missing here has no fake and keeps Block.
+// legit-signals mixes APIs: only CPU cores and memory have a fake (touch points, connection, gamepads do not yet).
+const LEGIT_SIGNAL_FAKES = Object.freeze({
+    hardwareConcurrency: FAKE_TECHNIQUES.CPU_CORES,
+    deviceMemory: FAKE_TECHNIQUES.DEVICE_MEMORY,
+});
+const DEVICE_FAKES = Object.freeze({ getBattery: FAKE_TECHNIQUES.BATTERY });
+const CATEGORY_FAKE_MAP = Object.freeze({
+    canvas: ( ) => fakeRuleFor(FAKE_TECHNIQUES.CANVAS),
+    audio: ( ) => fakeRuleFor(FAKE_TECHNIQUES.AUDIO),
+    'legit-signals': entry => fakeRuleFor(Object.hasOwn(LEGIT_SIGNAL_FAKES, entry.api) ? LEGIT_SIGNAL_FAKES[entry.api] : null),
+    device: entry => fakeRuleFor(Object.hasOwn(DEVICE_FAKES, entry.api) ? DEVICE_FAKES[entry.api] : null),
+});
+
+function fakeMappingFor(entry) {
+    return Object.hasOwn(CATEGORY_FAKE_MAP, entry.category) ? CATEGORY_FAKE_MAP[entry.category](entry) : null;
+}
 
 // (10.7.0) prevent-element-src-loading's match: the reported address without query string or fragment (those
 // usually carry per-visit ids, so the bare address is what repeats). null = not a web address -> no Select.
@@ -168,13 +190,12 @@ const CATEGORIES = [
 // below — both are written to work off this list generically.
 //
 // ORDER — Low, then Medium, then High risk (per explicit request),
-// matching the same tiers computeRisk()/RISK_ORDER use for the block
-// buttons above. Every group here has a single, unambiguous tier — no
+// matching the tiers computeRisk() rates the first offered action with
+// (11.3.0: the Fake where there is one). Every group here has a single, unambiguous tier — no
 // group mixes categories from two different risk levels, so ordering by
 // group (not by individual category) is unambiguous. If a future group
 // is added spanning two tiers, it belongs in whichever tier is its
-// LOWER (more permissive) member, consistent with the block buttons'
-// own "Low/Medium is a threshold, not an exact match" reasoning above.
+// LOWER (more permissive) member.
 // (10.7.0, owner's request) Every group declares its `tier`; the checkbox bar shows a "[all … risk]" marker after
 // the last group of each tier (TIER_MARKERS below). The tracking elements are placed by their own risk, and
 // Tracking beacons is the last High-risk group.
@@ -187,9 +208,12 @@ const FILTER_GROUPS = [
     { key: 'tracking-ping', categories: [ 'tracking-ping' ], tier: RISK_LOW },
     { key: 'tracking-pixel', categories: [ 'tracking-pixel' ], tier: RISK_LOW },
     { key: 'beacon', categories: [ 'beacon' ], tier: RISK_LOW },   // (11.2.2) Low: a do-nothing, no longer a throw
+    { key: 'canvas', categories: [ 'canvas' ], tier: RISK_LOW },   // (11.3.0) Low: Fake is offered first
+    { key: 'audio', categories: [ 'audio' ], tier: RISK_LOW },     // (11.3.0) Low: Fake is offered first
+    // (11.3.0) Mixed group: CPU cores and memory are faked (Low), touch points / network / gamepads still only blocked
+    // (High, red badge per row). A group spanning two tiers sits in its LOWER member's tier (rule above).
+    { key: 'legit-signals', categories: [ 'legit-signals' ], tier: RISK_LOW },
     // ── Medium risk ──
-    { key: 'canvas', categories: [ 'canvas' ], tier: RISK_MEDIUM },
-    { key: 'audio', categories: [ 'audio' ], tier: RISK_MEDIUM },
     { key: 'permissions', categories: [ 'permissions' ], tier: RISK_MEDIUM },
     { key: 'tracking-frame', categories: [ 'tracking-frame' ], tier: RISK_MEDIUM },
     // ── High risk ──
@@ -216,7 +240,7 @@ const FILTER_GROUPS = [
     // by default, not an edge case to opt into). Labels fall back to
     // SHORT_LABELS — 'Tracking beacons' for beacon, 'Device & network'
     // for legit-signals.
-    { key: 'legit-signals', categories: [ 'legit-signals' ], tier: RISK_HIGH },
+    // (11.3.0) moved to the Low tier — see its line there.
     // (11.2.2) 'beacon' moved to the Low tier above (its mitigation no longer throws).
 ];
 
@@ -277,22 +301,22 @@ const SHORT_LABELS = {
 const CATEGORY_INFO = {
     webrtc: 'Opens a direct peer-to-peer connection, which can leak your real IP address, even behind a VPN.',
     webgl: 'Requests a canvas drawing context (2D or WebGL). Neutral on its own — precedes the actual canvas or GPU reads below.',
-    canvas: 'Reads the pixel/image content of a canvas element. Classic canvas-fingerprinting technique.',
+    canvas: 'Reads the pixel/image content of a canvas element. Classic canvas-fingerprinting technique. Fake changes what is read back by one step in a few pixels, different per site and per browser session; what you see is untouched.',
     clipboard: 'Reads or writes the system clipboard.',
-    beacon: 'Sends a background request (navigator.sendBeacon), typically on page exit, for analytics \u2014 sometimes also crash/error reports. Select turns sendBeacon into a do-nothing on this site: the page\u2019s scripts carry on as if it was sent, nothing leaves your browser.',
+    beacon: 'Sends a background request (navigator.sendBeacon), typically on page exit, for analytics \u2014 sometimes also crash/error reports. Block turns sendBeacon into a do-nothing on this site: the page\u2019s scripts carry on as if it was sent, nothing leaves your browser.',
     permissions: 'Checks the status of a browser permission (e.g. camera, microphone, location).',
-    audio: 'Creates an AudioContext to measure subtle audio-processing differences between devices. A recognisable silent technique, typical of audio fingerprinting.',
+    audio: 'Creates an AudioContext to measure subtle audio-processing differences between devices. A recognisable silent technique, typical of audio fingerprinting. Fake adds noise far below hearing to what is read back, different per site and per browser session.',
     'webgl-fingerprint': 'Specifically requests the GPU vendor/renderer string via the WEBGL_debug_renderer_info extension. Used almost exclusively for fingerprinting.',
     'tz-fingerprint': 'Reads this system\u2019s timezone setting. A light signal on its own, often combined with other techniques.',
-    'navigator-plugins': 'Reads the (in modern browsers, almost always empty) plugin or MIME-type list. Barely any legitimate use left, so a strong fingerprinting signal.',
-    device: 'Reads battery level and charging status. Firefox and Safari removed this API entirely — battery level plus charging time turned out to be a precise cross-session fingerprint, with no comparably strong legitimate use case (unlike gamepad presence, CPU core count, memory, touch points, or network info, none of which are tracked here anymore).',
+    'navigator-plugins': 'Reads the plugin or MIME-type list. Chrome reports the same five PDF plugins for everyone, so this tells a tracker almost nothing — and no protection is offered: blocking or faking the list would only make you stand out.',
+    device: 'Reads battery level and charging status. Firefox and Safari removed this API entirely — battery level plus charging time turned out to be a precise cross-session fingerprint, with no comparably strong legitimate use case (unlike gamepad presence, CPU core count, memory, touch points, or network info, none of which are tracked here anymore). Fake answers "charging, fully charged", what most desktops report.',
     idle: 'Uses the Idle Detection API to monitor whether you\u2019re actively using your device. Almost no legitimate use outside a handful of explicit presence-status apps.',
     nfc: 'Accesses the Web NFC API (near-field communication). Virtually no legitimate use on an ordinary web page outside a dedicated NFC-reader app.',
-    'legit-signals': 'Reads CPU core count, device memory, touch-point support, network connection info, or gamepad presence. Each of these has genuine, common, non-fingerprinting uses (worker-pool sizing, adaptive video quality, touch/gamepad UI) — no Select mitigation is offered here, since blocking any of them broke real sites. Tracked anyway, together with the Beacon, Audio, and Time zone categories, because reading several of these together is a recognisable fingerprinting pattern even though no single one is.',
+    'legit-signals': 'Reads CPU core count, device memory, touch-point support, network connection info, or gamepad presence. Each of these has genuine, common, non-fingerprinting uses (worker-pool sizing, adaptive video quality, touch/gamepad UI) — CPU cores and memory can be faked (a common value, never more than you have); touch points, network info and gamepads can only be blocked, which broke real sites (red badge). Tracked anyway, together with the Beacon, Audio, and Time zone categories, because reading several of these together is a recognisable fingerprinting pattern even though no single one is.',
     // (10.7.0) Tracking elements.
-    'tracking-ping': 'A link carries a ping attribute: clicking it also sends a separate background request to a tracking address. Select removes the ping from this site\u2019s links; the links keep working.',
-    'tracking-frame': 'An invisible frame of at most 1\u00d71 pixel loads another address \u2014 a common way to sync tracking cookies. Select stops frames from that one address on this site. Some sign-in services use such a frame to check your session.',
-    'tracking-pixel': 'An image of 1\u00d71 or 3\u00d73 pixels is loaded \u2014 a tracking pixel: the image is invisible, its request reports your visit. Select stops images from that one address on this site.',
+    'tracking-ping': 'A link carries a ping attribute: clicking it also sends a separate background request to a tracking address. Block removes the ping from this site\u2019s links; the links keep working.',
+    'tracking-frame': 'An invisible frame of at most 1\u00d71 pixel loads another address \u2014 a common way to sync tracking cookies. Block stops frames from that host on this site (the exact address for hosts websites need). The site\u2019s own player or a sign-in check frame from that host stops too.',
+    'tracking-pixel': 'An image of 1\u00d71 or 3\u00d73 pixels is loaded \u2014 a tracking pixel: the image is invisible, its request reports your visit. Block stops images from that host on this site (the exact address for hosts websites need).',
 };
 const TIMEOUT_MS = DEFAULT_SESSION_TIMEOUT_MS;
 // (10.5.0, B1) Countdown clock units and refresh — named once.
@@ -306,9 +330,8 @@ const host = document.querySelector('#monitorHost');
 const timer = document.querySelector('#monitorTimer');
 timer.textContent = format(TIMEOUT_MS);   // (10.5.0) derived start value — was a typed "5:00" in the HTML (C39a)
 const pauseButton = document.querySelector('#monitorPause');
-const blockAllButton = document.querySelector('#monitorBlockAll');
-const blockLowButton = document.querySelector('#monitorBlockLow');
-const blockMediumButton = document.querySelector('#monitorBlockMedium');
+const fakeAllButton = document.querySelector('#monitorFakeAll');
+const sortIdentToggle = document.querySelector('#monitorSortIdent');
 const exitButton = document.querySelector('#monitorExit');
 const resumeButton = document.querySelector('#monitorResume');
 const pausedBanner = document.querySelector('#monitorPausedBanner');
@@ -337,11 +360,12 @@ const active = new Set(
 // instead of hiding — changed for consistency with Block Monitor and because
 // the strikethrough was hard to read once the dark-mode fix made it visible.
 // (11.2.2) The rules themselves, not exact keys: a rule is saved wider than the row it came from (the site's domain,
-// a tracking frame's whole source host or folder — js/core/privacy-rule-scope.js), so "is this row covered" is a
+// a tracking frame's whole source host — js/core/privacy-rule-scope.js), so "is this row covered" is a
 // match, not an equality (isRowMitigated()).
 let appliedRules = [];
 
-// ── Block All row registry ──────────────────────────────────────────────────
+// ── Fake all row registry ───────────────────────────────────────────────────
+// (11.3.0) Each entry is { entry, block, fake } (either may be null); "Fake all" acts on the rows with a fake.
 // Maps each <tr class="monitor-row"> currently in the table to the
 // { entry, mapping } pair used to build its own "Select" rule (see
 // appendRow() below). This is the single source of truth blockAll() reads
@@ -445,7 +469,7 @@ typeFilters.addEventListener('change', event => {
     for ( const row of body.querySelectorAll('tr.monitor-row') ) {
         applyRowVisibility(row);
     }
-    updateEmpty(); updateBlockAllAvailability();
+    updateEmpty(); updateFakeAllAvailability();
 });
 
 // Single source of truth for a row's hidden state — combines the two
@@ -530,6 +554,10 @@ function buildRow(entry) {
     // built — same {name, args} shape used to decide the row's own
     // mitigated/Select-button state below, just needed earlier now.
     const scriptletMapping = scriptletMappingFor(entry);
+    // (11.3.0, owner's decision) Where a Fake exists, it is the ONLY protection offered: Block is dropped for that
+    // signal (CATEGORY_FAKE_MAP). Block stays only for signals without a fake.
+    const fakeMapping = fakeMappingFor(entry);
+    const blockMapping = fakeMapping === null ? scriptletMapping : null;
 
     const cells = [ entry.elapsed, LOGICAL_LABELS[entry.category] || entry.category, entry.api ];
     for ( const [ index, value ] of cells.entries() ) {
@@ -539,20 +567,10 @@ function buildRow(entry) {
         row.append(cell);
     }
 
-    // Break risk — live, per-signal breakage-risk assessment computed
-    // BEFORE any rule exists, by feeding this entry's own hypothetical
-    // scriptlet mapping (scriptletMapping, same shape a "Select" click
-    // would actually create) into the same evidence-based risk table a
-    // saved rule is scored against (js/data/scriptlet-rule-labels.js).
-    //
-    // CATEGORY_RISK_OVERRIDE (module scope, above) takes precedence for
-    // legit-signals/beacon — see its own comment for why: no
-    // scriptletMapping exists for either, so the normal lookup always
-    // returned null, which used to display as "no data available" even
-    // though this project's own history has CONFIRMED, real-site
-    // breakage for both under the same mechanism/evidence standard
-    // RULE_INFO uses to justify High elsewhere.
-    const risk = computeRisk(entry, scriptletMapping);
+    // Break risk — live, per-signal breakage-risk assessment computed BEFORE any rule exists, from the same table a
+    // saved rule is scored against (js/data/scriptlet-rule-labels.js). (11.3.0) It rates the one offered action:
+    // the Fake when there is one, else the Block; the button repeats the rating in its tooltip.
+    const risk = computeRisk(entry, fakeMapping ?? blockMapping);
     const riskBadge = risk ? RISK_BADGE[risk.level] : RISK_BADGE[RISK_UNKNOWN];
     const riskCell = document.createElement('td');
     riskCell.className = 'col-break-risk';
@@ -562,44 +580,81 @@ function buildRow(entry) {
     riskCell.setAttribute('aria-label', riskBadge.srLabel + ': ' + (risk ? risk.reason : UNKNOWN_RISK_REASON_SIGNAL));
     row.append(riskCell);
 
+    // (11.3.0) Identifies — how much this signal on its own tells a tracker (js/data/fake-signals.js).
+    const ident = identifiabilityOf(entry.category);
+    const identCell = document.createElement('td');
+    identCell.className = 'col-ident';
+    identCell.textContent = ident ? IDENTIFIABILITY_MARKER[ident.level] : '';
+    identCell.title = ident ? ident.reason : '';
+    if ( ident ) { identCell.setAttribute('aria-label', `Identifies: ${ident.level}. ${ident.reason}`); }
+    row.append(identCell);
+    row.dataset.identRank = String(ident ? IDENTIFIABILITY_RANK[ident.level] : 0);
+    row.dataset.seq = String(nextRowSeq++);
+
     const detailsCell = document.createElement('td');
     detailsCell.className = 'col-details';
     detailsCell.textContent = entry.details || entry.url || '';
     detailsCell.title = entry.url || '';
     row.append(detailsCell);
 
-    // Already mitigated — hide the row entirely rather than showing it
-    // struck-through, consistent with Block Monitor's already-blocked rows
-    // (see applyRowVisibility() above and CHANGELOG). dataset.mitigated is
-    // the single source of truth for this "hidden reason", kept separate
-    // from the type-filter checkboxes' own reason (see applyRowVisibility()).
-    row.dataset.mitigated = scriptletMapping &&
-        isRowMitigated(entry, scriptletMapping)
-        ? '1' : '';
+    // Already mitigated — hide the row entirely rather than showing it struck-through, consistent with Block
+    // Monitor's already-blocked rows. (11.3.0) A saved Fake or a saved Block both cover the row.
+    const covered = (fakeMapping !== null && isRowMitigated(entry, fakeMapping))
+        || (scriptletMapping !== null && scriptletMapping !== undefined && isRowMitigated(entry, scriptletMapping));
+    row.dataset.mitigated = covered ? '1' : '';
     applyRowVisibility(row);
 
-    // Only rows with a working mitigation are candidates for Block All —
-    // mirrors the "Select" button's own disabled/enabled split below.
-    if ( scriptletMapping ) { rowRegistry.set(row, { entry, mapping: scriptletMapping }); }
+    if ( scriptletMapping || fakeMapping ) {
+        rowRegistry.set(row, { entry, block: blockMapping ?? null, fake: fakeMapping });
+    }
 
     const action = document.createElement('td'); action.className = 'col-block'; action.hidden = !paused;
-    const button = document.createElement('button');
-    button.type = 'button'; button.className = 'cr-select-btn'; button.textContent = 'Select';
-    if ( scriptletMapping ) {
-        button.title = `Block this on ${siteDomainOf(entry.host)} via the "${scriptletMapping.name}" scriptlet`;   // (11.2.2) saved for the domain
-        button.addEventListener('click', () => createScriptletRule(entry, scriptletMapping));
-    } else {
+    const site = siteDomainOf(entry.host);   // (11.2.2) rules are saved for the domain
+    if ( fakeMapping ) {
+        action.append(actionButton('Fake', entry, fakeMapping, `Answer a plausible fake value on ${site}`));
+    }
+    if ( blockMapping ) {
+        action.append(actionButton('Block', entry, blockMapping, `Block this on ${site} via the "${blockMapping.name}" scriptlet`));
+    }
+    if ( !fakeMapping && !blockMapping ) {
+        const button = document.createElement('button');
+        button.type = 'button'; button.className = 'cr-select-btn'; button.textContent = 'Block';
         button.disabled = true;
         button.title = 'No precise website-specific protection is available for this event';
+        action.append(button);
     }
-    action.append(button); row.append(action);
+    row.append(action);
     return row;
+}
+
+// (11.3.0) One row button (Fake or Block): its tooltip ends with its own breakage rating, so the safer choice shows.
+function actionButton(text, entry, mapping, purpose) {
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = 'cr-select-btn'; button.textContent = text;
+    const risk = computeRisk(entry, mapping);
+    const badge = risk ? RISK_BADGE[risk.level] : RISK_BADGE[RISK_UNKNOWN];
+    button.title = `${purpose}. ${badge.glyph} ${risk ? risk.reason : UNKNOWN_RISK_REASON_SIGNAL}`;
+    button.addEventListener('click', () => createScriptletRule(entry, mapping));
+    return button;
 }
 
 function appendRow(entry) {
     body.append(buildRow(entry));
-    updateEmpty(); updateBlockAllAvailability();
+    if ( sortIdentToggle.checked ) { sortRows(); }
+    updateEmpty(); updateFakeAllAvailability();
 }
+
+// (11.3.0) "Most identifying first": by identifiability rank, high first; equal ranks keep their arrival order. Off:
+// arrival order. Rows are only re-ordered, never rebuilt (the registry keeps pointing at the same elements).
+let nextRowSeq = 0;
+function sortRows() {
+    const rows = [ ...body.querySelectorAll('tr.monitor-row') ];
+    rows.sort(sortIdentToggle.checked ? byIdentThenSeq : bySeq);
+    body.append(...rows);
+}
+function bySeq(a, b) { return Number(a.dataset.seq) - Number(b.dataset.seq); }
+function byIdentThenSeq(a, b) { return Number(b.dataset.identRank) - Number(a.dataset.identRank) || bySeq(a, b); }
+sortIdentToggle.addEventListener('change', sortRows);
 
 // Single point of contact with the background worker for writing one
 // Privacy-Inspector scriptlet rule — used by both the per-row "Select"
@@ -617,59 +672,30 @@ async function createScriptletRule(entry, mapping) {
     await resume();
 }
 
-// Block All is only actionable while paused AND at least one currently
-// visible row (i.e. not hidden by a type filter or already mitigated —
-// see applyRowVisibility()) has a resolvable mitigation registered. Called
-// after every row add/removal and after every visibility change, so the
-// button's enabled state never drifts from what it would actually act on.
-// Block All is only actionable while paused AND at least one currently
-// visible row (i.e. not hidden by a type filter or already mitigated —
-// see applyRowVisibility()) has a resolvable mitigation registered. Called
-// after every row add/removal and after every visibility change, so the
-// button's enabled state never drifts from what it would actually act on.
-//
-// Block Low Risk / Block Medium share this same "at least one blockable
-// row" gate, ADDITIONALLY requiring at least one row at or under their
-// own risk threshold — see blockableRowsUpToRisk() below. Ordinal, not a
-// Set membership check: RISK_ORDER gives Low/Medium/High a numeric rank
-// so "Low or Medium" is a single <= comparison, not an OR of two
-// separate category-list checks that could drift out of sync with each
-// other as categories are added.
-const RISK_ORDER = { [RISK_LOW]: 0, [RISK_MEDIUM]: 1, [RISK_HIGH]: 2 };
-
-function blockableRowsUpToRisk(maxLevel) {
+// (11.3.0, owner's decision) The three bulk Block buttons are dropped: "Fake all" is the one bulk action. It is
+// actionable while paused AND at least one currently visible row (not filtered out, not already covered) has a fake.
+// Called after every row add / removal and every visibility change, so it never drifts from what it would act on.
+function fakeableTargets() {
     const targets = [];
     for ( const [ row, target ] of rowRegistry ) {
-        if ( row.hidden ) { continue; }
-        const risk = computeRisk(target.entry, target.mapping);
-        // No risk data (RISK_ORDER[undefined] is undefined) never
-        // qualifies for a tiered button — only "Block All" (which
-        // doesn't filter by risk at all) can act on an Unknown-risk row.
-        if ( risk && RISK_ORDER[risk.level] <= RISK_ORDER[maxLevel] ) { targets.push(target); }
+        if ( row.hidden || target.fake === null ) { continue; }
+        targets.push({ entry: target.entry, mapping: target.fake });
     }
     return targets;
 }
 
-function updateBlockAllAvailability() {
-    let hasBlockableRow = false;
-    for ( const row of rowRegistry.keys() ) {
-        if ( row.hidden ) { continue; }
-        hasBlockableRow = true; break;
-    }
-    blockAllButton.disabled = !paused || !hasBlockableRow;
-    blockLowButton.disabled = !paused || blockableRowsUpToRisk(RISK_LOW).length === 0;
-    blockMediumButton.disabled = !paused || blockableRowsUpToRisk(RISK_MEDIUM).length === 0;
+function updateFakeAllAvailability() {
+    fakeAllButton.disabled = !paused || fakeableTargets().length === 0;
 }
 
-// Shared batch-write core for all three block buttons — takes the
-// already-filtered target list and the button that triggered it, so
-// blockAll()/blockLowRisk()/blockMedium() are each a one-line call
-// instead of three near-identical copies of this same sequential-write/
-// re-entrancy-guard/resume dance (see B15 — consolidate near-duplicates,
-// don't maintain them in parallel).
-async function blockTargets(targets, triggerButton) {
-    if ( triggerButton.disabled ) { return; }
-    triggerButton.disabled = true;
+// Writes a Fake rule for every visible row that has one, then refreshes the panel once. Sequential (not Promise.all):
+// each write is a storage read-modify-write in the background worker. Re-entrancy guard: the button is disabled for
+// the duration. After the batch, ONE MSG_APPLY_PRIVACY_EXTRAS for this session's host applies the auto-privacy extras
+// (custom-scriptlets.js applyPrivacyExtrasForHost), as "Block all" did before.
+async function fakeAll() {
+    if ( fakeAllButton.disabled ) { return; }
+    fakeAllButton.disabled = true;
+    const targets = fakeableTargets();
     try {
         for ( const { entry, mapping } of targets ) {
             await addScriptletRule(entry, mapping);
@@ -682,48 +708,13 @@ async function blockTargets(targets, triggerButton) {
     }
 }
 
-// Writes a rule for every currently visible, blockable row in one batch,
-// then refreshes the panel once. Sequential (not Promise.all) — each write
-// goes through the background worker's own storage read-modify-write cycle
-// (addCustomScriptletRule()), so serializing avoids concurrent writers
-// racing on the same stored array. Re-entrancy guard (disabling the button
-// for the duration) is needed because the sequential awaits otherwise leave
-// a window where a second click could start an overlapping batch.
-//
-// After the whole batch succeeds, sends ONE MSG_APPLY_PRIVACY_EXTRAS for
-// this session's host — this (not the per-row "Select" button) is what
-// triggers applyPrivacyExtrasForHost() in custom-scriptlets.js, which now
-// applies unconditionally (7.0.0 removed the old manual dashboard toggle
-// this used to be gated on).
-async function blockAll() {
-    const targets = [];
-    for ( const [ row, target ] of rowRegistry ) {
-        if ( row.hidden ) { continue; }
-        targets.push(target);
-    }
-    await blockTargets(targets, blockAllButton);
-}
-
-// Cumulative by design (a risk THRESHOLD, not an exact-tier filter) — per
-// explicit request, "Block Medium" blocks Low+Medium together, not Medium
-// alone. Consistent with how the three button colours already read as an
-// escalating scale (green -> yellow -> red), not three independent,
-// unrelated buckets.
-async function blockLowRisk() {
-    await blockTargets(blockableRowsUpToRisk(RISK_LOW), blockLowButton);
-}
-
-async function blockMedium() {
-    await blockTargets(blockableRowsUpToRisk(RISK_MEDIUM), blockMediumButton);
-}
-
 function setPaused(value) {
     paused = value;
     pausedBanner.hidden = !value; pauseIndicator.hidden = !value;
     pauseButton.hidden = value; actionHead.hidden = !value;
     for ( const cell of body.querySelectorAll('td.col-block') ) { cell.hidden = !value; }
     if ( value ) { clearInterval(clock); }
-    updateBlockAllAvailability();
+    updateFakeAllAvailability();
 }
 async function pause() { await sendMessage({ what: MSG_PAUSE_PRIVACY_INSPECTOR }); setPaused(true); }
 async function resume() {
@@ -802,9 +793,7 @@ function stopPoll() {
 }
 
 pauseButton.addEventListener('click', pause);
-blockAllButton.addEventListener('click', blockAll);
-blockLowButton.addEventListener('click', blockLowRisk);
-blockMediumButton.addEventListener('click', blockMedium);
+fakeAllButton.addEventListener('click', fakeAll);
 resumeButton.addEventListener('click', resume);
 exitButton.addEventListener('click', stopInspectorAndCloseWindow);
 
@@ -836,7 +825,7 @@ if ( !snapshot ) { window.close(); } else {
     const fragment = document.createDocumentFragment();
     for ( const entry of snapshot.entries ) { fragment.append(buildRow(entry)); }
     body.append(fragment);
-    updateEmpty(); updateBlockAllAvailability();
+    updateEmpty(); updateFakeAllAvailability();
     setPaused(snapshot.session.phase === 'paused');
     if ( snapshot.session.phase === 'running' ) { startClock(snapshot.session.startTime, snapshot.session.timeElapsed); }
     startPoll();

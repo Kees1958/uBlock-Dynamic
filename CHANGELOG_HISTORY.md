@@ -17,7 +17,40 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
-## 11.2.3 — Options: Brave signals row always shown, spacing (owner's requests 2026-11-30)
+## 11.3.0 — Fake values (phase 1), identifiability, same-site host scope, restored-rule conversion; Options row (owner's decisions 2026-11-30)
+- **Fake values, phase 1** (design doc "uBD — Fake values instead of blocking, with an identifiability indicator").
+  Owner's answers: where a fake exists Block is dropped completely (row and bulk) — Block only for signals without a
+  fake; one "Fake all"; strength Balanced only (no answer -> recommended); saved Block rules that have a Fake are
+  converted (owner: "drop block rules completely, so also convert old ones") — privacy-rule-scope.js
+  RETIRED_MITIGATIONS (prevent-canvas 2d, abort-on-property-read OfflineAudioContext / AudioContext /
+  navigator.hardwareConcurrency / navigator.deviceMemory / navigator.getBattery -> ubd-fake-signal), run by the update's
+  rescope and after a settings restore.
+  - js/data/fake-signals.js (new): FAKE_SCRIPTLET_NAME 'ubd-fake-signal', FAKE_SCRIPTLET_FILE, FAKE_TECHNIQUES (canvas,
+    audio, cpu-cores, device-memory, battery), FAKE_TECHNIQUE_INFO, FAKE_SEED_PATTERN, CATEGORY_IDENTIFIABILITY (every
+    inspector category), IDENTIFIABILITY_RANK / _MARKER.
+  - js/core/fake-signal-seed.js (new): 32-byte session key in chrome.storage.session (created once, shared in-flight
+    promise, a failure is not cached); seed = first 32 bits of SHA-256(key | site domain | technique).
+  - js/scripting/fake-signal.js (new, MAIN world): reads/deletes the custom-scriptlet argument slot; no or malformed
+    seed -> nothing; once per technique per frame; Proxy-wrapped (native look, original property attributes);
+    position-bound noise (canvas: 1 pixel in 64 ±1 on one colour channel, readback only, max 1e6 pixels; audio: 1
+    sample in 16 ±1e-7, max 2e6 samples); CPU / memory buckets [4, 8] never above the real value; battery charging 1.
+  - js/core/custom-scriptlets.js: the Fake name is a known name; injection runs FAKE_SCRIPTLET_FILE with args
+    [ technique, seed for siteDomainOf(frame host) ]; no seed -> not injected.
+  - js/data/scriptlet-rule-labels.js RULE_INFO: one Low entry per technique, from FAKE_TECHNIQUE_INFO.
+  - privacy/privacy-inspector.*: CATEGORY_FAKE_MAP (canvas, audio, legit-signals hardwareConcurrency/deviceMemory,
+    device getBattery); a row offers Fake OR (no fake) Block, the tooltip with its breakage rating; Break risk rates
+    that action; a saved old Block rule still covers (hides) its row; Identifies column + "Most identifying first" sort (rows re-ordered, never rebuilt);
+    "Fake all" (+ the auto-privacy extras, as Block all did); navigator-plugins mapping removed; canvas, audio and
+    legit-signals groups in the Low tier (mixed group -> its lower member's tier); category texts updated.
+  - css/panel-shared.css: .monitor-btn-blockall removed (no user left).
+  - tools/test-fake-signals.mjs + tools/e2e-fake-signals.mjs (real Chrome): complete-check 110.
+- **Same-site tracking frames / pixels saved for the whole host** (owner, nu.nl): privacy-rule-scope.js elementSrcMatch
+  same-site -> `${origin}/` (was the first folder). The update's rescope merges 11.2.2's folder rules.
+- **Restored rules converted:** a backup drops `source`, so restored inspector rules came back as 'import' and were never
+  rescoped. custom-scriptlets.js isRescopable(): an 'import' rule the risk table recognises (describeScriptletRule) is
+  rescoped too; settings-routes runs rescopeFingerprintInspectorRules() after importing scriptlet rules.
+
+## 11.3.0 (part) — Options: Brave signals row always shown, spacing (owner's requests 2026-11-30)
 - **"Exclude fingerprinting signals in Inspector which Brave already covers"** (owner's wording) replaces 11.2.2's
   hidden-until-detected "Leave to Brave what Brave already protects" row: on the owner's Brave the row never appeared.
   - New key `omitBrowserSignals` (js/data/browser-handled-signals.js OMIT_BROWSER_SIGNALS_SETTING_KEY), default `null`

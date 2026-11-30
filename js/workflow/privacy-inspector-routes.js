@@ -123,7 +123,7 @@ export async function handleGetMatchingScriptletRules(request, sender) {
 // already-used-by-the-sandbox-editor addCustomScriptletRule() — no new
 // storage or dispatch logic here. (11.2.2, owner's decision) The rule is first
 // widened by core/privacy-rule-scope.js — saved for the site's domain, a tracking
-// frame / pixel for its source host or folder — so the panel sends the rule exactly
+// frame / pixel for its source host (11.3.0; was host or folder) — so the panel sends the rule exactly
 // as observed and the scope is decided in one place. The breakage data it needs is
 // held for the Fingerprint inspector until its session stops.
 export async function handleAddPrivacyScriptletRule(request) {
@@ -132,11 +132,11 @@ export async function handleAddPrivacyScriptletRule(request) {
     return addCustomScriptletRule(scopePrivacyRule(request.rule, breakageRiskOf), 'privacy-inspector');
 }
 
-// Sent once by the Privacy Inspector panel after "Block All" finishes
-// writing its whole batch of rules (not after each individual "Select") —
+// Sent once by the Privacy Inspector panel after "Fake all" (11.3.0; was "Block All") finishes
+// writing its whole batch of rules (not after each individual Fake / Block) —
 // see applyPrivacyExtrasForHost() in custom-scriptlets.js: this now applies
 // unconditionally (7.0.0 removed the old autoApplyPrivacyExtras dashboard
-// toggle this used to be gated on), "Block All" itself is the only
+// toggle this used to be gated on), the bulk button itself is the only
 // remaining condition.
 export async function handleApplyPrivacyExtras(request) {
     await applyPrivacyExtrasForHost(siteDomainOf(request.hostname));   // (11.2.2) the site's domain, like its rules

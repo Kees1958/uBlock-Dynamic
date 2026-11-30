@@ -38,7 +38,7 @@ const READER_DIRS = [ 'js/core', 'js/scripting', 'js/offscreen', 'js/security', 
 // (11.0.0) js/data/power-tools.js: arePowerToolsShown() is the one reader of advancedUser — popup, background and
 // dashboard all read it through that function (by POWER_TOOLS_SETTING_KEY, never the literal), so the literal is there.
 // (11.0.0) js/data/seamless-switch.js: isSeamlessSurfingEnabled() is the one reader of seamlessSurfingEnabled (same shape).
-// (11.2.2) js/data/browser-handled-signals.js: OMIT_BROWSER_SIGNALS_SETTING_KEY (11.2.3; was leaveSignalsToBrowser) is
+// (11.2.2) js/data/browser-handled-signals.js: OMIT_BROWSER_SIGNALS_SETTING_KEY (11.3.0; was leaveSignalsToBrowser) is
 // read by js/core/privacy-inspector.js probeSkipFiles() through that constant, so the literal omitBrowserSignals is there.
 const READER_FILES = [ 'js/workflow/background.js', 'js/data/power-tools.js', 'js/data/seamless-switch.js', 'js/data/browser-handled-signals.js' ];
 // securityConfig keys with NO dashboard checkbox ON PURPOSE. Each needs a reason; a new key here is a decision, not a default.

@@ -73,6 +73,10 @@ import { getFilteringMode, MODE_NONE } from './mode-manager.js';
 import { CUSTOM_SCRIPTLET_MAX } from './dnr-budgets.js';
 import { REJECTED_LINE_PREFIX } from '../data/editor-annotations.js';
 import { POPUP_OPTION_REJECTION, isPopupOptionLine, parsePopunderLine } from '../util/popunder-parser.js';
+import { FAKE_SCRIPTLET_FILE, FAKE_SCRIPTLET_NAME, fakeTechniqueOf } from '../data/fake-signals.js';
+import { describeScriptletRule } from '../data/scriptlet-rule-labels.js';
+import { fakeSignalSeedFor } from './fake-signal-seed.js';
+import { siteDomainOf } from './privacy-rule-scope.js';
 
 // Input-validation bounds for addCustomScriptletRule() — see its own
 // comment. Same per-string length as filter-manager.js's
@@ -98,7 +102,8 @@ export function hostnameMatches(pageHostname, ruleHostname) {
     return pageHostname.endsWith(`.${ruleHostname}`);
 }
 
-const KNOWN_NAMES_SET = new Set(KNOWN_SCRIPTLET_NAMES);
+// (11.3.0) Plus the extension's own Fake scriptlet (js/data/fake-signals.js) — not in the AdGuard / uBO library.
+const KNOWN_NAMES_SET = new Set([ ...KNOWN_SCRIPTLET_NAMES, FAKE_SCRIPTLET_NAME ]);
 
 // Rule-identity comparator — single source of truth for "is this the same
 // rule" used both when preventing a new duplicate (addCustomScriptletRule)
@@ -575,9 +580,18 @@ export function clearPrivacyInspectorScriptletRules() {
 }
 
 // (11.2.2, owner's decision) The sources whose rules the Fingerprint inspector made itself, so their scope is ours to
-// widen (js/core/privacy-rule-scope.js). Never 'import' (a person's own ABP rules keep the site they named) and never
-// sandbox-authored rules.
+// widen (js/core/privacy-rule-scope.js). Never sandbox-authored rules.
 const RESCOPABLE_SOURCES = Object.freeze([ 'privacy-inspector', AUTO_PRIVACY_SOURCE ]);
+// (11.3.0) A settings backup does not keep a rule's source: a restored inspector rule comes back as 'import' and was
+// never converted (owner's nu.nl rules stayed on www.nu.nl). An imported rule IS rescoped when it is exactly one of the
+// inspector's own protections (the shared risk table recognises it: js/data/scriptlet-rule-labels.js) — a person's
+// other ABP rules (noeval, set-constant of their choice …) keep the site they named.
+const IMPORT_SOURCE = 'import';
+function isRescopable(rule) {
+    if ( rule.exception === true ) { return false; }
+    if ( RESCOPABLE_SOURCES.includes(rule.source) ) { return true; }
+    return rule.source === IMPORT_SOURCE && describeScriptletRule(rule) !== null;
+}
 
 // (11.2.2) One-time conversion of rules saved before 11.2.2: each Fingerprint-inspector rule is rewritten by `scope`
 // ({ hostname, name, args } -> same, wider) and rules that become the same are merged into the first stored one (its
@@ -588,13 +602,13 @@ export async function rescopeCustomScriptletRules(scope) {
     const kept = [];
     let before = 0, after = 0, changed = false;
     for ( const rule of stored ) {
-        if ( RESCOPABLE_SOURCES.includes(rule.source) === false || rule.exception === true ) { kept.push(rule); continue; }
+        if ( isRescopable(rule) === false ) { kept.push(rule); continue; }
         before++;
         const scoped = scope({ hostname: rule.hostname, name: rule.name, args: rule.args });
         const next = { ...rule, hostname: scoped.hostname, name: scoped.name, args: scoped.args };
         if ( next.hostname !== rule.hostname || next.name !== rule.name
             || (next.args || []).join('\u0000') !== (rule.args || []).join('\u0000') ) { changed = true; }
-        const twin = kept.find(r => RESCOPABLE_SOURCES.includes(r.source) && isSameRuleContent(r, next));
+        const twin = kept.find(r => isRescopable(r) && isSameRuleContent(r, next));
         if ( twin !== undefined ) {
             changed = true;
             if ( String(next.createdAt) < String(twin.createdAt) ) { twin.createdAt = next.createdAt; }
@@ -922,7 +936,19 @@ export async function injectCustomScriptletsForFrame({ tabId, frameId, hostname 
         // each directive's shim-then-file pair must fully complete before the next one starts, since both
         // share one single-slot global on the target frame.
         for ( const d of matching ) {
-            const file = SCRIPTLET_NAME_TO_FILE[d.name];
+            // (11.3.0) A Fake rule runs the extension's own page file, with the seed for this frame's site added as the
+            // second argument (js/core/fake-signal-seed.js). No seed -> not injected (the fake is never unseeded).
+            let args = d.args;
+            let file;
+            if ( d.name === FAKE_SCRIPTLET_NAME ) {
+                const technique = fakeTechniqueOf(d);
+                const seed = technique === null ? null : await fakeSignalSeedFor(siteDomainOf(hostname), technique);
+                if ( seed === null ) { continue; }
+                args = [ technique, seed ];
+                file = FAKE_SCRIPTLET_FILE;
+            } else {
+                file = SCRIPTLET_NAME_TO_FILE[d.name];
+            }
             // Shouldn't happen — every stored rule's name was already
             // validated against KNOWN_SCRIPTLET_NAMES at write time (see
             // isKnownScriptletName() callers) — but fail closed rather
@@ -941,8 +967,8 @@ export async function injectCustomScriptletsForFrame({ tabId, frameId, hostname 
                     world: 'MAIN',
                     func: setCustomScriptletArgsForFrame,
                     args: [
-                        { name: d.name, args: d.args, verbose: false, engine: 'extension', uniqueId: d.uid },
-                        d.args,
+                        { name: d.name, args, verbose: false, engine: 'extension', uniqueId: d.uid },
+                        args,
                     ],
                     injectImmediately: true,
                 });

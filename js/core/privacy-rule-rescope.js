@@ -1,7 +1,7 @@
 // ── privacy-rule-rescope.js ──────────────────────────────────────────────────
 // (11.2.2, owner's decision 2026-11-30) The ONE upgrade step that widens the Fingerprint inspector rules saved before
 // 11.2.2 the same way new ones are saved (js/core/privacy-rule-scope.js): site domain instead of hostname, a tracking
-// frame / pixel for its source host or folder — and merges the per-article rules that become one. Run from
+// frame / pixel for its source host (11.3.0; was host or folder) — and merges the per-article rules that become one. Run from
 // js/workflow/background.js runVersionMigration(); idempotent (a second run writes nothing).
 //
 // Public interface:

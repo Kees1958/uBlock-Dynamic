@@ -66,7 +66,7 @@ async function renderSecurityConfig() {
     if ( !config ) { return null; }
     for ( const input of qsa$('section[data-pane="security"] input[data-setting]') ) {
         const key = input.dataset.setting;
-        // (11.2.3) Only booleans: a null (not chosen yet) is rendered by its own row below.
+        // (11.3.0) Only booleans: a null (not chosen yet) is rendered by its own row below.
         if ( Object.hasOwn(config, key) && typeof config[key] === 'boolean' ) {
             input.checked = config[key];
         }
@@ -96,7 +96,7 @@ dom.on(
 
 /******************************************************************************/
 
-// (11.2.2, owner's decision) The Fingerprint inspector leaves the browser's own protected signals out. (11.2.3, owner's
+// (11.2.2, owner's decision) The Fingerprint inspector leaves the browser's own protected signals out. (11.3.0, owner's
 // request) Always shown, in the owner's words; untouched it shows what the service worker will do (same detection:
 // browserKeyFromBrands), ticked / unticked it is the person's choice (saved like every [data-setting] checkbox).
 const SIGNAL_WORDS = Object.freeze({ canvas: 'canvas', webgl: 'WebGL', audio: 'audio', 'navigator-plugins': 'plugins' });

@@ -224,36 +224,7 @@ body {
     background-color: color-mix(in srgb, var(--color-green) 25%, var(--surface-1));
     }
 
-/* Block All — solid fill (rather than Exit's outline-only red) so it reads
-   as the stronger, list-wide action while still sharing --color-red's
-   "block/danger" semantics with Exit and the blocked-row colour. */
-.monitor-btn-blockall {
-    background-color: var(--color-red);
-    border-color: var(--color-red);
-    /* BUG FIX (found while adding the Low/Medium tier buttons below):
-       white text here only reaches 3.82:1 (light) / 2.69:1 (dark) —
-       both fail the 4.5:1 minimum for this button's actual text size
-       (0.85em, not large/bold, so the 3:1 exception doesn't apply).
-       Black text reaches 5.50:1 / 7.80:1 — verified, not eyeballed,
-       same computation method as every other ratio in this codebase. */
-    color: black;
-    }
-
-.monitor-btn-blockall:hover {
-    background-color: color-mix(in srgb, var(--color-red) 85%, black);
-    }
-
-/* Disabled while nothing blockable is currently visible (all rows filtered
-   out, or every listed signal already has a rule) — same dimmed treatment
-   as the per-row cr-select-btn's disabled state (privacy-inspector.css). */
-.monitor-btn-blockall:disabled {
-    cursor: not-allowed;
-    opacity: 0.5;
-    }
-
-.monitor-btn-blockall:disabled:hover {
-    background-color: var(--color-red);
-    }
+/* (11.3.0) .monitor-btn-blockall removed: the Fingerprint inspector's "Block all" was its only user (bulk only fakes now). */
 
 /* Block Low Risk / Block Medium — same solid-fill pattern as Block All
    above (verified black text, not white — see that rule's own comment),

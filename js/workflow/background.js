@@ -774,7 +774,9 @@ async function runVersionMigration(currentVersion) {
         console.error('[uBlock-Dynamic] runVersionMigration: 11.2.1 tracking-filter conversion failed (retried at the next start):', reason);
     }
     // (11.2.2) Fingerprint inspector rules saved before 11.2.2 are widened like new ones (site domain; a tracking frame /
-    // pixel for its source host or folder) and per-article duplicates merged. Idempotent; retried on failure.
+    // pixel for its source host) and per-article duplicates merged. Idempotent; retried on failure. Runs at every
+    // update: (11.3.0) it also turns 11.2.2's per-folder same-site rules into one per host, and converts restored
+    // ('import') rules that are inspector protections.
     try {
         await rescopeFingerprintInspectorRules();
     } catch (reason) {

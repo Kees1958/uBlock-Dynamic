@@ -60,7 +60,7 @@ check('a "Brave" user-agent string alone -> null', M.browserKeyFromBrands({ user
 check('nothing -> null, no throw', M.browserKeyFromBrands(undefined) === null && M.browserKeyFromBrands(null) === null);
 check('one detection for worker and page (no page-only isBrave())', Object.hasOwn(M, 'detectBrowserKey') === false);
 
-console.log('--- 3b. the choice (11.2.3) ---');
+console.log('--- 3b. the choice (11.3.0) ---');
 check('untouched follows detection', M.resolveSkipBrowserKey(null, 'brave') === 'brave' && M.resolveSkipBrowserKey(undefined, null) === null);
 check('ticked wins over a failed detection', M.resolveSkipBrowserKey(true, null) === M.OPTION_BROWSER_KEY);
 check('unticked wins over detection', M.resolveSkipBrowserKey(false, 'brave') === null);

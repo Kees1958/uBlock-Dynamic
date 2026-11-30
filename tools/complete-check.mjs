@@ -945,15 +945,24 @@ await run('107. Tracking filters — independent on/off lists, per-list exceptio
 // ── 108. Fingerprint inspector rule scope (11.2.2, owner's decision 2026-11-30) ──
 // Rules saved for the site's domain; tracking frames/pixels for their third-party source host (unless sites need it) or
 // same-site folder; beacons in the do-nothing form; the one-time widening + merging of older rules; owner-held data.
-await run('108. Fingerprint inspector rule scope — domain, source host / folder, safe beacon, conversion (11.2.2)', () => {
+await run('108. Fingerprint inspector rule scope — domain, source host, safe beacon, conversion incl. restored rules (11.2.2/11.3.0)', () => {
     execFileSync(process.execPath, [ 'tools/test-privacy-rule-scope.mjs' ], { stdio: 'inherit', cwd: ROOT });
 });
 
 // ── 109. Browser-handled signals (11.2.2, owner's request 2026-11-30) ──
 // The Fingerprint inspector hides what the browser itself already protects (Brave, its documented list only), behind
 // a switch shown only when that browser is detected; hidden rows are never blocked.
-await run('109. Fingerprint inspector — hide what the browser already protects (Brave) (11.2.2)', () => {
+await run('109. Fingerprint inspector — leave out what the browser already protects (Brave) (11.2.2/11.3.0)', () => {
     execFileSync(process.execPath, [ 'tools/test-browser-handled-signals.mjs' ], { stdio: 'inherit', cwd: ROOT });
+});
+
+// ── 110. Fake values instead of blocking, phase 1 (11.3.0, owner's decisions 2026-11-30) ──
+// Data (identifiability for every inspector category, Low rating per technique), mirrors with the page file, seeds per
+// site / technique / session, the page file in jsdom, wiring; then canvas / audio / CPU / memory / battery in REAL
+// Chrome with the real extension (skipped without Chrome).
+await run('110. Fingerprint inspector — fake values per site and session, identifiability (11.3.0)', () => {
+    execFileSync(process.execPath, [ 'tools/test-fake-signals.mjs' ], { stdio: 'inherit', cwd: ROOT });
+    execFileSync(process.execPath, [ 'tools/e2e-fake-signals.mjs' ], { stdio: 'inherit', cwd: ROOT });
 });
 
 // ── Summary ───────────────────────────────────────────────────────────

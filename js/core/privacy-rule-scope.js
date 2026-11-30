@@ -11,14 +11,17 @@
 //       sign-in, CAPTCHA, players, or a tracker exception / Privacy Badger / Disconnect / Ghostery "needed" entry:
 //       breakage-risk.js RISK_HIGH or RISK_MEDIUM, the same verdict the DNR tracking filter shows): then the exact
 //       address stays, so e.g. Stripe's payment frame on cnn.com keeps working;
-//     - a same-site source: its first path folder (https://www.nu.nl/sport/) — never the whole host, which would also
-//       stop the site's own players and embeds; an address without a folder keeps its exact path.
+//     - a same-site source: (11.3.0, owner's decision — per-folder rules still piled up on nu.nl) its whole host
+//       (https://www.nu.nl/), like a third-party source. Trade-off accepted: the site's own frames / images from that
+//       host are stopped too (e.g. its own video player frame); the rule is per site and removable.
+//       (11.2.2 saved the first path folder, https://www.nu.nl/sport/; the update converts those to the host.)
 //
 // Public interface:
 //   siteDomainOf(hostname)              — pure: the domain a rule is saved for
 //   elementSrcMatch(srcUrl, siteDomain, riskOf) — pure: the address match for prevent-element-src-loading, or null
 //   scopePrivacyRule(rule, riskOf)      — pure: { hostname, name, args } -> the same rule, saved as wide as decided
-//                                         (and a retired mitigation replaced — the beacon one, 11.2.2)
+//                                         (and a retired mitigation replaced — the beacon one, 11.2.2; the Block rules
+//                                         that have a Fake, 11.3.0)
 //   isElementSrcRuleCovering(rule, entryHost, tag, url) — pure: does a saved rule already stop this element
 //
 // `riskOf(host)` is injected (breakage-risk.js breakageRiskOf, after its data is loaded) so this module stays pure and
@@ -27,17 +30,28 @@
 
 import { etldPlusOne } from './matrix-classifier.js';
 import { RISK_HIGH, RISK_MEDIUM } from '../data/scriptlet-rule-labels.js';
+import { FAKE_TECHNIQUES, fakeRuleFor } from '../data/fake-signals.js';
 
 // The scriptlet whose second argument is an address (privacy/privacy-inspector.js elementSrcRule()).
 export const ELEMENT_SRC_SCRIPTLET = 'prevent-element-src-loading';
 // (11.2.2, owner's decision) Mitigations the inspector no longer saves, and their replacement. The beacon one threw on
 // every read of navigator.sendBeacon (broke nos.nl / bnr.nl); the replacement is a do-nothing that answers "sent".
 // Applied by scopePrivacyRule(), so the one-time conversion turns a saved old rule into the new one.
+// (11.3.0, owner's decision) Where a Fake exists, Block is dropped completely — saved Block rules for those signals are
+// converted to the Fake (canvas 2D, both audio contexts, CPU cores, device memory, battery). Two audio rules on one
+// site become one Fake rule (the conversion merges equal rules). WebGL and the old no-argument prevent-canvas (which
+// also stops WebGL) have no fake yet and stay.
+function retired(fromName, fromArgs, to) {
+    return Object.freeze({ from: Object.freeze({ name: fromName, args: Object.freeze(fromArgs) }), to: Object.freeze(to) });
+}
 const RETIRED_MITIGATIONS = Object.freeze([
-    Object.freeze({
-        from: Object.freeze({ name: 'abort-on-property-read', args: Object.freeze([ 'navigator.sendBeacon' ]) }),
-        to:   Object.freeze({ name: 'set-constant', args: Object.freeze([ 'navigator.sendBeacon', 'trueFunc' ]) }),
-    }),
+    retired('abort-on-property-read', [ 'navigator.sendBeacon' ], { name: 'set-constant', args: Object.freeze([ 'navigator.sendBeacon', 'trueFunc' ]) }),
+    retired('prevent-canvas', [ '2d' ], fakeRuleFor(FAKE_TECHNIQUES.CANVAS)),
+    retired('abort-on-property-read', [ 'OfflineAudioContext' ], fakeRuleFor(FAKE_TECHNIQUES.AUDIO)),
+    retired('abort-on-property-read', [ 'AudioContext' ], fakeRuleFor(FAKE_TECHNIQUES.AUDIO)),
+    retired('abort-on-property-read', [ 'navigator.hardwareConcurrency' ], fakeRuleFor(FAKE_TECHNIQUES.CPU_CORES)),
+    retired('abort-on-property-read', [ 'navigator.deviceMemory' ], fakeRuleFor(FAKE_TECHNIQUES.DEVICE_MEMORY)),
+    retired('abort-on-property-read', [ 'navigator.getBattery' ], fakeRuleFor(FAKE_TECHNIQUES.BATTERY)),
 ]);
 function replaceRetiredMitigation(rule) {
     const args = Array.isArray(rule.args) ? rule.args : [];
@@ -61,11 +75,8 @@ export function elementSrcMatch(srcUrl, siteDomain, riskOf) {
     try { u = new URL(srcUrl); } catch { return null; }
     if ( u.protocol !== 'https:' && u.protocol !== 'http:' ) { return null; }
     const exact = `${u.origin}${u.pathname}`;
-    const sameSite = siteDomainOf(u.hostname) === siteDomain;
-    if ( sameSite ) {
-        const folder = /^\/[^/]+\//.exec(u.pathname);
-        return folder === null ? exact : `${u.origin}${folder[0]}`;
-    }
+    // (11.3.0) Same site: the whole host (owner's decision; was the first path folder).
+    if ( siteDomainOf(u.hostname) === siteDomain ) { return `${u.origin}/`; }
     const risk = typeof riskOf === 'function' ? riskOf(u.hostname) : undefined;
     return NEEDED_HOST_RISKS.includes(risk) ? exact : `${u.origin}/`;
 }

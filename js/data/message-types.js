@@ -140,7 +140,7 @@ export const MSG_GET_PRIVACY_INSPECTOR_DATA = 'getPrivacyInspectorData';
 export const MSG_PRIVACY_INSPECTOR_ENTRY = 'privacyInspectorEntry';
 export const MSG_PRIVACY_INSPECTOR_CLOSED = 'privacyInspectorClosed'; // notify panel to close (timeout / clash / force-close) — mirrors MSG_MATRIX_CLOSED
 export const MSG_ADD_PRIVACY_SCRIPTLET_RULE = 'addPrivacyScriptletRule'; // panel → SW, mitigation via scriptlet
-export const MSG_APPLY_PRIVACY_EXTRAS = 'applyPrivacyExtras'; // panel → SW, sent once after "Block All" completes — see applyPrivacyExtrasForHost() in custom-scriptlets.js
+export const MSG_APPLY_PRIVACY_EXTRAS = 'applyPrivacyExtras'; // panel → SW, sent once after "Fake all" completes (11.3.0; was "Block All") — see applyPrivacyExtrasForHost() in custom-scriptlets.js
 
 // ── Cookie / consent-clicker ─────────────────────────────────────────────
 // See COOKIE-CLICKER-DESIGN.md for the feature's full design history.

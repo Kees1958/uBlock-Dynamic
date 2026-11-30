@@ -2,7 +2,7 @@
 // (11.2.2, owner's request 2026-11-30) The Fingerprint inspector is browser-agnostic: some browsers already protect
 // certain fingerprinting signals themselves. A switch in the inspector ("Hide what <browser> already protects") hides
 // those rows, so the list shows only what is left to act on. One table per browser, declared ONCE here.
-// (11.2.2, owner's follow-up) The choice lives in the Options tab, power tools section. (11.2.3, owner's request) The row
+// (11.2.2, owner's follow-up) The choice lives in the Options tab, power tools section. (11.3.0, owner's request) The row
 // is ALWAYS shown, worded "Exclude fingerprinting signals in Inspector which Brave already covers": on the owner's Brave the
 // 11.2.2 detection said "not Brave", so the row never appeared. Untouched, it follows detection; once ticked or unticked,
 // the person's choice wins (resolveSkipBrowserKey). When it applies, the inspector's probe does not even hook those
@@ -42,7 +42,7 @@ export const BROWSER_HANDLED_SIGNALS = Object.freeze({
     }),
 });
 
-// (11.2.3) Replaces 11.2.2's 'leaveSignalsToBrowser': that key was saved as true for everyone (Chrome users too) by
+// (11.3.0) Replaces 11.2.2's 'leaveSignalsToBrowser': that key was saved as true for everyone (Chrome users too) by
 // its default, so a stored value was never a choice. The old key is unknown now and dropped on load (config.js).
 export const OMIT_BROWSER_SIGNALS_SETTING_KEY = 'omitBrowserSignals';
 // Follow detection — the default, until the person ticks or unticks the row.
@@ -78,7 +78,7 @@ export function isHandledByBrowser(browserKey, entry) {
 }
 
 // Brave's user agent is Chrome's, so the UA string is never used. The "Brave" brand Brave puts in
-// navigator.userAgentData.brands (its client hints) is read in the worker and the dashboard alike. (11.2.3) The page-only
+// navigator.userAgentData.brands (its client hints) is read in the worker and the dashboard alike. (11.3.0) The page-only
 // navigator.brave.isBrave() check is gone: it could make the row say "on" while the worker, which has no navigator.brave,
 // skipped nothing. When the brand is missing the person ticks the row themselves.
 // GUARD: any failure means "not detected" — an untouched row is then off and nothing is skipped.
