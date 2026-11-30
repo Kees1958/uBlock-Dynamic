@@ -110,13 +110,22 @@ export const AD_PLACEHOLDER_WORDS = Object.freeze([
     'ad', 'ads', 'adv', 'advert', 'adverts', 'advertisement', 'advertising', 'advertentie', 'advertenties',
     'adslot', 'adunit', 'adcontainer', 'adwrapper', 'adbox', 'adspace', 'dfp', 'gpt', 'sponsor', 'sponsored',
     'anzeige', 'werbung', 'reklame', 'reklama', 'publicite', 'publicidad', 'pubblicita',
+    'sponsorship', 'promoted', 'advertorial', 'gesponsord', 'gesponsert',
 ]);
 // Whole visible texts (text or CSS ::before/::after content, lower case, spaces collapsed) that only LABEL an ad space.
 /** @public the one source the page script's copy mirrors — js/scripting/ad-cleaner.js cannot import; proven equal by tools/test-ad-cleaner.mjs */
 export const AD_PLACEHOLDER_LABELS = Object.freeze([
     'ad', 'ads', 'advertisement', 'advertising', 'advertentie', 'advertenties', 'ad feedback', 'sponsored',
     'gesponsord', 'gesponsert', 'anzeige', 'werbung', 'publicité', 'publicidad', 'pubblicità', 'reklama', 'reklame',
-    'annonse', 'annons', 'mainos', 'annonce',
+    'annonse', 'annons', 'mainos', 'annonce', 'promoted', 'advertorial', 'sponsored content',
+]);
+// (11.3.0, owner's request — tech.ufdmedia.com aside.takeover-banner[data-sponsor-content]) Sponsored boxes: a box whose
+// OWN id / class / data-* (name or value) carries one of these words is an ad even WITH content (image, link, short
+// text), unlike the empty placeholders above. Only these strong words — "ad" / "ads" alone are too common for boxes with
+// content (a page wrapper div[data-page-ads]). Plural "sponsors" is NOT a word here: a conference's sponsor list stays.
+/** @public the one source the page script's copy mirrors — js/scripting/ad-cleaner.js cannot import; proven equal by tools/test-ad-cleaner.mjs */
+export const SPONSORED_BOX_WORDS = Object.freeze([
+    'sponsor', 'sponsored', 'sponsorship', 'promoted', 'advertorial', 'gesponsord', 'gesponsert',
 ]);
 // The selector shapes a kept placeholder may have: `tag.class`, `#id`, `tag[data-x="v"]`, and the same three inside
 // `tag:has(> …)` for a box whose ad signal sits on its direct child. Identifiers: CSS name characters only.

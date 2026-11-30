@@ -28,10 +28,11 @@ const RUN_SETTLE_MS = 2500;        // launch, first survey, the placeholder pass
 const KEEP_SETTLE_MS = 4000;     // the save re-registers the page scripts for the site before the next visit
 const PROTOCOL_TIMEOUT_MS = 60_000;
 const CNN_SELECTOR = 'div.ad-slot-header__wrapper';
+const SPONSORED_SELECTOR = 'aside[data-sponsor-content]';   // (11.3.0) never div[data-page-ads], the page wrapper
 const STORAGE_KEY = `site.${SITE}`;
 const MARK_ATTR = 'data-usd-ad-placeholder';   // js/scripting/ad-cleaner.js PLACEHOLDER_MARK_ATTR   // where saved cosmetic rules for the site live (js/core/filter-manager.js)
-const HIDE_IDS = Object.freeze([ 'cnn', 'vk' ]);
-const KEEP_IDS = Object.freeze([ 'hero', 'adtext', 'adimg', 'adheader', 'addot', 'menu', 'vkreal', 'vklabelreal' ]);
+const HIDE_IDS = Object.freeze([ 'cnn', 'vk', 'spons' ]);   // (11.3.0) spons: a sponsored box with an image
+const KEEP_IDS = Object.freeze([ 'hero', 'adtext', 'adimg', 'adheader', 'addot', 'menu', 'vkreal', 'vklabelreal', 'pagewrap', 'sponsorlist', 'promostory' ]);
 // (11.2.1) Same readable class as the Volkskrant box, but real content: the re-checked rule must never hide them.
 const VK_LOOKALIKE_IDS = Object.freeze([ 'vkreal', 'vklabelreal' ]);
 const VK_CHECKED_RAW_PREFIX = 'div.h1-container:not(';
@@ -69,6 +70,13 @@ body { font: 16px system-ui; margin: 0; }
   <div id="addot" class="addot"></div>
 </main>
 <header id="adheader" class="ad-header" style="height:100px"></header>
+<!-- (11.3.0, owner's report: tech.ufdmedia.com) A sponsored takeover banner WITH an image, inside the page wrapper that
+     carries data-page-ads; plus look-alikes that must stay: a sponsor list (plural word) and a long promoted story. -->
+<div id="pagewrap" data-page-ads="true" data-page-vendors="x">
+  <aside id="spons" class="takeover-banner" data-sponsor-content="" style="width:300px"><a class="takeover-image" href="#x" target="_blank" rel="noopener"><picture class="takeover-current"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="300" height="250" alt="Sponsor"></picture></a></aside>
+  <section id="sponsorlist" class="sponsors" style="min-height:80px"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="120" height="60" alt="Partner"></section>
+  <div id="promostory" class="promoted-story" style="min-height:80px"><p>${'A long promoted story that is real reading material for the visitor. '.repeat(6)}</p></div>
+</div>
 </body></html>`;
 
 const chromePath = CHROME_CANDIDATES.find(p => fs.existsSync(p));
@@ -107,10 +115,10 @@ try {
     function marked(ids) { return page.evaluate((list, attr) => list.map(id => [ id, document.getElementById(id)?.hasAttribute(attr) === true ]), ids, MARK_ATTR); }
     const hidden = await shown(HIDE_IDS);
     const hiddenMarked = await marked(HIDE_IDS);
-    check('CNN wrapper and Volkskrant container hidden by the placeholder pass', hidden.every(([ , vis ]) => vis === false)
+    check('CNN wrapper, Volkskrant container and (11.3.0) the sponsored box hidden by the placeholder pass', hidden.every(([ , vis ]) => vis === false)
         && hiddenMarked.every(([ , m ]) => m), JSON.stringify({ hidden, hiddenMarked }));
     const keptMarked = await marked(KEEP_IDS);
-    check('look-alikes and the surrounding menu are not taken for placeholders', keptMarked.every(([ , m ]) => m === false), JSON.stringify(keptMarked));
+    check('look-alikes, the menu and (11.3.0) the page wrapper, a sponsor list and a long promoted story are not taken', keptMarked.every(([ , m ]) => m === false), JSON.stringify(keptMarked));
     const menu = await shown([ 'menu' ]);
     check('the menu around the CNN box still shows', menu[0][1] === true);
 
@@ -121,6 +129,8 @@ try {
     await sleep(KEEP_SETTLE_MS);
     const saved = await ext.evaluate(async key => (await chrome.storage.local.get(key))[key] ?? [], STORAGE_KEY);
     check('Apply: the CNN box\'s ad-word selector is saved for the site', Array.isArray(saved) && saved.includes(CNN_SELECTOR), JSON.stringify(saved));
+    check('Apply (11.3.0): the sponsored box is saved by its sponsor attribute, never the page wrapper',
+        saved.includes(SPONSORED_SELECTOR) && saved.some(x => x.includes('data-page-ads')) === false, JSON.stringify(saved));
     const plain = saved.filter(s => s.startsWith('{') === false);
     const procedural = saved.filter(s => s.startsWith('{')).map(s => JSON.parse(s).raw ?? '');
     check('Apply: no plain selector is generated, label-only or of our own marker',

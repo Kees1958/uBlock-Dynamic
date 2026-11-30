@@ -68,6 +68,10 @@ function mirroredList(name) {
 }
 check('page script AD_PLACEHOLDER_WORDS = js/data/ad-cleaner.js', JSON.stringify(mirroredList('AD_PLACEHOLDER_WORDS')) === JSON.stringify(ac.AD_PLACEHOLDER_WORDS));
 check('page script AD_PLACEHOLDER_LABELS = js/data/ad-cleaner.js', JSON.stringify(mirroredList('AD_PLACEHOLDER_LABELS')) === JSON.stringify(ac.AD_PLACEHOLDER_LABELS));
+check('page script SPONSORED_BOX_WORDS = js/data/ad-cleaner.js (11.3.0)', JSON.stringify(mirroredList('SPONSORED_BOX_WORDS')) === JSON.stringify(ac.SPONSORED_BOX_WORDS));
+check('sponsored words are ad words too (a kept selector is accepted), "ads" / plural "sponsors" are not strong words',
+    ac.SPONSORED_BOX_WORDS.every(w => ac.AD_PLACEHOLDER_WORDS.includes(w)) && ac.isAdPlaceholderSelector('aside[data-sponsor-content]')
+    && ac.SPONSORED_BOX_WORDS.includes('ads') === false && ac.SPONSORED_BOX_WORDS.includes('sponsors') === false);
 check('isAdPlaceholderSelector: ad-word shapes only', ac.isAdPlaceholderSelector('div.ad-slot-header__wrapper') && ac.isAdPlaceholderSelector('div:has(> div.ad-slot)')
     && ac.isAdPlaceholderSelector('#ad-top') && ac.isAdPlaceholderSelector('div[data-ad-slot="top"]')
     && ac.isAdPlaceholderSelector('div.h1-container') === false && ac.isAdPlaceholderSelector('div:has(> #h1)') === false

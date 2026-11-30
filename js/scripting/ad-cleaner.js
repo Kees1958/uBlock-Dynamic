@@ -85,12 +85,19 @@ const AD_PLACEHOLDER_WORDS = Object.freeze([
     'ad', 'ads', 'adv', 'advert', 'adverts', 'advertisement', 'advertising', 'advertentie', 'advertenties',
     'adslot', 'adunit', 'adcontainer', 'adwrapper', 'adbox', 'adspace', 'dfp', 'gpt', 'sponsor', 'sponsored',
     'anzeige', 'werbung', 'reklame', 'reklama', 'publicite', 'publicidad', 'pubblicita',
+    'sponsorship', 'promoted', 'advertorial', 'gesponsord', 'gesponsert',
 ]);
 const AD_PLACEHOLDER_LABELS = Object.freeze([
     'ad', 'ads', 'advertisement', 'advertising', 'advertentie', 'advertenties', 'ad feedback', 'sponsored',
     'gesponsord', 'gesponsert', 'anzeige', 'werbung', 'publicité', 'publicidad', 'pubblicità', 'reklama', 'reklame',
-    'annonse', 'annons', 'mainos', 'annonce',
+    'annonse', 'annons', 'mainos', 'annonce', 'promoted', 'advertorial', 'sponsored content',
 ]);
+// (11.3.0) MIRROR of js/data/ad-cleaner.js SPONSORED_BOX_WORDS — boxes with these words are ads even with content.
+const SPONSORED_BOX_WORDS = Object.freeze([
+    'sponsor', 'sponsored', 'sponsorship', 'promoted', 'advertorial', 'gesponsord', 'gesponsert',
+]);
+const SPONSORED_BOX_TAGS = Object.freeze(new Set([ 'DIV', 'SECTION', 'ASIDE', 'LI', 'FIGURE' ]));   // never a landmark or a link
+const SPONSORED_BOX_MAX_TEXT = 280;   // characters of visible text, at most: a real story or a sponsor list is longer
 const PLACEHOLDER_MIN_WIDTH_PX = 100;     // a box narrower than this is no reserved ad space
 const PLACEHOLDER_MIN_HEIGHT_PX = 40;     // ...nor one lower than this
 const PLACEHOLDER_MAX_HEIGHT_PX = 1200;   // a taller box is page layout, never one ad space
@@ -359,6 +366,9 @@ function survey() {
 //     an AD_PLACEHOLDER_WORDS token in id / class / data-*, or an ad label as CSS content. Never from a child among
 //     siblings: a lazily loaded section (CNN's headline "stack": an empty ad slot beside headlines not rendered yet) is
 //     no ad space although it is empty for a moment.
+// (11.3.0, owner's request) Also a SPONSORED box with content: same size limits and never-tags, its own id / class /
+// data-* carries a SPONSORED_BOX_WORDS word (sponsor, sponsored, promoted, advertorial …), at most
+// PLACEHOLDER_MAX_DESCENDANTS elements and SPONSORED_BOX_MAX_TEXT characters of text (isSponsoredBox()).
 // The outermost such box is hidden (one CSS rule on a marker attribute, released by Undo). A box whose ad word is its
 // own (or its direct child's) id / class / data-* also gets a selector Apply can keep for the site. (11.2.1) Any other
 // box with a readable class gets a re-checked rule instead (js/data/ad-cleaner.js buildCheckedPlaceholderRule()).
@@ -366,7 +376,7 @@ function survey() {
 function adWordTokens(text) {
     return String(text).replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
 }
-function hasAdWord(text) { return adWordTokens(text).some(t => AD_PLACEHOLDER_WORDS.includes(t)); }
+function hasAdWord(text, words = AD_PLACEHOLDER_WORDS) { return adWordTokens(text).some(t => words.includes(t)); }
 function isAdLabel(text) {
     const t = String(text).replace(/^["']|["']$/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
     return t === '' || AD_PLACEHOLDER_LABELS.includes(t);
@@ -377,20 +387,31 @@ function pseudoText(el, pseudo) {
 }
 function isRendered(el) { return el.getClientRects().length !== 0; }
 
-// The ad word of an element's own id / class / data-*, as a keepable selector part — or null.
-function adWordSelectorPart(el) {
+// The ad word of an element's own id / class / data-* (name or value), as a keepable selector part — or null.
+// (11.3.0) `words`: AD_PLACEHOLDER_WORDS (default) or the strong SPONSORED_BOX_WORDS.
+function adWordSelectorPart(el, words = AD_PLACEHOLDER_WORDS) {
     const tag = el.tagName.toLowerCase();
-    if ( el.id && hasAdWord(el.id) && /^-?[A-Za-z_][\w-]*$/.test(el.id) ) { return `#${el.id}`; }
+    if ( el.id && hasAdWord(el.id, words) && /^-?[A-Za-z_][\w-]*$/.test(el.id) ) { return `#${el.id}`; }
     for ( const cls of el.classList ) {
-        if ( hasAdWord(cls) && /^-?[A-Za-z_][\w-]*$/.test(cls) ) { return `${tag}.${cls}`; }
+        if ( hasAdWord(cls, words) && /^-?[A-Za-z_][\w-]*$/.test(cls) ) { return `${tag}.${cls}`; }
     }
     for ( const attr of el.attributes ) {
         if ( attr.name.startsWith('data-') === false || /^data-[a-z0-9-]+$/.test(attr.name) === false ) { continue; }
         if ( attr.name === PLACEHOLDER_MARK_ATTR ) { continue; }   // our own marker is no signal of the site's
-        if ( hasAdWord(attr.name) ) { return `${tag}[${attr.name}]`; }
-        if ( hasAdWord(attr.value) && /^[\w -]{1,64}$/.test(attr.value) ) { return `${tag}[${attr.name}="${attr.value}"]`; }
+        if ( hasAdWord(attr.name, words) ) { return `${tag}[${attr.name}]`; }
+        if ( hasAdWord(attr.value, words) && /^[\w -]{1,64}$/.test(attr.value) ) { return `${tag}[${attr.name}="${attr.value}"]`; }
     }
     return null;
+}
+
+// (11.3.0, owner's request) A sponsored box: its OWN id / class / data-* carries a SPONSORED_BOX_WORDS word; content is
+// allowed (image, link), but few elements and little text — a real story or a sponsor list is longer. Size limits and
+// the never-tags are checked by the caller (isPlaceholderBox).
+function isSponsoredBox(el) {
+    if ( SPONSORED_BOX_TAGS.has(el.tagName) === false ) { return false; }
+    if ( adWordSelectorPart(el, SPONSORED_BOX_WORDS) === null ) { return false; }
+    if ( el.getElementsByTagName('*').length > PLACEHOLDER_MAX_DESCENDANTS ) { return false; }
+    return el.textContent.replace(/\s+/g, ' ').trim().length <= SPONSORED_BOX_MAX_TEXT;
 }
 function hasAdSignal(el) {
     if ( adWordSelectorPart(el) !== null ) { return true; }
@@ -430,7 +451,8 @@ function isPlaceholderBox(el) {
     const r = el.getBoundingClientRect();
     if ( r.width < PLACEHOLDER_MIN_WIDTH_PX || r.height < PLACEHOLDER_MIN_HEIGHT_PX || r.height > PLACEHOLDER_MAX_HEIGHT_PX ) { return false; }
     const info = emptyBoxInfo(el);
-    return info !== null && info.signal;
+    if ( info !== null && info.signal ) { return true; }
+    return isSponsoredBox(el);   // (11.3.0) a sponsored box with content
 }
 // (11.2.1) Where the box's ad label is — the place the saved rule checks again on later visits — or null.
 function labelPlaceOf(box) {

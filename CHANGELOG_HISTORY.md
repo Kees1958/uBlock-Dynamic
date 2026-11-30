@@ -50,6 +50,19 @@ convention and are kept as they are.
   rescoped. custom-scriptlets.js isRescopable(): an 'import' rule the risk table recognises (describeScriptletRule) is
   rescoped too; settings-routes runs rescopeFingerprintInspectorRules() after importing scriptlet rules.
 
+## 11.3.0 (part) — Ad & cookie leftover cleaner: sponsored boxes (owner's report 2026-11-30, tech.ufdmedia.com)
+- The owner's banner `aside.takeover-banner[data-sponsor-content]` (with picture + link) was NOT missed for want of a
+  word ("sponsor" already matched data-* names): the placeholder pass only took EMPTY boxes. New: isSponsoredBox() in
+  js/scripting/ad-cleaner.js — own id / class / data-* (name or value) with a SPONSORED_BOX_WORDS word (sponsor,
+  sponsored, sponsorship, promoted, advertorial, gesponsord, gesponsert; js/data/ad-cleaner.js, mirrored), tags
+  div / section / aside / li / figure, same size limits and never-tags, at most PLACEHOLDER_MAX_DESCENDANTS elements and
+  SPONSORED_BOX_MAX_TEXT (280) characters. "ads" is deliberately not a strong word: div[data-page-ads] is the page
+  wrapper (owner: selecting it hides the whole page). Plural "sponsors" is not a word (sponsor lists stay).
+  AD_PLACEHOLDER_WORDS + sponsorship, promoted, advertorial, gesponsord, gesponsert; labels + promoted, advertorial,
+  sponsored content. adWordSelectorPart(el, words). Popup tooltip updated (A10). Tests: mirror check
+  (test-ad-cleaner), e2e-ad-placeholders: sponsored box hidden + saved as aside[data-sponsor-content]; page wrapper,
+  sponsor list, long promoted story kept.
+
 ## 11.3.0 (part) — Options: Brave signals row always shown, spacing (owner's requests 2026-11-30)
 - **"Exclude fingerprinting signals in Inspector which Brave already covers"** (owner's wording) replaces 11.2.2's
   hidden-until-detected "Leave to Brave what Brave already protects" row: on the owner's Brave the row never appeared.

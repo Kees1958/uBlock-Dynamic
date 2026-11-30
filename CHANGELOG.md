@@ -23,6 +23,10 @@ extension). The full technical account is CHANGELOG_HISTORY.md.
   one rule per folder). Existing folder rules are merged at the update.
 - **Restored settings:** Fingerprint inspector rules from a settings backup are now widened to the site's domain and
   merged too (they used to stay on www.nu.nl). Happens at the update and at every restore.
+- **Ad & cookie leftover cleaner also finds sponsored and promoted banners** — a box marked sponsor, sponsored,
+  promoted or advertorial in its id, class or data field is removed even with an image inside (example: the takeover
+  banner on tech.ufdmedia.com), and Apply saves it for the site. A page wrapper with "ads" in a data field, a sponsor
+  list and a long promoted story are left alone.
 - **Inspector texts** say "fake or block" where they said "block" or "Select".
 - **Options tab: "Exclude fingerprinting signals in Inspector which Brave already covers" is always shown** (power
   tools). In 11.2.2 it only appeared when Brave was detected, and on some Brave installs it never appeared. Untouched,
