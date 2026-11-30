@@ -29,7 +29,7 @@
 //
 // Public interface:
 //   handleAdCleanerLaunch({ tabId })             — MSG_AD_CLEANER_LAUNCH (popup) and the right-click item
-//   handleAdCleanerKeep({ selectors }, sender)   — MSG_AD_CLEANER_KEEP (the page script's "Keep for this site")
+//   handleAdCleanerKeep({ selectors }, sender)   — MSG_AD_CLEANER_KEEP (the page script's Apply button)
 //
 // Guards:
 //   launch — a numeric tab id; an http(s) page; a data file of the expected shape; failures are console warnings

@@ -65,6 +65,19 @@ storage; a tracking list and its companion on at install), check-exemption-chann
 tracking list that blocks it too (as before, but now only while that list is on). "@@site$worryfree" on the Allow list
 still exempts a site from the tracking filters — the per-site way out. **tools 3.0.17.**
 
+**Also in 11.2.1 (owner's requests 2026-11-30).**
+- Seamless surfing prompt: the advanced-only fourth choice (`action: 'off'`, js/scripting/worry-free-picker.js) is
+  labelled "Off" (was "Turn Seamless surfing off"); behaviour unchanged (offered only while "I am an advanced user" is on).
+- Ad & cookie leftover cleaner (js/scripting/ad-cleaner.js), owner's screenshots of the three panel states:
+  - Buttons: exactly Apply / Undo / Close in every state (`enableButton()` disables, never hides). `keepForSite()` →
+    `applyForSite()`; the Stop button and its route are removed (Close now stops the run itself, reason `closed`).
+  - "The search sometimes hangs": the watch has had a hard limit all along (MAX_RUN_MS 60 s, idle stop 30 s), which a
+    busy page held to the full minute. Now IDLE_STOP_MS 8 000, IDLE_CHECK_MS 2 000, MAX_RUN_MS 20 000.
+  - "Why does the second only have 2 buttons": the save button was hidden when every hidden box was an empty
+    placeholder without an ad word of its own (nothing keepable). `run.unsavedPlaceholderCount` now counts those, and
+    Apply reports "saved; N stay hidden for this visit only" or "cannot be saved: hidden for this visit only".
+  - Tests: test-ad-cleaner (three buttons, disabled states, Apply texts), e2e-ad-placeholders (click target moved).
+
 ## 11.2.0 — Empty ad placeholders; cookie banners (DPG gate, OneTrust late banners, Sourcepoint frame, BBC bar); scriptlet error reports (owner's live tests 2026-11-29)
 
 **Re-zip, same version (tools 3.0.16, docs 11.2.0):** new `KNOWN_ISSUES.md` (unresolved live-site issues: first entry is the Reuters reload loop / DataDome lock, not fixed) added to `DOC_FILES` in `tools/package-release.mjs`. Extension zip unchanged, filter lists not refreshed.

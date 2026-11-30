@@ -108,7 +108,8 @@ const CHOICES = Object.freeze([
     Object.freeze({ action: 'decline',       label: 'Decline cookies',
         explain: 'Decline cookies: the fewest cookies, but a few websites may not work (because they require cookies).' }),
     // MIRROR of js/data/seamless-switch.js SEAMLESS_OFF_ACTION — proven equal by tools/test-seamless-always-on.mjs.
-    Object.freeze({ action: 'off',           label: 'Turn ' + WORRY_FREE_NAME + ' off', advancedOnly: true,
+    // (11.2.1, owner's wording) The button reads just "Off" — the fourth option next to the three modes.
+    Object.freeze({ action: 'off',           label: 'Off', advancedOnly: true,
         explain: 'You can turn ' + WORRY_FREE_NAME + ' off for this browser session. Click ' + WORRY_FREE_NAME + ' in the toolbar popup to activate again.' }),
 ]);
 // MIRROR of js/data/seamless-switch.js SEAMLESS_PROMPT_OFFER_OFF_GLOBAL (set by the launch; read and cleared below).

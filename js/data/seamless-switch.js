@@ -1,7 +1,7 @@
 // ── seamless-switch.js ───────────────────────────────────────────────────────
 // (11.0.0, owner's decisions 2026-11-19) Seamless surfing is ALWAYS on — the "Enable Seamless surfing on startup"
 // option is removed. It starts on install, on update and at EVERY browser start. Only an advanced user can turn it
-// off, and only for the current browser session: the Seamless surfing prompt shows a "Turn Seamless surfing off"
+// off, and only for the current browser session: the Seamless surfing prompt shows an "Off" (11.2.1; was "Turn Seamless surfing off")
 // choice while "I am an advanced user" is on (the popup line is hidden in simple mode anyway). The next browser start
 // switches it back on (js/workflow/background.js onStartup); so do picking a mode in the prompt and switching to
 // simple mode.

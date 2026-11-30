@@ -7,7 +7,7 @@
 //           — Volkskrant: div.h1-container, min-height 120 px, its empty slot #h1 drawn as "Advertentie" by ::before
 //   kept    — an empty hero banner without any ad word; an ad-named box with real text; an ad-named box with a picture;
 //             a <header> landmark with an ad class; a tiny ad-named dot; the menu around the CNN box
-// Then "Remove them": the CNN box's selector (its own ad word) is saved for the site; the Volkskrant box (no ad word in
+// Then Apply (11.2.1; was "Remove them"): the CNN box's selector (its own ad word) is saved for the site; the Volkskrant box (no ad word in
 // any id / class / data-*, only a CSS label) is hidden for this visit only.
 // Chrome: the first of CHROME_CANDIDATES that exists; without it the step is SKIPPED (exit 0) and says so.
 // Exit 0 = pass or skipped, 1 = failed assertion, 2 = could not run (C38).
@@ -106,13 +106,14 @@ try {
     const menu = await shown([ 'menu' ]);
     check('the menu around the CNN box still shows', menu[0][1] === true);
 
-    // "Remove them": the first button of the panel's row (closed shadow root — clicked by position, a trusted click)
+    // Apply: the first button of the panel's row (closed shadow root — clicked by position, a trusted click). (11.2.1)
+    // The label is short now: aim inside its left part (panel padding 16 px + 20 px).
     const box = await page.evaluate(() => { const r = document.querySelector('[popover]').getBoundingClientRect(); return { l: r.left, b: r.bottom }; });
-    await page.mouse.click(box.l + 16 + 45, box.b - 12 - 16);
+    await page.mouse.click(box.l + 16 + 20, box.b - 12 - 16);
     await sleep(KEEP_SETTLE_MS);
     const saved = await ext.evaluate(async key => (await chrome.storage.local.get(key))[key] ?? [], STORAGE_KEY);
-    check('"Remove them": the CNN box\'s ad-word selector is saved for the site', Array.isArray(saved) && saved.includes(CNN_SELECTOR), JSON.stringify(saved));
-    check('"Remove them": nothing generated, label-only or of our own marker is saved',
+    check('Apply: the CNN box\'s ad-word selector is saved for the site', Array.isArray(saved) && saved.includes(CNN_SELECTOR), JSON.stringify(saved));
+    check('Apply: nothing generated, label-only or of our own marker is saved',
         saved.every(s => /_1jlvvjg|_169qmbj|h1-container|#h1|usd-ad-placeholder/.test(s) === false), JSON.stringify(saved));
     await page.reload({ waitUntil: 'load' });
     await sleep(RUN_SETTLE_MS);

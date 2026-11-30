@@ -12,6 +12,12 @@ extension). The full technical account is CHANGELOG_HISTORY.md.
 - **Each tracking filter brings only its own exceptions** — the AdGuard and EFF Privacy Badger fixes for websites the
   list would otherwise break, limited to domains that list blocks, switched on and off together with it (they used
   to be one shared hidden list for all four).
+- **Seamless surfing prompt: the fourth choice for advanced users now simply reads "Off".**
+- **Ad & cookie leftover cleaner: three buttons, always — Apply, Undo, Close.** Apply saves what it found for that
+  site, Undo shows everything again, Close ends and keeps them hidden for this visit. The Stop button is gone: the
+  search now ends by itself after 8 seconds without page changes and never runs longer than 20 seconds (was 30 / 60,
+  which looked like it hung on busy pages). Empty boxes that have no ad name of their own cannot be saved for a site;
+  Apply now says so instead of the save button silently missing.
 - **Filter lists refreshed** (2026-11-30).
 
 ## 11.2.0

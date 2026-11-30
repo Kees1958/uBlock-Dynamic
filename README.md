@@ -14,7 +14,7 @@ Seamless surfing tries to click away cookie banners for you. It is on from the s
 
 AD & COOKIE LEFTOVER CLEANER
 
-Blocked advertisements can leave empty boxes behind. The leftover cleans them with one click. See what it found. Undo it, or remove them on that site for good. Powered by heuristics and the general hiding rules of EasyList and AdGuard only applied smart per website.
+Blocked advertisements can leave empty boxes behind. The leftover cleans them with one click. See what it found. Apply removes them on that site for good, Undo brings them back, Close keeps them hidden for this visit. Powered by heuristics and the general hiding rules of EasyList and AdGuard only applied smart per website.
 
 
 COOKIE CONSENT CLICKER

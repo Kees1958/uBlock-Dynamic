@@ -33,14 +33,16 @@
 // through one path.
 //
 // Lifecycle (one state vector, `run`):
-//   [scanning] ──first survey──► [watching] ──idle / nothing more / time limit / Stop / Undo / Keep / page left──► [stopped]
+//   [scanning] ──first survey──► [watching] ──idle / nothing more / time limit / Apply / Undo / Close / page left──► [stopped]
 //   Every end goes through stopRun(reason): clears every timer, disconnects the observer, releases the data.
-//   The panel stays until Close / Undo / Keep finishes; closePanel() removes it and its listeners.
+//   (11.2.1, owner's decision) Three buttons, always shown, in every state: Apply (save what can be saved for this site
+//   and end), Undo (show everything again and end), Close (end; the hiding stays for this visit). The Stop button is
+//   gone (the shorter watch ends by itself); a button that has nothing to do is disabled, never hidden.
 //   A second launch in the same page ends the first run (Undo of its hiding) before starting.
 //
 // Reports (owner 2026-11-19 — "keep it simple, the main message"):
 //   the person  — the in-page panel: how many ad leftovers were found (and hidden), and whether it is still looking;
-//   background  — only on "Remove them" (MSG adCleanerKeep: the matched selectors; the hostname is taken from
+//   background  — only on Apply (was "Remove them"; MSG adCleanerKeep: the matched selectors; the hostname is taken from
 //                 the sender by the background, never from this script);
 //   console     — one line per run with the stop reason.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -63,9 +65,11 @@ const HASH_TYPE_CLASS = 0x2E;                              // '.'
 const SURVEY_TIME_SLICE_MS = 4;     // longest one survey pass may run before yielding (uBOL value)
 const SURVEY_NODE_SLICE = 64;       // elements handled per inner step (uBOL value)
 const PROCESS_DELAY_MS = 64;        // page changes are batched this long before a survey (uBOL value)
-const IDLE_STOP_MS = 30000;         // stop watching after this long without page changes (uBOL value)
-const IDLE_CHECK_MS = 5000;         // how often "has the page gone idle?" is checked
-const MAX_RUN_MS = 60000;           // hard limit: a run never watches longer than this (owner-approved design)
+// (11.2.1, owner's report "the search sometimes hangs") Shorter watch: busy pages (news tickers) never go idle, so the
+// panel said "Still looking for more…" for up to the old 60 s limit. Was 30 000 / 5 000 / 60 000.
+const IDLE_STOP_MS = 8000;          // stop watching after this long without page changes
+const IDLE_CHECK_MS = 2000;         // how often "has the page gone idle?" is checked
+const MAX_RUN_MS = 20000;           // GUARD — hard limit: a run never watches longer than this
 const MISS_STOP_MIN_SURVEYS = 64;   // only judge "nothing more to find" after this many surveys (uBOL value)
 const MISS_STOP_RATIO = 0.95;       // ...and when this share of them found nothing (uBOL value)
 const UNKEYED_CHUNK = 100;          // unkeyed selectors tested together per querySelector call
@@ -139,9 +143,9 @@ const STOP_REASONS = Object.freeze({
     IDLE:      'idle',           // the page stopped changing
     NOTHING:   'nothing-more',   // surveys kept finding nothing
     TIME:      'time-limit',     // MAX_RUN_MS reached
-    USER:      'stopped',        // Stop button
+    USER:      'closed',         // Close button (11.2.1: the Stop button was removed)
     UNDO:      'undone',         // Undo button
-    KEPT:      'kept',           // "Remove them" (button label since 11.0.4, was "Keep for this site"; key unchanged)
+    KEPT:      'kept',           // Apply (label since 11.2.1; "Remove them" 11.0.4, "Keep for this site" before; key unchanged)
     LEFT:      'page-left',      // navigated away
     RESTARTED: 'restarted',      // a new launch replaced this run
     NO_DATA:   'no-data',        // launched without (valid) data
@@ -153,7 +157,6 @@ const STATUS_TEXT = Object.freeze({
     [STOP_REASONS.IDLE]: 'Done.',
     [STOP_REASONS.NOTHING]: 'Done.',
     [STOP_REASONS.TIME]: 'Done. Run it again to catch ads that load later.',
-    [STOP_REASONS.USER]: 'Stopped.',
     [STOP_REASONS.GONE]: 'Stopped: the extension was updated. Reload the page to run it again.',
 });
 
@@ -205,6 +208,7 @@ const run = {
     hiddenCount: 0,
     placeholders: new Set(),       // (11.2.0) the empty ad placeholders hidden in this page view (elements)
     placeholderSelectors: new Set(),   // (11.2.0) ...and the ones of them that can be kept for the site (ad-word selectors)
+    unsavedPlaceholderCount: 0,        // (11.2.1) hidden boxes with no keepable selector — for the Apply message
     placeholderCssInserted: false,
     cookieBannersAccepted: 0,      // (11.1.8) from the launch; shown on the panel
     // resources (released by stopRun / closePanel)
@@ -342,7 +346,7 @@ function survey() {
 //     siblings: a lazily loaded section (CNN's headline "stack": an empty ad slot beside headlines not rendered yet) is
 //     no ad space although it is empty for a moment.
 // The outermost such box is hidden (one CSS rule on a marker attribute, released by Undo). A box whose ad word is its
-// own (or its direct child's) id / class / data-* also gets a selector "Remove them" can keep for the site.
+// own (or its direct child's) id / class / data-* also gets a selector Apply can keep for the site.
 
 function adWordTokens(text) {
     return String(text).replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
@@ -438,7 +442,7 @@ function placeholderPass() {
         box.setAttribute(PLACEHOLDER_MARK_ATTR, '');
         run.placeholders.add(box);
         const selector = placeholderSelector(box);
-        if ( selector !== null ) { run.placeholderSelectors.add(selector); }
+        if ( selector !== null ) { run.placeholderSelectors.add(selector); } else { run.unsavedPlaceholderCount += 1; }
     }
     run.hiddenCount += found.length;
     if ( run.placeholderCssInserted === false ) {
@@ -457,6 +461,7 @@ function releasePlaceholders() {
     for ( const box of run.placeholders ) { box.removeAttribute(PLACEHOLDER_MARK_ATTR); }
     run.placeholders.clear();
     run.placeholderSelectors.clear();
+    run.unsavedPlaceholderCount = 0;
     run.placeholderCssInserted = false;
 }
 
@@ -583,7 +588,8 @@ function buildPanel() {
                 font: inherit;
                 padding: 4px 12px;
             }
-            button[hidden], .cookie[hidden] { display: none; }
+            button:disabled { cursor: default; opacity: 0.45; }
+            .cookie[hidden] { display: none; }
             @media (prefers-color-scheme: dark) {
                 .panel {
                     --surface-1: 27 27 35;
@@ -598,9 +604,8 @@ function buildPanel() {
             <div class="message"></div>
             <div class="status"></div>
             <div class="row">
-                <button type="button" data-action="keep">Remove them</button>
+                <button type="button" data-action="apply">Apply</button>
                 <button type="button" data-action="undo">Undo</button>
-                <button type="button" data-action="stop">Stop</button>
                 <button type="button" data-action="close">Close</button>
             </div>
         </div>
@@ -617,9 +622,10 @@ function setText(selector, text) {
     if ( el !== null ) { el.textContent = text; }
 }
 
-function showButton(action, visible) {
+// (11.2.1) Every button is always shown; one with nothing to do is disabled.
+function enableButton(action, enabled) {
     const el = run.panel.root.querySelector(`button[data-action="${action}"]`);
-    if ( el !== null ) { el.hidden = visible === false; }
+    if ( el !== null ) { el.disabled = enabled === false; }
 }
 
 // (11.1.8) The cookie line is shown once the launch reported an accepted banner; it stays on every later render.
@@ -638,21 +644,21 @@ function renderPanel() {
     setText('.message', n === 0 ? 'No ad leftovers found.' : `Found ${n} ad leftover${n === 1 ? '' : 's'}.`);
     const stopped = run.phase === PHASES.STOPPED;
     setText('.status', stopped ? (STATUS_TEXT[run.stopReason] ?? '') : STATUS_TEXT.watching);
-    showButton('keep', run.matched.size !== 0 || run.placeholderSelectors.size !== 0);
-    showButton('undo', run.insertedCss.length !== 0);
-    showButton('stop', stopped === false);
-    showButton('close', true);
+    enableButton('apply', n !== 0);
+    enableButton('undo', run.insertedCss.length !== 0);
+    enableButton('close', true);
 }
 
-// A final message with only Close left (after Keep).
+// A final message with only Close enabled (after Apply, or when the cleaner cannot run here).
 function renderDone(message) {
     if ( run.panel === null ) { return; }
     run.panel.done = true;
     renderCookieLine();
     setText('.message', message);
     setText('.status', '');
-    for ( const action of [ 'keep', 'undo', 'stop' ] ) { showButton(action, false); }
-    showButton('close', true);
+    enableButton('apply', false);
+    enableButton('undo', false);
+    enableButton('close', true);
 }
 
 function closePanel() {
@@ -663,27 +669,38 @@ function closePanel() {
     run.panel = null;
 }
 
-async function keepForSite() {
+// (11.2.1) Apply. Saves what CAN be saved: list matches and the ad spaces the site names as such. An empty box without
+// an ad name of its own (the owner's report: "Found 8", no save button) cannot be found again on a later visit, so it
+// stays hidden for this visit only — and the panel says so instead of offering no way to save.
+const APPLY_TEXT = Object.freeze({
+    all:     'Applied: removed on this site from now on.',
+    partly:  n => `Applied: saved for this site. ${n} of them have no ad name of their own and stay hidden for this visit only.`,
+    none:    'These have no ad name of their own, so they cannot be saved: hidden for this visit only.',
+    failed:  'Could not save this for this site.',
+});
+async function applyForSite() {
     const selectors = [ ...run.matched ];
     const placeholders = [ ...run.placeholderSelectors ];   // (11.2.0) checked by the background (isAdPlaceholderSelector)
+    const unsaved = run.unsavedPlaceholderCount;
     stopRun(STOP_REASONS.KEPT);
+    if ( selectors.length === 0 && placeholders.length === 0 ) { renderDone(APPLY_TEXT.none); return; }
     let response;
     try {
         response = await sendToExtension({ what: MSG_KEEP, selectors, placeholders });
     } catch (reason) {
-        console.warn(`${LOG_PREFIX} keep failed:`, reason);
+        console.warn(`${LOG_PREFIX} apply failed:`, reason);
     }
-    renderDone(response?.ok === true ? 'Removed on this site from now on.' : 'Could not save this for this site.');
+    if ( response?.ok !== true ) { renderDone(APPLY_TEXT.failed); return; }
+    renderDone(unsaved === 0 ? APPLY_TEXT.all : APPLY_TEXT.partly(unsaved));
 }
 
 function onPanelClick(ev) {
     if ( ev.isTrusted !== true ) { return; }   // the page cannot press these buttons
     const action = ev.target instanceof Element ? ev.target.closest('button')?.dataset.action : undefined;
     switch ( action ) {
-    case 'keep': keepForSite(); break;
+    case 'apply': applyForSite(); break;
     case 'undo': stopRun(STOP_REASONS.UNDO); undoHiding(); finish(); break;
-    case 'stop': stopRun(STOP_REASONS.USER); break;
-    case 'close': finish(); break;
+    case 'close': stopRun(STOP_REASONS.USER); finish(); break;
     default: break;
     }
 }

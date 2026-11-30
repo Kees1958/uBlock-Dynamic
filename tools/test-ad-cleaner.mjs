@@ -11,7 +11,7 @@
 //   5. Routes (real js/workflow/ad-cleaner-routes.js, chrome mocked): launch injects data + scripts into frame 0 of an
 //      http(s) tab with only this site's exceptions; keep saves only shipped, non-exempted selectors from this
 //      extension's top-frame content script, under the sender's hostname.
-//   6. Always hidden from now on (11.0.4, owner's request): after "Remove them" the saved selectors are hidden on every
+//   6. Always hidden from now on (11.0.4, owner's request): after Apply (11.2.1; was "Remove them") the saved selectors are hidden on every
 //      later visit of that site — the page script is registered for it, a new page load gets the hiding CSS (also
 //      after a service-worker restart, i.e. rebuilt from storage), and another site gets nothing.
 // Outcomes (C38): PASS / FINDINGS (fails) / DID NOT RUN (fails).
@@ -184,7 +184,12 @@ try {
     check('hides nothing that is not on the page', page.inserted.join('').split(',').length <= 4);
     check('panel reports the count', panelText(page) === 'Found 2 ad leftovers.', panelText(page));
     check('(11.1.8) no banner accepted: no cookie line', cookieLine(page) === '', cookieLine(page));
-    check('untrusted click is ignored', click(page, 'stop', false) && page.timers.size > 0);
+    check('untrusted click is ignored', click(page, 'close', false) && page.timers.size > 0);
+    // (11.2.1, owner's decision) exactly three buttons, always shown, in this order
+    const labels = [ ...page.roots.at(-1).querySelectorAll('button') ].map(b => `${b.textContent}${b.hidden ? '(hidden)' : ''}`);
+    check('(11.2.1) the panel has exactly Apply, Undo, Close — none hidden', JSON.stringify(labels) === '["Apply","Undo","Close"]', labels.join(','));
+    function btn(a) { return page.roots.at(-1).querySelector(`button[data-action="${a}"]`); }
+    check('(11.2.1) with leftovers hidden, all three are enabled', [ 'apply', 'undo', 'close' ].every(a => btn(a).disabled === false));
     click(page, 'undo');
     const removed = page.sent.filter(m => m.what === 'removeCSS').map(m => m.css);
     check('Undo removes exactly what was inserted', JSON.stringify(removed) === JSON.stringify(page.inserted));
@@ -193,28 +198,29 @@ try {
     const ck = makePage('<p>no ads</p>');
     launch(ck, [], 1);
     check('(11.1.8) a banner accepted at launch: the panel says so', cookieLine(ck) === 'Cookie banner accepted.', cookieLine(ck));
-    click(ck, 'stop');
-    check('(11.1.8) the cookie line stays after the run ends', cookieLine(ck) === 'Cookie banner accepted.', cookieLine(ck));
+    function ckBtn(a) { return ck.roots.at(-1).querySelector(`button[data-action="${a}"]`); }
+    check('(11.2.1) nothing found: Apply and Undo shown but disabled, Close enabled',
+        ckBtn('apply').hidden === false && ckBtn('apply').disabled && ckBtn('undo').disabled && ckBtn('close').disabled === false);
     click(ck, 'close');
 
     const exc = makePage(`<div id="${keyedId}">ad</div>`);
     launch(exc, [ knownKeyed ]);
     check('an EasyList exception for this site is respected', exc.inserted.length === 0 && panelText(exc) === 'No ad leftovers found.', panelText(exc));
-    click(exc, 'stop');
-    check('Stop releases every timer', exc.timers.size === 0);
     click(exc, 'close');
-    check('Close removes the panel', exc.w.document.querySelector('[popover]') === null);
+    check('Close releases every timer and removes the panel', exc.timers.size === 0 && exc.w.document.querySelector('[popover]') === null);
 
     const re = makePage(`<div id="${keyedId}">ad</div>`);
     launch(re);
     launch(re);
     const removedOnRelaunch = re.sent.filter(m => m.what === 'removeCSS').length;
     check('a second launch replaces the first (undo + one panel)', removedOnRelaunch === 1 && re.w.document.querySelectorAll('[popover]').length === 1);
-    click(re, 'keep');
+    click(re, 'apply');
     await tick(10);
     const keep = re.sent.find(m => m.what === msgs.MSG_AD_CLEANER_KEEP);
-    check('Keep sends only the matched selectors', JSON.stringify(keep?.selectors) === JSON.stringify([ knownKeyed ]));
-    check('Keep ends the run and says so', re.timers.size === 0 && panelText(re) === 'Removed on this site from now on.', panelText(re));
+    check('Apply sends only the matched selectors', JSON.stringify(keep?.selectors) === JSON.stringify([ knownKeyed ]));
+    check('Apply ends the run and says so', re.timers.size === 0 && panelText(re) === 'Applied: removed on this site from now on.', panelText(re));
+    function reBtn(a) { return re.roots.at(-1).querySelector(`button[data-action="${a}"]`); }
+    check('(11.2.1) after Apply: Apply and Undo disabled, Close enabled', reBtn('apply').disabled && reBtn('undo').disabled && reBtn('close').disabled === false);
 
     const late = makePage('<p>start</p>');
     launch(late);
@@ -322,10 +328,10 @@ try {
     const SITE = new URL(CONFIG.TAB_URL).hostname;
     const OTHER_SITE = 'www.another-site.org';
     const userScript = registered.find(d => d.id === 'css-user');
-    check('after Remove them: the page script is registered for this site',
+    check('after Apply: the page script is registered for this site',
         userScript?.js?.includes('/js/scripting/css-user.js') === true && userScript.matches.some(m => m.includes(SITE)),
         JSON.stringify(userScript?.matches));
-    check('after Remove them: the page script is not registered for another site',
+    check('after Apply: the page script is not registered for another site',
         userScript?.matches.some(m => m.includes(OTHER_SITE)) === false);
     const fm = await import(path.join(ROOT, 'js/core/filter-manager.js'));
     async function cssOnNextVisit(manager, hostname) {
