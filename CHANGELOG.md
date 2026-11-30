@@ -18,6 +18,7 @@ extension). The full technical account is CHANGELOG_HISTORY.md.
   default). Brave protects canvas, WebGL, audio, plugins and the CPU core count itself; with this on, the Fingerprint
   inspector does not even watch those — fewer hooks in the page and no clash with Brave's own protection. Turn it off
   if Brave's fingerprinting protection is off. In other browsers nothing changes.
+- **Filter lists refreshed** (2026-11-30).
 
 ## 11.2.1
 - **Filter lists tab: two groups, "Advertising filters" and "Tracking filters".** The tracking filters (HaGeZi Light,

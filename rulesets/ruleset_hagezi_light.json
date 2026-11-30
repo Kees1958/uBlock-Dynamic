@@ -4011,7 +4011,7 @@
     }
   },
   {
-    "id": 1302897,
+    "id": 1367822,
     "priority": 8000,
     "action": {
       "type": "block"
@@ -7300,7 +7300,6 @@
         "creative.myasian.live",
         "creative.myavlive.com",
         "creative.prf.hn",
-        "creative.rm.inmobi.com",
         "creative.stripchat.com",
         "creativecarrer.com",
         "creativecdn.com",
@@ -8017,19 +8016,19 @@
         "de-config.sensic.net",
         "de.102.122.2o7.net",
         "de.112.2o7.net",
-        "de.122.2o7.net"
+        "de.122.2o7.net",
+        "de.inmobi.com"
       ]
     }
   },
   {
-    "id": 1220871,
+    "id": 1127323,
     "priority": 8000,
     "action": {
       "type": "block"
     },
     "condition": {
       "requestDomains": [
-        "de.inmobi.com",
         "de.tv.global.mi.com",
         "de0mpg-cdn-settings.appsflyersdk.com",
         "de0mpg-launches.appsflyersdk.com",
@@ -10316,7 +10315,6 @@
         "gasrv.net",
         "gateway-gtm.primaprix.eu",
         "gateway.foresee.com",
-        "gateway.ifc.nc.cname.inmobi.com",
         "gateway.umami.is",
         "gather.donga.com",
         "gatherer.m.qq.com",
@@ -10502,6 +10500,7 @@
         "geztsv-cdn-settings.appsflyersdk.com",
         "gfr0jd-cdn-settings.appsflyersdk.com",
         "gfr0jd-launches.appsflyersdk.com",
+        "gfsrv.net",
         "gfxdn.pics",
         "gg.hit.gemius.pl",
         "gg.vevor.com",
@@ -11295,6 +11294,7 @@
         "hhsubk-launches.appsflyersdk.com",
         "hickies.edge.nc0.co",
         "hiconversion.com",
+        "hidemy.name",
         "hideousplay.com",
         "hiendadbg.hit.gemius.pl",
         "highcpmcreativeformat.com",

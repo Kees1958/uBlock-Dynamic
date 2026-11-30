@@ -1,6 +1,6 @@
 [
   {
-    "id": 1237183,
+    "id": 1399096,
     "priority": 8000,
     "action": {
       "type": "block"
@@ -840,6 +840,7 @@
         "analytics.algoepico.net",
         "analytics.bitrix.info",
         "analytics.cloudron.io",
+        "analytics.csasecurityapp.com",
         "analytics.ext.go-tellm.com",
         "analytics.google.com",
         "analytics.inlinemanual.com",

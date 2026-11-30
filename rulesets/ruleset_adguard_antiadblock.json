@@ -10173,20 +10173,6 @@
     }
   },
   {
-    "id": 1115071,
-    "priority": 10002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "familyhandyman.com"
-      ],
-      "urlFilter": "||ad.doubleclick.net/ddm/ad/",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
     "id": 609520,
     "priority": 10002,
     "action": {
