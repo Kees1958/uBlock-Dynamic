@@ -99,7 +99,7 @@ dom.on(
 // (11.2.2, owner's decision) The Fingerprint inspector leaves the browser's own protected signals out. (11.3.0, owner's
 // request) Always shown, in the owner's words; untouched it shows what the service worker will do (same detection:
 // browserKeyFromBrands), ticked / unticked it is the person's choice (saved like every [data-setting] checkbox).
-const SIGNAL_WORDS = Object.freeze({ canvas: 'canvas', webgl: 'WebGL', audio: 'audio', 'navigator-plugins': 'plugins' });
+const SIGNAL_WORDS = Object.freeze({ canvas: 'canvas', webgl: 'WebGL', audio: 'audio', 'navigator-plugins': 'plugins', webgpu: 'WebGPU' });
 const API_WORDS = Object.freeze({ hardwareConcurrency: 'CPU cores' });
 
 function renderOmitBrowserSignals(config) {
@@ -110,7 +110,7 @@ function renderOmitBrowserSignals(config) {
     const words = [ ...new Set([ ...categories.map(c => SIGNAL_WORDS[c]), ...Object.values(apis).flat().map(a => API_WORDS[a]) ]
         .filter(Boolean)) ].join(', ');
     el.textContent = `Exclude fingerprinting signals in Inspector which ${label} already covers`;
-    el.title = `${label} protects these fingerprinting signals itself: ${words}. When this is on, the Fingerprint inspector does not watch them (fewer hooks in the page, no clash with ${label}'s own protection). Leave it off in other browsers, or when ${label}'s fingerprinting protection is off. Applies from the next inspector start.`;
+    el.title = `${label} protects these fingerprinting signals itself: ${words}. When this is on, the Fingerprint inspector does not watch them and greys them out (fewer hooks in the page, no clash with ${label}'s own protection). Leave it off in other browsers, or when ${label}'s fingerprinting protection is off. Applies from the next inspector start.`;
     const choice = config?.[OMIT_BROWSER_SIGNALS_SETTING_KEY];
     input.checked = resolveSkipBrowserKey(choice, browserKeyFromBrands(navigator)) !== null;
 }

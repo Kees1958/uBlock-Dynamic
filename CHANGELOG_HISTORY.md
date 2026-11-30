@@ -17,6 +17,13 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
+## 11.3.0 (part) — Brave-covered signals greyed out; WebGPU is Brave's (owner 2026-11-30)
+- privacy-inspector.js markBrowserCoveredGroups(): same resolve rule as probeSkipFiles(); a filter group whose categories
+  are all the browser's is disabled + .type-filter-browser-covered (panel-shared.css) + hover text.
+- browser-handled-signals.js brave.categories + 'webgpu' (Brave privacy update 38, 1.93: WebGPU adapter descriptors
+  emptied); probe-skip-brave.js regenerated; Options tooltip word list + "greys them out". deviceMemory NOT added:
+  only a secondary source claims Brave randomizes it.
+
 ## 11.3.0 (part) — panel windows 1000 wide (owner 2026-11-30)
 - js/core/panel-window.js PANEL_WINDOW_CONFIG.WIDTH 916 -> 1000 (Fingerprint inspector and Matrix panel).
 

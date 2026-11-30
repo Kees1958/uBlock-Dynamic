@@ -400,6 +400,12 @@ body {
 
 /* (11.3.0, owner) flex-grow 0: common.css's `:root.mobile label { flex-grow: 1 }` stretched every checkbox label
    across its row (the panel window counts as "mobile"), spreading the signals out. Left-aligned, one flow. */
+/* (11.3.0, owner) A signal group the browser protects itself (Brave option on): greyed out, not watched. Disabled
+   controls are exempt from the WCAG contrast minimum (1.4.3), so the lower contrast is the intended signal. */
+#monitorTypeFilters label.type-filter-browser-covered {
+    cursor: default;
+    opacity: 0.45;
+    }
 #monitorTypeFilters label {
     flex-grow: 0;
     align-items: center;

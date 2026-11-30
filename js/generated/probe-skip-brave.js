@@ -2,4 +2,4 @@
 // Fingerprint inspector, page world, runs just before privacy/privacy-probe.js: the signals Brave
 // protects itself, which the probe then does not hook. The probe reads and deletes the global at once.
 'use strict';
-Object.defineProperty(window, '__usd_probe_skip_5b2e91', { value: {"categories":["canvas","webgl","webgl-fingerprint","audio","navigator-plugins"],"apis":{"legit-signals":["hardwareConcurrency"]}}, configurable: true });
+Object.defineProperty(window, '__usd_probe_skip_5b2e91', { value: {"categories":["canvas","webgl","webgl-fingerprint","audio","navigator-plugins","webgpu"],"apis":{"legit-signals":["hardwareConcurrency"]}}, configurable: true });

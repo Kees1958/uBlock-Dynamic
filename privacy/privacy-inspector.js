@@ -15,6 +15,7 @@ import { DEFAULT_SESSION_TIMEOUT_MS } from '../js/data/timing-constants.js';
 import { LOGICAL_LABELS, getScriptletRuleRisk, RISK_HIGH, RISK_MEDIUM, RISK_LOW } from '../js/data/scriptlet-rule-labels.js';
 import { RISK_BADGE, RISK_UNKNOWN, UNKNOWN_RISK_REASON_SIGNAL } from '../js/data/risk-badge.js';
 import { FAKE_TECHNIQUES, SENSOR_CONSTRUCTORS, fakeRuleFor } from '../js/data/fake-signals.js';
+import { BROWSER_HANDLED_SIGNALS, OMIT_BROWSER_SIGNALS_SETTING_KEY, browserKeyFromBrands, resolveSkipBrowserKey } from '../js/data/browser-handled-signals.js';
 import {
     MSG_STOP_PRIVACY_INSPECTOR,
     MSG_PAUSE_PRIVACY_INSPECTOR,
@@ -486,6 +487,24 @@ createInfoDropdown(
 
 // (11.2.2) Signals the browser protects itself are no longer hidden here by a switch: with the Options setting "Leave to
 // Brave what Brave already protects" the probe does not hook them at all (js/data/browser-handled-signals.js).
+
+// (11.3.0, owner) When the Options row "Exclude fingerprinting signals in Inspector which Brave already covers" applies,
+// the probe does not watch those signals (js/core/privacy-inspector.js probeSkipFiles(), same resolve rule), so their
+// checkboxes are greyed out and say why, instead of looking active and showing nothing. A group is greyed only when
+// ALL its categories are the browser's (Device & network mixes covered and uncovered APIs, so it stays).
+async function markBrowserCoveredGroups() {
+    const config = await sendMessage({ what: 'getSecurityConfig' });
+    const browserKey = resolveSkipBrowserKey(config?.[OMIT_BROWSER_SIGNALS_SETTING_KEY], browserKeyFromBrands(navigator));
+    if ( browserKey === null ) { return; }
+    const { label, categories } = BROWSER_HANDLED_SIGNALS[browserKey];
+    for ( const input of typeFilters.querySelectorAll('input[data-categories]') ) {
+        if ( input.dataset.categories.split(',').every(c => categories.includes(c)) === false ) { continue; }
+        input.disabled = true;
+        input.parentElement.classList.add('type-filter-browser-covered');
+        input.parentElement.title = `${label} protects this itself, so the inspector does not watch it (Options: "Exclude fingerprinting signals in Inspector which ${label} already covers").`;
+    }
+}
+markBrowserCoveredGroups();
 
 typeFilters.addEventListener('change', event => {
     const categoriesAttr = event.target.dataset.categories;

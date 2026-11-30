@@ -18,7 +18,7 @@ import { pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const EXIT_PASS = 0, EXIT_FAIL = 1, EXIT_DID_NOT_RUN = 2;
-const BRAVE_DOCUMENTED = Object.freeze([ 'canvas', 'webgl', 'webgl-fingerprint', 'audio', 'navigator-plugins' ]);
+const BRAVE_DOCUMENTED = Object.freeze([ 'canvas', 'webgl', 'webgl-fingerprint', 'audio', 'navigator-plugins', 'webgpu' ]);   // (11.3.0) webgpu: Brave 1.93
 const BRAVE_NOT_DOCUMENTED = Object.freeze([ 'webrtc', 'tz-fingerprint', 'clipboard', 'beacon', 'permissions', 'device',
     'tracking-frame', 'tracking-pixel', 'tracking-ping', 'idle', 'nfc' ]);
 const LEGIT_APIS = Object.freeze([ 'hardwareConcurrency', 'deviceMemory', 'maxTouchPoints', 'connection', 'getGamepads' ]);

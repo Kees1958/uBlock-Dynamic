@@ -36,7 +36,9 @@ export const BROWSER_HANDLED_SIGNALS = Object.freeze({
     brave: Object.freeze({
         label: 'Brave',
         // Whole inspector categories (privacy/privacy-inspector.js CATEGORY keys) Brave protects.
-        categories: Object.freeze([ 'canvas', 'webgl', 'webgl-fingerprint', 'audio', 'navigator-plugins' ]),
+        // (11.3.0) + 'webgpu': since Brave 1.93 the WebGPU adapter descriptors (vendor, architecture, device) are emptied
+        // (Brave privacy update 38) — what uBD's WebGPU fake does.
+        categories: Object.freeze([ 'canvas', 'webgl', 'webgl-fingerprint', 'audio', 'navigator-plugins', 'webgpu' ]),
         // Categories that mix protected and unprotected APIs: only these APIs (entry.api) are Brave's.
         apis: Object.freeze({ 'legit-signals': Object.freeze([ 'hardwareConcurrency' ]) }),
     }),
