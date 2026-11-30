@@ -433,6 +433,9 @@ createInfoDropdown(
         }))
 );
 
+// (11.2.2) Signals the browser protects itself are no longer hidden here by a switch: with the Options setting "Leave to
+// Brave what Brave already protects" the probe does not hook them at all (js/data/browser-handled-signals.js).
+
 typeFilters.addEventListener('change', event => {
     const categoriesAttr = event.target.dataset.categories;
     if ( !categoriesAttr ) { return; }

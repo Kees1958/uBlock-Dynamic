@@ -14,6 +14,10 @@ extension). The full technical account is CHANGELOG_HISTORY.md.
 - **"Silent beacon tracking" is now low risk.** The rule no longer throws an error when a page touches sendBeacon (that
   stopped scripts on some sites); it now quietly does nothing and tells the page it was sent. Existing beacon rules are
   converted at the update.
+- **On Brave: "Leave to Brave what Brave already protects"** (Options tab, power tools; shown only on Brave, on by
+  default). Brave protects canvas, WebGL, audio, plugins and the CPU core count itself; with this on, the Fingerprint
+  inspector does not even watch those — fewer hooks in the page and no clash with Brave's own protection. Turn it off
+  if Brave's fingerprinting protection is off. In other browsers nothing changes.
 
 ## 11.2.1
 - **Filter lists tab: two groups, "Advertising filters" and "Tracking filters".** The tracking filters (HaGeZi Light,

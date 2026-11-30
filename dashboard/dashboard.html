@@ -251,6 +251,12 @@
             <input id="advancedUserToggle" type="checkbox" data-setting="advancedUser">
             <label for="advancedUserToggle" class="static-filter-name" title="Adds a Show power tools line to the toolbar popup (Cosmetic element picker, Cookie consent clicker, DNR tracking filter and Fingerprint inspector) and puts these tools in the right-click menu. Rules you made with them keep working while they are hidden. Turning this off also turns Seamless surfing on, set to accept, else decline.">I am an advanced user (unhide power tools)</label>
         </div>
+        <!-- (11.2.2, owner's decision) Shown by security.js only when the browser protects fingerprinting signals itself
+             (js/data/browser-handled-signals.js — Brave); its label and tooltip are filled there from that table. -->
+        <div class="static-filter-row" id="leaveSignalsToBrowserRow" hidden>
+            <input id="leaveSignalsToBrowserToggle" type="checkbox" data-setting="leaveSignalsToBrowser">
+            <label for="leaveSignalsToBrowserToggle" id="leaveSignalsToBrowserLabel" class="static-filter-name"></label>
+        </div>
     </div>
 
     <!-- ── 3. "Protections moved" notice ── (11.0.0) moved below Power tools, with at least two lines of space above it (settings.css). (10.3.0) The "Security enhancements" rows (payment handlers,

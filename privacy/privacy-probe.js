@@ -16,6 +16,22 @@
         if ( !Array.isArray(event.detail) ) { return; }
         activeRules = event.detail;
     });
+    // (11.2.2, owner's decision) Signals the browser protects itself (Options: "Leave to Brave what Brave already
+    // protects"). js/core/privacy-inspector.js then registers a generated skip file just before this script; it hands
+    // the list over through this global, read and deleted at once, before any page script runs. The probe then does
+    // NOT hook those APIs at all. No skip file -> no global -> everything is hooked, as before.
+    const PROBE_SKIP_GLOBAL = '__usd_probe_skip_5b2e91';   // MIRROR of js/data/browser-handled-signals.js PROBE_SKIP_GLOBAL
+    let skipped = null;
+    try {
+        skipped = window[PROBE_SKIP_GLOBAL] ?? null;
+        delete window[PROBE_SKIP_GLOBAL];   // RELEASE: the page never sees it
+    } catch { skipped = null; }
+    function isSkipped(category, api) {
+        if ( skipped === null || typeof skipped !== 'object' ) { return false; }
+        if ( Array.isArray(skipped.categories) && skipped.categories.includes(category) ) { return true; }
+        const apis = skipped.apis?.[category];
+        return Array.isArray(apis) && apis.includes(api);
+    }
     function hasRule(name) { return activeRules.some(r => r.name === name); }
     function abortsProperty(path) { return activeRules.some(r => r.name === 'abort-on-property-read' && r.args?.[0] === path); }
     function setsConstant(path) { return activeRules.some(r => r.name === 'set-constant' && r.args?.[0] === path); }   // (11.2.2)
@@ -121,6 +137,7 @@
         // only a specific argument combination is actually fingerprint-
         // relevant; reporting unconditionally there would just be noise.
         function wrapMethod(owner, name, category, detailBuilder, shouldBlock, shouldReport) {
+            if ( isSkipped(category, name) ) { return; }   // (11.2.2) the browser protects it: not hooked
             const original = owner?.[name];
             if ( typeof original !== 'function' ) { return; }
             owner[name] = new win.Proxy(original, withNativeToString(original, {
@@ -145,6 +162,7 @@
         // itself is only ever read, never invoked with arguments worth
         // inspecting.
         function wrapGetter(owner, name, category) {
+            if ( isSkipped(category, name) ) { return; }   // (11.2.2) the browser protects it: not hooked
             const descriptor = owner && Object.getOwnPropertyDescriptor(owner, name);
             if ( !descriptor || typeof descriptor.get !== 'function' ) { return; }
             const originalGet = descriptor.get;
@@ -254,7 +272,7 @@
                 wrapMethod(win.navigator.permissions, 'query', 'permissions', args => String(args[0]?.name || ''), () => abortsProperty('navigator.permissions.query'));
             }
             const OriginalOfflineAudio = win.OfflineAudioContext || win.webkitOfflineAudioContext;
-            if ( typeof OriginalOfflineAudio === 'function' ) {
+            if ( typeof OriginalOfflineAudio === 'function' && !isSkipped('audio', 'OfflineAudioContext') ) {
                 const replacement = new win.Proxy(OriginalOfflineAudio, withNativeToString(OriginalOfflineAudio, {
                     construct(target, args, newTarget) {
                         report('audio', 'OfflineAudioContext');
@@ -276,7 +294,7 @@
             // category since both are the same underlying signal from the
             // Privacy Inspector panel's point of view.
             const OriginalAudioContext = win.AudioContext || win.webkitAudioContext;
-            if ( typeof OriginalAudioContext === 'function' ) {
+            if ( typeof OriginalAudioContext === 'function' && !isSkipped('audio', 'AudioContext') ) {
                 const replacement = new win.Proxy(OriginalAudioContext, withNativeToString(OriginalAudioContext, {
                     construct(target, args, newTarget) {
                         report('audio', 'AudioContext');

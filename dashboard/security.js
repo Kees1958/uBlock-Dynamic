@@ -26,6 +26,7 @@
 import { dom, qs$, qsa$ } from '../js/ui/dom.js';
 import { sendMessage } from '../js/data/ext.js';
 import { PROTECTIONS_MOVED_NOTICE } from '../js/data/retired-protections.js';
+import { BROWSER_HANDLED_SIGNALS, detectBrowserKey } from '../js/data/browser-handled-signals.js';
 
 /*******************************************************************************
 
@@ -91,6 +92,23 @@ dom.on(
 
 /******************************************************************************/
 
+// (11.2.2, owner's decision) "Leave to <browser> what <browser> already protects" — offered only when such a browser is
+// detected (js/data/browser-handled-signals.js); saved like every [data-setting] checkbox of this tab.
+const SIGNAL_WORDS = Object.freeze({ canvas: 'canvas', webgl: 'WebGL', audio: 'audio', 'navigator-plugins': 'plugins' });
+const API_WORDS = Object.freeze({ hardwareConcurrency: 'CPU cores' });
+async function renderLeaveSignalsToBrowser() {
+    const browserKey = await detectBrowserKey(navigator);
+    const row = qs$('#leaveSignalsToBrowserRow');
+    if ( browserKey === null || row === null ) { return; }
+    const { label, categories, apis } = BROWSER_HANDLED_SIGNALS[browserKey];
+    const words = [ ...new Set([ ...categories.map(c => SIGNAL_WORDS[c]), ...Object.values(apis).flat().map(a => API_WORDS[a]) ]
+        .filter(Boolean)) ].join(', ');
+    const el = qs$('#leaveSignalsToBrowserLabel');
+    el.textContent = `Leave to ${label} what ${label} already protects`;
+    el.title = `${label} already protects these fingerprinting signals itself: ${words}. When this is on, the Fingerprint inspector does not watch them (fewer hooks in the page, no clash with ${label}'s own protection). Turn it off if ${label}'s fingerprinting protection is off.`;
+    row.hidden = false;
+}
+
 function renderProtectionsMovedNotice() {
     const el = qs$('#protectionsMovedNotice');
     if ( el ) { el.textContent = PROTECTIONS_MOVED_NOTICE; }
@@ -100,5 +118,6 @@ function renderProtectionsMovedNotice() {
 
 renderProtectionsMovedNotice();
 renderSecurityConfig();
+renderLeaveSignalsToBrowser();
 
 /******************************************************************************/

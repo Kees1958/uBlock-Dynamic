@@ -35,6 +35,11 @@
     // SCRIPTLET_NAME_TO_FILE (a name -> path STRING map) and injected with chrome.scripting.executeScript({
     // files }) — same "registered/injected by string path, never imported" shape as js/scripting/*.js above.
     "js/generated/custom-scriptlets/*.js",
+    // (11.2.2) The Fingerprint inspector's per-browser skip files — registered by string path in front of the probe
+    // (js/core/privacy-inspector.js PROBE_SKIP_FILES), never imported; written by tools/build/probe-skip.mjs, which is
+    // run by hand / the build and checked current by tools/test-browser-handled-signals.mjs.
+    "js/generated/probe-skip-*.js",
+    "tools/build/probe-skip.mjs",
 
     // Loaded by a <script src> tag in every panel's HTML (popup, picker,
     // matrix, privacy inspector, dashboard) — see STYLE_GUIDE_DARK.md's

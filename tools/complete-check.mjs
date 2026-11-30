@@ -949,6 +949,13 @@ await run('108. Fingerprint inspector rule scope — domain, source host / folde
     execFileSync(process.execPath, [ 'tools/test-privacy-rule-scope.mjs' ], { stdio: 'inherit', cwd: ROOT });
 });
 
+// ── 109. Browser-handled signals (11.2.2, owner's request 2026-11-30) ──
+// The Fingerprint inspector hides what the browser itself already protects (Brave, its documented list only), behind
+// a switch shown only when that browser is detected; hidden rows are never blocked.
+await run('109. Fingerprint inspector — hide what the browser already protects (Brave) (11.2.2)', () => {
+    execFileSync(process.execPath, [ 'tools/test-browser-handled-signals.mjs' ], { stdio: 'inherit', cwd: ROOT });
+});
+
 // ── Summary ───────────────────────────────────────────────────────────
 console.log(`\n${'═'.repeat(70)}\nSUMMARY\n${'═'.repeat(70)}`);
 for ( const r of results ) {

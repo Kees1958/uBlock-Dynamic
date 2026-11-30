@@ -47,7 +47,26 @@ for the address, the site's whole domain for every inspector rule. Asked separat
 
 **Tests.** New `tools/test-privacy-rule-scope.mjs` (check 108): domains, address levels incl. Stripe via the real
 verdict, other rules, the route, coverage, conversion of the owner's screenshot rules (merge, earliest date, Stripe
-exact, imported / exception untouched, beacon converted, idempotent), wiring. **tools 3.0.19.**
+exact, imported / exception untouched, beacon converted, idempotent), wiring.
+
+**Also in 11.2.2 — browser-handled signals (owner: "make the Fingerprint inspector browser agnostic", then "into the
+Options tab, so only a subset of detection scripts launch").** `js/data/browser-handled-signals.js` (new): one table per
+browser of the inspector signals it protects itself — Brave: canvas, webgl, webgl-fingerprint, audio, navigator-plugins,
+and from legit-signals only hardwareConcurrency, from Brave's wiki issue list (#9186-#9189, #15882, #9435/#10597,
+#10808) and privacy update 38 (WebGL vendor/renderer, 1.93); undocumented ones (deviceMemory, battery, WebRTC,
+timezone, …) stay watched. Detection never uses the user-agent string (Brave's is Chrome's): pages use
+`navigator.brave.isBrave()`, the service worker the "Brave" brand in `navigator.userAgentData.brands`.
+Options tab, power tools: `leaveSignalsToBrowser` (securityConfig, default true), row shown by security.js only when
+detected. When on and detected, `registerProbe()` puts the generated `js/generated/probe-skip-brave.js`
+(tools/build/probe-skip.mjs from `probeSkipSource()`) in front of the probe in the same page-world entry; it hands the
+list over through `__usd_probe_skip_5b2e91`, which the probe reads and deletes at once; `isSkipped()` (mirror of
+`isHandledByBrowser()`) makes `wrapMethod` / `wrapGetter` / the two audio proxies leave those APIs untouched. Known
+limit: a person's own canvas/WebGL/audio Block rule is then not enforced by the probe inside sandboxed frames during an
+inspector session (normal frames get it from the rule itself). No API tells an extension when Brave's protection is off
+for a site, so the setting is the person's statement. New test `tools/test-browser-handled-signals.mjs` (check 109):
+table, matching, detection, generated file current, probe mirror on every category/API, the probe in a page with and
+without the skip file (fault-verified), wiring.
+**tools 3.0.19.**
 
 ## 11.2.1 — Tracking filters independent of Seamless surfing, each with its own exceptions (tools 3.0.17, owner's decisions 2026-11-30)
 

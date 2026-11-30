@@ -12,6 +12,8 @@ import {
 } from './scripting-manager.js';
 import { catchExpected, EXPECTED_ERRORS } from '../data/expected-errors.js';
 import { BREAKAGE_RISK_OWNERS, releaseBreakageRiskData } from './breakage-risk.js';
+import { securityConfig } from '../data/config.js';
+import { LEAVE_SIGNALS_TO_BROWSER_SETTING_KEY, PROBE_SKIP_FILES, browserKeyFromBrands } from '../data/browser-handled-signals.js';
 
 const SESSION_TIMEOUT_MS = DEFAULT_SESSION_TIMEOUT_MS;
 const FIFO_MAX = 100;
@@ -67,13 +69,22 @@ async function unregisterProbe() {
     await unregisterContentScriptsByIds(PROBE_IDS);
 }
 
+// (11.2.2, owner's decision) The skip file that goes in front of the probe, or none: only when the browser protects
+// signals itself (detected from its brands — the service worker has no navigator.brave) AND the Options setting is on.
+function probeSkipFiles() {
+    const browserKey = browserKeyFromBrands(self.navigator);
+    if ( browserKey === null || securityConfig[LEAVE_SIGNALS_TO_BROWSER_SETTING_KEY] === false ) { return []; }
+    return Object.hasOwn(PROBE_SKIP_FILES, browserKey) ? [ PROBE_SKIP_FILES[browserKey] ] : [];
+}
+
 async function registerProbe(host) {
     await unregisterProbe();
     const matches = [ `*://${host}/*`, `*://*.${host}/*` ];
     const result = await registerContentScriptsSafely([
         {
             id: PROBE_IDS[0],
-            js: [ '/privacy/privacy-probe.js' ],
+            // Same entry, same world, in this order: the skip file (if any) runs first in every frame (11.2.2).
+            js: [ ...probeSkipFiles(), '/privacy/privacy-probe.js' ],
             matches,
             runAt: 'document_start',
             world: 'MAIN',

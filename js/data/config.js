@@ -49,6 +49,7 @@ import { createLock } from '../util/async-lock.js';
 import { POWER_TOOLS_EXPANDED_SETTING_KEY, POWER_TOOLS_SETTING_KEY } from './power-tools.js';
 import { SEAMLESS_ENABLED_SETTING_KEY } from './seamless-switch.js';
 import { PENDING_TRACKING_CHOICES_STORAGE_KEY, pickRetiredTrackingChoices } from './tracking-filters.js';
+import { LEAVE_SIGNALS_TO_BROWSER_SETTING_KEY } from './browser-handled-signals.js';
 
 /******************************************************************************/
 
@@ -108,6 +109,10 @@ export const securityConfig = {
     // startWorryFreeOnBrowserStartup (the "Enable Seamless surfing on startup" option, removed): a saved value of that
     // key is not a known key any more and is dropped on load, so everyone updating starts with Seamless surfing on.
     [SEAMLESS_ENABLED_SETTING_KEY]: true,
+    // (11.2.2, owner's decision) Options tab, power tools: "Leave to Brave what Brave already protects" — the Fingerprint
+    // inspector does not hook the signals the browser protects itself (js/data/browser-handled-signals.js). Offered only
+    // when such a browser is detected; on by default. Has no effect in any other browser.
+    [LEAVE_SIGNALS_TO_BROWSER_SETTING_KEY]: true,
     // (11.2.1, owner's decision) The five worryFree…Enabled keys (Worry-free / Seamless surfing tracker lists) are
     // REMOVED: the tracking filters are ordinary on/off lists now (js/data/tracking-filters.js), stored like every
     // other filter list (js/core/static-rulesets.js). A stored `false` is saved aside on load (saveRetiredTrackingChoices
