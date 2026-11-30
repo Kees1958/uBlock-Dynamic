@@ -44,7 +44,8 @@ async function main() {
     };
     // Seed what a pre-10.3.0 install leaves behind, BEFORE config.js loads it.
     storage.set('rulesetConfig', { version: '10.2.0' });
-    storage.set('securityConfig', { deleteHistoryOnStart: false, [RETIRED_KEY]: true, seamlessSurfingEnabled: 'yes' });
+    // (11.2.3) leaveSignalsToBrowser is 11.2.2's key (saved true for everyone), replaced by omitBrowserSignals.
+    storage.set('securityConfig', { deleteHistoryOnStart: false, [RETIRED_KEY]: true, seamlessSurfingEnabled: 'yes', leaveSignalsToBrowser: true });
     // (audit 10.6.4) securityAllowlist was removed outright — an old install still has the stored key.
     storage.set('securityAllowlist', { blockPings: 'a.com', [RETIRED_KEY]: 'b.com' });
     const config = await import(pathToFileURL(path.join(ROOT, 'js/data/config.js')).href);
@@ -58,12 +59,21 @@ async function main() {
     check('null / non-object input gives {}', Object.keys(config.pickKnownKeys(defaults, null)).length === 0
         && Object.keys(config.pickKnownKeys(defaults, 'x')).length === 0);
 
+    // (11.2.3) A null default is a boolean nobody has chosen yet (omitBrowserSignals): a saved boolean is kept for it.
+    check('null default: a saved boolean is kept', config.pickKnownKeys({ n: null }, { n: true }).n === true
+        && config.pickKnownKeys({ n: null }, { n: false }).n === false);
+    check('null default: a saved null (the default) is kept', config.pickKnownKeys({ n: null }, { n: null }).n === null);
+    check('null default: anything else is dropped', Object.keys(config.pickKnownKeys({ n: null }, { n: 'yes' })).length === 0
+        && Object.keys(config.pickKnownKeys({ n: null }, { n: 1 })).length === 0);
+
     console.log('\n── 2. Startup load ──');
     await config.loadRulesetConfig();
     check('retired key never reaches memory', !Object.hasOwn(config.securityConfig, RETIRED_KEY));
     check('known stored value is applied', config.securityConfig.deleteHistoryOnStart === false);
     check('wrongly typed stored value is not applied (default kept)', config.securityConfig.seamlessSurfingEnabled === true);
     check('retired key released from storage (securityConfig)', !Object.hasOwn(storage.get('securityConfig'), RETIRED_KEY));
+    check('11.2.2 leaveSignalsToBrowser dropped, omitBrowserSignals follows detection', !Object.hasOwn(config.securityConfig, 'leaveSignalsToBrowser')
+        && !Object.hasOwn(storage.get('securityConfig'), 'leaveSignalsToBrowser') && config.securityConfig.omitBrowserSignals === null);
     await new Promise(r => setTimeout(r, 0));   // the release is fire-and-forget in loadRulesetConfig()
     check('removed securityAllowlist key released from storage', storage.has('securityAllowlist') === false);
     check('securityAllowlist is no longer exported', !Object.hasOwn(config, 'securityAllowlist'));

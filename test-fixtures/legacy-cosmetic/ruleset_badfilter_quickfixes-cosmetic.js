@@ -1,0 +1,3 @@
+(()=>{"use strict";const m=Object.assign(Object.create(null),{'bbc.com':`div[class*="AdSlot"], div[id*="AdSlot"],
+div[data-component="ad-slot"],
+iframe[name*="offer"]`});const h=location.hostname;let p=h;for(;;){const c=m[p];if(c){try{const s=new CSSStyleSheet();s.replaceSync(c+"{display:none!important}");document.adoptedStyleSheets=[...document.adoptedStyleSheets,s]}catch(e){}}const i=p.indexOf(".");if(i<0||!p.slice(i+1).includes("."))break;p=p.slice(i+1)}})();

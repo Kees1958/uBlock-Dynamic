@@ -1,0 +1,14 @@
+Dropped [$domain=...] generic cosmetic/scriptlet lines — 2026-11-30
+7 total. Every one dropped regardless of TLD — this
+codebase's cosmetic/scriptlet dispatch is a static hostname lookup table with
+no path for a regex-scoped rule to attach to. "wouldKeep" reflects the TLD
+check alone (would this survive the country-code blacklist if a dispatch
+mechanism existed) — informational only.
+
+[wouldKeep=false] [no static dispatch path for regex-scoped generic rules] [$domain=/pornolomka\d+\.com/]#%#//scriptlet('abort-on-property-read', 'popns')
+[wouldKeep=false] [no static dispatch path for regex-scoped generic rules] [$domain=/mi?\d?xdrop\d{0,2}\.(net|com)/]#%#//scriptlet("abort-current-inline-script", "document.createElement", "dtnoppu")
+[wouldKeep=false] [no static dispatch path for regex-scoped generic rules] [$domain=/mi?\d?xdrop\d{0,2}\.(net|com)/]#%#//scriptlet("prevent-addEventListener", "click", "dtnoppu")
+[wouldKeep=true] [no static dispatch path for regex-scoped generic rules] [$domain=/7tv\d+\.com$/]#%#//scriptlet('trusted-click-element', 'div[id^="mvspan_"][id*="_s_k_i_p_b"]', '', '500')
+[wouldKeep=true] [no static dispatch path for regex-scoped generic rules] [$domain=/7tv\d+\.com$/]##.a-d-block
+[wouldKeep=true] [no static dispatch path for regex-scoped generic rules] [$domain=/7tv\d+\.com$/]##.player_tv_pop
+[wouldKeep=true] [no static dispatch path for regex-scoped generic rules] [$domain=/7tv\d+\.com$/]##body .set_height_250

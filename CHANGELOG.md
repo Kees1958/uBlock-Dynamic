@@ -4,6 +4,12 @@ Short, per-release summary of what changed — no implementation detail.
 Lives in the project's docs (since 10.1.4 it is no longer shipped inside the
 extension). The full technical account is CHANGELOG_HISTORY.md.
 
+## 11.2.3
+- **Options tab: "Exclude fingerprinting signals in Inspector which Brave already covers" is always shown** (power
+  tools). In 11.2.2 it only appeared when Brave was detected, and on some Brave installs it never appeared. Untouched,
+  it follows the detection; once you tick or untick it, your choice counts. Everyone starts untouched at this update.
+- **Options tab spacing:** less space under the tab bar, more space above "Power tools".
+
 ## 11.2.2
 - **Fingerprint inspector rules cover more, so they pile up less.** A rule is now saved for the site's whole domain
   (nu.nl instead of www.nu.nl, cnn.com instead of edition.cnn.com). A "Hidden 1x1 tracking frame" or "Tracking pixel

@@ -54,13 +54,18 @@ check('bad input -> false', [ M.isHandledByBrowser(null, { category: 'canvas' })
     M.isHandledByBrowser('brave', null) ].every(v => v === false));
 
 console.log('--- 3. detection ---');
-check('page: isBrave() true -> brave', await M.detectBrowserKey({ brave: { isBrave: async () => true } }) === 'brave');
-check('page: isBrave() throws, brand present -> brave', await M.detectBrowserKey({ brave: { isBrave: async () => { throw new Error('x'); } },
-    userAgentData: { brands: [ { brand: 'Brave', version: '131' } ] } }) === 'brave');
-check('worker: Brave brand -> brave', M.browserKeyFromBrands({ userAgentData: { brands: [ { brand: 'Chromium' }, { brand: 'Brave' } ] } }) === 'brave');
+check('Brave brand -> brave', M.browserKeyFromBrands({ userAgentData: { brands: [ { brand: 'Chromium' }, { brand: 'Brave' } ] } }) === 'brave');
 check('Chrome brands -> null', M.browserKeyFromBrands({ userAgentData: { brands: [ { brand: 'Chromium' }, { brand: 'Google Chrome' } ] } }) === null);
-check('a "Brave" user-agent string alone -> null', await M.detectBrowserKey({ userAgent: 'Mozilla/5.0 Brave' }) === null);
-check('nothing -> null, no throw', await M.detectBrowserKey(undefined) === null && M.browserKeyFromBrands(null) === null);
+check('a "Brave" user-agent string alone -> null', M.browserKeyFromBrands({ userAgent: 'Mozilla/5.0 Brave' }) === null);
+check('nothing -> null, no throw', M.browserKeyFromBrands(undefined) === null && M.browserKeyFromBrands(null) === null);
+check('one detection for worker and page (no page-only isBrave())', Object.hasOwn(M, 'detectBrowserKey') === false);
+
+console.log('--- 3b. the choice (11.2.3) ---');
+check('untouched follows detection', M.resolveSkipBrowserKey(null, 'brave') === 'brave' && M.resolveSkipBrowserKey(undefined, null) === null);
+check('ticked wins over a failed detection', M.resolveSkipBrowserKey(true, null) === M.OPTION_BROWSER_KEY);
+check('unticked wins over detection', M.resolveSkipBrowserKey(false, 'brave') === null);
+check('unknown detected key -> null', M.resolveSkipBrowserKey(null, 'constructor') === null);
+check('OPTION_BROWSER_KEY is in the table', Object.hasOwn(M.BROWSER_HANDLED_SIGNALS, M.OPTION_BROWSER_KEY));
 
 console.log('--- 4. generated ---');
 for ( const [ key, file ] of Object.entries(M.PROBE_SKIP_FILES) ) {
@@ -103,12 +108,14 @@ try {
 
 console.log('--- 7. wiring ---');
 const core = read('js/core/privacy-inspector.js');
-check('registration: skip file first, only if detected and the setting is on',
+check('registration: skip file first, from the resolved choice',
     core.includes("js: [ ...probeSkipFiles(), '/privacy/privacy-probe.js' ]")
-    && /browserKey === null \|\| securityConfig\[LEAVE_SIGNALS_TO_BROWSER_SETTING_KEY\] === false/.test(core));
-check('the setting defaults on', /\[LEAVE_SIGNALS_TO_BROWSER_SETTING_KEY\]: true,/.test(read('js/data/config.js')));
-check('the Options row is hidden until detected', /id="leaveSignalsToBrowserRow" hidden/.test(read('dashboard/dashboard.html'))
-    && read('dashboard/security.js').includes('row.hidden = false'));
+    && core.includes('resolveSkipBrowserKey(securityConfig[OMIT_BROWSER_SIGNALS_SETTING_KEY], browserKeyFromBrands(self.navigator))'));
+check('the setting defaults to follow detection', /\[OMIT_BROWSER_SIGNALS_SETTING_KEY\]: OMIT_BROWSER_SIGNALS_FOLLOW_DETECTION,/.test(read('js/data/config.js'))
+    && M.OMIT_BROWSER_SIGNALS_FOLLOW_DETECTION === null);
+const html = read('dashboard/dashboard.html');
+check('the Options row is always shown', /id="omitBrowserSignalsRow">/.test(html) && html.includes('leaveSignalsToBrowser') === false);
+check('the label is the owner\'s wording', read('dashboard/security.js').includes('`Exclude fingerprinting signals in Inspector which ${label} already covers`'));
 check('the inspector page has no switch of its own any more', inspector.includes('hideBrowserHandled') === false);
 
 console.log(failures === 0 ? 'PASS: Brave-protected signals are left to Brave, from the Options tab, without hooks.' : `FINDINGS: ${failures} failing check(s)`);

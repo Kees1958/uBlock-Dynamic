@@ -137,7 +137,8 @@ section[data-pane="security"] {
        h3's own margin-top) because this section is the heading's parent with no other padding/border
        above it — its top margin collapses straight through to the section and is absorbed by the
        sticky nav above, producing no visible gap on its own. padding always creates real space. */
-    padding-top: var(--section-gap);
+    /* (11.2.3, owner's request: less space between the tab bar and "On startup") was --section-gap (2rem = 32px). */
+    padding-top: var(--default-gap-small);
     /* (10.5.0) #protectionsMovedNotice is this tab's last element — override the generic
        `body > section { padding-bottom: var(--section-gap) }` (dashboard.css) that would otherwise
        stack with the footer's own `margin-top` and leave a doubled gap BELOW the notice. padding-bottom:
@@ -163,6 +164,11 @@ body[data-pane="security"] #dashboardFooter {
    above it: 2lh = exactly two of the notice's own lines, whatever its font size. */
 #protectionsMovedNotice {
     margin-top: 2lh;
+    }
+/* (11.2.3, owner's request) More space between the last "On startup" checkbox and the "Power tools" heading: every
+   heading that follows a group of rows in this tab starts a new group, so it gets the large gap (24px). */
+section[data-pane="security"] .static-filter-rows + .static-filters-heading {
+    margin-top: var(--default-gap-large);
     }
 
 /* ══════════════════════════════════════════════════════════════

@@ -49,7 +49,7 @@ import { createLock } from '../util/async-lock.js';
 import { POWER_TOOLS_EXPANDED_SETTING_KEY, POWER_TOOLS_SETTING_KEY } from './power-tools.js';
 import { SEAMLESS_ENABLED_SETTING_KEY } from './seamless-switch.js';
 import { PENDING_TRACKING_CHOICES_STORAGE_KEY, pickRetiredTrackingChoices } from './tracking-filters.js';
-import { LEAVE_SIGNALS_TO_BROWSER_SETTING_KEY } from './browser-handled-signals.js';
+import { OMIT_BROWSER_SIGNALS_SETTING_KEY, OMIT_BROWSER_SIGNALS_FOLLOW_DETECTION } from './browser-handled-signals.js';
 
 /******************************************************************************/
 
@@ -109,10 +109,11 @@ export const securityConfig = {
     // startWorryFreeOnBrowserStartup (the "Enable Seamless surfing on startup" option, removed): a saved value of that
     // key is not a known key any more and is dropped on load, so everyone updating starts with Seamless surfing on.
     [SEAMLESS_ENABLED_SETTING_KEY]: true,
-    // (11.2.2, owner's decision) Options tab, power tools: "Leave to Brave what Brave already protects" — the Fingerprint
-    // inspector does not hook the signals the browser protects itself (js/data/browser-handled-signals.js). Offered only
-    // when such a browser is detected; on by default. Has no effect in any other browser.
-    [LEAVE_SIGNALS_TO_BROWSER_SETTING_KEY]: true,
+    // (11.2.2, owner's decision) Options tab, power tools: the Fingerprint inspector does not hook the signals the browser
+    // protects itself (js/data/browser-handled-signals.js). (11.2.3) "Exclude fingerprinting signals in Inspector which
+    // Brave already covers", always shown: null = follow detection (default), true / false = the person's choice. Replaces
+    // 11.2.2's leaveSignalsToBrowser (default true for everyone, so never a real choice): unknown now, dropped on load.
+    [OMIT_BROWSER_SIGNALS_SETTING_KEY]: OMIT_BROWSER_SIGNALS_FOLLOW_DETECTION,
     // (11.2.1, owner's decision) The five worryFree…Enabled keys (Worry-free / Seamless surfing tracker lists) are
     // REMOVED: the tracking filters are ordinary on/off lists now (js/data/tracking-filters.js), stored like every
     // other filter list (js/core/static-rulesets.js). A stored `false` is saved aside on load (saveRetiredTrackingChoices
@@ -205,11 +206,19 @@ const rulesetConfigLock = createLock('ruleset-config');
 // that the in-memory defaults also have, with a value of the same type. Anything else — a setting that
 // no longer exists, a malformed value — is dropped. Used for stored settings (below) and for a
 // restored backup (background.js handleImportAllSettings()).
+// A saved value is kept when its type equals the default's. (11.2.3) A null default is a boolean nobody has chosen yet
+// (omitBrowserSignals: null = follow detection), so a saved boolean is kept for it, and so is a saved null (the default
+// itself — dropping it would rewrite a clean store on every load).
+function isKnownValueType(defaultValue, value) {
+    if ( defaultValue === null ) { return value === null || typeof value === 'boolean'; }
+    return typeof value === typeof defaultValue;
+}
+
 export function pickKnownKeys(defaults, saved) {
     const known = {};
     if ( saved === null || typeof saved !== 'object' ) { return known; }
     for ( const [ key, value ] of Object.entries(saved) ) {
-        if ( Object.hasOwn(defaults, key) && typeof value === typeof defaults[key] ) { known[key] = value; }
+        if ( Object.hasOwn(defaults, key) && isKnownValueType(defaults[key], value) ) { known[key] = value; }
     }
     return known;
 }

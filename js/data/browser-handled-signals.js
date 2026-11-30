@@ -2,8 +2,10 @@
 // (11.2.2, owner's request 2026-11-30) The Fingerprint inspector is browser-agnostic: some browsers already protect
 // certain fingerprinting signals themselves. A switch in the inspector ("Hide what <browser> already protects") hides
 // those rows, so the list shows only what is left to act on. One table per browser, declared ONCE here.
-// (11.2.2, owner's follow-up) The choice lives in the Options tab ("Leave to Brave what Brave already protects", power
-// tools section, shown only on Brave, on by default). When it is on, the inspector's probe does not even hook those
+// (11.2.2, owner's follow-up) The choice lives in the Options tab, power tools section. (11.2.3, owner's request) The row
+// is ALWAYS shown, worded "Exclude fingerprinting signals in Inspector which Brave already covers": on the owner's Brave the
+// 11.2.2 detection said "not Brave", so the row never appeared. Untouched, it follows detection; once ticked or unticked,
+// the person's choice wins (resolveSkipBrowserKey). When it applies, the inspector's probe does not even hook those
 // APIs: js/core/privacy-inspector.js registers the generated skip file (PROBE_SKIP_FILES, written by
 // tools/build/probe-skip.mjs from probeSkipSource()) just before the probe, in the page world. The skip file hands the
 // probe its list through PROBE_SKIP_GLOBAL, which the probe reads and deletes at once, before any page script runs.
@@ -13,14 +15,17 @@
 // WebGL extensions #15882, plugins #9435/#10597, hardware concurrency #10808) and privacy update 38 (WebGL vendor /
 // renderer replaced by one generic value, Brave 1.93). Anything not on that list stays visible (deviceMemory,
 // battery, WebRTC, timezone, clipboard, beacons, tracking elements). Brave can be set to "off" per site — no API tells
-// an extension, so the setting is the person's statement, offered only when the browser is detected.
+// an extension, so the setting is the person's statement.
 //
 // Public interface:
 //   BROWSER_HANDLED_SIGNALS              — { <browser key>: { label, categories, apis } }
 //   isHandledByBrowser(browserKey, entry) — pure: does that browser already protect this inspector entry
-//   detectBrowserKey(nav)                — async: 'brave' or null (navigator.brave.isBrave(), else the brands) — pages
-//   browserKeyFromBrands(nav)            — sync: 'brave' or null from navigator.userAgentData.brands — service worker
-//   LEAVE_SIGNALS_TO_BROWSER_SETTING_KEY — the Options-tab setting (securityConfig, default true)
+//   browserKeyFromBrands(nav)            — sync: 'brave' or null from navigator.userAgentData.brands — worker AND page
+//                                          (one detection for both, so the row shows what the worker will do)
+//   OMIT_BROWSER_SIGNALS_SETTING_KEY     — the Options-tab setting (securityConfig): null = follow detection (default),
+//                                          true / false = the person's own choice
+//   OPTION_BROWSER_KEY                   — the browser the Options row names (the only one in the table today)
+//   resolveSkipBrowserKey(choice, detectedKey) — pure: whose protected signals the probe skips, or null
 //   PROBE_SKIP_GLOBAL, PROBE_SKIP_FILES  — the hand-over to the probe, per browser
 //   probeSkipSource(browserKey)          — pure: the generated skip file's text (null for an unknown browser)
 //
@@ -37,7 +42,13 @@ export const BROWSER_HANDLED_SIGNALS = Object.freeze({
     }),
 });
 
-export const LEAVE_SIGNALS_TO_BROWSER_SETTING_KEY = 'leaveSignalsToBrowser';
+// (11.2.3) Replaces 11.2.2's 'leaveSignalsToBrowser': that key was saved as true for everyone (Chrome users too) by
+// its default, so a stored value was never a choice. The old key is unknown now and dropped on load (config.js).
+export const OMIT_BROWSER_SIGNALS_SETTING_KEY = 'omitBrowserSignals';
+// Follow detection — the default, until the person ticks or unticks the row.
+export const OMIT_BROWSER_SIGNALS_FOLLOW_DETECTION = null;
+// The browser the always-visible Options row names and, when ticked, whose protected signals are skipped.
+export const OPTION_BROWSER_KEY = 'brave';
 // Page-world global the skip file sets and privacy/privacy-probe.js reads and deletes at once (MIRRORED there).
 export const PROBE_SKIP_GLOBAL = '__usd_probe_skip_5b2e91';
 export const PROBE_SKIP_FILES = Object.freeze({ brave: '/js/generated/probe-skip-brave.js' });
@@ -66,21 +77,25 @@ export function isHandledByBrowser(browserKey, entry) {
     return apis !== null && apis.includes(entry.api);
 }
 
-// Brave's user agent is Chrome's, so the UA string is never used. Pages: navigator.brave.isBrave(). The service worker
-// has no navigator.brave: it reads the "Brave" brand Brave puts in navigator.userAgentData.brands (its client hints).
-// GUARD: any failure means "not detected" — the setting is then not offered and nothing is skipped.
+// Brave's user agent is Chrome's, so the UA string is never used. The "Brave" brand Brave puts in
+// navigator.userAgentData.brands (its client hints) is read in the worker and the dashboard alike. (11.2.3) The page-only
+// navigator.brave.isBrave() check is gone: it could make the row say "on" while the worker, which has no navigator.brave,
+// skipped nothing. When the brand is missing the person ticks the row themselves.
+// GUARD: any failure means "not detected" — an untouched row is then off and nothing is skipped.
 const BRAND_TO_BROWSER_KEY = Object.freeze({ Brave: 'brave' });
 export function browserKeyFromBrands(nav) {
     try {
         for ( const { brand } of nav?.userAgentData?.brands ?? [] ) {
             if ( Object.hasOwn(BRAND_TO_BROWSER_KEY, brand) ) { return BRAND_TO_BROWSER_KEY[brand]; }
         }
-    } catch { /* benign: unreadable brands = not detected; the setting is then not offered and nothing is skipped */ }
+    } catch { /* benign: unreadable brands = not detected; an untouched row is then off and nothing is skipped */ }
     return null;
 }
-export async function detectBrowserKey(nav) {
-    try {
-        if ( typeof nav?.brave?.isBrave === 'function' && await nav.brave.isBrave() === true ) { return 'brave'; }
-    } catch { /* benign: isBrave() refused or threw — the brands below decide */ }
-    return browserKeyFromBrands(nav);
+
+// Whose protected signals the probe skips: false -> none; true -> OPTION_BROWSER_KEY (the person says so, whatever the
+// detection); anything else (null, never chosen) -> what was detected. Pure.
+export function resolveSkipBrowserKey(choice, detectedKey) {
+    if ( choice === false ) { return null; }
+    if ( choice === true ) { return OPTION_BROWSER_KEY; }
+    return typeof detectedKey === 'string' && Object.hasOwn(BROWSER_HANDLED_SIGNALS, detectedKey) ? detectedKey : null;
 }

@@ -38,6 +38,7 @@ import { registerCookieClickerAutoDenyContentScripts } from '../core/scripting-m
 import { COOKIE_BANNER_ACTIONS, COOKIE_BANNER_SETTING_KEY } from '../data/cookie-banner-action.js';
 import { POWER_TOOLS_EXPANDED_SETTING_KEY, POWER_TOOLS_SETTING_KEY, arePowerToolsShown } from '../data/power-tools.js';
 import { SEAMLESS_ENABLED_SETTING_KEY } from '../data/seamless-switch.js';
+import { OMIT_BROWSER_SIGNALS_SETTING_KEY } from '../data/browser-handled-signals.js';
 
 /******************************************************************************/
 // Key → re-apply dispatch, declared once (every key in securityConfig belongs to exactly one set;
@@ -69,6 +70,8 @@ const POWER_TOOLS_KEYS = new Set([ POWER_TOOLS_SETTING_KEY ]);
 const POPUP_STATE_KEYS = new Set([ POWER_TOOLS_EXPANDED_SETTING_KEY ]);
 // (11.0.0) Seamless surfing on/off (js/data/seamless-switch.js) — boolean; turning it off needs advanced mode.
 const SEAMLESS_SWITCH_KEYS = new Set([ SEAMLESS_ENABLED_SETTING_KEY ]);
+// (11.2.3) Saved as a boolean once the person ticks or unticks it; its null default (follow detection) is never sent.
+const BROWSER_SIGNALS_KEYS = new Set([ OMIT_BROWSER_SIGNALS_SETTING_KEY ]);
 
 async function applyPowerToolsChange(shown) {
     if ( shown !== false ) { return; }
@@ -101,7 +104,7 @@ export async function handleSetSecurityConfig(request) {
         return;
     }
     // Input validation (C6): a boolean key only takes a boolean (the Options checkboxes send booleans).
-    if ( (POWER_TOOLS_KEYS.has(key) || SEAMLESS_SWITCH_KEYS.has(key) || POPUP_STATE_KEYS.has(key)) && typeof value !== 'boolean' ) {
+    if ( (POWER_TOOLS_KEYS.has(key) || SEAMLESS_SWITCH_KEYS.has(key) || POPUP_STATE_KEYS.has(key) || BROWSER_SIGNALS_KEYS.has(key)) && typeof value !== 'boolean' ) {
         console.warn(`[uBlock-Dynamic] setSecurityConfig: '${key}' must be a boolean — ignored`);
         return;
     }

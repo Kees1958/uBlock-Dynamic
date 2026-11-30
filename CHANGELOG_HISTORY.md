@@ -17,6 +17,21 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
+## 11.2.3 — Options: Brave signals row always shown, spacing (owner's requests 2026-11-30)
+- **"Exclude fingerprinting signals in Inspector which Brave already covers"** (owner's wording) replaces 11.2.2's
+  hidden-until-detected "Leave to Brave what Brave already protects" row: on the owner's Brave the row never appeared.
+  - New key `omitBrowserSignals` (js/data/browser-handled-signals.js OMIT_BROWSER_SIGNALS_SETTING_KEY), default `null`
+    = follow detection; `true` / `false` = the person's choice. resolveSkipBrowserKey(choice, detectedKey) is the one
+    rule, used by js/core/privacy-inspector.js probeSkipFiles() and dashboard/security.js alike.
+  - 11.2.2's `leaveSignalsToBrowser` was saved `true` for everyone (Chrome too) by its default, so it was never a
+    choice: it is now an unknown key, dropped on load and released from storage (tested in test-settings-known-keys).
+  - config.js pickKnownKeys(): a `null` default is a not-yet-chosen boolean — a saved boolean or null is kept for it.
+  - security-routes: the key only takes a boolean.
+  - One detection for worker and page: browserKeyFromBrands(). The page-only navigator.brave.isBrave() path
+    (detectBrowserKey) is removed — it could show the row on while the worker skipped nothing.
+- **Options spacing** (dashboard/settings.css): section padding-top --section-gap -> --default-gap-small; a heading
+  that follows a group of rows gets margin-top --default-gap-large ("Power tools").
+
 ## 11.2.2 — Fingerprint inspector rule scope, safe beacon mitigation (tools 3.0.19, owner's decisions 2026-11-30)
 
 **What / why.** The owner's Manage custom rules list showed one "Hidden 1x1 tracking frame" rule per nu.nl article

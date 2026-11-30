@@ -26,7 +26,8 @@
 import { dom, qs$, qsa$ } from '../js/ui/dom.js';
 import { sendMessage } from '../js/data/ext.js';
 import { PROTECTIONS_MOVED_NOTICE } from '../js/data/retired-protections.js';
-import { BROWSER_HANDLED_SIGNALS, detectBrowserKey } from '../js/data/browser-handled-signals.js';
+import { BROWSER_HANDLED_SIGNALS, OMIT_BROWSER_SIGNALS_SETTING_KEY, OPTION_BROWSER_KEY, browserKeyFromBrands, resolveSkipBrowserKey,
+} from '../js/data/browser-handled-signals.js';
 
 /*******************************************************************************
 
@@ -59,15 +60,18 @@ import { BROWSER_HANDLED_SIGNALS, detectBrowserKey } from '../js/data/browser-ha
 
 // Load current security config and reflect in the UI checkboxes.
 
+// Returns the config it rendered (or null), so the Brave row can read its own saved choice without a second request.
 async function renderSecurityConfig() {
     const config = await sendMessage({ what: 'getSecurityConfig' });
-    if ( !config ) { return; }
+    if ( !config ) { return null; }
     for ( const input of qsa$('section[data-pane="security"] input[data-setting]') ) {
         const key = input.dataset.setting;
-        if ( Object.hasOwn(config, key) ) {
+        // (11.2.3) Only booleans: a null (not chosen yet) is rendered by its own row below.
+        if ( Object.hasOwn(config, key) && typeof config[key] === 'boolean' ) {
             input.checked = config[key];
         }
     }
+    return config;
 }
 
 /******************************************************************************/
@@ -92,21 +96,23 @@ dom.on(
 
 /******************************************************************************/
 
-// (11.2.2, owner's decision) "Leave to <browser> what <browser> already protects" — offered only when such a browser is
-// detected (js/data/browser-handled-signals.js); saved like every [data-setting] checkbox of this tab.
+// (11.2.2, owner's decision) The Fingerprint inspector leaves the browser's own protected signals out. (11.2.3, owner's
+// request) Always shown, in the owner's words; untouched it shows what the service worker will do (same detection:
+// browserKeyFromBrands), ticked / unticked it is the person's choice (saved like every [data-setting] checkbox).
 const SIGNAL_WORDS = Object.freeze({ canvas: 'canvas', webgl: 'WebGL', audio: 'audio', 'navigator-plugins': 'plugins' });
 const API_WORDS = Object.freeze({ hardwareConcurrency: 'CPU cores' });
-async function renderLeaveSignalsToBrowser() {
-    const browserKey = await detectBrowserKey(navigator);
-    const row = qs$('#leaveSignalsToBrowserRow');
-    if ( browserKey === null || row === null ) { return; }
-    const { label, categories, apis } = BROWSER_HANDLED_SIGNALS[browserKey];
+
+function renderOmitBrowserSignals(config) {
+    const input = qs$('#omitBrowserSignalsToggle');
+    const el = qs$('#omitBrowserSignalsLabel');
+    if ( input === null || el === null ) { return; }
+    const { label, categories, apis } = BROWSER_HANDLED_SIGNALS[OPTION_BROWSER_KEY];
     const words = [ ...new Set([ ...categories.map(c => SIGNAL_WORDS[c]), ...Object.values(apis).flat().map(a => API_WORDS[a]) ]
         .filter(Boolean)) ].join(', ');
-    const el = qs$('#leaveSignalsToBrowserLabel');
-    el.textContent = `Leave to ${label} what ${label} already protects`;
-    el.title = `${label} already protects these fingerprinting signals itself: ${words}. When this is on, the Fingerprint inspector does not watch them (fewer hooks in the page, no clash with ${label}'s own protection). Turn it off if ${label}'s fingerprinting protection is off.`;
-    row.hidden = false;
+    el.textContent = `Exclude fingerprinting signals in Inspector which ${label} already covers`;
+    el.title = `${label} protects these fingerprinting signals itself: ${words}. When this is on, the Fingerprint inspector does not watch them (fewer hooks in the page, no clash with ${label}'s own protection). Leave it off in other browsers, or when ${label}'s fingerprinting protection is off. Applies from the next inspector start.`;
+    const choice = config?.[OMIT_BROWSER_SIGNALS_SETTING_KEY];
+    input.checked = resolveSkipBrowserKey(choice, browserKeyFromBrands(navigator)) !== null;
 }
 
 function renderProtectionsMovedNotice() {
@@ -117,7 +123,6 @@ function renderProtectionsMovedNotice() {
 /******************************************************************************/
 
 renderProtectionsMovedNotice();
-renderSecurityConfig();
-renderLeaveSignalsToBrowser();
+renderSecurityConfig().then(renderOmitBrowserSignals);
 
 /******************************************************************************/

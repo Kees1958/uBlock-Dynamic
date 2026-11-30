@@ -13,7 +13,7 @@ import {
 import { catchExpected, EXPECTED_ERRORS } from '../data/expected-errors.js';
 import { BREAKAGE_RISK_OWNERS, releaseBreakageRiskData } from './breakage-risk.js';
 import { securityConfig } from '../data/config.js';
-import { LEAVE_SIGNALS_TO_BROWSER_SETTING_KEY, PROBE_SKIP_FILES, browserKeyFromBrands } from '../data/browser-handled-signals.js';
+import { OMIT_BROWSER_SIGNALS_SETTING_KEY, PROBE_SKIP_FILES, browserKeyFromBrands, resolveSkipBrowserKey } from '../data/browser-handled-signals.js';
 
 const SESSION_TIMEOUT_MS = DEFAULT_SESSION_TIMEOUT_MS;
 const FIFO_MAX = 100;
@@ -69,11 +69,11 @@ async function unregisterProbe() {
     await unregisterContentScriptsByIds(PROBE_IDS);
 }
 
-// (11.2.2, owner's decision) The skip file that goes in front of the probe, or none: only when the browser protects
-// signals itself (detected from its brands — the service worker has no navigator.brave) AND the Options setting is on.
+// (11.2.2, owner's decision) The skip file that goes in front of the probe, or none. (11.2.3) The Options row decides:
+// untouched it follows detection (the brands — the service worker has no navigator.brave), ticked / unticked it wins.
 function probeSkipFiles() {
-    const browserKey = browserKeyFromBrands(self.navigator);
-    if ( browserKey === null || securityConfig[LEAVE_SIGNALS_TO_BROWSER_SETTING_KEY] === false ) { return []; }
+    const browserKey = resolveSkipBrowserKey(securityConfig[OMIT_BROWSER_SIGNALS_SETTING_KEY], browserKeyFromBrands(self.navigator));
+    if ( browserKey === null ) { return []; }
     return Object.hasOwn(PROBE_SKIP_FILES, browserKey) ? [ PROBE_SKIP_FILES[browserKey] ] : [];
 }
 

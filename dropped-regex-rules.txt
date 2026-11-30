@@ -1,0 +1,158 @@
+Regex (regexFilter) rules — 2026-11-30
+Shipped: 224 in 22 ruleset(s): ruleset_adguard_base 121, ruleset_adguard_base_unsafe 1, ruleset_agbase_overflow_german 2, ruleset_agbase_overflow_polish 1, ruleset_agbase_overflow_czech_slovak 1, ruleset_agbase_overflow_bulgarian 1, ruleset_agbase_overflow_nordic 3, ruleset_agbase_overflow_other 1, ruleset_adguard_german 8, ruleset_adguard_french 2, ruleset_adguard_spanish 7, ruleset_easylist_italian 2, ruleset_easylist_polish 21, ruleset_easylist_portuguese 3, ruleset_easylist_latvian 3, ruleset_hungarian 1, ruleset_easylist_nordic 7, ruleset_easylist_bulgarian 7, ruleset_adguard_antiadblock 19, ruleset_english_outside_top1m 7, ruleset_english_outside_top1m_unsafe 1, ruleset_antiadmiral 5.
+Dropped: 77.
+
+[ruleset_annoyances] Chrome: memoryLimitExceeded
+    /^https?:\/\/.*\/[a-z0-9A-Z_]{2,15}\.(php|jx|jsx|1ph|jsf|jz|jsm|j$)/
+[ruleset_adguard_base] Chrome: syntaxError (case-sensitive)
+    /^https:\/\/(?:[a-z]{3,4}\.)?[0-9a-z-]{6,}\.com\/script\/(?=[0-9a-z]{0,29}[A-Z])[0-9A-Za-z]{10,30}\.js$/
+[ruleset_adguard_base] Chrome: memoryLimitExceeded (case-sensitive)
+    /^https:\/\/www\.[0-9a-z-]{6,}\.xyz\/script\/[-.0-9A-Za-z]+\.[A-Za-z-]{2,30}\.js$/
+[ruleset_adguard_base] Chrome: syntaxError
+    /\/[a-z]{4,}\/(?!holly7|siksik7)[0-9a-z]{3,}\d\.\d{1,2}\.\d{1,2}\.[0-9a-f]{32}\.js$/
+[ruleset_adguard_base] Chrome: memoryLimitExceeded
+    /(toonget|kickassanime|watchanime|(the)?watchcartoons?online|readcomiconline|kimcartoon|kiss-anime|9anime|gogoanimes?|toonova|animeflv|animeplus|goodanime|animewow|animenova|animetoon|mangapanda|memecenter|mangareader|mangafreak)\.[a-z]{2,4}\/[s\S]*\/[-_a-zA-Z0-9]{22,}/
+[ruleset_adguard_base] Chrome: memoryLimitExceeded
+    /(readcomiconline|kimcartoon|kiss-anime|9anime|gogoanime|toonova|animeflv|animeplus|goodanime|animewow|animenova|animetoon|mangapanda|memecenter|mangareader)\.[a-z]{2,4}\/[-_a-zA-Z0-9]{3,}\/[-_a-zA-Z0-9]{20,}.(gif|jpg|png)/
+[ruleset_adguard_base] Chrome: memoryLimitExceeded (case-sensitive)
+    /^https?:\/\/[a-z-]{6,}\.(?:com?|pro|info|xyz)\/[a-d][-\.\/_A-Za-z][DHWXm][-\.\/_A-Za-z][59FVZ][-\.\/_A-Za-z][6swyz][-\.\/_A-Za-z][-\/_0-9a-zA-Z][-\.\/_A-Za-z][-\/_0-9a-zA-Z]{22,162}$/
+[ruleset_adguard_base] Chrome: syntaxError
+    /^(?!.*(mega.co.nz|mega.nz|libs.baidu.com|ilfcdn.li|bytecdntp.com|doodcdn.io|intensedebate.com|vixcloud.co|cdn.plyr.io|rsc.cdn77.org|linkvertise.com|fastly.net|statically.io|sharecast.ws|b-cdn.net|bunnycdn.ru|bootstrapcdn.com|cdn.ampproject.org|cloudflare.com|cdn.staticfile.org|disqus.com|disquscdn.com|dmca.com|ebacdn.com|facebook.net|fastlylb.net|fbcdn.net|fluidplayer.com|fontawesome.com|github.io|google.com|googleapis.com|googletagmanager.com|gstatic.com|jquery.com|jsdelivr.net|jwpcdn.com|jwplatform.com|recaptcha.net|shrink.pe|twitter.com|ulogin.ru|unpkg.com|userapi.com|vidazoo.com|(\/\/|\.)vk\.com|yandex.|yastatic.net|ytimg.com|zencdn.net|player|youtube.com|cackle.me|googleoptimize.com|vuukle.com|chatango.com|twimg.com|google-analytics.com|hcaptcha.com|media-imdb.com|blogger.com|hwcdn.net|instagram.com|wp.com|fastcomments.com|plyr.io|imgsmail.ru|cloudflare.net|rabbitstream.net|ko-fi.com|wsimg.com|sharethis.com|utteranc.es|cloudflareinsights.com|tailwindcss.com|capo6play.com|alicdn.com|(\/\/|\.)x\.com)).*$/
+[ruleset_adguard_base] Chrome: memoryLimitExceeded
+    /whisperingauroras\.com\/[a-z0-9]{20,32}\.js/
+[ruleset_adguard_base] Chrome: syntaxError
+    /^(?!.*(swarm.video|alexsports.store|googleusercontent.com)).*$/
+[ruleset_adguard_base] Chrome: syntaxError
+    /\/img\/(?!new).+\.gif/
+[ruleset_adguard_base] Chrome: memoryLimitExceeded
+    /^https?:\/\/s3\.us-east-1\.amazonaws\.com\/[0-9a-f]{50,}\/[0-9a-f]{10}$/
+[ruleset_adguard_base] Chrome: memoryLimitExceeded
+    /^https?:\/\/[0-9a-f]{50,}\.s3\.amazonaws\.com\/[0-9a-f]{10}$/
+[ruleset_adguard_base] Chrome: syntaxError
+    /(?:buzz|com|icu|net|site|xyz)\/(?!shrinker).*/
+[ruleset_adguard_base] Chrome: memoryLimitExceeded
+    /^https?:\/\/[a-z0-9]+\.rumormillnews\.com\/images\/(make_my_day.JPG|banner3kevinremade.jpeg|banner3kevinremade.jpeg|africanfamily3.jpg|acm-homeworkshop.jpg)/
+[ruleset_adguard_base] Chrome: memoryLimitExceeded
+    /^https?:\/\/chyoa\.com\/[a-zA-Z\d]{1,15}\/[a-zA-Z\d]{1,15}\.js$/
+[ruleset_adguard_base] Chrome: memoryLimitExceeded
+    /\/[a-zA-Z0-9-]{0,9}(?:clobew|-host-|alex|privalps|wcor|waitj|host3|avahosting|servhost|azlogo|luxhst)[a-zA-Z0-9-]{0,9}\.[a-z]{3}/
+[ruleset_adguard_base] Chrome: syntaxError (case-sensitive)
+    /^https:\/\/[a-z-]{5,13}\.[a-z]{2,7}\/[a-z0-9]{1,20}\?[A-Za-z0-9]{15,26}=(?=.*[A-Z])[A-Za-z0-9%]{35,2000}$/
+[ruleset_adguard_base] Chrome: syntaxError (case-sensitive)
+    /^https:\/\/(?:[0-9a-z]+\.){1,2}(?:cfd|rest)\/[a-z](?=[a-z]*[0-9A-Z])[0-9A-Za-z]{10,27}\/(?:\d{6}|[A-Za-z]{5})$/
+[ruleset_adguard_base] Chrome: syntaxError (case-sensitive)
+    /^https:\/\/(?:[a-z]{2}\.)?[a-z]{6,14}\.com\/[a-z](?=[a-z]*[0-9A-Z])[0-9A-Za-z]{10,27}\/[A-Za-z]{4,5}$/
+[ruleset_adguard_base] Chrome: syntaxError (case-sensitive)
+    /^https:\/\/(?:[a-z]{2}\.)?[a-z]{6,14}\.shop\/[a-z](?=[a-z]*[0-9A-Z])[0-9A-Za-z]{10,27}\/[A-Za-z]{4,5}(?:[&?]param_\d=\d+)*$/
+[ruleset_adguard_base] Chrome: syntaxError (case-sensitive)
+    /^https?:\/\/(?:[a-z]{2}|[a-z]{5,7})?\.?[0-9a-z]{5,16}\.[a-z]{3,7}\/[a-z](?=[a-z]{0,25}[0-9A-Z])[0-9a-zA-Z]{3,26}\/\d{3,6}(?:[&?][0-9_a-z]+=[0-9A-Za-z-]+)*$/
+[ruleset_adguard_base] Chrome: memoryLimitExceeded (case-sensitive)
+    /\/[A-Z]{1,3}\/[-0-9a-z]{5,}\.com\/(?:[0-9a-f]{2}\/){3}[0-9a-f]{32}\.js$/
+[ruleset_adguard_base] Chrome: memoryLimitExceeded (case-sensitive)
+    /^https:\/\/[a-z]+\.com\/embed\/[a-f0-9]{32}\.js\?_=/
+[ruleset_adguard_base] Chrome: memoryLimitExceeded
+    /^https:\/\/[a-z]{8,16}\.(?:club|fun|hair|info|work|xyz)\/[0-9a-zA-Z%]{170,400}$/
+[ruleset_adguard_base] Chrome: memoryLimitExceeded
+    /^https:\/\/[a-z]{6,13}\.(cloud|xyz)\/[A-Za-z0-9_-]{48}[A-Z]{3}$/
+[ruleset_adguard_base] Chrome: memoryLimitExceeded (case-sensitive)
+    /^https?:\/\/[0-9a-z]*\.?[-0-9a-z]{3,}\.[a-z]{2,11}\.?[a-z]{0,7}\/(?:[0-9a-z]{6,10}\/)?\/?(?:article\d{4}\.doc)?\?(?:cid=[0-9a-z]+&)?[ou]=[0-9a-z]{7}(?:&t=\d+)?&[ou]=[0-9a-z]{7}/
+[ruleset_adguard_base] Chrome: memoryLimitExceeded (case-sensitive)
+    /^https:\/\/[0-9a-z-]{4,}\.(?:com|org)\/\d{1,2}\/[0-9a-f]{32}$/
+[ruleset_adguard_base] Chrome: syntaxError (case-sensitive)
+    /^https:\/\/[-a-z]{8,}\.com\/[f-j](?=[a-z]*[0-9A-Z_-])[0-9A-Z_a-z-]{3,}\/[0-9A-Za-z][-\/0-9A-Z_a-z]{115,132}$/
+[ruleset_adguard_base] Chrome: memoryLimitExceeded
+    /^https?:\/\/(?:www\.|[a-z0-9]{7,10}\.)?[a-z0-9-]{5,}\.(?:com|org)\/\/?(?:[a-z0-9]{2}\/){2,3}[a-f0-9]{32}\.js/
+[ruleset_adguard_base] Chrome: memoryLimitExceeded
+    /^https?:\/\/(?:www\.|[a-z0-9]{7,10}\.)?[a-z0-9-]{5,}\.(?:com|org)\/\/?(?:[a-z0-9]{2}\/){2,3}[a-f0-9]{32}\.js/
+[ruleset_adguard_base] Chrome: memoryLimitExceeded
+    /^https:\/\/[0-9a-f]{10}\.[0-9a-f]{10}\.com\/[0-9a-f]{32}\.js$/
+[ruleset_adguard_base] Chrome: memoryLimitExceeded
+    /^https:\/\/[0-9a-z-]{5,15}\.(?:com|net|tv|xyz)\/(?:40[01]|50?0?)\/\d{6,8}\??\S*$/
+[ruleset_agbase_overflow_italian] Chrome: memoryLimitExceeded
+    /^https?.*\..*\.ch\/.*\/(ad|adtech|pubblicita|adverts|ad-random|adSponsors|banner-ad|banman|native-ad|advertise|advert1|bg_ads|adengine|adspot|baseAd|coread)\/.*\/.*=.*&/
+[ruleset_adguard_dutch] Chrome: memoryLimitExceeded
+    /^https?:\/\/.*\/[a-z0-9A-Z_]{2,15}\.(php|jx|jsx|1ph|jsf|jz|jsm|j$)/
+[ruleset_adguard_german] Chrome: memoryLimitExceeded
+    /quotenmeter.de\/[-_a-zA-Z0-9]{30,}\.js/
+[ruleset_adguard_german] Chrome: memoryLimitExceeded
+    /http(s?):[\s\S]*\.[a-z]{2,4}\/im[-_a-z]{1,15}\/?([-_.a-z])?([-_.a-z]{1,})\/[\s\S]*[-_a-zA-Z0-9]{8,}\.[a-z]{3,4}/
+[ruleset_adguard_german] Chrome: memoryLimitExceeded
+    /http(s?):[\s\S]*\.[a-z]{2,4}\/im[-_a-z]{1,15}\/?([-_.a-z])?([-_.a-z]{1,})\/[\s\S]*[-_a-zA-Z0-9]{8,}[\s\S]*.[a-z]{3,4}/
+[ruleset_adguard_german] Chrome: memoryLimitExceeded (case-sensitive)
+    /^https:\/\/www\.igorslab\.de\/(?:[0-9a-z]+-[0-9a-z]+\/)+A[\/0-9A-Z_a-z-]{100,}/
+[ruleset_adguard_german] Chrome: memoryLimitExceeded
+    /^https?:\/\/.*\/[a-z0-9A-Z_]{2,15}\.(php|jx|jsx|1ph|jsf|jz|jsm|j$)/
+[ruleset_adguard_french] Chrome: syntaxError
+    /^(?!.*(mega.co.nz|mega.nz|libs.baidu.com|ilfcdn.li|bytecdntp.com|doodcdn.io|intensedebate.com|vixcloud.co|cdn.plyr.io|rsc.cdn77.org|linkvertise.com|fastly.net|statically.io|sharecast.ws|b-cdn.net|bunnycdn.ru|bootstrapcdn.com|cdn.ampproject.org|cloudflare.com|cdn.staticfile.org|disqus.com|disquscdn.com|dmca.com|ebacdn.com|facebook.net|fastlylb.net|fbcdn.net|fluidplayer.com|fontawesome.com|github.io|google.com|googleapis.com|googletagmanager.com|gstatic.com|jquery.com|jsdelivr.net|jwpcdn.com|jwplatform.com|recaptcha.net|shrink.pe|twitter.com|ulogin.ru|unpkg.com|userapi.com|vidazoo.com|(\/\/|\.)vk\.com|yandex.|yastatic.net|ytimg.com|zencdn.net|player|youtube.com|cackle.me|googleoptimize.com|vuukle.com|chatango.com|twimg.com|google-analytics.com|hcaptcha.com|media-imdb.com|blogger.com|hwcdn.net|instagram.com|wp.com|fastcomments.com|plyr.io|imgsmail.ru|cloudflare.net|rabbitstream.net|alicdn.com|(\/\/|\.)x\.com)).*$/
+[ruleset_adguard_french] Chrome: memoryLimitExceeded
+    /^https?:\/\/(www\.)?([a-z0-9]{3,16}\.)?[a-z0-9]{5,32}\.([a-z]{2,8})\/([a-z0-9]{2,4}\/){3}[a-f0-9]{32}\.js$/
+[ruleset_adguard_french] Chrome: memoryLimitExceeded
+    /^https?:\/\/(www\.)?([a-z0-9]{5,32}\.)([a-z]{2,8})\/[0-9a-f]{32}\/invoke\.js$/
+[ruleset_adguard_spanish] Chrome: syntaxError
+    /^(?!.*(mega.co.nz|mega.nz|libs.baidu.com|ilfcdn.li|bytecdntp.com|doodcdn.io|intensedebate.com|vixcloud.co|cdn.plyr.io|rsc.cdn77.org|linkvertise.com|fastly.net|statically.io|sharecast.ws|b-cdn.net|bunnycdn.ru|bootstrapcdn.com|cdn.ampproject.org|cloudflare.com|cdn.staticfile.org|disqus.com|disquscdn.com|dmca.com|ebacdn.com|facebook.net|fastlylb.net|fbcdn.net|fluidplayer.com|fontawesome.com|github.io|google.com|googleapis.com|googletagmanager.com|gstatic.com|jquery.com|jsdelivr.net|jwpcdn.com|jwplatform.com|recaptcha.net|shrink.pe|twitter.com|ulogin.ru|unpkg.com|userapi.com|vidazoo.com|(\/\/|\.)vk\.com|yandex.|yastatic.net|ytimg.com|zencdn.net|player|youtube.com|cackle.me|googleoptimize.com|vuukle.com|chatango.com|twimg.com|google-analytics.com|hcaptcha.com|media-imdb.com|blogger.com|hwcdn.net|instagram.com|wp.com|fastcomments.com|plyr.io|imgsmail.ru|cloudflare.net|rabbitstream.net|alicdn.com|(\/\/|\.)x\.com)).*$/
+[ruleset_easylist_italian] Chrome: memoryLimitExceeded
+    /^https?:\/\/.*\/[a-z0-9A-Z_]{2,15}\.(php|jx|jsx|1ph|jsf|jz|jsm|j$)/
+[ruleset_easylist_polish] Chrome: syntaxError
+    /\/[0-9a-zA-Z]{5,7}\_(?!adaptiveresize)[a-z]{12,17}\_[0-9]{3,3}\x[0-9]{3,3}\.jpg$/
+[ruleset_easylist_polish] Chrome: syntaxError
+    /^(http|https):\/\/www\.portel\.pl\/(?!pasaz)[-a-z0-9A-Z_%$&+=[\].]{1,200}\/[-a-z0-9A-Z_%$&+=[\]/.]{2,200}.(html|htm)/
+[ruleset_easylist_polish] Chrome: memoryLimitExceeded
+    /^https:\/\/(g|www)\.cda\.pl\/[\w]{1,50}\.php\?[\w\W]{60,150}=[0-9]{10,20}/
+[ruleset_easylist_polish] Chrome: memoryLimitExceeded
+    /^https:\/\/[a-z.]{2,16}\.wp\.pl\/[a-zA-Z0-9-_.?=?&%]{472,}/
+[ruleset_easylist_polish] Chrome: memoryLimitExceeded
+    /^https:\/\/[a-z]{2,14}\.wp\.pl\/[a-zA-Z0-9_-]{200,}/
+[ruleset_easylist_polish] Chrome: memoryLimitExceeded
+    /^https:\/\/[a-z]{2,14}\.wp\.pl\/[a-zA-Z0-9_-]{200,915}$/
+[ruleset_easylist_polish] Chrome: syntaxError
+    /^https:\/\/eku24.net\/images\/slajdy\/(?!zyczenia)[a-z]{3,10}\/[a-zA-Z0-9_-]{10,50}\.jpg/
+[ruleset_easylist_polish] Chrome: syntaxError
+    /https?:\/\/(?!(poczta|bc))[a-z.]{3,15}\.wp\.pl\/.{20,}/
+[ruleset_easylist_polish] Chrome: memoryLimitExceeded
+    /^https?:\/\/open\.fm\/.{60,}/
+[ruleset_easylist_polish] Chrome: memoryLimitExceeded
+    /^(https|http):\/\/static\.webcamera\.pl\/[a-z-0-9]{3,15}\.(png|jpg)/
+[ruleset_easylist_polish] Chrome: syntaxError
+    /^https:\/\/(?!horrortube)(?!filman.cc)(?!horlol.pl)[a-z.0-9]{3,15}\.[a-z]{2,3}\//
+[ruleset_easylist_polish] Chrome: memoryLimitExceeded
+    /^https?:\/\/[\w]{8,}\.[a-z]{3,3}\/[a-zA-Z]{1,10}\.html[\w\d\W]{100,}/
+[ruleset_easylist_polish] Chrome: memoryLimitExceeded
+    /^https?:\/\/[a-z0-9-]{8,30}\.[a-z]{2,11}\/[0-9]{3,10}/
+[ruleset_easylist_polish] Chrome: memoryLimitExceeded
+    /^https?:\/\/[a-z0-9-]{8,30}\.[a-z]{2,11}\/[a-z]{1,3}\/[0-9]{5,10}/
+[ruleset_easylist_polish] Chrome: memoryLimitExceeded
+    /^https?:\/\/[a-zA-Z0-9]{10,}\.cloudfront\.net\/[a-zA-Z0-9%?=]{10,}/
+[ruleset_easylist_polish] Chrome: memoryLimitExceeded
+    /^https?:\/\/[a-z]{3,10}\.[a-z]{3,4}\/[\w-]{4,10}.(css|png)[\w\W]{30,80}/
+[ruleset_easylist_polish] Chrome: memoryLimitExceeded
+    /^https?:\/\/[a-z]{5,10}\.com\/[a-zA-Z0-9+]{80,}/
+[ruleset_easylist_polish] Chrome: syntaxError
+    /https?:\/\/naekranie\.pl\/wp-content\/uploads\/[0-9]{4,4}\/[0-9]{2,2}\/(?!jpg)[0-9a-z]{7,10}$/
+[ruleset_easylist_polish] Chrome: memoryLimitExceeded
+    /^https?:\/\/[a-z]{3,15}\.[a-z]{3,4}\/[\w\W]{120,}/
+[ruleset_easylist_polish] Chrome: memoryLimitExceeded
+    /^https?:\/\/[a-z]{3,15}\.pro\/[a-zA-Z0-9?=&]{10,}/
+[ruleset_easylist_polish] Chrome: syntaxError
+    /^(http|https):\/\/(?!www.speedvid)(?!streamcherry.com)(?!vshare)(?!vidoza)(?!www.youtube)[a-zA-Z0-9\W]{5,10}.[a-z]{2,20}\/(?!anime)[\w\W\d]{5,20}\/[a-z]{5,20}\//
+[ruleset_easylist_polish] Chrome: memoryLimitExceeded
+    /^(http|https):\/\/[a-z.]{5,15}\.[a-z]{2,4}\/[a-z]{3,3}\/conf\?[a-z0-9\W]{10,50}/
+[ruleset_easylist_polish] Chrome: memoryLimitExceeded
+    /^(http|https):\/\/[a-z\W]{6,15}\.[a-z]{2,5}\/[a-z.]{4,10}\.js/
+[ruleset_easylist_polish] Chrome: memoryLimitExceeded
+    /^(http|https):\/\/[a-z]{5,10}\.[a-z]{2,3}\/[\w\W]{50,80}/
+[ruleset_easylist_latvian] Chrome: memoryLimitExceeded
+    /https:\/\/[www]{3}\.v{0}t{1}f{0}e{1}f{0}l{1}f{0}s{1}f{0}g{0}u{1}\.fi\/[\w]{9}-[\w]{7}\?[\w]{4}\+[\w]{6}\+[\w]{9}\+[\w]{4}\+[\w]{5}\+[\w%\d]{19}/
+[ruleset_easylist_latvian] Chrome: memoryLimitExceeded
+    /io-tech\.fi\/.*\/[0-9a-f]{32}\./
+[ruleset_easylist_nordic] Chrome: syntaxError
+    /^.*:\/\/w{3}\.(tu|d\ig\i)\.n\o\/(\d|[a-zA-Z_-]){130,}$/
+[ruleset_easylist_bulgarian] Chrome: memoryLimitExceeded
+    /^https:\/\/[a-f0-9]{10}\.[a-f0-9]{10}\.com\/[a-f0-9]{32}\.js$/
+[ruleset_easylist_bulgarian] Chrome: memoryLimitExceeded
+    /^https:\/\/media\.mediadirectory\.net\/storage\/([a-f0-9]\/){3}[a-f0-9]{40}\/index\.html#aid=/
+[ruleset_adguard_antiadblock] Chrome: memoryLimitExceeded
+    /https?:\/\/magesy\.net\/[a-z]{1,5}_[a-zA-Z0-9]{15,35}\.js$/
+[ruleset_english_outside_top1m] Chrome: syntaxError
+    /^(?!.*(mega.co.nz|mega.nz|libs.baidu.com|ilfcdn.li|bytecdntp.com|doodcdn.io|intensedebate.com|vixcloud.co|cdn.plyr.io|rsc.cdn77.org|linkvertise.com|fastly.net|statically.io|sharecast.ws|b-cdn.net|bunnycdn.ru|bootstrapcdn.com|cdn.ampproject.org|cloudflare.com|cdn.staticfile.org|disqus.com|disquscdn.com|dmca.com|ebacdn.com|facebook.net|fastlylb.net|fbcdn.net|fluidplayer.com|fontawesome.com|github.io|google.com|googleapis.com|googletagmanager.com|gstatic.com|jquery.com|jsdelivr.net|jwpcdn.com|jwplatform.com|recaptcha.net|shrink.pe|twitter.com|ulogin.ru|unpkg.com|userapi.com|vidazoo.com|(\/\/|\.)vk\.com|yandex.|yastatic.net|ytimg.com|zencdn.net|player|youtube.com|cackle.me|googleoptimize.com|vuukle.com|chatango.com|twimg.com|google-analytics.com|hcaptcha.com|media-imdb.com|blogger.com|hwcdn.net|instagram.com|wp.com|fastcomments.com|plyr.io|imgsmail.ru|cloudflare.net|rabbitstream.net|ko-fi.com|wsimg.com|sharethis.com|utteranc.es|cloudflareinsights.com|tailwindcss.com|capo6play.com|alicdn.com|(\/\/|\.)x\.com)).*$/
+[ruleset_english_outside_top1m] Chrome: memoryLimitExceeded
+    /:\/\/studopedia\.(org|su|info)\/\w{32}.js/

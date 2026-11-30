@@ -1,0 +1,184 @@
+Dropped $badfilter lines — 2026-11-30
+177 total. Each was found in a regular filter list (NOT the
+badfilter-quick-fixes list, which converts these to allow rules instead of
+dropping them) and intentionally NOT auto-applied — review and, if you agree
+with the upstream list's intent, add the equivalent line yourself to your own
+badfilter-quick-fixes source.
+
+[AdGuard Base (block advertising) filter] @@||facebook.com^$generichide,badfilter
+[AdGuard Base (block advertising) filter] @@||notion.so^$generichide,badfilter
+[AdGuard Base (block advertising) filter] @@||disneyplus.com^$generichide,badfilter
+[AdGuard Base (block advertising) filter] @@||github.io^$generichide,badfilter
+[AdGuard Base (block advertising) filter] @@||reddit.com^$generichide,badfilter
+[AdGuard Base (block advertising) filter] @@||whatsapp.com^$generichide,badfilter
+[AdGuard Base (block advertising) filter] @@||sonichits.com^$generichide,badfilter
+[AdGuard Base (block advertising) filter] @@||dropbox.com^$generichide,badfilter
+[AdGuard Base (block advertising) filter] @@||googletagservices.com/tag/js/gpt.js$domain=allestoringen.be|allestoringen.nl|downdetector.ae|downdetector.ca|downdetector.cl|downdetector.co.nz|downdetector.co.uk|downdetector.co.za|downdetector.com|downdetector.com.ar|downdetector.com.au|downdetector.com.br|downdetector.com.co|downdetector.cz|downdetector.dk|downdetector.ec|downdetector.es|downdetector.fi|downdetector.fr|downdetector.gr|downdetector.hk|downdetector.hr|downdetector.hu|downdetector.id|downdetector.ie|downdetector.in|downdetector.it|downdetector.jp|downdetector.mx|downdetector.my|downdetector.no|downdetector.pe|downdetector.ph|downdetector.pk|downdetector.pl|downdetector.pt|downdetector.ro|downdetector.ru|downdetector.se|downdetector.sg|downdetector.sk|downdetector.web.tr|xn--allestrungen-9ib.at|xn--allestrungen-9ib.ch|xn--allestrungen-9ib.de,badfilter
+[AdGuard Base (block advertising) filter] @@||arstechnica.com^$generichide,badfilter
+[AdGuard Base (block advertising) filter] @@||tab.gladly.io/newtab/|$document,subdocument,badfilter
+[AdGuard Base (block advertising) filter] @@||eteknix.com^$generichide,badfilter
+[AdGuard Base (block advertising) filter] ||tn.porngo.xxx^$badfilter
+[AdGuard Base (block advertising) filter] ||piguiqproxy.com^$badfilter
+[AdGuard Base (block advertising) filter] ||amgload.net^$third-party,badfilter
+[AdGuard Base (block advertising) filter] ||error-report.com^$badfilter
+[AdGuard Base (block advertising) filter] ||bmtmicro.com^$popup,badfilter
+[AdGuard Base (block advertising) filter] ||sbisec.co.jp/etgate/^$all,badfilter
+[AdGuard Base (block advertising) filter] ||consent.cookiefirst.com^$badfilter
+[AdGuard Base (block advertising) filter] ||thegay.com^$csp=default-src 'self' *.ahcdn.com fonts.gstatic.com fonts.googleapis.com https://thegay.com https://tn.thegay.com 'unsafe-inline' 'unsafe-eval' data: blob:,badfilter
+[AdGuard Base (block advertising) filter] ||monetag.com^$badfilter
+[AdGuard Base (block advertising) filter] ||offer.alibaba.com/cps/*rc=$popup,badfilter
+[AdGuard Base (block advertising) filter] ||myvidplay.com^$badfilter
+[AdGuard Base (block advertising) filter] ||cloudatacdn.com^$badfilter
+[AdGuard Base (block advertising) filter] ||jwplayer.com^$domain=tennis.com,badfilter
+[AdGuard Base (block advertising) filter] |http*://*?$popup,third-party,domain=forums.socialmediagirls.com|pornhub.com|redtube.com|tube8.com|youporn.com|youporngay.com,badfilter
+[AdGuard Base (block advertising) filter] ||mgcld.xyz^$badfilter
+[AdGuard Base (block advertising) filter] ||vp2.txxx.com^$badfilter
+[AdGuard Base (block advertising) filter] .com/ad/$~image,third-party,domain=~mediaplex.com|~warpwire.com|~wsj.com,badfilter
+[AdGuard Base (block advertising) filter] ||ojrq.net^$document,badfilter
+[AdGuard Base (block advertising) filter] ||jwplayer.com^$domain=gamesradar.com,badfilter
+[AdGuard Base (block advertising) filter] ||trstx.org^$badfilter
+[AdGuard Base (block advertising) filter] ||nsw2u.com^$popup,badfilter
+[AdGuard Base (block advertising) filter] ||ntuplay.xyz^$badfilter
+[AdGuard Base (block advertising) filter] ||totaladblock.com^$badfilter
+[AdGuard Base (block advertising) filter] ||totaladblock.com^$document,badfilter
+[AdGuard Base (block advertising) filter] ||embed.sendtonews.com^$third-party,badfilter,domain=miamiherald.com
+[AdGuard Base (block advertising) filter] /^https?:\/\/[0-9a-z]{8,}\.com\/.*/$~media,third-party,domain=strtape.cloud,badfilter
+[AdGuard Base (block advertising) filter] ||zenaps.com^$popup,badfilter
+[AdGuard Base (block advertising) filter] /^https?:\/\/.*\.(jpg|jpeg|gif|png|php|svg|ico|js|txt|css|srt)/$popup,domain=ymovies.to,badfilter
+[AdGuard Base (block advertising) filter] ||fwcdn1.com/js/storyblock.js$badfilter
+[AdGuard Base (block advertising) filter] ||a2zapk.com^$script,subdocument,third-party,xmlhttprequest,badfilter
+[AdGuard Base (block advertising) filter] ||a2zapk.com^$script,third-party,badfilter
+[AdGuard Base (block advertising) filter] /^https?:\/\/.*\.(jpg|gif|png|php|svg|ico|js|txt|css)/$popup,domain=mixdrop.*|mixdrop.nu,badfilter
+[AdGuard Base (block advertising) filter] /^https?:\/\/.*\.(club|bid|biz|xyz|site|pro|info|online|icu|monster|buzz|website|biz|re|casa|top|one|space|network|live|systems|ml|world|life|co)\/.*/$~image,~media,~subdocument,third-party,domain=streamz.ws,badfilter
+[AdGuard Base (block advertising) filter] ||fwcdn2.com^$third-party,badfilter
+[AdGuard Base (block advertising) filter] ||fireworkapi.com^$third-party,badfilter
+[AdGuard Base (block advertising) filter] ||fireworktv.com^$third-party,badfilter
+[AdGuard Base (block advertising) filter] ||rule34hentai.net^$subdocument,~third-party,badfilter
+[AdGuard Base (block advertising) filter] ||i.ibb.co^$badfilter
+[AdGuard Base (block advertising) filter] /^https?:\/\/(.+?\.)?videogamesblogger\.com\/wp-content\/uploads\/.*[a-zA-Z0-9]{8,}\.*/$badfilter
+[AdGuard Base (block advertising) filter] ||cdn.ampproject.org^$popup,badfilter
+[AdGuard Base (block advertising) filter] ||freeadultcomix.com^$badfilter
+[AdGuard Base (block advertising) filter] /^https?:\/\/.*\.(jpg|png|php|html|svg|ico|js)/$popup,domain=5movies.fm|animepahe.com|bhplay.me|cmovies.ac|dood.to|dood.video|dood.watch|french-stream.lol|mp4upload.com|olympicstreams.me|putlockers.fm|speedvideo.net|streamsb.net|streamtape.cc|streamtape.net|strtape.cloud|strtape.tech|tapecontent.net|telerium.net|voe.sx|vumoo.to,badfilter
+[AdGuard Base (block advertising) filter] /^https?:\/\/.*\.(jpg|png|php|html|svg|ico)/$popup,domain=speedvideo.net,badfilter
+[AdGuard Base (block advertising) filter] ||redirect-ads.com^$popup,badfilter
+[AdGuard Base (block advertising) filter] ||popin.cc/popin_discovery$badfilter
+[AdGuard Base (block advertising) filter] ||imgshare.info^$badfilter
+[AdGuard Base (block advertising) filter] |https://$image,script,stylesheet,subdocument,third-party,xmlhttprequest,domain=upstream.to,badfilter
+[AdGuard Base (block advertising) filter] ||ampproject.net^*/f.js$badfilter
+[AdGuard Base (block advertising) filter] ||shortpixel.ai^$popup,badfilter
+[AdGuard Base (block advertising) filter] |https://$image,script,stylesheet,third-party,xmlhttprequest,domain=moviescouch.co|torrentfunk.com,badfilter
+[AdGuard Base (block advertising) filter] /^https?:\/\/([0-9a-z\-]+\.)?(9anime|animeland|animenova|animeplus|animetoon|animewow|gamestorrent|goodanime|gogoanime|igg-games|kimcartoon|mangapanda|mangareader|memecenter|readcomiconline|toonget|toonova|watchcartoononline)\.[a-z]{2,4}\/(?!([Ss]cripts|[Uu]ploads|[Ii]mages|assets|combined|content|cover|img|static|thumbs|wp-content|wp-includes))(.*)/$image,other,script,~third-party,xmlhttprequest,badfilter
+[AdGuard Base (block advertising) filter] /^https?:\/\/([0-9a-z\-]+\.)?(9anime|animeland|animenova|animeplus|animetoon|animewow|gamestorrent|goodanime|gogoanime|igg-games|kimcartoon|memecenter|readcomiconline|toonget|toonova|watchcartoononline)\.[a-z]{2,4}\/(?!([Ss]cripts|[Uu]ploads|[Ii]mages|assets|combined|content|cover|img|static|thumbs|wp-content|wp-includes))(.*)/$image,other,script,~third-party,xmlhttprequest,badfilter
+[AdGuard Base (block advertising) filter] /^https?:\/\/([0-9a-z\-]+\.)?(9anime|animeland|animenova|animeplus|animetoon|animewow|gamestorrent|goodanime|gogoanime|igg-games|kimcartoon|memecenter|readcomiconline|toonget|toonova|watchcartoononline)\.[a-z]{2,4}\/(?!([Ss]cripts|[Uu]ploads|[Ii]mages|combined|content|cover|img|static|thumbs|wp-content|wp-includes))(.*)/$image,other,script,~third-party,xmlhttprequest,badfilter
+[AdGuard Base (block advertising) filter] ||thepiratebay.org^$script,subdocument,domain=thepiratebay.org,badfilter
+[AdGuard Base (block advertising) filter] |https://$script,third-party,xmlhttprequest,domain=xvideos.com,badfilter
+[AdGuard Base (block advertising) filter] |https://$script,third-party,xmlhttprequest,domain=video-download.co,badfilter
+[AdGuard Base (block advertising) filter] |http*://$script,third-party,domain=stream2watch.org,badfilter
+[AdGuard Base (block advertising) filter] |http://$script,subdocument,third-party,xmlhttprequest,domain=jkanime.net,badfilter
+[AdGuard Base (block advertising) filter] ||shieldload.neoseeker.com^$badfilter
+[AdGuard Base (block advertising) filter] ||youtube.com/get_video_info?$~third-party,badfilter
+[AdGuard Base (block advertising) filter (foreign.txt → ruleset_agbase_overflow_polish)] ||pl.ua^$badfilter
+[AdGuard Base (block advertising) filter (foreign.txt → ruleset_agbase_overflow_polish)] ||d-pa.ppstatic.pl/frames/$image,badfilter
+[AdGuard Base (block advertising) filter (foreign.txt → ruleset_agbase_overflow_polish)] @@||onet.pl^$generichide,badfilter
+[AdGuard Base (block advertising) filter (foreign.txt → ruleset_agbase_overflow_polish)] ||linksprf.com^$document,badfilter
+[AdGuard Base (block advertising) filter (foreign.txt → ruleset_agbase_overflow_polish)] @@||adocean.pl/ad.xml$domain=imasdk.googleapis.com,badfilter
+[AdGuard Base (block advertising) filter (foreign.txt → ruleset_agbase_overflow_polish)] @@||adocean.pl/*ad.xml$domain=imasdk.googleapis.com,badfilter
+[AdGuard Base (block advertising) filter (foreign.txt → ruleset_agbase_overflow_polish)] ||fixtures.onet.pl^$badfilter
+[AdGuard Base (block advertising) filter (foreign.txt → ruleset_agbase_overflow_polish)] @@||kobieta.wp.pl^$elemhide,badfilter
+[AdGuard Base (block advertising) filter (foreign.txt → ruleset_agbase_overflow_polish)] /^https:\/\/[a-z]{2,14}\.wp\.pl\/[a-zA-Z0-9_-]{200,}/$script,domain=poczta.o2.pl,badfilter
+[AdGuard Base (block advertising) filter (foreign.txt → ruleset_agbase_overflow_polish)] wykop.pl$badfilter
+[AdGuard Base (block advertising) filter (foreign.txt → ruleset_agbase_overflow_polish)] @@/^https:\/\/www\.[a-z]{7,14}\.com\/[a-z]{1,4}\.js/$script,third-party,domain=shinden.pl,badfilter
+[AdGuard Base (block advertising) filter (foreign.txt → ruleset_agbase_overflow_czech_slovak)] *$xmlhttprequest,redirect-rule=nooptext,domain=seznamzpravy.cz,badfilter
+[AdGuard Base (block advertising) filter (foreign.txt → ruleset_agbase_overflow_nordic)] ||nyafilmer.vip/u_a4fv7zck.js$badfilter
+[German filter (AdGuard & EasyList)] /^https?:\/\/.*\.(jpg|jpeg|gif|png|php|svg|ico|js|txt|css)/$popup,domain=190.115.18.20|aniworld.to|canna-power.to|canna.to|kinoger.com|kinoger.to|serien.cam|serienstream.to,badfilter
+[German filter (AdGuard & EasyList)] ||spiegel.de/public/shared/generated/js/commons.*.js$script,~third-party,badfilter
+[German filter (AdGuard & EasyList)] ||target-video.com^$third-party,badfilter
+[German filter (AdGuard & EasyList)] @@||asadcdn.com/adlib/$domain=bz-berlin.de|fitbook.de|myhomebook.de|petbook.de|stylebook.de|techbook.de|travelbook.de|welt.de,badfilter
+[German filter (AdGuard & EasyList)] @@||asadcdn.com/adlib/$domain=autobild.de,badfilter
+[German filter (AdGuard & EasyList)] @@||g.doubleclick.net/gampad/adx?*/sparta/*&t=ad_type%3Dtoolbar%26$document,subdocument,domain=wetter.com,badfilter
+[German filter (AdGuard & EasyList)] ||glomex.com^$popup,badfilter
+[French filter (AdGuard & EasyList)] /aff_*/banners/*$badfilter
+[French filter (AdGuard & EasyList)] _adagency_$badfilter
+[French filter (AdGuard & EasyList)] /image/ad.$badfilter
+[French filter (AdGuard & EasyList)] /adscontroller.$badfilter
+[French filter (AdGuard & EasyList)] /affiliate/*/banners/*$badfilter
+[French filter (AdGuard & EasyList)] /banner-ads$badfilter
+[French filter (AdGuard & EasyList)] /ad/*/728/*$badfilter
+[French filter (AdGuard & EasyList)] /ad/ads.$badfilter
+[French filter (AdGuard & EasyList)] ||f7hyg4q.org^$badfilter
+[French filter (AdGuard & EasyList)] ||semena.cz^$badfilter
+[French filter (AdGuard & EasyList)] /mads/*$badfilter
+[French filter (AdGuard & EasyList)] ||platform.edisound.com^$domain=lejournaldelamaison.fr,badfilter
+[French filter (AdGuard & EasyList)] ||publishers.edisound.com^$domain=lejournaldelamaison.fr,badfilter
+[French filter (AdGuard & EasyList)] -ads-sg.$third-party,xmlhttprequest,badfilter
+[French filter (AdGuard & EasyList)] ||goal.com^$subdocument,~third-party,badfilter
+[French filter (AdGuard & EasyList)] ||porndoe.com^$csp=media-src 'none' http: https:,badfilter
+[French filter (AdGuard & EasyList)] ||anrdoezrs.net^$popup,third-party,badfilter
+[French filter (AdGuard & EasyList)] ||elvenar.com^$popup,third-party,badfilter
+[French filter (AdGuard & EasyList)] ||stripchat.com^$badfilter
+[French filter (AdGuard & EasyList)] ||stripchat.com^$popup,third-party,badfilter
+[French filter (AdGuard & EasyList)] /300x600/*$badfilter,domain=dragocaffeitalia.com
+[French filter (AdGuard & EasyList)] ||candy.ai^$popup,third-party,badfilter
+[French filter (AdGuard & EasyList)] ||web2.$subdocument,domain=0calc.com|0calc.es|0calc.fr|0calc.in|0calc.ru|0rechner.de,badfilter
+[French filter (AdGuard & EasyList)] /publicite-$domain=~publicite-decor.fr|~publicite-lepeut-dole.fr,badfilter
+[French filter (AdGuard & EasyList)] ||dmcdn.net^$media,badfilter
+[French filter (AdGuard & EasyList)] ||dailycaller.com^$badfilter
+[French filter (AdGuard & EasyList)] ||ojrq.net^$popup,third-party,badfilter
+[French filter (AdGuard & EasyList)] ||jdoqocy.com^$popup,third-party,badfilter
+[French filter (AdGuard & EasyList)] ||ggcorp.me^$badfilter
+[French filter (AdGuard & EasyList)] ||alicdn.com^*_220x220.$domain=~alibaba.com|~aliexpress.com|~aliexpress.ru,badfilter
+[French filter (AdGuard & EasyList)] ||dailymotion.com/cdn/$media,script,badfilter
+[French filter (AdGuard & EasyList)] ||fxclub.org^$badfilter
+[French filter (AdGuard & EasyList)] ||35volitantplimsoles5.com^$badfilter
+[French filter (AdGuard & EasyList)] ||zaful.com^$badfilter
+[French filter (AdGuard & EasyList)] ||facebook.com/ajax/qm/$badfilter
+[French filter (AdGuard & EasyList)] ||cdn77.org^$popup,third-party,badfilter
+[French filter (AdGuard & EasyList)] ||stripchat.com^$badfilter
+[French filter (AdGuard & EasyList)] ||toutvendre.fr/js/application.$badfilter
+[French filter (AdGuard & EasyList)] /neads.$domain=~neads.io,badfilter
+[French filter (AdGuard & EasyList)] ||ff-01.com^$badfilter
+[French filter (AdGuard & EasyList)] ||ff-02.com^$badfilter
+[French filter (AdGuard & EasyList)] ||ff-03.com^$badfilter
+[French filter (AdGuard & EasyList)] ||klclick.com^$badfilter
+[French filter (AdGuard & EasyList)] ||klclick.com^$popup,badfilter
+[French filter (AdGuard & EasyList)] ||player-cdn.com^$badfilter
+[French filter (AdGuard & EasyList)] /monetization.js$badfilter
+[French filter (AdGuard & EasyList)] ||shoosh.co^$third-party,badfilter
+[French filter (AdGuard & EasyList)] -300x300.gif$badfilter
+[French filter (AdGuard & EasyList)] /detroitchicago/cmb.js$badfilter
+[French filter (AdGuard & EasyList)] ||template-help.com^$third-party,badfilter
+[French filter (AdGuard & EasyList)] ||leechpremium.link^$badfilter
+[French filter (AdGuard & EasyList)] ||leechpremium.link^$popup,third-party,badfilter
+[French filter (AdGuard & EasyList)] ||redirect-ads.com^$third-party,badfilter
+[French filter (AdGuard & EasyList)] ||redirect-ads.com^$popup,third-party,badfilter
+[French filter (AdGuard & EasyList)] ||taobao.com^$popup,badfilter
+[French filter (AdGuard & EasyList)] ||pepsia.com^$third-party,badfilter
+[French filter (AdGuard & EasyList)] ||hydrax.net^$badfilter
+[French filter (AdGuard & EasyList)] ||playhydrax.com^$badfilter
+[French filter (AdGuard & EasyList)] ||hydrax.net^$popup,badfilter
+[French filter (AdGuard & EasyList)] ||playhydrax.com^$popup,badfilter
+[French filter (AdGuard & EasyList)] /^(https?|wss?):\/\/([0-9a-z\._-]+)\.(accountant|bid|cf|click|club|com|cricket|date|download|faith|fun|ga|gdn|gq|info|life|link|loan|men|ml|network|online|ovh|party|pro|pw|racing|review|rocks|ru|science|site|space|stream|tk|top|trade|uk|webcam|website|win|xyz|zone)\.\/(.*)/$document,image,popup,script,stylesheet,subdocument,websocket,xmlhttprequest,badfilter
+[French filter (AdGuard & EasyList)] /\/(license|script)\.\d{1,5}\.js/$script,badfilter
+[French filter (AdGuard & EasyList)] ||japscan.*/ujs/$badfilter
+[French filter (AdGuard & EasyList)] ://click.*&utm_$popup,badfilter
+[French filter (AdGuard & EasyList)] ||fast.io^$third-party,badfilter
+[French filter (AdGuard & EasyList)] ||imfast.io^$third-party,badfilter
+[French filter (AdGuard & EasyList)] ||script.hentaicdn.com/cdn/*/core/js/arf-$badfilter
+[French filter (AdGuard & EasyList)] /redirect/cpa/*$popup,badfilter
+[French filter (AdGuard & EasyList)] ||svonm.com^$third-party,badfilter
+[Spanish filter (AdGuard)] @@||v.fwmrm.net/ad/g/1?*_html5_live$domain=atresplayer.com,badfilter
+[Polish filter (MajkiIT)] @@||adocean.pl^*/ad.js?id=$script,domain=tvn24.pl,badfilter
+[Nordic filter (Dandelion Sprout)] ||medlemskap.fagforbundet.no^$badfilter
+[Nordic filter (Dandelion Sprout)] @@||vg.no^$generichide,badfilter
+[Balkan filter] @@||www.btv.bg^$elemhide,badfilter
+[AdGuard and EasyList anti-adblock (specific websites only)] @@||itv.com/itv/tserver/$~third-party,badfilter
+[AdGuard and EasyList anti-adblock (specific websites only)] @@||itv.com/itv/tserver/*size=*/*/viewid=$badfilter
+[AdGuard and EasyList anti-adblock (specific websites only)] @@||smallseotools.com^$generichide,badfilter
+[AdGuard and EasyList anti-adblock (specific websites only)] @@||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$domain=smallseotools.com,badfilter
+[AdGuard and EasyList anti-adblock (specific websites only)] @@||tweaktown.com^$generichide,badfilter
+[AdGuard and EasyList anti-adblock (specific websites only)] /fuckadblock.js$badfilter
+[AdGuard and EasyList anti-adblock (specific websites only)] /fuckadblock.min.js$badfilter
+[AdGuard and EasyList anti-adblock (specific websites only)] /doubleserve.js$badfilter
+[AdGuard and EasyList anti-adblock (specific websites only)] ||data.video.iqiyi.com/videos/other/*$xmlhttprequest,~third-party,badfilter
+[English language filter for websites outside top 1 Million] /^https?:\/\/.*\.(jpg|gif|png|php|svg|ico|js|txt|css)/$popup,domain=mixdrop.ag,badfilter
+[Block Admiral and Ad-Shield anti-adblock (EasyList, HaGeZi, LanikSJ and uBlock Origin)] @@||succeedscene.com^$script,badfilter
