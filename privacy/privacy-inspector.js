@@ -14,7 +14,7 @@ import { ELEMENT_SRC_SCRIPTLET, isElementSrcRuleCovering, siteDomainOf } from '.
 import { DEFAULT_SESSION_TIMEOUT_MS } from '../js/data/timing-constants.js';
 import { LOGICAL_LABELS, getScriptletRuleRisk, RISK_HIGH, RISK_MEDIUM, RISK_LOW } from '../js/data/scriptlet-rule-labels.js';
 import { RISK_BADGE, RISK_UNKNOWN, UNKNOWN_RISK_REASON_SIGNAL } from '../js/data/risk-badge.js';
-import { FAKE_TECHNIQUES, fakeRuleFor } from '../js/data/fake-signals.js';
+import { FAKE_TECHNIQUES, SENSOR_CONSTRUCTORS, fakeRuleFor } from '../js/data/fake-signals.js';
 import {
     MSG_STOP_PRIVACY_INSPECTOR,
     MSG_PAUSE_PRIVACY_INSPECTOR,
@@ -119,6 +119,8 @@ const CATEGORY_SCRIPTLET_MAP = {
     // works); a tiny frame / pixel image is stopped by its exact address (no query string), so only that one
     // tracking endpoint is affected, first- or third-party alike. No address -> no Select.
     'tracking-ping': { name: 'remove-attr', args: [ 'ping', 'a[ping]', 'asap stay' ] },
+    // (11.3.0) A sensor has no plausible fake: Block stops that sensor's constructor on this site.
+    sensors: entry => (SENSOR_CONSTRUCTORS.includes(entry.api) ? { name: 'abort-on-property-read', args: [ entry.api ] } : null),
     'tracking-frame': entry => elementSrcRule('iframe', entry.details),
     'tracking-pixel': entry => elementSrcRule('img', entry.details),
 };
@@ -130,6 +132,7 @@ const CATEGORY_SCRIPTLET_MAP = {
 const LEGIT_SIGNAL_FAKES = Object.freeze({
     hardwareConcurrency: FAKE_TECHNIQUES.CPU_CORES,
     deviceMemory: FAKE_TECHNIQUES.DEVICE_MEMORY,
+    getGamepads: FAKE_TECHNIQUES.GAMEPADS,   // (11.3.0)
 });
 const DEVICE_FAKES = Object.freeze({ getBattery: FAKE_TECHNIQUES.BATTERY });
 const CATEGORY_FAKE_MAP = Object.freeze({
@@ -137,6 +140,12 @@ const CATEGORY_FAKE_MAP = Object.freeze({
     audio: ( ) => fakeRuleFor(FAKE_TECHNIQUES.AUDIO),
     'legit-signals': entry => fakeRuleFor(Object.hasOwn(LEGIT_SIGNAL_FAKES, entry.api) ? LEGIT_SIGNAL_FAKES[entry.api] : null),
     device: entry => fakeRuleFor(Object.hasOwn(DEVICE_FAKES, entry.api) ? DEVICE_FAKES[entry.api] : null),
+    // (11.3.0) One fake per category.
+    'media-devices': ( ) => fakeRuleFor(FAKE_TECHNIQUES.MEDIA_DEVICES),
+    'speech-voices': ( ) => fakeRuleFor(FAKE_TECHNIQUES.SPEECH_VOICES),
+    'keyboard-layout': ( ) => fakeRuleFor(FAKE_TECHNIQUES.KEYBOARD_LAYOUT),
+    'webgpu': ( ) => fakeRuleFor(FAKE_TECHNIQUES.WEBGPU),
+    'storage-quota': ( ) => fakeRuleFor(FAKE_TECHNIQUES.STORAGE_QUOTA),
 });
 
 function fakeMappingFor(entry) {
@@ -177,6 +186,7 @@ const CATEGORIES = [
     'tz-fingerprint', 'navigator-plugins', 'device', 'idle', 'nfc',
     'clipboard', 'beacon', 'permissions', 'legit-signals',
     'tracking-ping', 'tracking-frame', 'tracking-pixel',   // (10.7.0)
+    'media-devices', 'speech-voices', 'keyboard-layout', 'webgpu', 'storage-quota', 'sensors',   // (11.3.0)
 ];
 
 // FILTER_GROUPS — controls what checkboxes appear in the "Show:" bar, and
@@ -213,6 +223,13 @@ const FILTER_GROUPS = [
     // (11.3.0) Mixed group: CPU cores and memory are faked (Low), touch points / network / gamepads still only blocked
     // (High, red badge per row). A group spanning two tiers sits in its LOWER member's tier (rule above).
     { key: 'legit-signals', categories: [ 'legit-signals' ], tier: RISK_LOW },
+    // (11.3.0) From ryanbr/fingerprint-detector's list: all Low (Fake, sensors Block).
+    { key: 'media-devices', categories: [ 'media-devices' ], tier: RISK_LOW },
+    { key: 'speech-voices', categories: [ 'speech-voices' ], tier: RISK_LOW },
+    { key: 'keyboard-layout', categories: [ 'keyboard-layout' ], tier: RISK_LOW },
+    { key: 'webgpu', categories: [ 'webgpu' ], tier: RISK_LOW },
+    { key: 'storage-quota', categories: [ 'storage-quota' ], tier: RISK_LOW },
+    { key: 'sensors', categories: [ 'sensors' ], tier: RISK_LOW },
     // ── Medium risk ──
     { key: 'permissions', categories: [ 'permissions' ], tier: RISK_MEDIUM },
     { key: 'tracking-frame', categories: [ 'tracking-frame' ], tier: RISK_MEDIUM },
@@ -262,6 +279,8 @@ const TECHNICAL_LABELS = {
     device: 'Battery', idle: 'Idle detection', nfc: 'NFC',
     'legit-signals': 'Legitimate-use signals',
     'tracking-ping': 'Hyperlink auditing (ping)', 'tracking-frame': '1x1 iframe', 'tracking-pixel': '1x1 / 3x3 image',
+    'media-devices': 'enumerateDevices', 'speech-voices': 'Speech synthesis voices', 'keyboard-layout': 'Keyboard API',
+    'webgpu': 'WebGPU', 'storage-quota': 'Storage estimate', 'sensors': 'Generic Sensor API',
 };
 
 // LOGICAL_LABELS now lives in js/data/scriptlet-rule-labels.js (imported
@@ -278,7 +297,7 @@ const TECHNICAL_LABELS = {
 // blank, but that fallback defeats the point — keep this list complete).
 const SHORT_LABELS = {
     webrtc: 'WebRTC IP leak',
-    webgl: 'WebGL GPU access',
+    webgl: 'WebGL',   // (11.3.0, owner) was 'WebGL GPU access'
     'webgl-fingerprint': 'GPU fingerprint',
     canvas: 'Canvas drawing',
     audio: 'Audio fingerprint',
@@ -294,13 +313,19 @@ const SHORT_LABELS = {
     'tracking-ping': 'Tracking pings',
     'tracking-frame': '1x1 frames',
     'tracking-pixel': '1x1 and 3x3 images',
+    'media-devices': 'Camera & microphone list',
+    'speech-voices': 'Speech voices',
+    'keyboard-layout': 'Keyboard layout',
+    'webgpu': 'WebGPU',
+    'storage-quota': 'Storage quota',
+    'sensors': 'Motion sensors',
 };
 
 // Single source of truth for the "ⓘ" dropdown's explanation text — one
 // entry per CATEGORIES value, shown next to that category's own label.
 const CATEGORY_INFO = {
     webrtc: 'Opens a direct peer-to-peer connection, which can leak your real IP address, even behind a VPN.',
-    webgl: 'Requests a canvas drawing context (2D or WebGL). Neutral on its own — precedes the actual canvas or GPU reads below.',
+    webgl: 'Requests a WebGL (3D graphics) context. Neutral on its own — precedes the graphics card reads; a plain 2D canvas is not listed here.',
     canvas: 'Reads the pixel/image content of a canvas element. Classic canvas-fingerprinting technique. Fake changes what is read back by one step in a few pixels, different per site and per browser session; what you see is untouched.',
     clipboard: 'Reads or writes the system clipboard.',
     beacon: 'Sends a background request (navigator.sendBeacon), typically on page exit, for analytics \u2014 sometimes also crash/error reports. Block turns sendBeacon into a do-nothing on this site: the page\u2019s scripts carry on as if it was sent, nothing leaves your browser.',
@@ -312,11 +337,18 @@ const CATEGORY_INFO = {
     device: 'Reads battery level and charging status. Firefox and Safari removed this API entirely — battery level plus charging time turned out to be a precise cross-session fingerprint, with no comparably strong legitimate use case (unlike gamepad presence, CPU core count, memory, touch points, or network info, none of which are tracked here anymore). Fake answers "charging, fully charged", what most desktops report.',
     idle: 'Uses the Idle Detection API to monitor whether you\u2019re actively using your device. Almost no legitimate use outside a handful of explicit presence-status apps.',
     nfc: 'Accesses the Web NFC API (near-field communication). Virtually no legitimate use on an ordinary web page outside a dedicated NFC-reader app.',
-    'legit-signals': 'Reads CPU core count, device memory, touch-point support, network connection info, or gamepad presence. Each of these has genuine, common, non-fingerprinting uses (worker-pool sizing, adaptive video quality, touch/gamepad UI) — CPU cores and memory can be faked (a common value, never more than you have); touch points, network info and gamepads can only be blocked, which broke real sites (red badge). Tracked anyway, together with the Beacon, Audio, and Time zone categories, because reading several of these together is a recognisable fingerprinting pattern even though no single one is.',
+    'legit-signals': 'Reads CPU core count, device memory, touch-point support, network connection info, or gamepad presence. Each of these has genuine, common, non-fingerprinting uses (worker-pool sizing, adaptive video quality, touch/gamepad UI) — CPU cores, memory and gamepads can be faked (a common value, never more than you have; no gamepad connected); touch points and network info can only be blocked, which broke real sites (red badge). Tracked anyway, together with the Beacon, Audio, and Time zone categories, because reading several of these together is a recognisable fingerprinting pattern even though no single one is.',
     // (10.7.0) Tracking elements.
     'tracking-ping': 'A link carries a ping attribute: clicking it also sends a separate background request to a tracking address. Block removes the ping from this site\u2019s links; the links keep working.',
     'tracking-frame': 'An invisible frame of at most 1\u00d71 pixel loads another address \u2014 a common way to sync tracking cookies. Block stops frames from that host on this site (the exact address for hosts websites need). The site\u2019s own player or a sign-in check frame from that host stops too.',
     'tracking-pixel': 'An image of 1\u00d71 or 3\u00d73 pixels is loaded \u2014 a tracking pixel: the image is invisible, its request reports your visit. Block stops images from that host on this site (the exact address for hosts websites need).',
+    // (11.3.0) From ryanbr/fingerprint-detector's list — the cheap ones, each with a Fake (sensors: Block).
+    'media-devices': 'Lists your cameras, microphones and speakers \u2014 how many and which kinds tell devices apart. Fake: before you allow camera or microphone, one of each without names; once allowed, the real list.',
+    'speech-voices': 'Lists the text-to-speech voices installed \u2014 they differ per operating system and language packs. Fake: no voices installed.',
+    'keyboard-layout': 'Reads which key sits where on your keyboard \u2014 it reveals your language and region. Fake: an empty layout.',
+    'webgpu': 'Asks WebGPU, the newer graphics API, which graphics card you have \u2014 separate from WebGL, so a WebGL protection does not cover it. Fake (as Firefox does): the maker stays, the model details are empty; WebGPU keeps working.',
+    'storage-quota': 'Asks how much storage the site may use \u2014 Chrome derives it from your free disk space, which is very identifying. Fake: a round, common quota.',
+    'sensors': 'Opens a motion, orientation or light sensor. Rare on desktops; on phones the readings can identify the device. Block stops reading it on this site.',
 };
 const TIMEOUT_MS = DEFAULT_SESSION_TIMEOUT_MS;
 // (10.5.0, B1) Countdown clock units and refresh — named once.

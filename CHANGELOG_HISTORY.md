@@ -17,6 +17,19 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
+## 11.3.0 (part) — cheap signals from ryanbr/fingerprint-detector (owner 2026-11-30)
+- probe: enumerateDevices (media-devices), SpeechSynthesis.getVoices (speech-voices), Keyboard.getLayoutMap
+  (keyboard-layout), GPU.requestAdapter (webgpu), StorageManager.estimate (storage-quota), sensor constructors
+  (sensors; SENSOR_CONSTRUCTORS mirrored with js/data/fake-signals.js).
+- fake-signals: MEDIA_DEVICES (one of each kind, no names / ids; the real list once labels show permission), SPEECH_VOICES
+  ([]), KEYBOARD_LAYOUT (empty Map), WEBGPU (owner: Firefox approach — GPUAdapter info / requestAdapterInfo: known vendor
+  kept, architecture / device / description empty; WebGPU keeps working), STORAGE_QUOTA (10 GiB steps, never below
+  usage), GAMEPADS (four null slots). Sensors: Block (abort-on-property-read <constructor>), RULE_INFO Low.
+- Old abort-on-property-read navigator.getGamepads rules -> Fake (RETIRED_MITIGATIONS).
+- Filter checkbox 'WebGL GPU access' -> 'WebGL' (owner); webgl info text: WebGL contexts only. Reference table: the
+  Block rows of faked signals removed, beacon row shows the set-constant form, sensors row added.
+- Tests: labels / info for every category, probe mirror, jsdom fakes, real-Chrome media devices / storage / gamepads.
+
 ## 11.3.0 (part) — owner's corrections after the first 11.3.0 zip (2026-11-30, re-zipped as 11.3.0)
 - Bulk buttons back: "Block low risk" / "Block medium" / "Block all" (ids monitorBlockLow/Medium/All, .monitor-btn-blockall
   restored); "Fake all" removed. offeredTargets(maxLevel): each row's offered mapping (fake ?? block), risk of that

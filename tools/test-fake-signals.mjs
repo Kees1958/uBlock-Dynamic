@@ -71,6 +71,18 @@ check('page SEED_PATTERN = FAKE_SEED_PATTERN', page.includes(`const SEED_PATTERN
 const slot = /self\.(__\w+) = \[ source, args \]/.exec(read('js/core/custom-scriptlets.js'))?.[1];
 check('page ARGS_SLOT = the custom-scriptlet slot', typeof slot === 'string' && page.includes(`const ARGS_SLOT = '${slot}';`), slot);
 
+const probe = read('privacy/privacy-probe.js');
+const probeSensors = /const SENSOR_CONSTRUCTORS = \[([\s\S]*?)\];/.exec(probe)?.[1] ?? '';
+check('probe SENSOR_CONSTRUCTORS = fake-signals.js (11.3.0)', JSON.stringify([ ...probeSensors.matchAll(/'(\w+)'/g) ].map(m => m[1])) === JSON.stringify(F.SENSOR_CONSTRUCTORS));
+check('a sensor Block is rated in the shared risk table', L.getScriptletRuleRisk({ name: 'abort-on-property-read', args: [ 'Gyroscope' ] })?.level === L.RISK_LOW);
+// (11.3.0) Every inspector category has its labels and info text (A10: nothing new without its texts).
+for ( const table of [ 'TECHNICAL_LABELS', 'SHORT_LABELS', 'CATEGORY_INFO' ] ) {
+    const block = new RegExp(`const ${table} = \\{([\\s\\S]*?)\\n\\};`).exec(inspector)?.[1] ?? '';
+    const missingIn = categories.filter(c => new RegExp(`(^|[\\s,{])'?${c}'?\\s*:`).test(block) === false);
+    check(`every inspector category has a ${table} entry`, missingIn.length === 0, missingIn.join(', '));
+}
+check('every inspector category has a LOGICAL_LABELS entry', categories.every(c => typeof L.LOGICAL_LABELS[c] === 'string'));
+
 console.log('--- 3. seed ---');
 const a1 = await S.fakeSignalSeedFor('nu.nl', 'canvas');
 const a2 = await S.fakeSignalSeedFor('nu.nl', 'canvas');
@@ -128,6 +140,34 @@ check('battery: charging, 100 %', battery.charging === true && battery.level ===
 const twice = runPage([ [ 'cpu-cores', seed ], [ 'cpu-cores', '1' ] ]);
 const once = runPage([ [ 'cpu-cores', seed ] ]);
 check('a technique is applied once per frame (the second injection is ignored)', twice.out.cores === once.out.cores);
+
+// (11.3.0) The cheap ones from ryanbr/fingerprint-detector.
+function runWith(stubs, steps) {
+    const dom = new JSDOM('<!doctype html><body></body>', { runScripts: 'outside-only' });
+    const w = dom.window;
+    stubs(w);
+    for ( const args of steps ) { w[SLOT] = [ {}, args ]; w.eval(page); }
+    return w;
+}
+const extra = runWith(w => {
+    w.SpeechSynthesis = function SpeechSynthesis() {};
+    w.SpeechSynthesis.prototype.getVoices = function getVoices() { return [ { name: 'Real voice' } ]; };
+    w.Keyboard = function Keyboard() {};
+    w.Keyboard.prototype.getLayoutMap = function getLayoutMap() { return Promise.resolve(new w.Map([ [ 'KeyQ', 'a' ] ])); };
+    w.GPUAdapter = function GPUAdapter() {};
+    Object.defineProperty(w.GPUAdapter.prototype, 'info', { get() { return { vendor: 'nvidia', architecture: 'ampere', device: '2206', description: 'RTX 3080' }; }, configurable: true, enumerable: true });
+    w.StorageManager = function StorageManager() {};
+    w.StorageManager.prototype.estimate = function estimate() { return Promise.resolve({ quota: 123456789012, usage: 2048 }); };
+    Object.defineProperty(w.Navigator.prototype, 'getGamepads', { value() { return [ { id: 'Real pad' }, null, null, null ]; }, configurable: true, writable: true });
+}, [ 'speech-voices', 'keyboard-layout', 'webgpu', 'storage-quota', 'gamepads' ].map(t => [ t, seed ]));
+check('speech voices: none installed', new extra.SpeechSynthesis().getVoices().length === 0);
+check('keyboard layout: an empty map', (await new extra.Keyboard().getLayoutMap()).size === 0);
+const gpuInfo = new extra.GPUAdapter().info;
+check('WebGPU (Firefox approach): vendor kept, card details empty', gpuInfo.vendor === 'nvidia' && gpuInfo.architecture === '' && gpuInfo.device === '' && gpuInfo.description === '', JSON.stringify(gpuInfo));
+const quota = await new extra.StorageManager().estimate();
+check('storage quota: a round 10 GiB step, usage kept', quota.quota === 10 * 1024 ** 3 && quota.usage === 2048, JSON.stringify(quota));
+const pads = extra.navigator.getGamepads();
+check('gamepads: four empty slots', pads.length === 4 && pads.every(p => p === null));
 
 console.log('--- 5. wiring ---');
 const cs = read('js/core/custom-scriptlets.js');

@@ -37,6 +37,12 @@
         CPU_CORES: 'cpu-cores',
         DEVICE_MEMORY: 'device-memory',
         BATTERY: 'battery',
+        MEDIA_DEVICES: 'media-devices',
+        SPEECH_VOICES: 'speech-voices',
+        KEYBOARD_LAYOUT: 'keyboard-layout',
+        WEBGPU: 'webgpu',
+        STORAGE_QUOTA: 'storage-quota',
+        GAMEPADS: 'gamepads',
     };
     // Canvas: one pixel in CANVAS_PIXEL_SHARE gets one colour channel moved by CANVAS_PIXEL_STEP (±1 = invisible).
     const CANVAS_PIXEL_SHARE = 64;
@@ -54,6 +60,16 @@
     // CPU cores / memory: common answers; the fake is one of these, chosen by the seed, never above the real value.
     const CPU_CORE_BUCKETS = [ 4, 8 ];
     const DEVICE_MEMORY_BUCKETS = [ 4, 8 ];   // GB, Chrome's own values (it caps at 8)
+    // Media devices before permission: one of each kind, no names or ids (what a desktop with a webcam reports).
+    const FAKE_DEVICE_KINDS = [ 'audioinput', 'videoinput', 'audiooutput' ];
+    // Storage quota: a round, common value — this many bytes, or the next multiple above what the site already uses.
+    const STORAGE_QUOTA_STEP_BYTES = 10 * 1024 * 1024 * 1024;   // 10 GiB
+    // WebGPU, Firefox approach (owner's decision, like the WebGL GPU name): WebGPU keeps working, the adapter's card
+    // description is generic — a known vendor is kept, architecture / device / description are empty (what Chrome
+    // itself answers for many cards). An unknown vendor is emptied too. No model list to maintain.
+    const WEBGPU_KNOWN_VENDORS = [ 'intel', 'nvidia', 'amd', 'apple', 'qualcomm', 'arm', 'microsoft' ];
+    // Gamepads: Chrome answers four empty slots when none is connected.
+    const GAMEPAD_SLOTS = 4;
     // Battery: what a plugged-in desktop reports.
     const BATTERY_FAKE = { charging: true, level: 1, chargingTime: 0, dischargingTime: Infinity };
     // 32-bit integer hash ("lowbias32" mix) — small, fast, well spread; enough for noise positions.
@@ -214,6 +230,53 @@
             }));
     }
 
+    // ── (11.3.0) Media devices, speech voices, keyboard layout, WebGPU, storage quota, gamepads ──
+    function fakeDevice(kind) {
+        const proto = self.MediaDeviceInfo?.prototype ?? Object.prototype;
+        const device = Object.create(proto);
+        for ( const [ key, value ] of Object.entries({ deviceId: '', groupId: '', kind, label: '' }) ) {
+            Object.defineProperty(device, key, { value, enumerable: true });
+        }
+        Object.defineProperty(device, 'toJSON', { value: () => ({ deviceId: '', groupId: '', kind, label: '' }) });
+        return device;
+    }
+    function applyMediaDevices() {
+        wrapMethod(self.MediaDevices?.prototype, 'enumerateDevices', original => (target, thisArg, argList) =>
+            Reflect.apply(original, thisArg, argList).then(devices => {
+                // Permission given (labels present): the real list, so calls keep working.
+                if ( devices.some(d => d.label !== '') ) { return devices; }
+                return FAKE_DEVICE_KINDS.map(kind => devices.find(d => d.kind === kind) ?? fakeDevice(kind));
+            }));
+    }
+    function applyStorageQuota() {
+        wrapMethod(self.StorageManager?.prototype, 'estimate', original => (target, thisArg, argList) =>
+            Reflect.apply(original, thisArg, argList).then(estimate => {
+                const usage = Number(estimate?.usage) || 0;
+                const quota = Math.max(1, Math.ceil(usage / STORAGE_QUOTA_STEP_BYTES)) * STORAGE_QUOTA_STEP_BYTES;
+                return { ...estimate, quota };
+            }));
+    }
+    function genericAdapterInfo(info) {
+        const vendor = String(info?.vendor ?? '').toLowerCase();
+        const proto = self.GPUAdapterInfo?.prototype ?? Object.prototype;
+        const generic = Object.create(proto);
+        const values = { vendor: WEBGPU_KNOWN_VENDORS.includes(vendor) ? vendor : '', architecture: '', device: '', description: '' };
+        for ( const [ key, value ] of Object.entries(values) ) {
+            Object.defineProperty(generic, key, { value, enumerable: true });
+        }
+        return generic;
+    }
+    function applyWebgpu() {
+        // Chrome 127+: GPUAdapter.prototype.info (getter); older: requestAdapterInfo() (method).
+        wrapGetter(self.GPUAdapter?.prototype, 'info', original => (target, thisArg, argList) =>
+            genericAdapterInfo(Reflect.apply(original, thisArg, argList)));
+        wrapMethod(self.GPUAdapter?.prototype, 'requestAdapterInfo', original => (target, thisArg, argList) =>
+            Reflect.apply(original, thisArg, argList).then(genericAdapterInfo));
+    }
+    function applyReturn(proto, name, makeValue) {
+        wrapMethod(proto, name, ( ) => ( ) => makeValue());
+    }
+
     // ── Apply the one technique ──────────────────────────────────────────────
     try {
         switch ( technique ) {
@@ -222,6 +285,12 @@
         case TECHNIQUES.CPU_CORES: applyNavigatorNumber('hardwareConcurrency', CPU_CORE_BUCKETS); break;
         case TECHNIQUES.DEVICE_MEMORY: applyNavigatorNumber('deviceMemory', DEVICE_MEMORY_BUCKETS); break;
         case TECHNIQUES.BATTERY: applyBattery(); break;
+        case TECHNIQUES.MEDIA_DEVICES: applyMediaDevices(); break;
+        case TECHNIQUES.SPEECH_VOICES: applyReturn(self.SpeechSynthesis?.prototype, 'getVoices', () => []); break;
+        case TECHNIQUES.KEYBOARD_LAYOUT: applyReturn(self.Keyboard?.prototype, 'getLayoutMap', () => Promise.resolve(new Map())); break;
+        case TECHNIQUES.WEBGPU: applyWebgpu(); break;
+        case TECHNIQUES.STORAGE_QUOTA: applyStorageQuota(); break;
+        case TECHNIQUES.GAMEPADS: applyReturn(self.Navigator?.prototype, 'getGamepads', () => new Array(GAMEPAD_SLOTS).fill(null)); break;
         }
     } catch { /* benign: an API missing in this frame — the page keeps its real value, never an error */ }
 })();

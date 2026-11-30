@@ -21,9 +21,11 @@ const CHROME_CANDIDATES = Object.freeze([ '/usr/bin/google-chrome', '/usr/bin/go
 const SITE_A = 'fake-a.example';
 const SITE_B = 'fake-b.example';
 const SITE_NONE = 'real.example';
-const TECHNIQUES = Object.freeze([ 'canvas', 'audio', 'cpu-cores', 'device-memory', 'battery' ]);   // js/data/fake-signals.js
+const TECHNIQUES = Object.freeze([ 'canvas', 'audio', 'cpu-cores', 'device-memory', 'battery', 'media-devices', 'storage-quota', 'gamepads' ]);   // js/data/fake-signals.js
 const CPU_BUCKETS = Object.freeze([ 4, 8 ]);      // js/scripting/fake-signal.js CPU_CORE_BUCKETS
 const MEMORY_BUCKETS = Object.freeze([ 4, 8 ]);   // js/scripting/fake-signal.js DEVICE_MEMORY_BUCKETS
+const STORAGE_QUOTA_STEP_BYTES = 10 * 1024 * 1024 * 1024;   // js/scripting/fake-signal.js STORAGE_QUOTA_STEP_BYTES
+const FAKE_DEVICE_KINDS = Object.freeze([ 'audioinput', 'videoinput', 'audiooutput' ]);   // js/scripting/fake-signal.js
 const ADD_RULE_MSG = 'addPrivacyScriptletRule';   // js/data/message-types.js MSG_ADD_PRIVACY_SCRIPTLET_RULE
 const INSTALL_SETTLE_MS = 8000;
 const PAGE_SETTLE_MS = 1500;   // the per-frame injection runs after commit
@@ -61,8 +63,12 @@ async function fingerprint() {
     let audioSum = 0;
     for ( let i = 4500; i < 5000; i++ ) { audioSum += Math.abs(samples[i]); }
     const battery = await navigator.getBattery();
+    const devices = (await navigator.mediaDevices.enumerateDevices()).map(d => d.kind);
+    const estimate = await navigator.storage.estimate();
+    const pads = navigator.getGamepads();
     return { dataUrl, pixelSum, audioSum, cores: navigator.hardwareConcurrency, memory: navigator.deviceMemory,
-        battery: { charging: battery.charging, level: battery.level } };
+        battery: { charging: battery.charging, level: battery.level }, devices, quota: estimate.quota,
+        pads: Array.from(pads).map(p => p === null) };
 }
 
 const chromePath = CHROME_CANDIDATES.find(p => fs.existsSync(p));
@@ -122,6 +128,9 @@ try {
     check('memory: a common value, never above the real one', (MEMORY_BUCKETS.includes(a1.memory) && a1.memory <= real.memory)
         || (a1.memory === real.memory && real.memory < Math.min(...MEMORY_BUCKETS)), `${real.memory} -> ${a1.memory}`);
     check('battery: charging, 100 %', a1.battery.charging === true && a1.battery.level === 1, JSON.stringify(a1.battery));
+    check('(11.3.0) media devices: one of each kind, no names', JSON.stringify(a1.devices) === JSON.stringify(FAKE_DEVICE_KINDS), `${JSON.stringify(real.devices)} -> ${JSON.stringify(a1.devices)}`);
+    check('(11.3.0) storage quota: a round 10 GiB step (headless Chrome itself may report exactly that)', a1.quota > 0 && a1.quota % STORAGE_QUOTA_STEP_BYTES === 0, `${real.quota} -> ${a1.quota}`);
+    check('(11.3.0) gamepads: none connected', a1.pads.length === 4 && a1.pads.every(Boolean));
     check('the pages keep working (no page error)', errors.length === 0, errors.join(' | '));
 } catch ( err ) {
     console.log(`DID NOT RUN: ${err.message}`);

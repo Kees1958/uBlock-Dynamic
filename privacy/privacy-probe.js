@@ -136,6 +136,11 @@
         // method is called constantly for completely routine reasons and
         // only a specific argument combination is actually fingerprint-
         // relevant; reporting unconditionally there would just be noise.
+        // (11.3.0) Sensor constructors watched under 'sensors' (Generic Sensor API; mostly absent on desktops).
+        // MIRRORED: js/data/fake-signals.js SENSOR_CONSTRUCTORS (the Block rule targets the same names).
+        const SENSOR_CONSTRUCTORS = [ 'Accelerometer', 'LinearAccelerationSensor', 'GravitySensor', 'Gyroscope',
+            'Magnetometer', 'AbsoluteOrientationSensor', 'RelativeOrientationSensor', 'AmbientLightSensor' ];
+
         // (11.3.0) The getContext() types that are WebGL (reported as 'webgl'); '2d' and 'bitmaprenderer' are not.
         const WEBGL_CONTEXT_TYPES = [ 'webgl', 'webgl2', 'experimental-webgl' ];
 
@@ -366,6 +371,41 @@
             }
             if ( win.navigator && typeof win.navigator.getGamepads === 'function' ) {
                 wrapMethod(win.navigator, 'getGamepads', 'legit-signals');
+            }
+
+            // ── (11.3.0, owner: the cheap ones from ryanbr/fingerprint-detector) ──────────────────
+            // Detection only here; each has a Fake (js/data/fake-signals.js) or, for sensors, a Block.
+            //   media-devices — the list of cameras / microphones / speakers (count and kinds identify a device)
+            //   speech-voices — the installed text-to-speech voices (differ per OS, language packs)
+            //   keyboard-layout — the keyboard layout map (language / region)
+            //   webgpu        — a WebGPU adapter: the graphics card's vendor / architecture, beside WebGL
+            //   storage-quota — the storage quota (follows the free disk space: very identifying)
+            //   sensors       — motion / orientation / light sensor constructors
+            if ( win.MediaDevices?.prototype ) {
+                wrapMethod(win.MediaDevices.prototype, 'enumerateDevices', 'media-devices');
+            }
+            if ( win.SpeechSynthesis?.prototype ) {
+                wrapMethod(win.SpeechSynthesis.prototype, 'getVoices', 'speech-voices');
+            }
+            if ( win.Keyboard?.prototype ) {
+                wrapMethod(win.Keyboard.prototype, 'getLayoutMap', 'keyboard-layout');
+            }
+            if ( win.GPU?.prototype ) {
+                wrapMethod(win.GPU.prototype, 'requestAdapter', 'webgpu');
+            }
+            if ( win.StorageManager?.prototype ) {
+                wrapMethod(win.StorageManager.prototype, 'estimate', 'storage-quota');
+            }
+            for ( const name of SENSOR_CONSTRUCTORS ) {
+                const Original = win[name];
+                if ( typeof Original !== 'function' || isSkipped('sensors', name) ) { continue; }
+                win[name] = new win.Proxy(Original, withNativeToString(Original, {
+                    construct(target, args, newTarget) {
+                        report('sensors', name);
+                        if ( abortsProperty(name) ) { throw new TypeError(`${name} is blocked on this site`); }
+                        return Reflect.construct(target, args, newTarget);
+                    },
+                }));
             }
 
             // ── Battery status fingerprinting ─────────────────────────────

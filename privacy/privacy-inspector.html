@@ -57,21 +57,16 @@
 <table id="scriptletReferenceTable">
 <thead><tr><th>Detection</th><th>Available scriptlet</th><th>Likely ABP rule</th></tr></thead>
 <tbody>
-<tr><td>Fake: audio, battery, canvas, CPU cores, device memory</td><td><code>ubd-fake-signal</code></td><td><code>example.com##+js(ubd-fake-signal, canvas)</code></td></tr>
-<tr><td>Audio sound card fingerprint</td><td><code>abort-on-property-read</code></td><td><code>example.com##+js(abort-on-property-read, OfflineAudioContext)</code></td></tr>
+<tr><td>Fake: audio, battery, camera &amp; microphone list, canvas, CPU cores, device memory, gamepads, keyboard layout, speech voices, storage quota, WebGPU</td><td><code>ubd-fake-signal</code></td><td><code>example.com##+js(ubd-fake-signal, canvas)</code></td></tr>
 <tr><td>Clipboard reading</td><td><code>abort-on-property-read</code></td><td><code>example.com##+js(abort-on-property-read, navigator.clipboard.readText)</code></td></tr>
 <tr><td>Clipboard writing</td><td><code>abort-on-property-read</code></td><td><code>example.com##+js(abort-on-property-read, navigator.clipboard.writeText)</code></td></tr>
-<tr><td>CPU core count</td><td><code>abort-on-property-read</code></td><td><code>example.com##+js(abort-on-property-read, navigator.hardwareConcurrency)</code></td></tr>
-<tr><td>Device hardware info (example: battery status)</td><td><code>abort-on-property-read</code></td><td><code>example.com##+js(abort-on-property-read, navigator.getBattery)</code></td></tr>
-<tr><td>Device memory</td><td><code>abort-on-property-read</code></td><td><code>example.com##+js(abort-on-property-read, navigator.deviceMemory)</code></td></tr>
-<tr><td>Gamepad presence</td><td><code>abort-on-property-read</code></td><td><code>example.com##+js(abort-on-property-read, navigator.getGamepads)</code></td></tr>
 <tr><td>Graphics card fingerprint (GPU-fingerprint)</td><td><code>prevent-canvas</code></td><td><code>example.com##+js(prevent-canvas)</code></td></tr>
-<tr><td>Hidden canvas drawing test</td><td><code>prevent-canvas</code></td><td><code>example.com##+js(prevent-canvas)</code></td></tr>
 <tr><td>Idle activity tracking</td><td><code>abort-on-property-read</code></td><td><code>example.com##+js(abort-on-property-read, IdleDetector)</code></td></tr>
+<tr><td>Motion and light sensors</td><td><code>abort-on-property-read</code></td><td><code>example.com##+js(abort-on-property-read, Gyroscope)</code></td></tr>
 <tr><td>NFC wireless tap access</td><td><code>abort-on-property-read</code></td><td><code>example.com##+js(abort-on-property-read, NDEFReader)</code></td></tr>
 <tr><td>Network connection info</td><td><code>abort-on-property-read</code></td><td><code>example.com##+js(abort-on-property-read, navigator.connection)</code></td></tr>
 <tr><td>Permission snooping</td><td><code>abort-on-property-read</code></td><td><code>example.com##+js(abort-on-property-read, navigator.permissions.query)</code></td></tr>
-<tr><td>Silent beacon tracking</td><td><code>abort-on-property-read</code></td><td><code>example.com##+js(abort-on-property-read, navigator.sendBeacon)</code></td></tr>
+<tr><td>Silent beacon tracking</td><td><code>set-constant</code></td><td><code>example.com##+js(set-constant, navigator.sendBeacon, trueFunc)</code></td></tr>
 <tr><td>Time zone check</td><td><code>abort-on-property-read</code></td><td><code>example.com##+js(abort-on-property-read, Intl.DateTimeFormat.prototype.resolvedOptions)</code></td></tr>
 <tr><td>Touch-point support</td><td><code>abort-on-property-read</code></td><td><code>example.com##+js(abort-on-property-read, navigator.maxTouchPoints)</code></td></tr>
 <tr><td>WebGL graphics access</td><td><code>prevent-canvas</code></td><td><code>example.com##+js(prevent-canvas)</code></td></tr>

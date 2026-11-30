@@ -10,6 +10,13 @@ extension). The full technical account is CHANGELOG_HISTORY.md.
   so it keeps working: a few canvas pixels one step off, audio noise far below hearing, a common core count and memory
   size (never more than you have), "charging, fully charged". The fake values differ per site and change at every browser
   start, so they cannot link your visits. Rated low risk.
+- **New signals (from Ryan's fingerprint-detector list), each with a low-risk protection:** camera & microphone list
+  (fake: one of each without names until you allow them), speech voices (fake: none), keyboard layout (fake: empty),
+  WebGPU (fake as Firefox does: the card's maker stays, the model details are empty — WebGPU keeps working), storage
+  quota (fake: a round value), motion sensors (block). Gamepads now get a fake (no gamepad connected) instead of a
+  block; saved gamepad Block rules are converted.
+- **"WebGL GPU access" is now "WebGL"**, and a plain 2D canvas no longer shows there (it was never WebGL; its
+  fingerprint is the canvas readback row, which has the fake).
 - **"Block low risk", "Block medium" and "Block all"** apply each row's protection: the fake where there is one, else
   the block.
 - **Signal filter bar:** the signals are left-aligned in one flow, the "[all … risk]" markers are the only separators.
@@ -30,7 +37,6 @@ extension). The full technical account is CHANGELOG_HISTORY.md.
 - **Element picker warns before hiding the whole page.** When the selection covers most of the page or its main
   content (like a page wrapper with "ads" in a data field), a warning shows and Create becomes "Hide anyway" — a second
   click is needed.
-- **Fingerprint inspector fix:** a plain 2D canvas is no longer listed as "WebGL graphics access".
 - **Filter lists refreshed** (2026-11-30).
 - **Inspector texts** say "fake or block" where they said "block" or "Select"; the warning's second line reads "Start
   with low risk fingerprint signals, then try medium, all often breaks websites".

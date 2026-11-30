@@ -38,7 +38,7 @@ export const ELEMENT_SRC_SCRIPTLET = 'prevent-element-src-loading';
 // every read of navigator.sendBeacon (broke nos.nl / bnr.nl); the replacement is a do-nothing that answers "sent".
 // Applied by scopePrivacyRule(), so the one-time conversion turns a saved old rule into the new one.
 // (11.3.0, owner's decision) Where a Fake exists, Block is dropped completely — saved Block rules for those signals are
-// converted to the Fake (canvas 2D, both audio contexts, CPU cores, device memory, battery). Two audio rules on one
+// converted to the Fake (canvas 2D, both audio contexts, CPU cores, device memory, battery, gamepads). Two audio rules on one
 // site become one Fake rule (the conversion merges equal rules). WebGL and the old no-argument prevent-canvas (which
 // also stops WebGL) have no fake yet and stay.
 function retired(fromName, fromArgs, to) {
@@ -52,6 +52,7 @@ const RETIRED_MITIGATIONS = Object.freeze([
     retired('abort-on-property-read', [ 'navigator.hardwareConcurrency' ], fakeRuleFor(FAKE_TECHNIQUES.CPU_CORES)),
     retired('abort-on-property-read', [ 'navigator.deviceMemory' ], fakeRuleFor(FAKE_TECHNIQUES.DEVICE_MEMORY)),
     retired('abort-on-property-read', [ 'navigator.getBattery' ], fakeRuleFor(FAKE_TECHNIQUES.BATTERY)),
+    retired('abort-on-property-read', [ 'navigator.getGamepads' ], fakeRuleFor(FAKE_TECHNIQUES.GAMEPADS)),
 ]);
 function replaceRetiredMitigation(rule) {
     const args = Array.isArray(rule.args) ? rule.args : [];

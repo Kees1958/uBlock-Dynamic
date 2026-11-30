@@ -66,7 +66,7 @@
  *                                  null for an unrecognized rule shape.
  */
 
-import { FAKE_SCRIPTLET_NAME, FAKE_TECHNIQUE_INFO } from './fake-signals.js';
+import { FAKE_SCRIPTLET_NAME, FAKE_TECHNIQUE_INFO, SENSOR_CONSTRUCTORS } from './fake-signals.js';
 
 /******************************************************************************/
 // LOGICAL_LABELS — plain-language name for what's actually happening,
@@ -94,6 +94,13 @@ export const LOGICAL_LABELS = {
     'tracking-ping': 'Link click pings',
     'tracking-frame': 'Hidden 1x1 tracking frame',
     'tracking-pixel': 'Tracking pixel image',
+    // (11.3.0, owner: the cheap ones from ryanbr/fingerprint-detector).
+    'media-devices': 'Camera and microphone list',
+    'speech-voices': 'Speech voices list',
+    'keyboard-layout': 'Keyboard layout check',
+    'webgpu': 'WebGPU graphics card check',
+    'storage-quota': 'Storage quota check',
+    'sensors': 'Motion and light sensors',
 };
 
 /******************************************************************************/
@@ -154,6 +161,12 @@ const RULE_INFO = [
       risk: RISK_MEDIUM,
       reason: 'Stops the frames from this host on this site (the exact address for hosts websites need). Usually tracking, but the site\'s own player or a sign-in check frame from that host stops too.',
       api: a => `iframe ${arg1(a)}` },
+    // (11.3.0) Motion / orientation / light sensors (privacy-inspector.js CATEGORY_SCRIPTLET_MAP 'sensors').
+    { name: 'abort-on-property-read', match: a => SENSOR_CONSTRUCTORS.includes(arg0(a)),
+      label: LOGICAL_LABELS.sensors,
+      risk: RISK_LOW,
+      reason: 'Stops reading this sensor on this site. Desktops rarely have one; on a phone or tablet, a game or map that follows how you tilt the device stops following it.',
+      api: lastSegment },
     { name: 'nowebrtc', match: ( ) => true,
       label: LOGICAL_LABELS.webrtc,
       risk: RISK_HIGH,

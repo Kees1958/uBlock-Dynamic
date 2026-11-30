@@ -32,8 +32,21 @@ export const FAKE_TECHNIQUES = Object.freeze({
     AUDIO: 'audio',                    // audio sample readback: noise far below hearing
     CPU_CORES: 'cpu-cores',            // navigator.hardwareConcurrency: a common value, never above the real one
     DEVICE_MEMORY: 'device-memory',    // navigator.deviceMemory: a common value, never above the real one
-    BATTERY: 'battery',                // navigator.getBattery(): "charging, 100 %"
+    BATTERY: 'battery',                // navigator.getBattery(): "charging, fully charged"
+    // (11.3.0, owner: the cheap ones from ryanbr/fingerprint-detector)
+    MEDIA_DEVICES: 'media-devices',    // enumerateDevices(): one camera, one microphone, one speaker, no names or ids
+    SPEECH_VOICES: 'speech-voices',    // speechSynthesis.getVoices(): no voices
+    KEYBOARD_LAYOUT: 'keyboard-layout',// navigator.keyboard.getLayoutMap(): an empty map
+    WEBGPU: 'webgpu',                  // WebGPU adapter info: vendor kept, card details empty (Firefox approach)
+    STORAGE_QUOTA: 'storage-quota',    // navigator.storage.estimate(): a round, common quota
+    GAMEPADS: 'gamepads',              // navigator.getGamepads(): no gamepads connected
 });
+
+// (11.3.0) Sensor constructors the Fingerprint inspector watches under 'sensors' — no fake (a sensor that never
+// reports is no plausible answer); the Block rule stops reading them. MIRRORED in privacy/privacy-probe.js.
+/** @public read by privacy/privacy-inspector.js; the probe's copy is proven equal by tools/test-fake-signals.mjs */
+export const SENSOR_CONSTRUCTORS = Object.freeze([ 'Accelerometer', 'LinearAccelerationSensor', 'GravitySensor', 'Gyroscope',
+    'Magnetometer', 'AbsoluteOrientationSensor', 'RelativeOrientationSensor', 'AmbientLightSensor' ]);
 
 // Seed argument: a decimal unsigned 32-bit number (js/core/fake-signal-seed.js). Anything else -> the page file
 // does nothing (GUARD: never a throw, never an unseeded fake).
@@ -60,6 +73,36 @@ export const FAKE_TECHNIQUE_INFO = Object.freeze({
         label: 'Device memory — fake',
         api: 'deviceMemory',
         reason: 'Answers a common memory size, never more than you have, so a site never picks a heavier version than your device handles.',
+    }),
+    [FAKE_TECHNIQUES.MEDIA_DEVICES]: Object.freeze({
+        label: 'Media devices list — fake',
+        api: 'enumerateDevices',
+        reason: 'Before you allow camera or microphone, the site sees one of each, without names. Once you allow them, the real list is answered, so calls keep working.',
+    }),
+    [FAKE_TECHNIQUES.SPEECH_VOICES]: Object.freeze({
+        label: 'Speech voices list — fake',
+        api: 'getVoices',
+        reason: 'Answers that no voices are installed: only a read-aloud feature on the site stops.',
+    }),
+    [FAKE_TECHNIQUES.KEYBOARD_LAYOUT]: Object.freeze({
+        label: 'Keyboard layout — fake',
+        api: 'getLayoutMap',
+        reason: 'Answers an empty layout: almost only games that show your key names use this.',
+    }),
+    [FAKE_TECHNIQUES.WEBGPU]: Object.freeze({
+        label: 'WebGPU graphics card — fake',
+        api: 'requestAdapter, adapter info',
+        reason: 'WebGPU keeps working; only the card description is generic — the maker (NVIDIA, Intel, AMD, Apple …) stays, the model details are left empty, as Firefox does. A site that picks quality by card model may choose a safer setting.',
+    }),
+    [FAKE_TECHNIQUES.STORAGE_QUOTA]: Object.freeze({
+        label: 'Storage quota — fake',
+        api: 'estimate',
+        reason: 'Answers a round, common storage quota (never less than what the site already uses) instead of one that follows your free disk space.',
+    }),
+    [FAKE_TECHNIQUES.GAMEPADS]: Object.freeze({
+        label: 'Gamepad presence — fake',
+        api: 'getGamepads',
+        reason: 'Answers that no gamepad is connected: only browser games played with a gamepad notice.',
     }),
     [FAKE_TECHNIQUES.BATTERY]: Object.freeze({
         label: 'Battery status — fake',
