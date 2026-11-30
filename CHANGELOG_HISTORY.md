@@ -17,7 +17,7 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
-## 11.3.0 — Fake values (phase 1), identifiability, same-site host scope, restored-rule conversion; Options row (owner's decisions 2026-11-30)
+## 11.3.0 — (tools 3.0.20) Fake values (phase 1), identifiability, same-site host scope, restored-rule conversion; Options row (owner's decisions 2026-11-30)
 - **Fake values, phase 1** (design doc "uBD — Fake values instead of blocking, with an identifiability indicator").
   Owner's answers: where a fake exists Block is dropped completely (row and bulk) — Block only for signals without a
   fake; one "Fake all"; strength Balanced only (no answer -> recommended); saved Block rules that have a Fake are
@@ -49,6 +49,17 @@ convention and are kept as they are.
 - **Restored rules converted:** a backup drops `source`, so restored inspector rules came back as 'import' and were never
   rescoped. custom-scriptlets.js isRescopable(): an 'import' rule the risk table recognises (describeScriptletRule) is
   rescoped too; settings-routes runs rescopeFingerprintInspectorRules() after importing scriptlet rules.
+
+## 11.3.0 (part) — Element picker page-cover warning; inspector fixes; filters refreshed (owner 2026-11-30)
+- js/scripting/tool-overlay.js pageCoverOf(): highlightFromSelector's reply carries pageShare (largest match's area /
+  page area, first PAGE_COVER_MAX_ELEMS matches) and holdsMain (a match is or holds main / [role=main]).
+  picker/picker.js: PAGE_COVER_WARN_SHARE 0.5 -> #pageCoverWarning shown, Create needs a second click (label
+  CREATE_ANYWAY_LABEL); state reset on every new selection. Colour: 30% --yellow-50 fill, --ink-1 text (13.6:1 /
+  8.6:1, both style guides). Check 111: tools/e2e-picker-page-cover.mjs (real Chrome).
+- privacy/privacy-probe.js: getContext reported as 'webgl' only for WEBGL_CONTEXT_TYPES (a 2D context was listed as
+  "WebGL graphics access" with a red Block — found on the owner's panel screenshot run).
+- privacy-inspector: the sort switch moved into #monitorTypeFilters as its last line (it sat outside the flex layout).
+- Filter lists refreshed: 12 generated files, 70 rulesets, all JSON valid, counts unchanged except AdGuard German +1.
 
 ## 11.3.0 (part) — Ad & cookie leftover cleaner: sponsored boxes (owner's report 2026-11-30, tech.ufdmedia.com)
 - The owner's banner `aside.takeover-banner[data-sponsor-content]` (with picture + link) was NOT missed for want of a

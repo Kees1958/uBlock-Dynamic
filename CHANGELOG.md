@@ -27,6 +27,12 @@ extension). The full technical account is CHANGELOG_HISTORY.md.
   promoted or advertorial in its id, class or data field is removed even with an image inside (example: the takeover
   banner on tech.ufdmedia.com), and Apply saves it for the site. A page wrapper with "ads" in a data field, a sponsor
   list and a long promoted story are left alone.
+- **Element picker warns before hiding the whole page.** When the selection covers most of the page or its main
+  content (like a page wrapper with "ads" in a data field), a warning shows and Create becomes "Hide anyway" — a second
+  click is needed.
+- **Fingerprint inspector fixes:** a plain 2D canvas is no longer listed as "WebGL graphics access"; the "Most
+  identifying first" switch is the last line of the filter bar (it pushed the list down).
+- **Filter lists refreshed** (2026-11-30).
 - **Inspector texts** say "fake or block" where they said "block" or "Select".
 - **Options tab: "Exclude fingerprinting signals in Inspector which Brave already covers" is always shown** (power
   tools). In 11.2.2 it only appeared when Brave was detected, and on some Brave installs it never appeared. Untouched,

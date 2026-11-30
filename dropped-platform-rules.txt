@@ -460,7 +460,7 @@ Rules left out because their list marks them for another platform (tools/build/l
 [inside an !#if block for another platform] https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/BaseFilter/sections/antiadblock.txt
     elobservador.com.uy,delfi.lv,forbes.com,epe.es,elperiodico.com,calgaryherald.com,gazetadopovo.com.br,weather.com,lfpress.com,adage.com,slate.com,thehindu.com,post-gazette.com,tlz.de,lasvegassun.com,thueringer-allgemeine.de#@#.ad01
 [inside an !#if block for another platform] https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/BaseFilter/sections/antiadblock.txt
-    @@||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$xmlhttprequest
+    @@||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$xmlhttprequest,domain=watchnow7.space
 [inside an !#if block for another platform] https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/BaseFilter/sections/antiadblock.txt
     @@||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$xmlhttprequest,domain=vyce.cloud
 [inside an !#if block for another platform] https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/BaseFilter/sections/antiadblock.txt
@@ -9093,6 +9093,14 @@ Rules left out because their list marks them for another platform (tools/build/l
     ||https-filtering-check.adtidy.org^
 [platform hint excludes AdGuard Chrome MV3] https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/SpanishFilter/sections/specific.txt
     adguard.info,adguard.com,adguard.app#$#.hello_from_adguard_advanced_protection_ios { display: none !important; }
+[inside an !#if block for another platform] https://raw.githubusercontent.com/finnish-easylist-addition/finnish-easylist-addition/master/Finland_adb.txt
+    @@||adform.net^$xmlhttprequest,domain=telsu.fi
+[inside an !#if block for another platform] https://raw.githubusercontent.com/finnish-easylist-addition/finnish-easylist-addition/master/Finland_adb.txt
+    kotiliesi.fi##.article-card-grid li:has(div[id^=dfp__])
+[inside an !#if block for another platform] https://raw.githubusercontent.com/finnish-easylist-addition/finnish-easylist-addition/master/Finland_adb.txt
+    @@||googletagmanager.com/gtm.js$script,domain=muropaketti.com
+[inside an !#if block for another platform] https://raw.githubusercontent.com/finnish-easylist-addition/finnish-easylist-addition/master/Finland_adb.txt
+    @@||pubads.g.doubleclick.net/gampad/ads?*sanavelho*$xmlhttprequest,domain=imasdk.googleapis.com
 [inside an !#if block for another platform] https://raw.githubusercontent.com/EasyList-Lithuania/easylist_lithuania/master/easylistlithuania.txt
     delfi.lt##.samsung[style^="background:"]
 [inside an !#if block for another platform] https://raw.githubusercontent.com/EasyList-Lithuania/easylist_lithuania/master/easylistlithuania.txt
@@ -9103,14 +9111,6 @@ Rules left out because their list marks them for another platform (tools/build/l
     www.delfi.lt##[style^="display: block; width: 3" i][style*="ps://g." i]:not(html,body,main,article,div,header,footer)
 [inside an !#if block for another platform] https://raw.githubusercontent.com/EasyList-Lithuania/easylist_lithuania/master/easylistlithuania.txt
     m.delfi.lt##.sevenbet-juosta
-[inside an !#if block for another platform] https://raw.githubusercontent.com/finnish-easylist-addition/finnish-easylist-addition/master/Finland_adb.txt
-    @@||adform.net^$xmlhttprequest,domain=telsu.fi
-[inside an !#if block for another platform] https://raw.githubusercontent.com/finnish-easylist-addition/finnish-easylist-addition/master/Finland_adb.txt
-    kotiliesi.fi##.article-card-grid li:has(div[id^=dfp__])
-[inside an !#if block for another platform] https://raw.githubusercontent.com/finnish-easylist-addition/finnish-easylist-addition/master/Finland_adb.txt
-    @@||googletagmanager.com/gtm.js$script,domain=muropaketti.com
-[inside an !#if block for another platform] https://raw.githubusercontent.com/finnish-easylist-addition/finnish-easylist-addition/master/Finland_adb.txt
-    @@||pubads.g.doubleclick.net/gampad/ads?*sanavelho*$xmlhttprequest,domain=imasdk.googleapis.com
 [inside an !#if block for another platform] https://raw.githubusercontent.com/hufilter/hufilter/master/sections/adguard-specific/ads.txt
     prohardver.hu,mobilarena.hu,logout.hu,hardverapro.hu##div:has(> h4 + div[style*="calc"])
 [inside an !#if block for another platform] https://raw.githubusercontent.com/hufilter/hufilter/master/sections/adguard-specific/ads.txt

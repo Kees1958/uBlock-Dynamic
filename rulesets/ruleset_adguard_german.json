@@ -3628,6 +3628,17 @@
     }
   },
   {
+    "id": 1583737,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||story.ovb24-dev2.de/singlewidget/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 987332,
     "priority": 10000,
     "action": {

@@ -185,7 +185,7 @@
     "category": "default",
     "locales": [],
     "enabled": true,
-    "rawLineCount": 29905,
+    "rawLineCount": 29906,
     "ruleCount": 5886,
     "domainCount": 1345,
     "paramCount": 0,
@@ -193,7 +193,7 @@
     "allowCount": 1470,
     "redirectCount": 0,
     "scriptletRuleCount": 2177,
-    "cosmeticHostnameCount": 11043
+    "cosmeticHostnameCount": 11044
   },
   {
     "id": "ruleset_adguard_base_unsafe",
@@ -659,11 +659,11 @@
     "language": "German",
     "url": "https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/filters/filter_6_German/filter.txt + https://raw.githubusercontent.com/easylist/antiadblockfilters/master/antiadblockfilters/antiadblock_german.txt",
     "enabled": false,
-    "rawLineCount": 12230,
-    "ruleCount": 2595,
+    "rawLineCount": 12233,
+    "ruleCount": 2596,
     "domainCount": 365,
     "paramCount": 0,
-    "blockCount": 2138,
+    "blockCount": 2139,
     "allowCount": 457,
     "redirectCount": 0,
     "scriptletRuleCount": 199,

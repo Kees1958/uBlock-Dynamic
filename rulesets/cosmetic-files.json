@@ -15,7 +15,7 @@
     "id": "ruleset_adguard_base",
     "specificDataFile": "rulesets/ruleset_adguard_base-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_adguard_base-cosmetic-loader.js",
-    "v": "voxe5z"
+    "v": "9f8qtv"
   },
   {
     "id": "ruleset_agbase_overflow_dutch",
@@ -105,7 +105,7 @@
     "id": "ruleset_adguard_german",
     "specificDataFile": "rulesets/ruleset_adguard_german-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_adguard_german-cosmetic-loader.js",
-    "v": "1goco6v"
+    "v": "fxrwd8"
   },
   {
     "id": "ruleset_adguard_french",

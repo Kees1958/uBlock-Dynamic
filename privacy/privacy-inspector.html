@@ -38,8 +38,9 @@
         <button id="monitorFakeAll" class="monitor-btn monitor-btn-blocklow" type="button" title="Create a website-specific Fake rule for every currently visible signal that has a fake">Fake all</button>
     </div>
 </div>
-<!-- (11.3.0) Sort switch for the Identifies column (js/data/fake-signals.js IDENTIFIABILITY_RANK). -->
-<label id="monitorSortIdentLabel"><input id="monitorSortIdent" type="checkbox"> Most identifying first</label>
+<!-- (11.3.0) Sort switch for the Identifies column (js/data/fake-signals.js IDENTIFIABILITY_RANK); moved by
+     privacy-inspector.js into the filter bar as its last line. -->
+<label id="monitorSortIdentLabel" title="Sort the list by the Identifies column: the signals that tell a tracker most about your device first"><input id="monitorSortIdent" type="checkbox"> Most identifying first</label>
 <div id="monitorTableWrap">
 <table id="monitorTable">
 <thead><tr><th class="col-elapsed">Elapsed</th><th class="col-type">Protection</th><th class="col-domain">API</th><th class="col-break-risk" id="colBreakRiskHeader" title="How likely the offered protection breaks the website — faking where available, else blocking: 🟢 low, 🟡 some, 🔴 higher. Hover a badge or the Fake / Block button for the reason.">Break risk</th><th class="col-ident" title="How much this signal on its own tells a tracker about your device: ●●● a lot, ●○○ almost nothing">Identifies</th><th class="col-details">Details</th><th class="col-block" title="Fake: the website gets a plausible value for this signal. Block (only for signals that cannot be faked): the signal is stopped. Both are saved for this site's domain and listed in Manage custom rules." hidden>Action</th></tr></thead>

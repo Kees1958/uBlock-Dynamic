@@ -965,6 +965,12 @@ await run('110. Fingerprint inspector — fake values per site and session, iden
     execFileSync(process.execPath, [ 'tools/e2e-fake-signals.mjs' ], { stdio: 'inherit', cwd: ROOT });
 });
 
+// ── 111. Element picker page-cover warning (11.3.0, owner's report 2026-11-30) ──
+// A selection that hides most of the page or its main content is warned about and needs "Hide anyway"; REAL Chrome.
+await run('111. Element picker — warning before hiding most of the page (11.3.0)', () => {
+    execFileSync(process.execPath, [ 'tools/e2e-picker-page-cover.mjs' ], { stdio: 'inherit', cwd: ROOT });
+});
+
 // ── Summary ───────────────────────────────────────────────────────────
 console.log(`\n${'═'.repeat(70)}\nSUMMARY\n${'═'.repeat(70)}`);
 for ( const r of results ) {

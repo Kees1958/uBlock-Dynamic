@@ -425,6 +425,15 @@ for ( const [ index, group ] of FILTER_GROUPS.entries() ) {
     }
 }
 
+// (11.3.0) The "Most identifying first" switch: its own last line of the filter bar (it sat between the banner and the
+// table, outside the panel's flex layout, and pushed the table down). Moved, not recreated: its listener stays.
+{
+    const rowBreak = document.createElement('span');
+    rowBreak.className = 'type-filter-row-break';
+    rowBreak.setAttribute('aria-hidden', 'true');
+    typeFilters.append(rowBreak, document.querySelector('#monitorSortIdentLabel'));
+}
+
 // Most logical names above already restate their technical term plainly
 // (e.g. "WebRTC IP address leak" already says "WebRTC") — appending
 // "(WebRTC)" after that would just repeat the same word. Only categories

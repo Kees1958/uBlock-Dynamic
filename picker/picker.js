@@ -68,6 +68,13 @@ const INTRO_TEXT = 'Click an element on the page to select it, then refine the '
 // keyboard should not have their picker session silently cancelled.
 const INTRO_AUTO_DISMISS_MS = 3000;
 
+// (11.3.0, owner's report: picking div[data-page-ads] blanked the whole page) A selection whose largest element covers
+// at least this share of the page, or that holds the page's main content, gets a warning, and Create then needs a
+// second click ("Hide anyway"). The share is measured in the page (js/scripting/tool-overlay.js pageCoverOf()).
+const PAGE_COVER_WARN_SHARE = 0.5;
+const PAGE_COVER_WARNING = 'This selection hides most of this page (or its main content). Pick a smaller element, or click "Hide anyway".';
+const CREATE_ANYWAY_LABEL = 'Hide anyway';
+
 // (11.0.2, audit finding 6) A touch counts as a tap (a pick), not a swipe, when it moved less than this many pixels
 // and lasted less than this long (uBO values).
 const TAP_MAX_DISTANCE_PX = 32;
@@ -356,8 +363,31 @@ function updateSlider(i) {
 
 /******************************************************************************/
 
+// (11.3.0) The page-cover warning state: shown for the current selection, and whether "Hide anyway" was clicked.
+// GUARD (clear): reset on every new selection (updateElementCount), so a confirmation never carries over.
+const pageCover = { risky: false, confirmed: false, createLabel: null };
+
+// The Create button's label: the text node i18n.js put after its .hover span.
+function createLabelNode() {
+    return Array.from(qs$('#create').childNodes).find(n => n.nodeType === 3 && n.nodeValue.trim() !== '') ?? null;
+}
+
+function setPageCoverWarning(risky) {
+    pageCover.risky = risky;
+    pageCover.confirmed = false;
+    const warning = qs$('#pageCoverWarning');
+    const create = qs$('#create');
+    const label = createLabelNode();
+    if ( pageCover.createLabel === null && label !== null ) { pageCover.createLabel = label.nodeValue; }
+    warning.textContent = PAGE_COVER_WARNING;
+    warning.hidden = risky === false;
+    create.title = risky ? PAGE_COVER_WARNING : '';
+    if ( label !== null && pageCover.createLabel !== null ) { label.nodeValue = pageCover.createLabel; }
+}
+
 function updateElementCount(details) {
     const { count, error } = details;
+    setPageCoverWarning(error === undefined && (details.pageShare >= PAGE_COVER_WARN_SHARE || details.holdsMain === true));
     const span = qs$('#resultsetCount');
     if ( error ) {
         span.textContent = 'Error';
@@ -393,6 +423,13 @@ function updatePreview(state) {
 async function onCreateClicked() {
     const selector = validateSelector(qs$('textarea').value);
     if ( selector === undefined ) { return; }
+    // (11.3.0) A selection that hides most of the page needs a second, deliberate click.
+    if ( pageCover.risky && pageCover.confirmed === false ) {
+        pageCover.confirmed = true;
+        const label = createLabelNode();
+        if ( label !== null ) { label.nodeValue = CREATE_ANYWAY_LABEL; }
+        return;
+    }
 
     await toolOverlay.postMessage({ what: 'terminateCustomFilters' });
     await toolOverlay.sendMessage({

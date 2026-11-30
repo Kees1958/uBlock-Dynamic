@@ -136,6 +136,9 @@
         // method is called constantly for completely routine reasons and
         // only a specific argument combination is actually fingerprint-
         // relevant; reporting unconditionally there would just be noise.
+        // (11.3.0) The getContext() types that are WebGL (reported as 'webgl'); '2d' and 'bitmaprenderer' are not.
+        const WEBGL_CONTEXT_TYPES = [ 'webgl', 'webgl2', 'experimental-webgl' ];
+
         function wrapMethod(owner, name, category, detailBuilder, shouldBlock, shouldReport) {
             if ( isSkipped(category, name) ) { return; }   // (11.2.2) the browser protects it: not hooked
             const original = owner?.[name];
@@ -217,7 +220,11 @@
             // is given.
             function canvasBlocked() { return hasRule('prevent-canvas'); }
             if ( win.HTMLCanvasElement ) {
-                wrapMethod(win.HTMLCanvasElement.prototype, 'getContext', 'webgl', args => String(args[0] || ''), canvasBlocked);
+                // (11.3.0) Only a WebGL context counts as "WebGL graphics access": a plain 2D context was reported
+                // here too (shown as WebGL with a red Block) — 2D drawing itself is no fingerprint, its readback is
+                // (toDataURL / toBlob / getImageData, the canvas rows below).
+                wrapMethod(win.HTMLCanvasElement.prototype, 'getContext', 'webgl', args => String(args[0] || ''), canvasBlocked,
+                    args => WEBGL_CONTEXT_TYPES.includes(String(args[0] || '').toLowerCase()));
                 wrapMethod(win.HTMLCanvasElement.prototype, 'toDataURL', 'canvas', undefined, canvasBlocked);
                 wrapMethod(win.HTMLCanvasElement.prototype, 'toBlob', 'canvas', undefined, canvasBlocked);
             }

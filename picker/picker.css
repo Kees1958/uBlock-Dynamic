@@ -105,6 +105,20 @@
 #ubol-picker #toolbar button {
     min-width: 5em;
 }
+/* (11.3.0) Page-cover warning under the toolbar — the same "30% amber fill, --ink-1 text" pattern as
+   #monitorHelpWarning (panel-shared.css). The picker does not load --color-amber, so the amber is default.css's
+   --yellow-50; ink-1 on this fill: 13.6:1 light / 8.6:1 dark (computed, A8; recorded in both style guides, A9). */
+#ubol-picker #pageCoverWarning {
+    background-color: color-mix(in srgb, rgb(var(--yellow-50)) 30%, var(--surface-1));
+    border-radius: 4px;
+    color: var(--ink-1);
+    font-size: var(--font-size-smaller, 0.9em);
+    margin: 0.4em 0.5em 0;
+    padding: 0.4em 0.6em;
+}
+#ubol-picker #pageCoverWarning[hidden] {
+    display: none;
+}
 
 /* ══════════════════════════════════════════════════════════════
    7. CANDIDATE FILTERS LIST — selectable selector-fragment chips

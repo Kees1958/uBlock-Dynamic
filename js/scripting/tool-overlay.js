@@ -26,6 +26,31 @@
 
 /******************************************************************************/
 
+// (11.3.0, owner's report: div[data-page-ads] picked on tech.ufdmedia.com blanked the page) How much of the page a
+// selection covers, reported with its element count so the picker can warn before Create. Bounded: only the first
+// PAGE_COVER_MAX_ELEMS matches are measured.
+const PAGE_COVER_MAX_ELEMS = 200;
+const PAGE_MAIN_SELECTOR = 'main, [role="main"]';   // the page's main content: hiding it is hiding the page
+
+// Largest matched element's area as a share of the page (0..1), and whether a match holds the page's main content.
+function pageCoverOf(elems) {
+    const root = document.documentElement;
+    const pageArea = Math.max(root.scrollWidth * root.scrollHeight, self.innerWidth * self.innerHeight, 1);
+    let largest = 0;
+    let holdsMain = false;
+    const list = Array.from(elems).slice(0, PAGE_COVER_MAX_ELEMS);
+    for ( const el of list ) {
+        const r = el.getBoundingClientRect();
+        largest = Math.max(largest, r.width * r.height);
+        if ( holdsMain === false && (el.matches(PAGE_MAIN_SELECTOR) || el.querySelector(PAGE_MAIN_SELECTOR) !== null) ) {
+            holdsMain = true;
+        }
+    }
+    return { pageShare: Math.min(1, largest / pageArea), holdsMain };
+}
+
+/******************************************************************************/
+
 if ( self.ubolOverlay ) {
     self.ubolOverlay.stop();
     self.ubolOverlay = undefined;
@@ -159,7 +184,7 @@ self.ubolOverlay = {
             if ( msg.scrollTo && elems.length !== 0 ) {
                 elems[0].scrollIntoView({ block: 'nearest', inline: 'nearest' });
             }
-            response = { count: elems.length, error };
+            response = { count: elems.length, error, ...pageCoverOf(elems) };   // (11.3.0) page cover for the warning
             break;
         }
         case 'unhighlight':

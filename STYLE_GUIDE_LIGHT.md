@@ -185,3 +185,8 @@ cues, so custom controls drawn that way are redrawn with system colours (`Canvas
 section 12) and the allow-list toggle (`dashboard/filtering-mode.css` section 3). A new custom control that shows
 state only through SVG fill, a background colour or a shadow needs the same treatment.
 
+
+## (11.3.0) Element picker page-cover warning
+
+`picker/picker.css` `#pageCoverWarning`: `color-mix(in srgb, rgb(var(--yellow-50)) 30%, var(--surface-1))` fill with
+`--ink-1` text — 13.6:1 ✅ (same 30%-amber-fill pattern as `#monitorHelpWarning`; the picker has no `--color-amber`).
