@@ -43,6 +43,7 @@ import { updateUserRules, applyBadgeCountVisibility } from '../core/ruleset-mana
 import { registerContentScripts, registerCookieClickerContentScripts } from '../core/scripting-manager.js';
 import { updateCompiledFilters } from '../core/compiled-filters.js';
 import { setRulesetEnabled, getEnabledRulesetOverrides, STATIC_RULESET_IDS } from '../core/static-rulesets.js';
+import { pickRetiredTrackingChoices } from '../data/tracking-filters.js';
 import { getLanguageFilterCountries, replaceLanguageFilterCountries } from '../core/language-filter-countries.js';
 import { getMatrixBlockRules, deleteMatrixOverridesMatching, importMatrixOverrides } from '../core/matrix-block-rules.js';
 import { getWorryfreeDomains, setWorryfreeDomains, applyWorryfreeRules } from '../core/worryfree-manager.js';
@@ -50,8 +51,6 @@ import { refreshImportedExemptDomains } from '../core/exempt-domains.js';
 import { refreshImportedTabUnderEntries } from '../core/tab-under-guard.js';
 import { getAllCookieClickerRules, deleteCookieClickerRulesMatching, importCookieClickerRules } from '../core/cookie-clicker-rules.js';
 import { refreshUserRuleBlockCache } from '../core/matrix-panel.js';
-import { getAutoDenyState } from '../core/cookie-clicker-autodeny-manager.js';
-import { reconcileWorryFreeExtraSuppressionRule } from '../core/worry-free-extra-manager.js';
 import { applySeamlessSwitch } from '../core/cookie-clicker-autodeny-manager.js';
 import { isSeamlessSurfingEnabled } from '../data/seamless-switch.js';
 import { applyAllSiteModes, applyFilteringModeDetails, getAllSiteModes } from '../core/site-mode-apply.js';
@@ -360,6 +359,17 @@ export async function handleImportAllSettings(request) {
     if ( payload.languageFilterCountries && typeof payload.languageFilterCountries === 'object' ) {
         applied.languageFilterCountries = await replaceLanguageFilterCountries(payload.languageFilterCountries);
     }
+    // (11.2.1) A backup made before 11.2.1 holds the tracking filters' on/off choices as old securityConfig keys
+    // (dropped by pickKnownKeys above): an unticked one is restored as that list switched off — unless the backup also
+    // names that list's own ruleset (a newer backup), which then decides.
+    const overridesInBackup = (payload.enabledRulesetOverrides && typeof payload.enabledRulesetOverrides === 'object')
+        ? payload.enabledRulesetOverrides : {};
+    for ( const rulesetId of Object.keys(pickRetiredTrackingChoices(payload.securityConfig)) ) {
+        if ( Object.hasOwn(overridesInBackup, rulesetId) ) { continue; }
+        const result = await setRulesetEnabled(rulesetId, false);
+        if ( result?.ok === false ) { (applied.rulesetsRefused ??= []).push({ id: rulesetId, error: result.error }); }
+        applied.enabledRulesetOverrides = true;
+    }
     if ( payload.enabledRulesetOverrides && typeof payload.enabledRulesetOverrides === 'object' ) {
         for ( const [ storedId, enabled ] of Object.entries(payload.enabledRulesetOverrides) ) {
             if ( typeof enabled !== 'boolean' ) { continue; }
@@ -393,12 +403,6 @@ export async function handleImportAllSettings(request) {
         applied.sandboxFilters = true;
     }
 
-    // Security config changes can affect which Worry-free extra lists are switched on — re-apply once,
-    // after every section above has been written, rather than per-section.
-    if ( applied.securityConfig ) {
-        const autoDenyState = await getAutoDenyState();
-        await reconcileWorryFreeExtraSuppressionRule(autoDenyState?.active === true, 'importAllSettings');
-    }
     if ( applied.rulesetConfig ) {
         await applyBadgeCountVisibility();
     }

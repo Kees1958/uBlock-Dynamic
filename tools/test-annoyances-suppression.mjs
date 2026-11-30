@@ -4,7 +4,7 @@
 // requestDomains-scoped allow rule). This test asserts the OLD mechanism STAYS retired:
 //   1. dnr-budgets.js no longer exports a LIVE WORRY_FREE_ANNOYANCES_RULES_BASE_ID
 //      (only the RETIRED id, kept so the number is never reassigned — see that file's comment)
-//   2. no session rule ever gets registered at the retired id
+//   2. no extension source uses the retired id (11.2.1: static check — the session-rule manager was removed)
 //   3. every shipped ruleset_annoyances block rule sits at STATIC_FILTER_LIST_PRIORITY (no
 //      `priority` override), i.e. it behaves exactly like any other always-on default list
 //
@@ -27,57 +27,29 @@ if ( !fs.existsSync(RULESET_FILE) ) {
 }
 const shippedRules = JSON.parse(fs.readFileSync(RULESET_FILE, 'utf8'));
 
-// ── Minimal browser/chrome mock ───────────────────────────────────────────────
-const storage = new Map();
-let sessionRules = [];
-function mkArea() { return {
-    get: async keys => {
-        const names = typeof keys === 'string' ? [ keys ] : Array.isArray(keys) ? keys : Object.keys(keys ?? {});
-        return Object.fromEntries(names.filter(k => storage.has(k)).map(k => [ k, storage.get(k) ]));
-    },
-    set: async obj => { for ( const [ k, v ] of Object.entries(obj) ) { storage.set(k, v); } },
-    remove: async keys => { for ( const k of (typeof keys === 'string' ? [ keys ] : keys) ) { storage.delete(k); } },
-    setAccessLevel: async () => {},
-}; }
-globalThis.self = globalThis;
-globalThis.chrome = globalThis.browser = {
-    runtime: { getManifest: () => ({ version: '0.0.0' }), getURL: p => p, lastError: null, onMessage: { addListener() {} } },
-    storage: { local: mkArea(), session: mkArea() },
-    declarativeNetRequest: {
-        updateDynamicRules: async () => {},
-        getDynamicRules: async () => [],
-        updateSessionRules: async ({ removeRuleIds = [], addRules = [] }) => {
-            sessionRules = sessionRules.filter(r => removeRuleIds.includes(r.id) === false).concat(addRules);
-        },
-        getSessionRules: async () => sessionRules,
-        updateEnabledRulesets: async () => {},
-        getEnabledRulesets: async () => [],
-    },
-    scripting: { getRegisteredContentScripts: async () => [], registerContentScripts: async () => {}, unregisterContentScripts: async () => {}, updateContentScripts: async () => {} },
-    tabs: { query: async () => [], get: async () => ({}) },
-    action: { setIcon() {}, setBadgeText() {}, setTitle() {} },
-    permissions: { contains: async () => true },
-};
-globalThis.fetch = async url => {
-    const file = path.join(ROOT, String(url));
-    if ( !fs.existsSync(file) ) { throw new Error(`no such shipped file: ${url}`); }
-    return { json: async () => JSON.parse(fs.readFileSync(file, 'utf8')) };
-};
-
-let manager, budgets;
+let budgets;
 try {
-    manager = await import(path.join(ROOT, 'js/core/worry-free-extra-manager.js'));
     budgets = await import(path.join(ROOT, 'js/core/dnr-budgets.js'));
 } catch ( err ) {
-    didNotRun(`cannot import the modules under test (${err.message})`);
-}
-if ( typeof manager.reconcileWorryFreeExtraSuppressionRule !== 'function' ) {
-    didNotRun('worry-free-extra-manager.js does not export reconcileWorryFreeExtraSuppressionRule — this check needs updating');
+    didNotRun(`cannot import js/core/dnr-budgets.js (${err.message})`);
 }
 const RETIRED_ID = budgets.WORRY_FREE_ANNOYANCES_RULES_RETIRED_BASE_ID;
 if ( typeof RETIRED_ID !== 'number' ) {
     didNotRun('dnr-budgets.js does not export WORRY_FREE_ANNOYANCES_RULES_RETIRED_BASE_ID — the id must be kept, unused, per this project\'s retirement convention');
 }
+
+// (11.2.1) The session-rule manager this test used to drive (worry-free-extra-manager.js) was removed with every
+// off-switch. Check 2 is now static: no extension source outside dnr-budgets.js names the retired id at all.
+function sourceFiles(dir) {
+    return fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => {
+        const p = path.join(dir, e.name);
+        return e.isDirectory() ? sourceFiles(p) : (p.endsWith('.js') ? [ p ] : []);
+    });
+}
+const RETIRED_NAME = 'WORRY_FREE_ANNOYANCES_RULES_RETIRED_BASE_ID';
+const users = sourceFiles(path.join(ROOT, 'js'))
+    .filter(f => f.endsWith(path.join('core', 'dnr-budgets.js')) === false)
+    .filter(f => fs.readFileSync(f, 'utf8').includes(RETIRED_NAME));
 
 let failures = 0;
 function check(label, ok, detail = '') {
@@ -88,12 +60,8 @@ function check(label, ok, detail = '') {
 check('dnr-budgets.js exports NO live WORRY_FREE_ANNOYANCES_RULES_BASE_ID (only the retired one)',
     budgets.WORRY_FREE_ANNOYANCES_RULES_BASE_ID === undefined);
 
-for ( const [ label, isActive ] of [ [ 'no session', false ], [ 'session active', true ] ] ) {
-    sessionRules = [];
-    await manager.reconcileWorryFreeExtraSuppressionRule(isActive, `test-retired-${label}`);
-    check(`${label}: no session rule registered at the retired id`,
-        sessionRules.some(r => r.id === RETIRED_ID) === false);
-}
+check('no extension source registers anything at the retired id', users.length === 0,
+    users.map(f => path.relative(ROOT, f)).join(', '));
 
 const blockRules = shippedRules.filter(r => r.action?.type === 'block');
 check('the shipped ruleset has network block rules to check', blockRules.length > 0, `${blockRules.length} block rules`);

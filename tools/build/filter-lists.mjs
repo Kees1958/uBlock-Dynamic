@@ -19,7 +19,8 @@ import { AGBASE_GENERAL_URL_SOURCE, buildTop25AdultSiteRulesText, topAdultSiteDo
 import { ADGUARD_TRACKING_SERVERS_SOURCE, PETERLOWE_SOURCE, buildWorryFreeLists } from './worry-free-extra-lists.mjs';
 import { buildSelectedHageziLightText } from './hagezi-light-selection.mjs';
 import { KEES1958_SOURCE, buildKees1958SourceText } from './kees1958-source.mjs';
-import { TRACKING_ALLOWLIST_SOURCE, buildTrackingAllowlistSourceText } from './tracking-allowlist-source.mjs';
+import { TRACKING_ALLOWLIST_SOURCE, buildTrackingAllowSourceText } from './tracking-allowlist-source.mjs';
+import { TRACKING_ALLOW_COMPANIONS } from '../../js/data/ruleset-companions.js';
 import { buildAnnoyancesSourceText } from './annoyances-sources.mjs';
 
 /******************************************************************************/
@@ -116,11 +117,9 @@ export const FILTER_LISTS = [
         // why Kees1958 is independently selectable at all.)
         id:      'ruleset_kees1958',
         name:    'Kees1958 most-used EU+US ads & tracking networks',
-        // 10.0.7: moved from always-on Built-in to a Worry-free opt-in (setting
-        // worryFreeKees1958Enabled) — "1-on-1 swap" with the annoyances list. It stays an
-        // enabled static ruleset; the Worry-free tier priority + a domain-scoped
-        // suppression rule (worry-free-extra-manager.js SCOPED_SUPPRESSION_RULES) make it
-        // effective only during a Worry-free session with the toggle on.
+        // 11.2.1: one of the tracking filters — an ordinary on/off list (setRulesetEnabled()), no longer tied to
+        // Seamless surfing (10.0.7–11.2.0 it blocked only during a session). Own allow companion: see
+        // TRACKING_ALLOW_COMPANIONS below.
         // 10.2.0: downloaded by this build itself (tools/build/kees1958-source.mjs) — one process, refreshed
         // on every full update; was a separate pre-step writing tools/data/kees1958-only-source.txt.
         url:     KEES1958_SOURCE.url,
@@ -132,22 +131,9 @@ export const FILTER_LISTS = [
     // folded into ruleset_disconnect_other below (Advertising category
     // added there, Analytics dropped, title updated) rather than staying
     // its own separate ruleset. See CHANGELOG for the full history.
-    // ── Worry-free-gated items (3 since 10.7.1) — per explicit correction: these stay
-    // part of the Worry-free session mechanism, NOT default/always-on
-    // filters. Each gets its OWN independently-scoped suppression rule
-    // (see js/core/worry-free-extra-manager.js's SUPPRESSION_RULES) —
-    // condition.requestDomains matching exactly this ruleset's own domain
-    // list, not the old unconditional condition:{} shape — specifically
-    // so toggling one of these off can never silently suppress a sibling
-    // item too (the exact bug class that caused the original six-
-    // checkboxes-to-two consolidation; see config.js's own header on
-    // worryFreeBlocklistEnabled for that history). priority:
-    // WORRY_FREE_EXTRA_LISTS_PRIORITY (below) — already stale even before
-    // the AdShield Evolution rename pass (the 9.9.1 ladder moved this
-    // ruleset's actual priority here; this comment referenced an older
-    // scheme), and the two now-retired rulesets it used to compare
-    // against (ruleset_worryfree_extra/_social) were removed back in
-    // v9.1.7 — fixing the dangling reference while touching this area.
+    // ── Tracking filters (11.2.1, owner's decision): ordinary on/off lists, each its own row under "Tracking
+    // filters", switched through setRulesetEnabled() and independent of Seamless surfing. Priority
+    // WORRY_FREE_EXTRA_LISTS_PRIORITY (8 000 — below the default lists, so a default-list `@@` exception wins).
     // ruleset_disconnect_other (Disconnect Cryptomining + Fingerprinting) REMOVED (10.7.1), owner's
     // decision: its categories mix real fingerprinters with sign-in/payment/captcha code. Module
     // tools/build/disconnect-source.mjs removed with it.
@@ -158,9 +144,8 @@ export const FILTER_LISTS = [
         priority: WORRY_FREE_EXTRA_LISTS_PRIORITY,
         enabled: true,
     },
-    // Peter Lowe's list — restored 10.1.1 as a Worry-free opt-in (worryFreePeterloweEnabled), same
-    // mechanism as AdGuard tracking servers above: suppression-only, never toggled through
-    // setRulesetEnabled(). Retired in 10.0.7 as redundant with HaGeZi Multi light, restored on request.
+    // Peter Lowe's list — restored 10.1.1 (retired in 10.0.7 as redundant with HaGeZi Multi light, restored on
+    // request). A tracking filter (11.2.1): ordinary on/off list.
     {
         id:      'ruleset_peterlowe',
         name:    'Peter Lowe advertising & tracking servers',
@@ -253,28 +238,28 @@ export const FILTER_LISTS = [
         id:      'ruleset_hagezi_light',
         name:    "HaGeZi's Multi light (known trackers on top-N sites)",
         customFetch: buildSelectedHageziLightText,
-        // (11.0.0, owner's decision) A Seamless surfing tracker list now, like Kees1958 / Peter Lowe / AdGuard tracking:
-        // their priority, suppressed outside a session or when worryFreeHageziEnabled is off. MUST stay before
-        // ruleset_tracking_servers_allowlist, which reads this list's written file as one of its parents.
+        // (11.0.0) A tracker list, like Kees1958 / Peter Lowe / AdGuard tracking: their priority. (11.2.1) An
+        // ordinary on/off list. MUST stay before the allow companions below, which read the parents' written files.
         priority: WORRY_FREE_EXTRA_LISTS_PRIORITY,
         enabled: true,
         skipCosmetic: true,  // Pure hostname-block list — no cosmetic content.
     },
-    // (10.7.1, owner's decision) Hidden, always-on AdGuard exceptions for the four Seamless surfing tracker lists (11.0.0: + HaGeZi Light, directly above)
-    // (tools/build/tracking-allowlist-source.mjs). MUST stay after ruleset_kees1958, ruleset_adguard_tracking_servers
-    // and ruleset_peterlowe: it reads their freshly written files. No dashboard row (not in DEFAULT_FILTER_IDS, no
-    // language-filter category), no Worry-free gating: outside a session the three lists are already suppressed, so
-    // these allows only matter while they block. Same site gates as anti-adblock: in-scope TLDs (parseList, every
-    // list) AND CrUX top-1M sites. Priority: see WORRY_FREE_EXTRA_LISTS_ALLOWLIST_PRIORITY.
-    {
-        id:      'ruleset_tracking_servers_allowlist',
-        name:    'AdGuard tracking-server exceptions (hidden)',
+    // (11.2.1, owner's decision) Each tracking filter's OWN hidden allow companion — the AdGuard + Privacy Badger
+    // exceptions for domains THAT list blocks (tools/build/tracking-allowlist-source.mjs), switched together with
+    // the list (js/data/ruleset-companions.js TRACKING_ALLOW_COMPANIONS, which this derives from). Replaces the
+    // shared ruleset_tracking_servers_allowlist (10.7.1–11.2.0). MUST stay after all four parents above: each reads
+    // its parent's freshly written file. No dashboard row (hidden companions). Same site gates as anti-adblock:
+    // in-scope TLDs (parseList, every list) AND CrUX top-1M sites. Priority: see
+    // WORRY_FREE_EXTRA_LISTS_ALLOWLIST_PRIORITY.
+    ...Object.entries(TRACKING_ALLOW_COMPANIONS).map(([ parentId, id ]) => ({
+        id,
+        name:    `Exceptions for ${parentId} (hidden)`,
         url:     TRACKING_ALLOWLIST_SOURCE.url,
-        customFetch: buildTrackingAllowlistSourceText,
+        customFetch: () => buildTrackingAllowSourceText(parentId),
         priority: WORRY_FREE_EXTRA_LISTS_ALLOWLIST_PRIORITY,
         enabled: true,
         popularityFilter: true,
-    },
+    })),
     {
         id:      'ruleset_adguard_base',
         name:    'AdGuard Base (block advertising) filter',
@@ -396,10 +381,9 @@ export const FILTER_LISTS = [
         // 10.0.7: AdGuard's own $removeparam-derived rules (redirect action — unsafe for
         // Chrome Web Store skip-review) are SPLIT OUT again into the companion list
         // ruleset_adguard_base_removeparam ("AdGuard remove tracking parameters"), which
-        // replaces the retired ruleset_kees1958_tracking 1-for-1 (explicit request). It is a
-        // Worry-free opt-in (worryFreeAdguardRemoveparamEnabled) at
-        // WORRY_FREE_ADGUARD_REMOVEPARAM_PRIORITY, suppressed through the no-tier
-        // suppression shape (worry-free-extra-manager.js). The unsafe-rule split still keeps
+        // replaces the retired ruleset_kees1958_tracking 1-for-1 (explicit request). It is one of
+        // the tracking filters (11.2.1: an ordinary on/off list, its own row) at
+        // WORRY_FREE_ADGUARD_REMOVEPARAM_PRIORITY. The unsafe-rule split still keeps
         // these rules OUT of the main list, so the skip-review protection is unchanged.
         // (10.2.0) Unsafe rules always go to the companion declared in js/data/ruleset-companions.js. (10.7.6) Two
         // for this list: $removeparam -> ruleset_adguard_base_removeparam (REMOVEPARAM_COMPANIONS, own toggle) at the
@@ -884,38 +868,8 @@ export const FILTER_LISTS = [
         // the Admiral and Ad-Shield server domains carry no site, and blocked servers are never limited (build-steps.mjs).
         popularityFilter: true,
     },
-    // Worry-free extra blocklist (v8.3.6) — the reserved WORRY_FREE_EXTRA_*
-    // tier's first real content (see dnr-budgets.js's own header on that
-    // tier). Ships at WORRY_FREE_EXTRA_BLOCKLIST_PRIORITY (100 — well below
-    // STATIC_FILTER_LIST_PRIORITY, the normal filter-list tier) rather than
-    // the default, per this list's own reserved-tier design: normally
-    // suppressed by a higher-priority session/dynamic allow rule (not yet
-    // built — see this release's own CHANGELOG entry), effective only once
-    // that allow rule is removed. `enabled: true` here only controls
-    // whether this ruleset is loaded into Chrome's rule engine at all —
-    // whether its rules actually WIN for a given request during normal
-    // browsing is entirely a question of the (not-yet-built) allow rule's
-    // priority and presence, not this flag.
-    // RETIRED (v9.1.7) — ruleset_worryfree_extra ("adult-site ad servers +
-    // transcend.io") and ruleset_worryfree_social (Disconnect+Ghostery
-    // social media list) both removed entirely, per explicit request —
-    // not rescoped, not replaced. See dnr-budgets.js's
-    // WORRY_FREE_EXTRA_RULES_BASE_ID/WORRY_FREE_SOCIAL_RULES_BASE_ID own
-    // retirement comments for the full history.
-    //
-    // RETIRED (AdShield Evolution rename pass) — ruleset_worryfree_3pblock,
-    // ruleset_worryfree_tldallow, ruleset_worryfree_downloadblock, and
-    // ruleset_worryfree_download_tldallow (the four static rulesets behind
-    // blockScpTldBlock, "Block third-party scripts, frames and downloads
-    // outside safer regions") all removed together, per explicit request:
-    // all four share the identical condition shape (domainType:
-    // 'thirdParty', resourceTypes: ['script','sub_frame']) and are
-    // suppressed by the SAME single session rule
-    // (WORRY_FREE_3PBLOCK_RULES_BASE_ID in worry-free-extra-manager.js), so
-    // all four belong to this one checkbox, confirmed before removing any
-    // of them. See CHANGELOG_HISTORY.md for the full entry and
-    // dnr-budgets.js's own retirement comments for the ids/priorities this
-    // freed up.
+    // (11.2.1) The history of the retired Worry-free blocklists (ruleset_worryfree_*, v8.3.6–AdShield Evolution)
+    // was trimmed from here: CHANGELOG_HISTORY.md and dnr-budgets.js's retirement comments keep it.
     // (10.3.0) ruleset_scp_privacy_block, ruleset_scp_security_block (the Low group's two Permissions-Policy
     // header rulesets) and ruleset_suspicious_hosting (Kees1958 Suspicious websites + HaGeZi DynDNS, the
     // "Block suspicious 3P-requests" domain list) were REMOVED with the Privacy & Security extra protections,

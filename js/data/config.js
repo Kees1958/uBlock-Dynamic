@@ -48,6 +48,7 @@ import {
 import { createLock } from '../util/async-lock.js';
 import { POWER_TOOLS_EXPANDED_SETTING_KEY, POWER_TOOLS_SETTING_KEY } from './power-tools.js';
 import { SEAMLESS_ENABLED_SETTING_KEY } from './seamless-switch.js';
+import { PENDING_TRACKING_CHOICES_STORAGE_KEY, pickRetiredTrackingChoices } from './tracking-filters.js';
 
 /******************************************************************************/
 
@@ -107,22 +108,10 @@ export const securityConfig = {
     // startWorryFreeOnBrowserStartup (the "Enable Seamless surfing on startup" option, removed): a saved value of that
     // key is not a known key any more and is dropped on load, so everyone updating starts with Seamless surfing on.
     [SEAMLESS_ENABLED_SETTING_KEY]: true,
-    // ── Worry-free (Filter (block) lists tab) ────────────────────────────────
-    // The Worry-free extra filter lists — one independently-toggleable row
-    // each, applied only during a Worry-free session. Each has its own
-    // domain- or condition-scoped session suppression rule (see
-    // worry-free-extra-manager.js), so turning one off cannot silently
-    // suppress a sibling. Default TRUE.
-    worryFreeAdguardTrackingEnabled: true,
-    // worryFreeDisconnectOtherEnabled REMOVED (10.7.1) with the Disconnect list; a stored value is
-    // dropped and released on the next load by assignKnownKeys() below.
-    worryFreeKees1958Enabled: true,
-    // (11.0.0, owner's decision) HaGeZi Light — moved from the always-on default lists to the Seamless surfing tracker
-    // lists (first row). Default ON, like the other tracker lists; js/core/worry-free-extra-manager.js suppresses it
-    // outside a Seamless session or when this is off.
-    worryFreeHageziEnabled: true,
-    worryFreePeterloweEnabled: true,
-    worryFreeAdguardRemoveparamEnabled: true,
+    // (11.2.1, owner's decision) The five worryFree…Enabled keys (Worry-free / Seamless surfing tracker lists) are
+    // REMOVED: the tracking filters are ordinary on/off lists now (js/data/tracking-filters.js), stored like every
+    // other filter list (js/core/static-rulesets.js). A stored `false` is saved aside on load (saveRetiredTrackingChoices
+    // below) before the unknown keys are dropped, and applied once by js/core/tracking-filters-retirement.js.
     // (10.7.1) What Seamless surfing does with cookie banners — chosen in the Seamless surfing prompt; read through
     // js/data/cookie-banner-action.js only. (11.0.0) 'prefer-accept' | 'accept' | 'decline'; default and unknown value =
     // 'prefer-accept' (accept, else decline) — must equal DEFAULT_COOKIE_BANNER_ACTION there.
@@ -247,6 +236,7 @@ async function _loadRulesetConfig() {
     }
     const savedSecurity = await localRead('securityConfig');
     if ( savedSecurity ) {
+        await saveRetiredTrackingChoices(savedSecurity);   // BEFORE assignKnownKeys drops the old keys
         assignKnownKeys(securityConfig, savedSecurity, 'securityConfig');
         upgradePowerToolsDefault(savedSecurity);
     } else {
@@ -263,6 +253,21 @@ async function _loadRulesetConfig() {
         worryfreeState.domains = savedWorryfree.domains;
     } else {
         localWrite('worryfreeState', worryfreeState);
+    }
+}
+
+// (11.2.1) An unticked tracking list of the old Seamless surfing rows (stored `false`) is saved aside — merged with
+// anything still waiting from a run that could not apply it — for js/core/tracking-filters-retirement.js. Runs only
+// while stored settings still hold an old key; the next write of securityConfig drops them, so this is once.
+// GUARD: a failed write is logged, not thrown — settings must still load; that list then stays on (the default).
+async function saveRetiredTrackingChoices(savedSecurity) {
+    const choices = pickRetiredTrackingChoices(savedSecurity);
+    if ( Object.keys(choices).length === 0 ) { return; }
+    try {
+        const waiting = await localRead(PENDING_TRACKING_CHOICES_STORAGE_KEY);
+        await localWrite(PENDING_TRACKING_CHOICES_STORAGE_KEY, { ...(waiting ?? {}), ...choices });
+    } catch (reason) {
+        console.error('[uBlock-Dynamic] loadRulesetConfig: unticked tracking lists not saved aside:', reason);
     }
 }
 

@@ -1,6 +1,6 @@
 /*
  * ruleset-companions.js — Single source of truth for which hidden
- * companion ruleset(s) accompany each visible dedicated filter. Two kinds
+ * companion ruleset(s) accompany each visible dedicated filter. Three kinds
  * of companion exist:
  *   1. "AG Base overflow" rulesets — see tools/build-rulesets.mjs's
  *      countryOverflow config for how these are built.
@@ -8,7 +8,9 @@
  *      UNSAFE_RULE_COMPANIONS below) — the unsafe (redirect/modifyHeaders)
  *      rules split out of an otherwise safe list, so routine content
  *      refreshes of the safe majority qualify for skip-review.
- * Both kinds are applied at runtime the same way — see
+ *   3. Tracking-filter allow companions (11.2.1, TRACKING_ALLOW_COMPANIONS
+ *      below) — each tracking list's own exceptions.
+ * All kinds are applied at runtime the same way — see
  * js/core/static-rulesets.js's setRulesetEnabled().
  *
  * Enabling a key here also enables every ruleset id in its value array;
@@ -83,8 +85,8 @@ export const UNSAFE_RULE_COMPANIONS = Object.freeze({
 
 // (10.7.6) Removeparam companions — a list listed here sends its $removeparam rules (redirect with a
 // queryTransform) to this ruleset, switched by its OWN setting, and every other unsafe rule to its
-// UNSAFE_RULE_COMPANIONS entry above. Only AdGuard Base: "AdGuard remove tracking parameters", a Worry-free
-// opt-in (worry-free-extra-manager.js no-tier suppression rule), at its own priority (filter-lists.mjs
+// UNSAFE_RULE_COMPANIONS entry above. Only AdGuard Base: "AdGuard remove tracking parameters", one of the
+// tracking filters (11.2.1: an ordinary on/off list, its own row), at its own priority (filter-lists.mjs
 // removeparamCompanionPriority). The id predates 10.2.0 and is stored in people's settings — kept.
 export const REMOVEPARAM_COMPANIONS = Object.freeze({
     ruleset_adguard_base: 'ruleset_adguard_base_removeparam',
@@ -98,6 +100,21 @@ export const UNSAFE_COMPANIONS_WITH_OWN_TOGGLE = Object.freeze(Object.values(REM
 export const ALL_UNSAFE_COMPANION_PAIRS = Object.freeze([
     ...Object.entries(UNSAFE_RULE_COMPANIONS), ...Object.entries(REMOVEPARAM_COMPANIONS),
 ].map(pair => Object.freeze(pair)));
+
+// ── Tracking-filter allow companions (11.2.1, owner's decision) ─────────────────────────────────
+// The tracking filters ("Tracking filters" on the Filter lists tab) are ordinary on/off lists. Each list
+// whose rules are host blocks has its OWN hidden allow companion: the AdGuard SpywareFilter allowlist.txt
+// exceptions and EFF Privacy Badger "needed" hosts that hit a domain THAT list blocks
+// (tools/build/tracking-allowlist-source.mjs). It is switched together with its list, so an exception is
+// only present while the list it exists for is on. Replaces the shared ruleset_tracking_servers_allowlist
+// (10.7.1–11.2.0). Not the removeparam list: it blocks no domains, so it has no exceptions to carry.
+// parent id -> allow companion id. The build reads this map; never hand-list these ids elsewhere.
+export const TRACKING_ALLOW_COMPANIONS = Object.freeze({
+    ruleset_kees1958:                 'ruleset_kees1958_allow',
+    ruleset_peterlowe:                'ruleset_peterlowe_allow',
+    ruleset_adguard_tracking_servers: 'ruleset_adguard_tracking_servers_allow',
+    ruleset_hagezi_light:             'ruleset_hagezi_light_allow',
+});
 
 // AG Base country-TLD overflow buckets that belong to a visible filter (see the header above).
 const OVERFLOW_COMPANIONS = Object.freeze({
@@ -124,6 +141,9 @@ function buildRulesetCompanions() {
     for ( const [ parent, ids ] of Object.entries(OVERFLOW_COMPANIONS) ) { direct[parent] = [ ...ids ]; }
     for ( const [ parent, companion ] of Object.entries(UNSAFE_RULE_COMPANIONS) ) {
         if ( UNSAFE_COMPANIONS_WITH_OWN_TOGGLE.includes(companion) ) { continue; }
+        (direct[parent] ??= []).push(companion);
+    }
+    for ( const [ parent, companion ] of Object.entries(TRACKING_ALLOW_COMPANIONS) ) {   // (11.2.1)
         (direct[parent] ??= []).push(companion);
     }
     const out = {};

@@ -9,7 +9,7 @@ It brings AdGuard's power with the speed of uBlock Origin Lite. And it adds tool
 
 SEAMLESS SURFING
 
-Seamless surfing tries to click away cookie banners for you and turns on extra anti-tracking filters. It is on from the start. You choose the answer: accept, decline, or accept where it can and decline everywhere else. Inspired by Ghostery's Never-Consent.
+Seamless surfing tries to click away cookie banners for you. It is on from the start. You choose the answer: accept, decline, or accept where it can and decline everywhere else. Inspired by Ghostery's Never-Consent.
 
 
 AD & COOKIE LEFTOVER CLEANER

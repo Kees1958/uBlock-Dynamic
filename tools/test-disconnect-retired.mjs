@@ -4,7 +4,8 @@
 // Disconnect's 569 domains; a leftover copy would keep unblocking the ~280 of them the remaining extra lists also
 // block. This test asserts the removal is complete and the leftover guard works:
 //   1. dnr-budgets.js exports only the RETIRED id (kept so the number is never reassigned)
-//   2. reconcileWorryFreeExtraSuppressionRule() REMOVES a leftover session rule at that id, in and out of a session
+//   2. (11.2.1) retireSeamlessTrackingSwitches() — the release step that replaced the removed off-switch manager —
+//      REMOVES a leftover session rule at that id
 //   3. it never ADDS one
 //   4. no manifest entry, ruleset file, settings default or dashboard row for Disconnect remains
 // Mock harness ported verbatim from tools/test-annoyances-suppression.mjs (C21).
@@ -62,7 +63,7 @@ globalThis.fetch = async url => {
 
 let manager, budgets;
 try {
-    manager = await import(path.join(ROOT, 'js/core/worry-free-extra-manager.js'));
+    manager = await import(path.join(ROOT, 'js/core/tracking-filters-retirement.js'));
     budgets = await import(path.join(ROOT, 'js/core/dnr-budgets.js'));
 } catch ( err ) {
     didNotRun(`cannot import the modules under test (${err.message})`);
@@ -73,8 +74,8 @@ try {
 } catch ( err ) {
     didNotRun(`cannot import js/data/config.js (${err.message})`);
 }
-if ( typeof manager.reconcileWorryFreeExtraSuppressionRule !== 'function' ) {
-    didNotRun('worry-free-extra-manager.js does not export reconcileWorryFreeExtraSuppressionRule — this check needs updating');
+if ( typeof manager.retireSeamlessTrackingSwitches !== 'function' ) {
+    didNotRun('tracking-filters-retirement.js does not export retireSeamlessTrackingSwitches — this check needs updating');
 }
 const RETIRED_ID = budgets.WORRY_FREE_DISCONNECT_OTHER_RULES_RETIRED_BASE_ID;
 if ( typeof RETIRED_ID !== 'number' ) {
@@ -92,16 +93,12 @@ check('dnr-budgets.js exports NO live WORRY_FREE_DISCONNECT_OTHER_RULES_BASE_ID 
 
 const leftover = { id: RETIRED_ID, priority: budgets.WORRY_FREE_EXTRA_ALLOW_PRIORITY, action: { type: 'allow' },
     condition: { requestDomains: [ 'google-analytics.com' ] } };
-for ( const [ label, isActive ] of [ [ 'no session', false ], [ 'session active', true ] ] ) {
-    sessionRules = [ leftover ];
-    await manager.reconcileWorryFreeExtraSuppressionRule(isActive, `test-disconnect-${label}`);
-    check(`${label}: a leftover session rule at the retired id is removed`,
-        sessionRules.some(r => r.id === RETIRED_ID) === false);
-    sessionRules = [];
-    await manager.reconcileWorryFreeExtraSuppressionRule(isActive, `test-disconnect-${label}`);
-    check(`${label}: no session rule is ever added at the retired id`,
-        sessionRules.some(r => r.id === RETIRED_ID) === false);
-}
+sessionRules = [ leftover ];
+await manager.retireSeamlessTrackingSwitches();
+check('a leftover session rule at the retired id is removed', sessionRules.some(r => r.id === RETIRED_ID) === false);
+sessionRules = [];
+await manager.retireSeamlessTrackingSwitches();
+check('no session rule is ever added at the retired id', sessionRules.some(r => r.id === RETIRED_ID) === false);
 
 const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'));
 check('manifest.json declares no ruleset_disconnect_other',

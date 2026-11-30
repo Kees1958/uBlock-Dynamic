@@ -1,0 +1,5862 @@
+[
+  {
+    "id": 1968023,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "j-cast.com"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.cce.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 307062,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "j-cast.com"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 87766,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "j-cast.com"
+      ],
+      "urlFilter": "||api.cxense.com/public/widget/data?json=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 177793,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "quasarzone.com"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||static.cloudflareinsights.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 936396,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "hochi.news"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.cce.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1190861,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "hochi.news"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 131983,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "hochi.news"
+      ],
+      "urlFilter": "||api.cxense.com/public/widget/data?json=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1177467,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "rte.ie"
+      ],
+      "urlFilter": "||tag.aticdn.net/piano-analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 342103,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "monespaceemprunteur.cnp.fr"
+      ],
+      "urlFilter": "||cdn.tagcommander.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1390235,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "df.cl"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.cce.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 438410,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "df.cl"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1655042,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "df.cl"
+      ],
+      "urlFilter": "||api.cxense.com/public/widget/data?json=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 8564,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "gallito.com.uy"
+      ],
+      "urlFilter": "||securepubads.g.doubleclick.net/tag/js/gpt.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1213290,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "abc.com.py"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.cce.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 383031,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "abc.com.py"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 381913,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "abc.com.py"
+      ],
+      "urlFilter": "||api.cxense.com/public/widget/data?json=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1728339,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "elle.com"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.cce.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1770226,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "elle.com"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 616106,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "elle.com"
+      ],
+      "urlFilter": "||api.cxense.com/public/widget/data?json=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 156567,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "frontend-mes-prms-part-cloud.enedis.fr"
+      ],
+      "urlFilter": "||cdn.tagcommander.com/*/tc_enedis_*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 395070,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "canadiantire.ca",
+        "marks.com",
+        "partycity.ca",
+        "sportchek.ca"
+      ],
+      "urlFilter": "||canadiantire.tt.omtrdc.net/rest/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 542190,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "onetz.de"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1560740,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "onetz.de"
+      ],
+      "urlFilter": "||cdn.cxense.com/sp*.html",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1708752,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "onetz.de"
+      ],
+      "urlFilter": "||api.cxense.com/public/widget/data?json=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 300917,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "farodevigo.es"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1092281,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "farodevigo.es"
+      ],
+      "urlFilter": "||api.cxense.com/public/widget/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 327592,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "plazavea.com.pe"
+      ],
+      "urlFilter": "||criteo.com/delivery/retailmedia",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 604217,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "krone.at"
+      ],
+      "urlFilter": "||api.cxense.com/public/widget/data",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 567306,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "outdoorsy.com"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest"
+      ],
+      "urlFilter": "||cdn.segment.com/*/settings|",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 102470,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "bild.de"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.cce.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1308435,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "bild.de"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 90957,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "bild.de"
+      ],
+      "urlFilter": "||api.cxense.com/public/widget/data?json=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1768321,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "accounts-bc.com"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||cdn.segment.com/analytics.js/*/analytics.min.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1949359,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "sncf-connect.com"
+      ],
+      "urlFilter": "||securepubads.g.doubleclick.net/tag/js/gpt.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 214600,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "usatoday.com"
+      ],
+      "urlFilter": "||securepubads.g.doubleclick.net/tag/js/gpt.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 619128,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "elcorreogallego.es"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.cce.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1123801,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "elcorreogallego.es"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1872341,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "elcorreogallego.es"
+      ],
+      "urlFilter": "||api.cxense.com/public/widget/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1286092,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "analytics.google.com"
+      ],
+      "urlFilter": "://analytics.google.com/analytics/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 17650,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "telemundopr.com"
+      ],
+      "urlFilter": "||scorecardresearch.com/*/streamingtag_plugin_jwplayer.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1745002,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "business.nikkei.com"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.cce.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 959799,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "business.nikkei.com"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 713945,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "business.nikkei.com"
+      ],
+      "urlFilter": "||api.cxense.com/public/widget/data?json=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 519790,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "tvaplus.ca"
+      ],
+      "urlFilter": "||ads.rubiconproject.com/prebid/*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1417590,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "tvaplus.ca"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 633602,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "tvaplus.ca"
+      ],
+      "urlFilter": "||api.cxense.com/segment/lookup?callback=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1034258,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "str.toyokeizai.net"
+      ],
+      "urlFilter": "||cxense.com/cx.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 941271,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "haisenryakuzu.net"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 318071,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "tipranks.com"
+      ],
+      "urlFilter": "||cdn.taboola.com/libtrc/tipranks-tipranks/loader.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 605567,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "thelocal.fr"
+      ],
+      "urlFilter": "||cxense.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1444480,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "journaldequebec.com"
+      ],
+      "urlFilter": "||scdn.cxense.com/cx.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 245545,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "journaldequebec.com"
+      ],
+      "urlFilter": "||api.cxense.com/public/widget/data?json=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 965977,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "choisirleservicepublic.gouv.fr"
+      ],
+      "urlFilter": "||tag.aticdn.net/piano-analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1748505,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "secure.galerieslafayette.com"
+      ],
+      "urlFilter": "||cdn.tagcommander.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 865085,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "tvnet.lv"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.cce.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1781800,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "tvnet.lv"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 114185,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "tvnet.lv"
+      ],
+      "urlFilter": "||api.cxense.com/public/widget/data?",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1322881,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "yourstory.com"
+      ],
+      "urlFilter": "||tag.aticdn.net/piano-analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1869890,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "reuters.com"
+      ],
+      "urlFilter": "||cdn.segment.com/v1/projects/*/settings",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1290652,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "reuters.com"
+      ],
+      "urlFilter": "||cdn.segment.com/analytics-next/bundles/ajs-destination.bundle.*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1775850,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "reuters.com"
+      ],
+      "urlFilter": "||cdn.segment.com/analytics-next/bundles/schemafilter.bundle.*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 898302,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "reuters.com"
+      ],
+      "urlFilter": "||cdn.segment.com/next-integrations/actions/*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 857747,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "reuters.com"
+      ],
+      "urlFilter": "||cdn.segment.com/analytics.js/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 469788,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "lopinion.fr"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.cce.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 962141,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "lopinion.fr"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 929036,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "lopinion.fr"
+      ],
+      "urlFilter": "||api.cxense.com/public/widget/data?",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1376162,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "nikkansports.com"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.cce.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 671391,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "nikkansports.com"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 611009,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "nikkansports.com"
+      ],
+      "urlFilter": "||api.cxense.com/public/widget/data?json=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1356901,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "||optout.rlcdn.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 518046,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "bizjournals.com"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.cce.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 305627,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "bizjournals.com"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 430022,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "bizjournals.com"
+      ],
+      "urlFilter": "||api.cxense.com/public/widget/data?",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 478139,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "gamingbible.com",
+        "ladbible.com",
+        "sportbible.com",
+        "tyla.com",
+        "unilad.com"
+      ],
+      "urlFilter": "||micro.rubiconproject.com/prebid/dynamic/13128.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1477005,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "elcomercio.es",
+        "elcorreo.com",
+        "eldiariomontanes.es",
+        "hoy.es",
+        "ideal.es",
+        "lasprovincias.es"
+      ],
+      "urlFilter": "||comeresaprensasl.tt.omtrdc.net/rest/v*/delivery",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1070053,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "northwell.edu"
+      ],
+      "urlFilter": "||doubleclick.net/activity",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 953095,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "shop.shoppersdrugmart.ca"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest"
+      ],
+      "urlFilter": "||tt.omtrdc.net/rest/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 227889,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "asianetnews.com"
+      ],
+      "urlFilter": "||cdn.taboola.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1077845,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "asianetnews.com"
+      ],
+      "urlFilter": "||trc-events.taboola.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1528337,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "asianetnews.com"
+      ],
+      "urlFilter": "||trc.taboola.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1234429,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "apps.pnc.com"
+      ],
+      "urlFilter": "||omtrdc.net/*/mbox/json",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 751527,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "repubblica.it"
+      ],
+      "urlFilter": "||static.chartbeat.com/js/chartbeat_brightcove_plugin.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 124005,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "acrobat.adobe.com"
+      ],
+      "urlFilter": "||adobe.tt.omtrdc.net/rest/v1/delivery?client=adobe&sessionid=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 652650,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "9to5google.com",
+        "9to5mac.com",
+        "9to5toys.com",
+        "dronedj.com",
+        "electrek.co"
+      ],
+      "urlFilter": "||cdn.viglink.com/api/vglnk.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 294650,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "laposte.fr"
+      ],
+      "urlFilter": "||cdn.tagcommander.com/1491/tc_laboutiquelaposte_6.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 151847,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "allgemeine-zeitung.de",
+        "echo-online.de",
+        "main-spitze.de",
+        "mittelhessen.de",
+        "wiesbadener-kurier.de",
+        "wormser-zeitung.de"
+      ],
+      "urlFilter": "||scdn.cxense.com/cx.cce.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1223329,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "allgemeine-zeitung.de",
+        "echo-online.de",
+        "main-spitze.de",
+        "mittelhessen.de",
+        "wiesbadener-kurier.de",
+        "wormser-zeitung.de"
+      ],
+      "urlFilter": "||api.cxense.com/public/widget/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 799261,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "allgemeine-zeitung.de",
+        "echo-online.de",
+        "main-spitze.de",
+        "mittelhessen.de",
+        "wiesbadener-kurier.de",
+        "wormser-zeitung.de"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 877966,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "videotron.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1709611,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "bihann.com",
+        "nehannn.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1505882,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "milenio.com"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.cce.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1862183,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "milenio.com"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 701449,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "milenio.com"
+      ],
+      "urlFilter": "||api.cxense.com/public/widget/data?json=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 197209,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "journaldemontreal.com"
+      ],
+      "urlFilter": "||scdn.cxense.com/cx.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 675513,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "journaldemontreal.com"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.cce.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1250452,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "journaldemontreal.com"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1276220,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "journaldemontreal.com"
+      ],
+      "urlFilter": "||api.cxense.com/public/widget/data?json=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1510433,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "nippon.com"
+      ],
+      "urlFilter": "||scdn.cxense.com/cx.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 57290,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "nippon.com"
+      ],
+      "urlFilter": "||api.cxense.com/public/widget/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1023504,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "nippon.com"
+      ],
+      "urlFilter": "||api.cxense.com/persisted/execute",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1116125,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "pccomponentes.com"
+      ],
+      "urlFilter": "||pccomponentes.tt.omtrdc.net/rest/v*/delivery?",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1844448,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "tatacliq.com"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest"
+      ],
+      "urlFilter": "||tataunistore.tt.omtrdc.net/rest/v1/mbox?client=tataunistore",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 897816,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "azby.fmworld.net"
+      ],
+      "resourceTypes": [
+        "image"
+      ],
+      "urlFilter": "||images.taboola.com/taboola/image/fetch/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1851525,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "dhnet.be"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 512019,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "dhnet.be"
+      ],
+      "urlFilter": "||cdn.cxense.com/t_init.min.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 473108,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "dhnet.be"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.cce.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1481657,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "dhnet.be"
+      ],
+      "urlFilter": "||api.cxense.com/public/widget/data",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1078199,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "||api.cxense.com/document/search?",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1053734,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "friday.gold"
+      ],
+      "urlFilter": "||api.cxense.com/public/widget/data",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1515299,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "gentside.com",
+        "gentside.de",
+        "ohmymag.com"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||btloader.com/tag?h=prismamedia-com&upapi=true",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1871682,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "wsj.com"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 680867,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "wsj.com"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.cce.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1967377,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "sephora.com"
+      ],
+      "urlFilter": "||sephora-track.inside-graph.com/gtm/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 341209,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "sephora.com"
+      ],
+      "urlFilter": "||sephora-track.inside-graph.com/ig.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 803722,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "delfi.lt"
+      ],
+      "urlFilter": "||scdn.cxense.com/cx.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 277715,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "delfi.lt"
+      ],
+      "urlFilter": "||api.cxense.com/public/widget/data?json=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1247065,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "m.n11.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 303605,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "m.n11.com"
+      ],
+      "urlFilter": "||google-analytics.com/plugins/ua/ec.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1912273,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "freundin.de"
+      ],
+      "urlFilter": "||securepubads.g.doubleclick.net/tag/js/gpt.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1237367,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "stressless.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1483979,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "independent.co.uk"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1347773,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "independent.co.uk"
+      ],
+      "urlFilter": "||google-analytics.com/gtm/js?id=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 890866,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "welt.de"
+      ],
+      "urlFilter": "||cdn.taboola.com/libtrc/axelspringer-dieweltprojectberlin/loader.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 627660,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "welt.de"
+      ],
+      "urlFilter": "||cdn.taboola.com/libtrc/impl.*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1578392,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "welt.de"
+      ],
+      "urlFilter": "||trc.taboola.com/axelspringer-dieweltprojectberlin/trc*json",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1151714,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "ebp.com"
+      ],
+      "urlFilter": "||tag.aticdn.net/*/smarttag.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1195406,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "cuk.pl"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1701302,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "kicker.de"
+      ],
+      "urlFilter": "||tag.aticdn.net/*/smarttag.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1627475,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "infoq.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1164728,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "heraldsun.com.au"
+      ],
+      "urlFilter": "||seccdn-gl.imrworldwide.com/novms/js/*/*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1398807,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "heraldsun.com.au"
+      ],
+      "urlFilter": "||cdn-gl.imrworldwide.com/novms/js/*/configs/*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1668164,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "akc.org"
+      ],
+      "urlFilter": "||cdn.blueconic.net/akc.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1634739,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "akc.org"
+      ],
+      "urlFilter": "||akc.blueconic.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 426862,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "stacksocial.com"
+      ],
+      "urlFilter": "||cdn.segment.com/analytics.js/*/analytics.min.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 870093,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "nbcdfw.com"
+      ],
+      "urlFilter": "||nbcume.sc.omtrdc.net/id?d_visid_ver=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1005769,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "ksat.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 789868,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "learning.edx.org"
+      ],
+      "urlFilter": "||cdn.segment.com/analytics.js/v*/*/analytics.min.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 341521,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "index.hr"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 159665,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "tv-media.at"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 315358,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "jp.square-enix.com"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||googleadservices.com/pagead/conversion_async.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1631870,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "whatcar.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 47713,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "ilmeteo.it"
+      ],
+      "urlFilter": "||cdn.taboola.com/libtrc/*/loader.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1438651,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "ilmeteo.it"
+      ],
+      "urlFilter": "||cdn.taboola.com/libtrc/impl.*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1455778,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "ilmeteo.it"
+      ],
+      "urlFilter": "||trc.taboola.com/ilmeteo-*/trc/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 49182,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "flyingv.cc"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1401694,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "flyingv.cc"
+      ],
+      "urlFilter": "||google-analytics.com/plugins/ua/ecommerce.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 411302,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "flyingv.cc"
+      ],
+      "urlFilter": "||google-analytics.com/plugins/ua/ec.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1877856,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "hindustantimes.com"
+      ],
+      "urlFilter": "||static.chartbeat.com/js/chartbeat.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1784923,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "glamour.de"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1590686,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "glamour.de"
+      ],
+      "urlFilter": "||google-analytics.com/gtm/js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 74126,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "independent.co.uk"
+      ],
+      "urlFilter": "||cdn.permutive.com/*-web.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1728540,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "csub.edu"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 660733,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "tn.com.ar"
+      ],
+      "urlFilter": "||cxense.com/cx.cce.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1527567,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "||pdrnetwork.112.2o7.net/b/ss/pdrnetworkpdrnetprod/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 544475,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "tn.com.ar"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1339884,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "tn.com.ar"
+      ],
+      "urlFilter": "||api.cxense.com/public/widget/data?json",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 207174,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "seattletimes.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1541592,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "seattletimes.com"
+      ],
+      "urlFilter": "||google-analytics.com/gtm/js?id=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1069696,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "buffer.com"
+      ],
+      "urlFilter": "||cdn.segment.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1899941,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "bangkokpost.com"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 429394,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "bangkokpost.com"
+      ],
+      "urlFilter": "||api.cxense.com/public/widget/data?json",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1252046,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "html5.gamedistribution.com"
+      ],
+      "urlFilter": "||tags.crwdcntrl.net/c/*/cc.js?ns=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 705092,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "cheatengine.org"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1382615,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "shop.fender.com"
+      ],
+      "urlFilter": "||cdn.segment.com/analytics.js/v1/*/analytics.min.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 376351,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "pdfexpert.com"
+      ],
+      "urlFilter": "||cdn.amplitude.com/libs/amplitude-*-min.gz.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1355422,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "lvz.de",
+        "maz-online.de",
+        "ostsee-zeitung.de"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 934243,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "lvz.de",
+        "maz-online.de",
+        "ostsee-zeitung.de"
+      ],
+      "urlFilter": "||google-analytics.com/gtm/js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1532740,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "m.investing.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 718990,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "citethisforme.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 788480,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "citethisforme.com"
+      ],
+      "urlFilter": "||google-analytics.com/gtm/js?id=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1759209,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "waipu.tv"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 768880,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "waipu.tv"
+      ],
+      "urlFilter": "||google-analytics.com/gtm/js^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 922757,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "home24.de"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1498323,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "home24.de"
+      ],
+      "urlFilter": "||google-analytics.com/gtm/js?id=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 362232,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "displate.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1803196,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "displate.com"
+      ],
+      "urlFilter": "||google-analytics.com/plugins/ua/ec.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1346860,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "displate.com"
+      ],
+      "urlFilter": "||google-analytics.com/plugins/ua/ecommerce.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1662280,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "square-enix-games.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 366060,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "square-enix-games.com"
+      ],
+      "urlFilter": "||google-analytics.com/plugins/ua/ec.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 778964,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "nypost.com"
+      ],
+      "urlFilter": "||odb.outbrain.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 24382,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "kitchenaid.com"
+      ],
+      "urlFilter": "||whirlpool.tt.omtrdc.net/m2/whirlpool/mbox/json?mbox=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1477960,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "digisport.ro"
+      ],
+      "urlFilter": "||scdn.cxense.com/cx.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1524386,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "bose.fr"
+      ],
+      "urlFilter": "||bose.tt.omtrdc.net/*/bose/mbox/json?",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1688797,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "rte.ie"
+      ],
+      "urlFilter": "||tag.aticdn.net/*/smarttag.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 401992,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "biblestudytools.com"
+      ],
+      "urlFilter": "||cdn.blueconic.net/salemmediagroup.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 225554,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "joblo.com"
+      ],
+      "urlFilter": "||google-analytics.com/gtm/js?id=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1802340,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "joblo.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1826075,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "easycredit.de"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 613965,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "easycredit.de"
+      ],
+      "urlFilter": "||google-analytics.com/gtm/js?id=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1522073,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "13.cl"
+      ],
+      "urlFilter": "||scdn.cxense.com/cx.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 529422,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "pcgames.de"
+      ],
+      "urlFilter": "||api.cxense.com/public/widget/data?json=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 533699,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "pcgames.de"
+      ],
+      "urlFilter": "||scdn.cxense.com/cx.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1417014,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "pcgames.de"
+      ],
+      "urlFilter": "||scdn.cxense.com/cx.cce.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1078388,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "news.tvb.com"
+      ],
+      "urlFilter": "||b.scorecardresearch.com/beacon.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1811356,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "uniqlo.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1797758,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "seat.nl"
+      ],
+      "urlFilter": "||cdn.blueconic.net/pon.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 275723,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "seat.nl"
+      ],
+      "urlFilter": "||pon.blueconic.net/dg/default/rest/rpc/json",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1627852,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "seat.nl"
+      ],
+      "urlFilter": "||pon.blueconic.net/plugin/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1545387,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "seat.nl"
+      ],
+      "urlFilter": "||pon.blueconic.net/plugins/*optout_responsive",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 496134,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "couriermail.com.au"
+      ],
+      "urlFilter": "||cdn-gl.imrworldwide.com/novms/*/ggng*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 605671,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "taste.com.au"
+      ],
+      "urlFilter": "||cdn-gl.imrworldwide.com/novms/*/ggng*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1522168,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "24timezones.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1654704,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "joyn.de"
+      ],
+      "urlFilter": "||cdn-gl.imrworldwide.com/conf/*.js#name=nlsninstance",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 791460,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "joyn.de"
+      ],
+      "urlFilter": "||cdn-gl.imrworldwide.com/novms/js/*/nlssdk*.eu.bundle.min.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1303101,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "haz.de"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1694795,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "haz.de"
+      ],
+      "urlFilter": "||google-analytics.com/gtm/js?id=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1739275,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "surfline.com"
+      ],
+      "urlFilter": "||cdn.segment.com/analytics.js/*/analytics.min.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1501860,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "gamespot.com"
+      ],
+      "urlFilter": "||static.chartbeat.com/js/chartbeat_video.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1335051,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "elderscrollsonline.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 666938,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "pcgamesn.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 141765,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "blue-tomato.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 681673,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "blue-tomato.com"
+      ],
+      "urlFilter": "||google-analytics.com/plugins/ua/ec.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 680874,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "blue-tomato.com"
+      ],
+      "urlFilter": "||google-analytics.com/plugins/ua/linkid.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 97309,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "dubizzle.com"
+      ],
+      "urlFilter": "||stats.g.doubleclick.net/dc.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 373033,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "tf1.fr"
+      ],
+      "urlFilter": "||cdn.tagcommander.com/cmp-api/cmp.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1312005,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "dailytelegraph.com.au"
+      ],
+      "urlFilter": "||cdn-gl.imrworldwide.com/novms/*/ggng*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1783384,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "polygon.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1691918,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "polygon.com"
+      ],
+      "urlFilter": "||google-analytics.com/gtm/js?id=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1777249,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "sbs.com.au"
+      ],
+      "urlFilter": "||scdn.cxense.com/cx.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 971796,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "digi24.ro"
+      ],
+      "urlFilter": "||scdn.cxense.com/cx.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1751134,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "heraldsun.com.au"
+      ],
+      "urlFilter": "||cdn-gl.imrworldwide.com/novms/*/ggng*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1453489,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "news.com.au"
+      ],
+      "urlFilter": "||cdn-gl.imrworldwide.com/novms/*/ggng*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1296975,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "hanime.tv"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 127061,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "ntvplus.tv"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 51299,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "beinsports.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1919230,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "moniteurautomobile.be"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 451703,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "crunchyroll.com",
+        "elconfidencial.com"
+      ],
+      "urlFilter": "||cdn.amplitude.com/libs/amplitude-*-min.gz.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1808123,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "6abc.com",
+        "abc13.com",
+        "abc7.com",
+        "abc7chicago.com",
+        "abc7news.com",
+        "abc7ny.com"
+      ],
+      "urlFilter": "||tags.bluekai.com/site/*?ret=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1814186,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "theverge.com"
+      ],
+      "urlFilter": "||google-analytics.com/gtm/js?id=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 721820,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "theverge.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1978073,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "workflowy.com"
+      ],
+      "urlFilter": "||cdn.amplitude.com/libs/amplitude-*-min.gz.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 683245,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "defesanet.com.br"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1097510,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "line.me"
+      ],
+      "urlFilter": "||google-analytics.com/plugins/ua/linkid.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1575649,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "independer.nl"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1117009,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "ny1.com"
+      ],
+      "urlFilter": "||static.chartbeat.com/js/chartbeat_mab.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1452307,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "antenaplay.ro"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1184610,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "handelsblatt.com"
+      ],
+      "urlFilter": "||cdn.taboola.com/libtrc/impl.*-release.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 285239,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "handelsblatt.com"
+      ],
+      "urlFilter": "||cdn.taboola.com/libtrc/vhb-handelsblatt/loader.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1226942,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "ikea.com"
+      ],
+      "urlFilter": "||cxense.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 307365,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "blt.se"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1735837,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "creativemarket.com"
+      ],
+      "urlFilter": "||cdn.segment.com/analytics.js^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1593289,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "crunchyroll.com"
+      ],
+      "urlFilter": "||cdn.segment.com/analytics.js^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1173730,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "wsj.com"
+      ],
+      "urlFilter": "||scdn.cxense.com/cx.cce.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 422330,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "wsj.com"
+      ],
+      "urlFilter": "||api.cxense.com/public/widget/data?json=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 742495,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "wsj.com"
+      ],
+      "urlFilter": "||scdn.cxense.com/cx.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 369026,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "wsj.com"
+      ],
+      "urlFilter": "||rscdn.cxense.com/cx-test.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 692661,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "xfinity.com"
+      ],
+      "urlFilter": "||comcastresidentialservices.tt.omtrdc.net/m2/comcastresidentialservices^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 682062,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "motorcyclenews.com"
+      ],
+      "urlFilter": "||sb.scorecardresearch.com/beacon.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1828940,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "discovery.com"
+      ],
+      "urlFilter": "||sb.scorecardresearch.com/beacon.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1169405,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "kompas.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 570667,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "community.spiceworks.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1879877,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "stardock.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1718478,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "static.rtl.nl"
+      ],
+      "urlFilter": "||tags.crwdcntrl.net/c/*/cc.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 466070,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "static.rtl.nl"
+      ],
+      "urlFilter": "||crwdcntrl.net/*callback=setpidforplayer",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1996295,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "karwan.tv"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 340397,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "tv3play.tv3.ee"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1666058,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "justsystems.com"
+      ],
+      "urlFilter": "||google-analytics.com/ga.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1564519,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "carrefoursa.com"
+      ],
+      "urlFilter": "||google-analytics.com/plugins/ua/ec.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 598630,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "carrefoursa.com"
+      ],
+      "urlFilter": "||google-analytics.com/gtm/js^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1499359,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "carrefoursa.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 558409,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "line.me"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1353962,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "developers.google.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1808296,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "raspberrypi.org"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 78727,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "pluto.tv"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1204943,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "lavoz.com.ar"
+      ],
+      "urlFilter": "||api.cxense.com/public/widget/data?json=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1717389,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "lavoz.com.ar"
+      ],
+      "urlFilter": "||cdn.cxense.com/cx.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 379524,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "gunes.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1800790,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "letelegramme.fr"
+      ],
+      "urlFilter": "||scdn.cxense.com/cx.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1472337,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "broadwayworld.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1324700,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "investigationdiscovery.com"
+      ],
+      "urlFilter": "||sb.scorecardresearch.com/beacon.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 915094,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "canva.com"
+      ],
+      "urlFilter": "||cdn.segment.com/*/analytics.min.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 929292,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "msn.com"
+      ],
+      "urlFilter": "||trc.taboola.com/msn-msn/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1698580,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "msn.com"
+      ],
+      "urlFilter": "||cdn.taboola.com/libtrc^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1022310,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "canadiantire.ca"
+      ],
+      "resourceTypes": [
+        "other",
+        "script"
+      ],
+      "urlFilter": "||omtrdc.net^*/mbox/ajax?",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 666264,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "ndtv.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1372835,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "pcworld.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1596587,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "authenticate.trustpilot.com"
+      ],
+      "urlFilter": "||cdn.segment.com/analytics.js^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 298520,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "play.nova.bg"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 761171,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "highsnobiety.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1601488,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "||vodafonelimited.tt.omtrdc.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1501232,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "abc7.com"
+      ],
+      "urlFilter": "||tags.bkrtx.com/js/bk-coretag.js^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 628556,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "tmz.com"
+      ],
+      "urlFilter": "||tags.bkrtx.com/js/bk-coretag.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 664295,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "mobile.pcmag.com"
+      ],
+      "urlFilter": "||tags.bkrtx.com/js/bk-coretag.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 619891,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "cnet.com"
+      ],
+      "urlFilter": "||tags.bkrtx.com/js/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 537669,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "ntvspor.net"
+      ],
+      "urlFilter": "||b.scorecardresearch.com/beacon.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 226230,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "snopes.com"
+      ],
+      "urlFilter": "||cdn.boomtrain.com/analyticstrain/snopes^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1373498,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "play.tv3.lt"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 117932,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "mixcloud.com"
+      ],
+      "urlFilter": "||pixel.quantserve.com/pixel^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 749021,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "eugene.kaspersky.com",
+        "eugene.kaspersky.com.br",
+        "eugene.kaspersky.de",
+        "eugene.kaspersky.es",
+        "eugene.kaspersky.fr",
+        "eugene.kaspersky.it"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 65667,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "||ticketmaster.sc.omtrdc.net/b/ss/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1413518,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "static.telegraph.co.uk"
+      ],
+      "urlFilter": "||cdn.krxd.net/amp/remote.min.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 630616,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "stern.de"
+      ],
+      "urlFilter": "||google-analytics.com/cx/api.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 218766,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "rewasd.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1936725,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "tv.liberoquotidiano.it"
+      ],
+      "urlFilter": "||secure-it.imrworldwide.com/novms/js/2/ggcmb390.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1863252,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "pioneer-car.eu"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 881906,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "cbn.globoradio.globo.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1954345,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "web-cache.chocomaru.com"
+      ],
+      "urlFilter": "||google-analytics.com/urchin.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 643516,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "argos.co.uk",
+        "att.com",
+        "t-mobile.com"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest"
+      ],
+      "urlFilter": "||omtrdc.net^*/mbox/json?",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1982136,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "video.foxbusiness.com",
+        "video.foxnews.com"
+      ],
+      "urlFilter": "||cdn.krxd.net/controltag/*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 965776,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "tmz.com"
+      ],
+      "urlFilter": "||b.scorecardresearch.com/beacon.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1294394,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "||cdn.tt.omtrdc.net/cdn/target.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 840020,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "society6.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 268800,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "society6.com"
+      ],
+      "urlFilter": "||google-analytics.com/plugins/ua/ec.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1884232,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "mediamarkt.nl"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1924204,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "mediamarkt.nl"
+      ],
+      "urlFilter": "||google-analytics.com/plugins/ua/ec.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 562698,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "ukr.net"
+      ],
+      "urlFilter": "||partner.googleadservices.com/gpt/pubads_impl_",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 732447,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "entrepreneur.com",
+        "foxsports.com"
+      ],
+      "urlFilter": "||taboola.com/libtrc/*/loader.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 740963,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "att.com"
+      ],
+      "urlFilter": "||attservicesinc.tt.omtrdc.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1317852,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "pixel.facebook.com"
+      ],
+      "urlFilter": "||pixel.facebook.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1161327,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "resourceTypes": [
+        "image"
+      ],
+      "urlFilter": "||pixel.facebook.com/ajax/gigaboxx/endpoint/updatelastseentime.php?",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1571497,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "resourceTypes": [
+        "image"
+      ],
+      "urlFilter": "||pixel.facebook.com/ajax/notifications/mark_read.php?*&alert_ids%",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1090764,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "oss.ticketmaster.com"
+      ],
+      "urlFilter": "||livenation.122.2o7.net/b/ss/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1832908,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "||kiplinger.112.2o7.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 780230,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "||equifaxps.122.2o7.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1146447,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "usatoday.com"
+      ],
+      "urlFilter": "||static.chartbeat.com/js/chartbeat_mab.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1720562,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "geico.com"
+      ],
+      "urlFilter": "||omtrdc.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1775286,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "mtv.com"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||mtvnetworks.tt.omtrdc.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1620541,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "mixcloud.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 871371,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "amazon.es"
+      ],
+      "urlFilter": "||amazoncustomerservice.d2.sc.omtrdc.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 740279,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "jackbox.tv"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1755004,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "amd.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 583952,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "amd.com"
+      ],
+      "urlFilter": "||google-analytics.com/plugins/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1433016,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "||b.scorecardresearch.com/crossdomain.xml",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1406453,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "macworld.com"
+      ],
+      "urlFilter": "||omtrdc.net/b/ss/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1777136,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "audiusa.com"
+      ],
+      "urlFilter": "||2o7.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 105255,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "ancestry.ca",
+        "ancestry.co.uk",
+        "ancestry.com",
+        "ancestry.de",
+        "ancestry.fr",
+        "ancestry.it",
+        "ancestry.se"
+      ],
+      "urlFilter": "||myfamilycominc.tt.omtrdc.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1970920,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "ancestry.ca",
+        "ancestry.co.uk",
+        "ancestry.com",
+        "ancestry.de",
+        "ancestry.fr",
+        "ancestry.it",
+        "ancestry.se",
+        "elmundo.es",
+        "macworld.com",
+        "pcworld.com",
+        "seattletimes.com"
+      ],
+      "urlFilter": "||b.scorecardresearch.com/r",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 652156,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "mlb.com"
+      ],
+      "urlFilter": "||partner.googleadservices.com/gpt/pubads_",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1040772,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "pcworld.com"
+      ],
+      "urlFilter": "||omtrdc.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 527222,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "nydailynews.com"
+      ],
+      "urlFilter": "||omtrdc.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1871727,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "daemon-tools.cc"
+      ],
+      "urlFilter": "||google-analytics.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 813018,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "ancestry.com",
+        "ancestry.com.au"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||omtrdc.net^*/mbox/standard?",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1862054,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "today.com"
+      ],
+      "urlFilter": ".2o7.net/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 640996,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "aftonbladet.se",
+        "apps.facebook.com",
+        "asus.com",
+        "avast.com",
+        "bangbros.com",
+        "billabong.com",
+        "billboard.com",
+        "bolha.com",
+        "boostmobile.com",
+        "brobible.com",
+        "change.org",
+        "comingsoon.net",
+        "dailysteals.com",
+        "ehow.com",
+        "eonline.com",
+        "everydayhealth.com",
+        "filmweb.pl",
+        "fossil.com",
+        "gasbuddy.com",
+        "globaltv.com",
+        "google.com",
+        "gumtree.com.au",
+        "hoerzu.de",
+        "jetbrains.com",
+        "jobsite.co.uk",
+        "justjared.com",
+        "kleinanzeigen.ebay.de",
+        "latimes.com",
+        "logitech.com",
+        "mashable.com",
+        "medonet.pl",
+        "meetme.com",
+        "newyorker.com",
+        "nme.com",
+        "opendns.com",
+        "oyster.com",
+        "philips.com",
+        "photobucket.com",
+        "priceme.co.nz",
+        "salon.com",
+        "search.diy.com",
+        "seekingalpha.com",
+        "sundance.org",
+        "techbargains.com",
+        "theblaze.com",
+        "theweek.com",
+        "timberland.com",
+        "tomshardware.com",
+        "tube8.com",
+        "umbro.com",
+        "wonka.com",
+        "xda-developers.com",
+        "youtube.com",
+        "zoo.org.au"
+      ],
+      "urlFilter": "||google-analytics.com/ga.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 190396,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "ap.org"
+      ],
+      "urlFilter": "||ad.crwdcntrl.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 821640,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "bt.com"
+      ],
+      "urlFilter": "||britishtelecom.112.2o7.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 104828,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "ford.com"
+      ],
+      "urlFilter": "||everestjs.net/static/st.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 847996,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "bt.com"
+      ],
+      "urlFilter": "||google-analytics.com",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1442901,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "afternic.com",
+        "deviantart.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1135514,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "lovehoney.co.uk",
+        "opendns.com",
+        "vimeo.com"
+      ],
+      "urlFilter": "||google-analytics.com/plugins/ga/inpage_linkid.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1445809,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "denverbroncos.com"
+      ],
+      "urlFilter": "||google-analytics.com/urchin.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 582591,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "resourceTypes": [
+        "image"
+      ],
+      "urlFilter": "||grapeshot.co.uk/image-resize/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 374053,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "||grapeshot.co.uk/sare-api/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 875687,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "sbs.com.au"
+      ],
+      "urlFilter": "||imrworldwide.com/crossdomain.xml",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 505845,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "europafm.com"
+      ],
+      "urlFilter": "||imrworldwide.com/novms/*/ggcm*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 881499,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "corriereadriatico.it",
+        "freeview.com.au",
+        "ilgazzettino.it",
+        "ilmattino.it",
+        "ilmessaggero.it",
+        "last.fm",
+        "leggo.it",
+        "nzherald.co.nz",
+        "quotidianodipuglia.it",
+        "threenow.co.nz"
+      ],
+      "urlFilter": "||imrworldwide.com/v60.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 999916,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "au.launch.yahoo.com"
+      ],
+      "urlFilter": "||imrworldwide.com^*-mediaplayer&",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1557333,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "||imrworldwide.com^*/flashdetect.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1812171,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "||imrworldwide.com^*/swfobject.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 430975,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "ap.org"
+      ],
+      "urlFilter": "||pixel.quantserve.com/api/segments.json?",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1056054,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "cbs.com",
+        "centurylink.net",
+        "eurweb.com",
+        "fox5vegas.com",
+        "foxcarolina.com",
+        "kctv5.com",
+        "kptv.com",
+        "tvguide.com",
+        "wfsb.com",
+        "wnem.com",
+        "wsmv.com"
+      ],
+      "urlFilter": "||pixel.quantserve.com/api/segments.xml?a=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 32266,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "photos.essence.com"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||pixel.quantserve.com/seg/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1239488,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "cbs.com",
+        "imdb.com"
+      ],
+      "urlFilter": "||pixel.quantserve.com/seg/r;a=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1268808,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "apps.facebook.com",
+        "caranddriver.com",
+        "nymag.com",
+        "salon.com",
+        "theblaze.com"
+      ],
+      "urlFilter": "||quantserve.com/quant.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1627427,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "bt.com"
+      ],
+      "urlFilter": "||scorecardresearch.com",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1014438,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "agame.com",
+        "allrecipes.com",
+        "babycenter.com",
+        "cbc.ca",
+        "deviantart.com",
+        "fastcompany.com",
+        "laptopmag.com",
+        "last.fm",
+        "outsideonline.com",
+        "plixi.com",
+        "radaronline.com",
+        "salon.com",
+        "thedailybeast.com"
+      ],
+      "urlFilter": "||scorecardresearch.com/beacon.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1378151,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "||static.chartbeat.com/crossdomain.xml",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1342343,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "lifehack.org",
+        "vimeo.com"
+      ],
+      "urlFilter": "||stats.g.doubleclick.net/dc.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1529210,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "zillow.com"
+      ],
+      "resourceTypes": [
+        "sub_frame"
+      ],
+      "urlFilter": "||tags.bluekai.com/site/*?ret=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 303387,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "||widgets.outbrain.com^*/comscore/comscore.htm",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1109771,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "espn.com.br"
+      ],
+      "resourceTypes": [
+        "image"
+      ],
+      "urlFilter": "||112.2o7.net/b/ss/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 897376,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "goal.com",
+        "pcworld.com",
+        "riverisland.com",
+        "ticketmaster.co.uk",
+        "ticketmaster.de",
+        "ticketmaster.ie",
+        "ticketmaster.nl"
+      ],
+      "resourceTypes": [
+        "image"
+      ],
+      "urlFilter": "||122.2o7.net/b/ss/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1202805,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "pcworld.com",
+        "ticketmaster.co.uk",
+        "ticketmaster.de",
+        "ticketmaster.ie",
+        "ticketmaster.nl",
+        "wsj.com"
+      ],
+      "resourceTypes": [
+        "image"
+      ],
+      "urlFilter": "||scorecardresearch.com/r",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 530580,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "rtl-now.rtl.de",
+        "rtl2now.rtl2.de"
+      ],
+      "resourceTypes": [
+        "object"
+      ],
+      "urlFilter": "||ad.de.doubleclick.net/imp;",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1512897,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "chip.de"
+      ],
+      "urlFilter": "||google-analytics.com/siteopt.js?",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 916857,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "spielen.com"
+      ],
+      "urlFilter": "||scorecardresearch.com/beacon.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1255545,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "web.de"
+      ],
+      "urlFilter": "||scorecardresearch.com/crossdomain.xml",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 186041,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "web.de"
+      ],
+      "urlFilter": "||scorecardresearch.com/p?",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1611097,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "sky.it"
+      ],
+      "urlFilter": "||imrworldwide.com/novms/*/ggcm*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1715124,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|https://amazoncustomerservice.d2.sc.omtrdc.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 103375,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|http://amazoncustomerservice.d2.sc.omtrdc.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1017744,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|https://api.cxense.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1458051,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|http://api.cxense.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1233426,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|https://attservicesinc.tt.omtrdc.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 96805,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|http://attservicesinc.tt.omtrdc.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1435522,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|https://bitdefender.com.ssl.sc.omtrdc.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 781671,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|http://bitdefender.com.ssl.sc.omtrdc.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 482456,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|https://canadiantire.tt.omtrdc.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 646555,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|http://canadiantire.tt.omtrdc.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 828831,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|https://cdn.cxense.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 78244,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|http://cdn.cxense.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 391,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|https://dsw.tt.omtrdc.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1938986,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|http://dsw.tt.omtrdc.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1913193,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|https://fwmrm.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 791220,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|http://fwmrm.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1714608,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|https://hbx.media.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1599937,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|http://hbx.media.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 552512,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|https://imagesrv.adition.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1407631,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|http://imagesrv.adition.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 495209,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|https://inside-graph.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1149178,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|http://inside-graph.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1820983,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|https://kohls.com.ssl.sc.omtrdc.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 806466,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|http://kohls.com.ssl.sc.omtrdc.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 267769,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|https://live.primis.tech^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 464438,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|http://live.primis.tech^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 841603,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|https://play.aniview.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 815708,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|http://play.aniview.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1777716,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|https://s-static.ak.facebook.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1149159,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|http://s-static.ak.facebook.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 928224,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|https://scdn.cxense.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 279117,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|http://scdn.cxense.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 495042,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|https://staticxx.facebook.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 420215,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|http://staticxx.facebook.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 166010,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|https://t-mobile.com.ssl.d1.sc.omtrdc.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1203703,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|http://t-mobile.com.ssl.d1.sc.omtrdc.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 627172,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|https://troweprice.com.ssl.d2.sc.omtrdc.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1942489,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|http://troweprice.com.ssl.d2.sc.omtrdc.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1089218,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|https://video.primis.tech^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1677919,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|http://video.primis.tech^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1707278,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|https://walgreenco.tt.omtrdc.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 407757,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|http://walgreenco.tt.omtrdc.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 230123,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|https://walgreens.com.ssl.d1.sc.omtrdc.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1593436,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|http://walgreens.com.ssl.d1.sc.omtrdc.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 716970,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|https://y3.analytics.yahoo.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 116517,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|http://y3.analytics.yahoo.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  }
+]

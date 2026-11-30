@@ -195,7 +195,7 @@ body[data-pane="security"] #dashboardFooter {
    pane). Same border-top/padding/margin treatment #languageFilters
    itself already uses above — reused, not invented, for the identical
    "next section in this pane" role. */
-#worryFreeFilters {
+#trackingFilters {   /* (11.2.1) was #worryFreeFilters */
     padding-block: 0.75em;
     border-top: 1px solid var(--border-1);
     margin-block-start: 0.5em;
@@ -343,18 +343,7 @@ body[data-pane="security"] #dashboardFooter {
     color: currentColor;
     }
 
-#worryFreeTldTextarea {
-    background: var(--surface-1);
-    border: 1px solid var(--border-1);
-    border-radius: 4px;
-    box-sizing: border-box;
-    color: var(--fg-1);
-    font-family: inherit;
-    font-size: var(--font-size-smaller);
-    padding: 0.6em 0.75em;
-    resize: vertical;
-    width: 100%;
-    }
+/* (11.2.1) #worryFreeTldTextarea removed: the familiar-TLD editor it styled was removed in 10.3.0. */
 
 .static-filters-tld-buttons {
     display: flex;

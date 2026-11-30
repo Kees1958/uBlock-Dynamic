@@ -177,7 +177,8 @@ for ( const [ file, what ] of [
 ] ) {
     check(`wiring: ${file} reads the EFFECTIVE list (${what}), not a single channel's state`, read(file).includes(what));
 }
-for ( const file of [ 'js/core/compiled-filters.js', 'js/core/ruleset-manager.js', 'js/core/worry-free-extra-manager.js' ] ) {
+// (11.2.1) worry-free-extra-manager.js was removed (the tracking filters are ordinary on/off lists) — dropped here.
+for ( const file of [ 'js/core/compiled-filters.js', 'js/core/ruleset-manager.js' ] ) {
     check(`wiring: ${file} no longer reads worryfreeState directly`,
         !/\bworryfreeState\.domains\b/.test(read(file).replace(/\/\/.*$/gm, '')));
     check(`wiring: ${file} no longer reads the retired getEffectiveSaferegionsDomains/saferegionsState`,

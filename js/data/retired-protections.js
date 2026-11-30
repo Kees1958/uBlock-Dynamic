@@ -23,11 +23,12 @@ import { WORRY_FREE_NAME } from './ui-names.js';
 // one string, so the two places can never say different things (B2a).
 // (10.5.1, owner's request) Names WHICH protections moved — the Worry-free extra filter lists and
 // cookie auto-deny stay here. (10.7.3, owner's request) Only the safer-regions protections are named.
+// (11.2.1) The extra filter lists are the "Tracking filters" on the Filter lists tab now, independent of Seamless surfing.
 // Extension name as 3P Matrix's own manifest spells it.
 export const PROTECTIONS_MOVED_NOTICE =
     'The safer-regions protections have moved to another extension, '
     + '"3P Matrix — content firewall" (available in the Chrome Web Store). '
-    + `${WORRY_FREE_NAME} here still enables the extra filter lists and cookie-consent dismissal.`;
+    + `This extension keeps its tracking filters (Filter lists tab) and ${WORRY_FREE_NAME}'s cookie-consent dismissal.`;
 
 // Shown by the Allow list editor (js/ui/mode-editor.js) when a save dropped retired "$saferegions" lines.
 // Pure: count → message. Unknown/invalid count → ''.

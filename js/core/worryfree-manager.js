@@ -3,8 +3,8 @@
 // Worry-free altogether.
 //
 // What it exempts (10.3.0 — what is left of Worry-free since the Privacy &
-// Security extra protections moved to 3P-Matrix): the Worry-free extra FILTER
-// LISTS (8 000), through the three WHOLE-SITE allow rules (SITE_ITEMS below,
+// Security extra protections moved to 3P-Matrix): the tracking filters
+// (8 000; 11.2.1: ordinary on/off lists), through the three WHOLE-SITE allow rules (SITE_ITEMS below,
 // 10.0.0) at WORRY_FREE_SITE_ALLOW_PRIORITY. Cookie-consent dismissal ("Never
 // consent") is NOT covered — it never was; it has its own per-site controls.
 // (The per-protection allow rules this file used to add for the two Low-group
@@ -27,11 +27,6 @@
 import { dnr } from '../data/ext-compat.js';
 import punycode from '../util/punycode.js';
 import { isValidHostnamePattern } from '../util/utils.js';
-// (AdShield Evolution rename pass) getAllResourceTypes() now lives in
-// worry-free-extra-manager.js — the deleted worry-free-advanced.js was
-// only ever its original home, not a conceptual owner; see that file's
-// own comment on this function for why.
-import { getAllResourceTypes } from './worry-free-extra-manager.js';
 import { getEffectiveWorryfreeDomains } from './exempt-domains.js';
 import { worryfreeState, saveWorryfreeState } from '../data/config.js';
 import {
@@ -51,9 +46,31 @@ const RETIRED_RULE_IDS = [
     WORRYFREE_DOWNLOAD_ALLOW_RULE_ID,
 ];
 
+// ── Resource types (moved here in 11.2.1 from the removed worry-free-extra-manager.js — this file is its only user).
+// DERIVED from the runtime enum, never hard-coded: a resource type the browser does not know makes the WHOLE
+// updateSessionRules()/updateDynamicRules() call fail, and the enum differs between browsers/versions.
+// The fallback is used only where the browser's own enum cannot be read (a test harness without the API).
+const RESOURCE_TYPE_ENUM_FALLBACK = Object.freeze([
+    'main_frame', 'sub_frame', 'stylesheet', 'font', 'image', 'media',
+    'script', 'object', 'xmlhttprequest', 'ping', 'csp_report', 'websocket', 'other',
+]);
+
+function readResourceTypeEnum() {
+    try {
+        const values = Object.values(dnr.ResourceType ?? {});
+        return values.length !== 0 ? values : undefined;
+    } catch {
+        return undefined;
+    }
+}
+
+function getAllResourceTypes() {
+    return readResourceTypeEnum() ?? [ ...RESOURCE_TYPE_ENUM_FALLBACK ];
+}
+
 // The WHOLE-SITE exemption (10.0.0, owner's decision): "@@site$worryfree" puts the site outside Worry-free
-// altogether. Rules at WORRY_FREE_SITE_ALLOW_PRIORITY (9 500 — above the extra lists (8 000) and their
-// per-list off-switch (9 000), below the default lists and everything the person owns):
+// altogether. Rules at WORRY_FREE_SITE_ALLOW_PRIORITY (9 500 — above the tracking filters (8 000; 11.2.1: ordinary
+// on/off lists, so this per-site entry is now the way to exempt one site from them), below the default lists and everything the person owns):
 //   - initiator: everything the site's own pages and frames (its subdomains included) request;
 //   - request:   everything sent TO the site's hosts, including the navigation to the site itself;
 //   - frame tree (10.1.3, "option B"): an allowAllRequests on the site's own page (main_frame), so a request

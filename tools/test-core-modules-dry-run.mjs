@@ -26,8 +26,8 @@ global.chrome = {
 global.browser = global.chrome;
 global.self = global;
 
-// fetch() mock — worry-free-extra-manager.js's getRulesetRequestDomains()
-// reads a bundled ruleset JSON via fetch(runtime.getURL(path)). A real
+// fetch() mock — modules that read a bundled ruleset JSON (11.2.1: the off-switch manager that
+// first needed this was removed) read it via fetch(runtime.getURL(path)). A real
 // browser resolves chrome-extension://... URLs itself; Node's own fetch
 // (undici) has no concept of that scheme at all — not a network-
 // permission issue, an unsupported-scheme one, so this failed in EVERY
@@ -79,9 +79,8 @@ const dnrMock = {
     // Chrome's real validation error ("Rule with id N does not have a
     // unique ID") when addRules contains an id already present in
     // _sessionRules that removeRuleIds didn't also remove in the SAME
-    // call — the exact behaviour worry-free-extra-manager.js's own bug
-    // (see that section below) depended on to reproduce, and that a
-    // too-lenient mock would silently fail to catch.
+    // call — Chrome's real behaviour, which a too-lenient mock would
+    // silently fail to catch.
     _sessionRules: [],
     async getSessionRules() { return this._sessionRules; },
     // STATIC ruleset enable state (10.2.0 — ruleset-manager.js reconcileSecurityOwnedRulesets() switches the
@@ -360,62 +359,9 @@ await checkAsync('importCosmeticFiltersBulk rebuilds the custom-filter index ONC
 });
 
 /******************************************************************************/
-section('worry-free-extra-manager.js — session-rule collision regression (real bug report)');
-/******************************************************************************/
-
-// REGRESSION TEST for a live bug report: onWorryFreeSessionStart() threw
-// "Rule with id 13000001 does not have a unique ID." because it built
-// addRules purely from securityConfig settings, with no check for what
-// dnr.getSessionRules() actually had registered — unlike
-// reconcileWorryFreeExtraSuppressionRule(), which already did this
-// correctly. Fix: onWorryFreeSessionStart()/onWorryFreeSessionEnd() now
-// delegate to that same, already-correct reconcile function (C21) instead
-// of duplicating the (buggy) logic. This test reproduces the exact
-// pre-existing-rule scenario that triggered the original error, using the
-// mock's own Chrome-accurate "not a unique ID" validation above — a mock
-// that silently accepted the collision would let this regression back in
-// unnoticed.
-//
-// (10.3.0 removal) Re-keyed AGAIN: blockScpPrivacy/13000011 (the previous re-keying target) is itself
-// now retired along with the whole Privacy & Security tab's extra protections; see CHANGELOG.md
-// 10.3.0. The regression this test guards against is a property of the suppression mechanism in
-// general (SCOPED_SUPPRESSION_RULES/NO_TIER_CONDITION_SUPPRESSION_RULES), not of any one item, so
-// re-keying again to a surviving item (worryFreeAdguardTrackingEnabled, 13000006) preserves the
-// coverage rather than losing it.
-const cfgMod = await import(`${ROOT}/js/data/config.js`); // NO cache-busting query here — must resolve to the exact same module instance worry-free-extra-manager.js's own internal `import { securityConfig } from '../data/config.js'` sees, or mutating this reference wouldn't reach the real one at all
-const wfx = await import(`${ROOT}/js/core/worry-free-extra-manager.js?t=${Date.now()}`);
-
-await checkAsync('onWorryFreeSessionStart does not throw when its own suppression rule is already present', async () => {
-    // Reproduce the exact reported state: id 13000006 (worryFreeAdguardTrackingEnabled's own
-    // suppression-rule id) already sitting in session rules — plausible any time this ran without a
-    // matching prior removal — and its setting currently disabled, so the (buggy) old code would try
-    // to blindly re-add that same id without removing it first.
-    dnrMock._sessionRules = [ { id: 13_000_006, priority: 150, action: { type: 'allow' }, condition: {} } ];
-    cfgMod.securityConfig.worryFreeAdguardTrackingEnabled = false;
-    // Would throw "Rule with id 13000006 does not have a unique ID." on
-    // the pre-fix implementation — assert.doesNotReject makes that
-    // failure show up as a normal, readable test failure instead of an
-    // uncaught rejection crashing the whole run.
-    await assert.doesNotReject(() => wfx.onWorryFreeSessionStart());
-});
-
-await checkAsync('...and the disabled item\'s suppression rule (13000006) is still present afterwards', async () => {
-    const ids = dnrMock._sessionRules.map(r => r.id);
-    assert.ok(ids.includes(13_000_006), 'disabled setting\'s suppression rule should remain in place, not be dropped by the fix');
-});
-
-await checkAsync('onWorryFreeSessionEnd does not throw when some suppression rules are already present', async () => {
-    // Session ending: 13000006 is still there from the start() call above
-    // (never removed, since its setting was disabled the whole time) —
-    // the old unconditional addRules-with-no-removeRuleIds implementation
-    // would hit the identical collision trying to re-add it.
-    await assert.doesNotReject(() => wfx.onWorryFreeSessionEnd());
-    const ids = dnrMock._sessionRules.map(r => r.id);
-    assert.ok(ids.includes(13_000_006), 'worryFreeAdguardTrackingEnabled\'s suppression rule should be present after session end');
-    // GUARD (release): leave the shared config as found.
-    cfgMod.securityConfig.worryFreeAdguardTrackingEnabled = true;
-});
-
+// (11.2.1 removal) The "worry-free-extra-manager.js — session-rule collision regression" section was removed with
+// that module: the tracking filters are ordinary on/off lists, with no session off-switch rules to collide. The
+// one-time release of leftover off-switches is covered by tools/test-tracking-filters.mjs.
 
 /******************************************************************************/
 // (10.3.0 removal) Everything from here through the sec-scp-fingerprint.js/sec-adult-fingerprint.js

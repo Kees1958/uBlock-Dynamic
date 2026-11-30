@@ -32,7 +32,8 @@
 
 import { dnr } from '../data/ext-compat.js';
 import { localRead, localWrite } from '../data/ext.js';
-import { RULESET_COMPANIONS, UNSAFE_COMPANIONS_WITH_OWN_TOGGLE, UNSAFE_RULE_COMPANIONS } from '../data/ruleset-companions.js';
+import { RULESET_COMPANIONS, TRACKING_ALLOW_COMPANIONS, UNSAFE_COMPANIONS_WITH_OWN_TOGGLE, UNSAFE_RULE_COMPANIONS } from '../data/ruleset-companions.js';
+import { TRACKING_FILTER_RULESET_IDS } from '../data/tracking-filters.js';
 
 // ── PERSISTED OVERRIDES ──────────────────────────────────────────────────
 // Chrome's declarativeNetRequest.updateEnabledRulesets() state does NOT
@@ -60,23 +61,15 @@ const OVERRIDES_STORAGE_KEY = 'enabledRulesetOverrides';
 // Must stay in sync with tools/build-rulesets.mjs FILTER_LISTS[].id.
 export const STATIC_RULESET_IDS = [
     // Core — enabled by default
-    // ruleset_kees1958 stays in this array although it is a Worry-free opt-in since 10.0.7
-    // (worryFreeKees1958Enabled): its DNR enable/disable state is independent of the
-    // suppression overlay (worry-free-extra-manager.js SCOPED_SUPPRESSION_RULES).
-    // ruleset_kees1958_tracking RETIRED (10.0.7) — replaced 1-for-1 by
-    // ruleset_adguard_base_removeparam, which is deliberately NOT in this array: it is
-    // suppression-only (no-tier shape), never toggled via setRulesetEnabled().
-    'ruleset_kees1958',
+    // (11.2.1) The five tracking filters (Kees1958, HaGeZi Light, Peter Lowe, AdGuard tracking servers, AdGuard
+    // remove tracking parameters) are ordinary on/off lists now — declared once in js/data/tracking-filters.js —
+    // and their hidden allow companions (js/data/ruleset-companions.js TRACKING_ALLOW_COMPANIONS), switched with
+    // them. Until 11.2.0 four of them were left out of this array: a session "off-switch" managed them instead.
+    ...TRACKING_FILTER_RULESET_IDS,
+    ...Object.values(TRACKING_ALLOW_COMPANIONS),
     // AdGuard and EasyList annoyances — an always-on Built-in default since 10.0.7 (was a
     // Worry-free opt-in); listed here so its Filter-lists toggle works (setRulesetEnabled()).
     'ruleset_annoyances',
-    // HaGeZi's Multi LIGHT (v9.7.3)  a normal, enabled-by-default filter list
-    // with its own dashboard checkbox (DEFAULT_FILTER_IDS), so it MUST be
-    // listed here: setRulesetEnabled() silently ignores any id not in this
-    // array (the exact bug class check-static-ruleset-ids.mjs guards).
-    // NOT Worry-free-gated — contrast ruleset_kees1958 (Worry-free opt-in since 10.0.7). See the
-    // FILTER_LISTS entry in tools/build-rulesets.mjs for the full reasoning.
-    'ruleset_hagezi_light',
     // BUG FIX (found during a Filter (block) list panel investigation):
     // these 4 were never in this list at all, even though they're real
     // static rulesets declared in manifest.json rule_resources and
@@ -101,9 +94,8 @@ export const STATIC_RULESET_IDS = [
     'ruleset_adguard_base',
     // ruleset_adguard_base_adult (hidden, always-on adult-site rules) REMOVED (10.5.1) — its rules now
     // ship in ruleset_annoyances. A stored choice for it is dropped by pruneUnknownOverrides().
-    // ruleset_adguard_base_removeparam is explicitly NOT in this array (10.0.7): it is the split-off
-    // $removeparam companion of the line above, a Worry-free opt-in handled by the no-tier
-    // suppression rule (worry-free-extra-manager.js), never toggled via setRulesetEnabled().
+    // ruleset_adguard_base_removeparam — the split-off $removeparam companion of the line above — is in this array
+    // through TRACKING_FILTER_RULESET_IDS (11.2.1): its own row, switched on its own, never with AdGuard Base.
     // AdGuard language filters — disabled by default
     'ruleset_adguard_dutch',
     'ruleset_adguard_german',
@@ -152,17 +144,6 @@ export const STATIC_RULESET_IDS = [
     // FILTER_LISTS entry and parseBlockRule()'s own comment. Enabled by
     // default like every other bundled source; toggleable the same way.
     'ruleset_badfilter_quickfixes',
-    // Worry-free extra blocklist entry REMOVED (found stale during this
-    // session's static-ruleset-id audit) — 'ruleset_worryfree_extra' had
-    // no corresponding manifest.json rule_resources entry at all (removed
-    // along with buildWorryFreeExtraBlocklistSourceText(), its only
-    // builder, per the "Enable extra blocklist" feature removal — see
-    // CHANGELOG). Its later replacement (the 4-way split:
-    // ruleset_worryfree_3pblock/tldallow/downloadblock/download_tldallow)
-    // is intentionally NOT listed here at all — see
-    // tools/check-static-ruleset-ids.mjs's own documented allowlist for
-    // why: those 4 are managed exclusively by worry-free-extra-manager.js's
-    // suppression-rule pattern, never through setRulesetEnabled().
     // AG Base country-TLD overflow rulesets — hidden (no entry in
     // dashboard/filter-manager-ui.js's display-name map). Never toggled
     // directly by the user; see RULESET_COMPANIONS (enabled/disabled
@@ -186,7 +167,7 @@ export const STATIC_RULESET_IDS = [
     // Unsafe-rule companions (10.2.0) — derived from js/data/ruleset-companions.js, never hand-listed: each is
     // toggled together with its parent through RULESET_COMPANIONS, so it must be a known id here
     // (setRulesetEnabled() filters companions against this array). The ones with their own toggle
-    // (ruleset_adguard_base_removeparam, suppression-managed) stay out, as before.
+    // (ruleset_adguard_base_removeparam) are listed above with the tracking filters.
     ...Object.values(UNSAFE_RULE_COMPANIONS).filter(id => !UNSAFE_COMPANIONS_WITH_OWN_TOGGLE.includes(id)),
 ];
 

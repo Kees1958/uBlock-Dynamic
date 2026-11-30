@@ -54,9 +54,24 @@
         "path": "rulesets/ruleset_hagezi_light.json"
       },
       {
-        "id": "ruleset_tracking_servers_allowlist",
+        "id": "ruleset_kees1958_allow",
         "enabled": true,
-        "path": "rulesets/ruleset_tracking_servers_allowlist.json"
+        "path": "rulesets/ruleset_kees1958_allow.json"
+      },
+      {
+        "id": "ruleset_peterlowe_allow",
+        "enabled": true,
+        "path": "rulesets/ruleset_peterlowe_allow.json"
+      },
+      {
+        "id": "ruleset_adguard_tracking_servers_allow",
+        "enabled": true,
+        "path": "rulesets/ruleset_adguard_tracking_servers_allow.json"
+      },
+      {
+        "id": "ruleset_hagezi_light_allow",
+        "enabled": true,
+        "path": "rulesets/ruleset_hagezi_light_allow.json"
       },
       {
         "id": "ruleset_adguard_base",
@@ -377,7 +392,7 @@
     "webRequest"
   ],
   "short_name": "uBlock Dynamic",
-  "version": "11.2.0",
+  "version": "11.2.1",
   "web_accessible_resources": [
     {
       "resources": [

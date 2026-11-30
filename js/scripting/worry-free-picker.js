@@ -113,7 +113,8 @@ const CHOICES = Object.freeze([
 ]);
 // MIRROR of js/data/seamless-switch.js SEAMLESS_PROMPT_OFFER_OFF_GLOBAL (set by the launch; read and cleared below).
 const OFFER_OFF_GLOBAL = '__usd_seamless_offer_off_5d2a90';
-const EXPLANATION_TEXT = WORRY_FREE_NAME + ' clicks cookie banners away for you on the websites you visit, and turns on the extra anti-tracking filters.';
+// (11.2.1) No longer mentions the anti-tracking filters: they are ordinary filter lists, independent of this mode.
+const EXPLANATION_TEXT = WORRY_FREE_NAME + ' clicks cookie banners away for you on the websites you visit.';
 const DISMISS_HINT_TEXT = 'Press Escape or click outside this box to keep your current choice.';
 const DISMISS_KEY = 'Escape';
 const COOKIE_CLICKER_HINT_TEXT = 'Automate missed cookie prompts with the \'' + COOKIE_CLICKER_NAME + '\'.';

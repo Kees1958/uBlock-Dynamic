@@ -13,15 +13,17 @@
 import fs from 'fs';
 import path from 'path';
 import { STATIC_EXCEPTION_PRIORITY_OFFSET } from '../js/core/dnr-budgets.js';
+import { TRACKING_ALLOW_COMPANIONS } from '../js/data/ruleset-companions.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 function read(rel) { return fs.readFileSync(path.join(ROOT, rel), 'utf8'); }
 
 // ── Settings ──────────────────────────────────────────────────────────────────
 const CONFIG = Object.freeze({
-    EXCEPTION_RULESET: 'rulesets/ruleset_tracking_servers_allowlist.json',
-    TRACKER_LISTS: [ 'ruleset_kees1958', 'ruleset_peterlowe', 'ruleset_adguard_tracking_servers', 'ruleset_hagezi_light' ],
-    NOT_LISTS: [ 'ruleset_tracking_servers_allowlist' ],
+    // (11.2.1) One exception companion per tracker list (was the shared ruleset_tracking_servers_allowlist) — derived.
+    EXCEPTION_RULESETS: Object.values(TRACKING_ALLOW_COMPANIONS).map(id => `rulesets/${id}.json`),
+    TRACKER_LISTS: Object.keys(TRACKING_ALLOW_COMPANIONS),
+    NOT_LISTS: Object.values(TRACKING_ALLOW_COMPANIONS),
     // A realistic floor for the exceptions added (74 hosts on 2026-11-20); far fewer = the step silently did nothing.
     MIN_EXCEPTED: 30,
 });
@@ -100,7 +102,7 @@ function covers(host, set) {
         if ( h.includes('.') === false ) { return null; }
     }
 }
-const exceptionRules = load(CONFIG.EXCEPTION_RULESET);
+const exceptionRules = CONFIG.EXCEPTION_RULESETS.flatMap(rel => load(rel));
 const exceptHosts = allowHosts(exceptionRules);
 const exactPb = exceptionRules.filter(r => r.action?.type === 'allow' && /^\|https?:\/\//.test(r.condition?.urlFilter ?? ''));
 check('tracker-list exceptions hold Privacy Badger hosts (e.g. the InMobi consent banner)', exceptHosts.has('cmp.inmobi.com'));
@@ -111,7 +113,7 @@ const trackerPriorities = new Set(CONFIG.TRACKER_LISTS.flatMap(id => {
     try { return load(`rulesets/${id}.json`).filter(r => r.action?.type === 'block').map(r => r.priority); } catch { return []; }
 }));
 // (11.1.3) "@@" exceptions sit one ladder step above their tier's blocks (STATIC_EXCEPTION_PRIORITY_OFFSET), no longer on
-// the same number: still above the tracker lists' blocks and redirects, still below their $important and off-switch.
+// the same number: still above the tracker lists' blocks and redirects, still below their $important.
 check('the exceptions sit at the tracker lists\' "@@" step (blocks + STATIC_EXCEPTION_PRIORITY_OFFSET)',
     trackerPriorities.size === 1 && [ ...trackerPriorities ][0] + STATIC_EXCEPTION_PRIORITY_OFFSET === allowPriority,
     `exceptions ${allowPriority}, tracker lists ${[ ...trackerPriorities ].join(',')}`);

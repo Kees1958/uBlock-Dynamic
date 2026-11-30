@@ -31,10 +31,8 @@
 <section data-pane="filterlists">
 
     <div id="staticFilters">
-        <h3 class="static-filters-heading">Built-in filter lists</h3>
-        <p class="static-filters-desc">
-            Default lists focus on hassle free adblocking without breaking website functionality.
-        </p>
+        <!-- (11.2.1, owner's decision) Heading renamed (was the built-in lists heading), its description line removed. -->
+        <h3 class="static-filters-heading">Advertising filters</h3>
         <!-- (10.7.6) Chrome's refusal to switch a list on/off — filled by filter-manager-ui.js requestRulesetEnabled() -->
         <p class="custom-rules-toolbar-status" id="filterListsStatus" hidden></p>
         <div id="defaultFilterRows" class="static-filter-rows">
@@ -93,64 +91,17 @@
             </p>
         </div>
 
-        <!-- ── Automatically enable during Worry-free surfing mode ───
-             v9.1.7 — rebuilt as one flat list, per explicit request: no
-             subheadings, no bullet sub-lists, no grouped "Enable extra
-             blocklist" checkbox (that checkbox and the two things it used
-             to control — EasyList adult ad-servers + transcend.io, and
-             the Disconnect+Ghostery social media list — are removed
-             entirely, not rescoped; see js/data/config.js's own header
-             comment on the retired worryFreeBlocklistEnabled key). Order:
-             the 5 individually-scoped blocklist items first, then
-             Privacy & Security, then TLD-protection, then anti-
-             fingerprint (browser-startup moved to Options, 10.5.0). All rows wired in
-             filter-manager-ui.js via the same data-setting/
-             getSecurityConfig/setSecurityConfig mechanism. -->
-        <div id="worryFreeFilters" class="static-filters-section-spaced">
-            <h3 class="static-filters-heading">Automatically enable during <span data-ui-name="worryFreeMode"></span></h3>
-            <p class="static-filters-desc">
-                <span data-ui-name="worryFree"></span> tries to dismiss cookie-consent prompts and enables additional anti-tracking filters.
-            </p>
-            <div class="static-filter-rows">
-                <!-- (11.0.0, owner's order) HaGeZi Light, Peter Lowe, Kees1958, AdGuard tracking servers, AdGuard tracking
-                     parameters. HaGeZi Light moved here from the always-on default lists. All five only apply during a
-                     Seamless surfing session (js/core/worry-free-extra-manager.js). Disconnect (10.7.1) and Ghostery
-                     rows were removed earlier — see CHANGELOG. -->
-                <div class="static-filter-row">
-                    <input type="checkbox" id="worryFreeHageziToggle" data-setting="worryFreeHageziEnabled">
-                    <label for="worryFreeHageziToggle" class="static-filter-name">HaGeZi&#39;s Multi light (known trackers on top-N sites)</label>
-                </div>
-                <div class="static-filter-row">
-                    <input type="checkbox" id="worryFreePeterloweToggle" data-setting="worryFreePeterloweEnabled">
-                    <label for="worryFreePeterloweToggle" class="static-filter-name">Peter Lowe advertising &amp; tracking servers</label>
-                </div>
-                <div class="static-filter-row">
-                    <input type="checkbox" id="worryFreeKees1958Toggle" data-setting="worryFreeKees1958Enabled">
-                    <label for="worryFreeKees1958Toggle" class="static-filter-name">Kees1958 most-used EU+US ads &amp; tracking networks</label>
-                </div>
-                <div class="static-filter-row">
-                    <input type="checkbox" id="worryFreeAdguardTrackingToggle" data-setting="worryFreeAdguardTrackingEnabled">
-                    <label for="worryFreeAdguardTrackingToggle" class="static-filter-name">AdGuard tracking servers</label>
-                </div>
-                <div class="static-filter-row">
-                    <input type="checkbox" id="worryFreeAdguardRemoveparamToggle" data-setting="worryFreeAdguardRemoveparamEnabled">
-                    <label for="worryFreeAdguardRemoveparamToggle" class="static-filter-name">AdGuard remove tracking parameters</label>
-                </div>
-                <!-- worryFreeGhosteryOtherToggle row REMOVED — ruleset_ghostery_other
-                     removed entirely per explicit request, see CHANGELOG. -->
-                <!-- (10.3.0) The two Worry-free tier checkboxes ("Enable the extra Worry-free surfing
-                     protections" / "Enable the extra 'safer regions' protections additionally") were
-                     REMOVED with the Privacy & Security extra protections, which moved to 3P-Matrix. -->
-                <!-- (10.5.0) "Enable Worry-free surfing at browser startup" moved to the Options tab
-                     (owner's request) — see section data-pane="security" below. -->
+        <!-- ── Tracking filters (11.2.1, owner's decision) ───────────────────────────────────────────
+             Was the Seamless surfing "automatically enable" section: the five tracker lists are ordinary on/off
+             filter lists now, independent of Seamless surfing (js/data/tracking-filters.js declares them and
+             their row order). Rows rendered by filter-manager-ui.js, the same way as the advertising rows. -->
+        <div id="trackingFilters" class="static-filters-section-spaced">
+            <h3 class="static-filters-heading">Tracking filters</h3>
+            <div id="trackingFilterRows" class="static-filter-rows">
+                <!-- Rendered dynamically — see filter-manager-ui.js FILTER_GROUPS / renderFilterRow(). -->
             </div>
-            <p id="worryFreeFiltersSummary" class="static-filters-desc">
-                <!-- Populated by updateWorryFreeFiltersSummary() in
-                     filter-manager-ui.js — same shape as
-                     updateDefaultFiltersSummary() but scoped to only the
-                     5 blocklist items above and their own domainCount/
-                     ruleCount (no tracking-parameter clause — none of
-                     these 5 are $removeparam lists). -->
+            <p id="trackingFiltersSummary" class="static-filters-desc">
+                <!-- Populated by updateFilterGroupSummary() in filter-manager-ui.js, like the advertising summary. -->
             </p>
         </div>
 

@@ -17,6 +17,54 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
+## 11.2.1 — Tracking filters independent of Seamless surfing, each with its own exceptions (tools 3.0.17, owner's decisions 2026-11-30)
+
+**What / why.** The owner asked to clean up the Filter lists tab: "Built-in filter lists" becomes **Advertising
+filters**, "Automatically enable during Seamless surfing mode" becomes **Tracking filters**, the two description lines
+go, and the tracking filters become independent of Seamless mode — "independent filter lists, ONLY", each with "only
+allow rules for blocked domains in a particular list". Decisions asked: all five on by default; existing users keep
+their ticks (a ticked row now blocks all the time).
+
+**How.**
+1. `js/data/tracking-filters.js` (new) — the ONE declaration of the five lists (row order, the removeparam row label,
+   each one's retired setting key) and `pickRetiredTrackingChoices()`.
+2. Plain rulesets: the five ids and their allow companions are in `STATIC_RULESET_IDS`, switched by
+   `setRulesetEnabled()` like every list. `js/core/worry-free-extra-manager.js` (the session "off-switch" allow rules
+   over ~35 000 domains, reconciled at every start, on every Seamless start/stop and checkbox change) is **deleted**,
+   with its calls in `cookie-clicker-autodeny-manager.js`, `security-routes.js` (`WORRY_FREE_LIST_KEYS`),
+   `settings-routes.js` and `background.js`. `getAllResourceTypes()` moved to its only user, `worryfree-manager.js`.
+   The five `worryFree…Enabled` settings are removed from `config.js`.
+3. Per-list exceptions: `ruleset_tracking_servers_allowlist` (one shared list for four parents) is replaced by one
+   hidden companion per list — `TRACKING_ALLOW_COMPANIONS` in `js/data/ruleset-companions.js` (cascaded through
+   `RULESET_COMPANIONS`), built by `tools/build/tracking-allowlist-source.mjs` `buildTrackingAllowSourceText(parentId)`
+   from that parent's own written file (per-parent plausibility floors; the two downloads fetched once per build and
+   released after the last parent or on failure). First build: Kees1958 415, Peter Lowe 798, AdGuard tracking 684,
+   HaGeZi Light 373 allow rules. `breakage-risk.js` reads all four (`TRACKER_EXCEPTION_RULESET_IDS`).
+4. Conversion (C32, old storage shape): `config.js` saves an unticked list aside (`pendingTrackingFilterChoices`)
+   BEFORE `assignKnownKeys()` drops the old keys; `js/core/tracking-filters-retirement.js` (new, from
+   `runVersionMigration()`, retried at the next start on failure) releases the leftover session off-switches
+   (13 000 006/008/009/025/026/027), switches each unticked list and its companion off through `setRulesetEnabled()`
+   and releases the saved-aside choices LAST. A pre-11.2.1 backup restores an unticked row the same way unless the
+   backup names that ruleset itself.
+5. Dashboard: one `FILTER_GROUPS` declaration in `filter-manager-ui.js` renders both groups and their summaries
+   (`renderFilterRow()`, `updateFilterGroupSummary()`); the Worry-free checkbox code is removed, as is the leftover
+   `#worryFreeTldTextarea` style. Texts that said Seamless surfing turns on the anti-tracking filters (README, the
+   Seamless explanation, the moved-protections notice) are corrected.
+6. Ledger: priority 9 000 (`WORRY_FREE_EXTRA_ALLOW_PRIORITY`), 501 (removeparam suppression, constant removed) and the
+   off-switch ids are retired, numbers reserved.
+
+**Tests.** New `tools/test-tracking-filters.mjs` (check 107): declarations, shipped build, per-list exceptions (every
+exception host is a domain its own parent blocks — fault-verified with an injected foreign host), conversion
+Initiate/Perform/End, idempotent, failure keeps the choice, wiring. Updated: test-annoyances-suppression (static),
+test-disconnect-retired (drives the retirement step), test-core-modules-dry-run (collision section removed),
+check-static-ruleset-ids (no exceptions left), check-dnr-priority-order (section D per companion, off-switch
+assertions dropped), test-privacy-badger-unbreak, test-breakage-risk, e2e-live-smoke (Seamless state read from
+storage; a tracking list and its companion on at install), check-exemption-channels, check-crud-lifecycle.
+
+**Known limits.** DNR has no per-ruleset allow: while a list is on, its exceptions also lift the same host in another
+tracking list that blocks it too (as before, but now only while that list is on). "@@site$worryfree" on the Allow list
+still exempts a site from the tracking filters — the per-site way out. **tools 3.0.17.**
+
 ## 11.2.0 — Empty ad placeholders; cookie banners (DPG gate, OneTrust late banners, Sourcepoint frame, BBC bar); scriptlet error reports (owner's live tests 2026-11-29)
 
 **Re-zip, same version (tools 3.0.16, docs 11.2.0):** new `KNOWN_ISSUES.md` (unresolved live-site issues: first entry is the Reuters reload loop / DataDome lock, not fixed) added to `DOC_FILES` in `tools/package-release.mjs`. Extension zip unchanged, filter lists not refreshed.

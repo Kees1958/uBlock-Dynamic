@@ -23,7 +23,6 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
-import { WORRY_FREE_HAGEZI_RULES_BASE_ID } from '../js/core/dnr-budgets.js';
 
 /******************************************************************************/
 // Configuration — one place
@@ -47,8 +46,11 @@ const SETTLE_MS = 2_500;                  // after each action, time for its scr
 const RELOAD_SETTLE_MS = 5_000;           // after chrome.runtime.reload()
 const PROTOCOL_TIMEOUT_MS = 60_000;       // one browser call longer than this is a hang, not a slow machine
 
-// The HaGeZi Light off-switch: present while Seamless surfing is NOT running (js/core/worry-free-extra-manager.js).
-const SEAMLESS_OFF_SWITCH_ID = WORRY_FREE_HAGEZI_RULES_BASE_ID;
+// (11.2.1) Seamless surfing's own stored session state (js/core/cookie-clicker-autodeny-manager.js STORAGE_KEY). Until
+// 11.2.0 this test read the HaGeZi Light off-switch session rule instead; that mechanism was removed.
+const SEAMLESS_STATE_STORAGE_KEY = 'cookieClicker.autoDeny';
+// (11.2.1) A tracking filter and its allow companion, on from the start without any Seamless surfing involvement.
+const TRACKING_LIST_PAIR = Object.freeze([ 'ruleset_hagezi_light', 'ruleset_hagezi_light_allow' ]);
 
 // Console lines that are expected and not a failure (none today). Add an entry only with the reason.
 const ALLOWED_CONSOLE = Object.freeze([]);
@@ -142,10 +144,14 @@ try {
     }
     let seamlessOn = false;
     for ( let waited = 0; waited < SEAMLESS_START_TIMEOUT_MS && seamlessOn === false; waited += POLL_MS ) {
-        seamlessOn = (await sessionRuleIds()).includes(SEAMLESS_OFF_SWITCH_ID) === false;
+        seamlessOn = await ext.evaluate(async key => (await chrome.storage.local.get(key))[key]?.active === true,
+            SEAMLESS_STATE_STORAGE_KEY);
         if ( seamlessOn === false ) { await sleep(POLL_MS); }
     }
     check('fresh install: the service worker starts and Seamless surfing turns on by itself', seamlessOn);
+    const enabledRulesets = await ext.evaluate(async () => chrome.declarativeNetRequest.getEnabledRulesets());
+    check('fresh install: a tracking filter and its own exceptions are on (11.2.1, independent of Seamless surfing)',
+        TRACKING_LIST_PAIR.every(id => enabledRulesets.includes(id)), TRACKING_LIST_PAIR.join(', '));
 
     // ── 2. Popup and dashboard open cleanly ─────────────────────────────────────────────────────────────────────────
     const dash = await browser.newPage();

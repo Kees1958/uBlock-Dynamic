@@ -47,65 +47,14 @@ const staticIds = mod.STATIC_RULESET_IDS;
 const manifestSet = new Set(manifestIds);
 const staticSet = new Set(staticIds);
 
-// ── Documented allowlist — manifest ids deliberately NOT in
-// STATIC_RULESET_IDS ─────────────────────────────────────────────────────
-// These 11 are real static rulesets (declared in manifest.json,
-// `enabled: true`, always loaded into Chrome's rule engine) but are
-// managed EXCLUSIVELY through js/core/worry-free-extra-manager.js's own
-// suppression-rule pattern (a dynamic, higher-priority allow rule that
-// wins during a Worry-free session) rather than through
-// setRulesetEnabled()/dnr.updateEnabledRulesets() — confirmed by grep:
-// worry-free-extra-manager.js never calls updateEnabledRulesets() at all.
-// The dashboard still exposes a checkbox for each (see
-// dashboard/filter-manager-ui.js's worryFreeAdguardTrackingToggle /
-// worryFreeEasylistAdserversToggle / worryFreePeterloweToggle, and the
-// single worryFreeSecurityTldProtectionsToggle driving all 4 of the
-// worryfree_* ones together) — it's just wired to a securityConfig-style
-// setting key, not this module's ruleset-enable path. Two of manifest's
-// other ids (ruleset_disconnect_other, ruleset_ghostery_other — both since removed) were
-// DUAL-managed — both a real STATIC_RULESET_IDS entry (the Default Filter
-// Lists panel toggle) AND their own worry-free suppression-rule entry
-// (worryFreeDisconnectOtherEnabled/worryFreeGhosteryOtherEnabled) — that's
-// intentional layering, not a conflict, and those two stay OUT of this
-// allowlist since they must still be in STATIC_RULESET_IDS.
-const WORRY_FREE_SUPPRESSION_ONLY_IDS = new Set([
-    'ruleset_adguard_tracking_servers',
-    // (10.1.1) ruleset_peterlowe RESTORED as a suppression-only Worry-free list (like the one above).
-    'ruleset_peterlowe',
-    // (10.0.7) ruleset_easylist_adservers/_adult_specific/_thirdparty and the
-    // Worry-free-gated ruleset_annoyances RETIRED here: the first four were removed, annoyances is
-    // an always-on Built-in default now (listed in STATIC_RULESET_IDS).
-    // ruleset_kees1958 is NOT here either — it stays in STATIC_RULESET_IDS.
-    // ruleset_adguard_base_removeparam (10.0.7): "AdGuard remove tracking parameters", split out
-    // of AdGuard Base. Suppression-only via the no-tier suppression shape, governed by
-    // worryFreeAdguardRemoveparamEnabled; never toggled via setRulesetEnabled(), so
-    // deliberately NOT in STATIC_RULESET_IDS.
-    'ruleset_adguard_base_removeparam',
-    // (AdShield Evolution rename pass) ruleset_worryfree_3pblock,
-    // ruleset_worryfree_tldallow, ruleset_worryfree_downloadblock, and
-    // ruleset_worryfree_download_tldallow — blockScpTldBlock's own four
-    // rulesets — REMOVED from this list, since blockScpTldBlock and
-    // every mechanism behind it were removed per explicit request; see
-    // CHANGELOG_HISTORY.md for the full entry. None of the four exist in
-    // manifest.json anymore either, so this list no longer needs to
-    // exclude them from the "missing from STATIC_RULESET_IDS" check.
-    //
-    // (The advanced "Medium" tier's six rulesets were removed in v9.6.8.)
-    //
-    // (10.3.0 removal) ruleset_scp_privacy_block/ruleset_scp_security_block and the whole
-    // js/data/security-rulesets.js SECURITY_OWNED_RULESET_IDS allowlist REMOVED here — the
-    // Privacy & Security tab's "Security enhancements" and both breakage-risk groups moved to
-    // 3P-Matrix; none of those rulesets exist in manifest.json anymore either. See
-    // CHANGELOG.md 10.3.0 and js/data/retired-protections.js.
-]);
-
-// (10.7.1) Hidden, always-on rulesets with NO switch of any kind: no dashboard row, no Worry-free setting, never
-// passed to setRulesetEnabled(). Enabled by manifest.json alone, so they correctly stay OUT of STATIC_RULESET_IDS.
-// Separate from the set above on purpose — these are not suppression-gated either.
-const ALWAYS_ON_HIDDEN_IDS = new Set([
-    // AdGuard's exceptions for the three Worry-free tracker lists (tools/build/tracking-allowlist-source.mjs).
-    'ruleset_tracking_servers_allowlist',
-]);
+// ── Documented allowlist — manifest ids deliberately NOT in STATIC_RULESET_IDS ──────────────────────────
+// (11.2.1) EMPTY. Until 11.2.0 three tracker lists (AdGuard tracking servers, Peter Lowe, AdGuard remove tracking
+// parameters) were switched by a Worry-free session off-switch instead of setRulesetEnabled(), and the shared
+// ruleset_tracking_servers_allowlist had no switch at all. The tracking filters are ordinary on/off lists now
+// (js/data/tracking-filters.js) and each one's exceptions are its own companion, switched with it — so EVERY manifest
+// id must be in STATIC_RULESET_IDS. Kept as an (empty) named set so a future exception has to be written down here.
+const WORRY_FREE_SUPPRESSION_ONLY_IDS = new Set([]);
+const ALWAYS_ON_HIDDEN_IDS = new Set([]);
 const NOT_TOGGLED_IDS = new Set([ ...WORRY_FREE_SUPPRESSION_ONLY_IDS, ...ALWAYS_ON_HIDDEN_IDS ]);
 
 const missingFromStatic = manifestIds.filter(id => !staticSet.has(id) && !NOT_TOGGLED_IDS.has(id));

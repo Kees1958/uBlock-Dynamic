@@ -426,9 +426,9 @@ import {
 
 import { clearBrowsingDataOnBrowserStartup } from '../core/history-cleaner.js';
 import { retirePauseFiltering } from '../core/pause-filtering-retirement.js';
+import { retireSeamlessTrackingSwitches } from '../core/tracking-filters-retirement.js';
 import { registerBlockedPopupCloser } from '../core/blocked-popup-closer.js';
-import { applySeamlessSwitch, clearAutoDenyOnBrowserStartup, getAutoDenyState, retireTimedSession, startAutoDeny } from '../core/cookie-clicker-autodeny-manager.js';
-import { reconcileWorryFreeExtraSuppressionRule } from '../core/worry-free-extra-manager.js';
+import { applySeamlessSwitch, clearAutoDenyOnBrowserStartup, retireTimedSession, startAutoDeny } from '../core/cookie-clicker-autodeny-manager.js';
 import { catchExpected, EXPECTED_ERRORS } from '../data/expected-errors.js';
 import { createLock } from '../util/async-lock.js';
 
@@ -763,6 +763,15 @@ async function runVersionMigration(currentVersion) {
         retryAtNextStart = true;
         console.error('[uBlock-Dynamic] runVersionMigration: 11.1.8 pause-filtering retirement failed (retried at the next start):', reason);
     }
+    // (11.2.1) The tracking filters no longer depend on Seamless surfing: leftover session off-switches are released
+    // and a row the user had unticked switches its list off (js/core/tracking-filters-retirement.js). Idempotent.
+    // GUARD: a failure would leave an unticked list blocking, so the migration is then retried at the next start.
+    try {
+        await retireSeamlessTrackingSwitches();
+    } catch (reason) {
+        retryAtNextStart = true;
+        console.error('[uBlock-Dynamic] runVersionMigration: 11.2.1 tracking-filter conversion failed (retried at the next start):', reason);
+    }
     // (10.5.0, audit finding) Persist the version the steps above ran for. It used to be set in memory
     // only, so after every browser restart rulesetConfig.version was '' again: every browser start was
     // treated as an update (migrations + full content-script re-registration each time). Saved LAST, so
@@ -944,12 +953,8 @@ async function start() {
         await registerContentScripts();
     }
 
-    // Reconcile the Worry-free extra suppression rule against the
-    // persisted session state — covers fresh install and version bumps
-    // (session rules start empty either way) — see worry-free-extra-
-    // manager.js's own header on why this reconciliation exists.
-    const autoDenyState = await getAutoDenyState();
-    await reconcileWorryFreeExtraSuppressionRule(autoDenyState?.active === true);
+    // (11.2.1) The Worry-free extra suppression-rule reconcile that stood here was removed with that mechanism: the
+    // tracking filters are ordinary filter lists, restored with every other list by restoreEnabledRulesetsFromStorage().
     // (10.3.0) The high-risk-site header and sandbox-safe-scripts reconciles that used to follow here were
     // removed with those protections.
     // Same reconcile-on-every-SW-wake pattern, second instance — Matrix

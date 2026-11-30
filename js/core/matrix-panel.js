@@ -20,9 +20,9 @@
  *                                blockedDomains/matrixOverridesCache; call
  *                                once at every SW wake (background.js's
  *                                start()), same reconcile-on-wake pattern
- *                                as worry-free-extra-manager.js/worry-
- *                                free-strict-3p-manager.js's own
- *                                reconcile*() functions — see this file's
+ *                                as the (since removed) Worry-free
+ *                                session-rule managers' reconcile*()
+ *                                functions — see this file's
  *                                own comment on the two module-level
  *                                caches it re-primes for the real bug this
  *                                fixes
@@ -543,9 +543,8 @@ export async function refreshOverridesCache() {
 // every domain, even ones genuinely blocked or genuinely overridden.
 //
 // Fix: same reconcile-on-every-SW-wake pattern already proven for this
-// exact class of problem — worry-free-extra-manager.js's
-// reconcileWorryFreeExtraSuppressionRule() and worry-free-strict-3p-
-// manager.js's reconcileWorryFreeStrict3pRules(), both called
+// exact class of problem — the Worry-free session-rule managers'
+// reconcile functions (both since removed, 11.2.1 the last), both called
 // unconditionally from background.js's start() on every SW instantiation
 // (fresh install, version bump, or plain wakeup alike) — ported here
 // rather than inventing a different mechanism (C21). Only does the real

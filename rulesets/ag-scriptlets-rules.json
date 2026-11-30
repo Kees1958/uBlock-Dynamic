@@ -2109,6 +2109,17 @@
   },
   {
     "hostnames": [
+      "mixcloud.com"
+    ],
+    "name": "set-local-storage-item",
+    "args": [
+      "signupPromptShown:profile",
+      "true"
+    ],
+    "ruleset": "ruleset_annoyances"
+  },
+  {
+    "hostnames": [
       "mixnews.lv"
     ],
     "name": "trusted-set-local-storage-item",
@@ -5205,6 +5216,7 @@
   },
   {
     "hostnames": [
+      "vidload.online",
       "vvaassjjav.xyz",
       "lplaygo.com",
       "shii4u.media",
@@ -8493,6 +8505,7 @@
   },
   {
     "hostnames": [
+      "milffuck.fun",
       "str-cash.xyz",
       "pornvov.net",
       "javtnt.com",
@@ -10685,6 +10698,7 @@
   },
   {
     "hostnames": [
+      "pimpbunny.com",
       "sosalkino.city",
       "sosalkino.*",
       "thothd.com",
@@ -29655,6 +29669,28 @@
   },
   {
     "hostnames": [
+      "thefashionspot.com"
+    ],
+    "name": "abort-current-inline-script",
+    "args": [
+      "Element.prototype.setAttribute",
+      "__as_ready_resolve"
+    ],
+    "ruleset": "ruleset_adguard_base"
+  },
+  {
+    "hostnames": [
+      "thefashionspot.com"
+    ],
+    "name": "abort-current-inline-script",
+    "args": [
+      "document.createTextNode",
+      "thefashionspot-com.json"
+    ],
+    "ruleset": "ruleset_adguard_base"
+  },
+  {
+    "hostnames": [
       "polybuzz.ai"
     ],
     "name": "abort-current-inline-script",
@@ -31302,6 +31338,42 @@
     "name": "json-prune",
     "args": [
       "playerResponse.messages.[].youThereRenderer"
+    ],
+    "ruleset": "ruleset_adguard_base"
+  },
+  {
+    "hostnames": [
+      "watchnow7.space"
+    ],
+    "name": "prevent-addEventListener",
+    "args": [
+      "pointerdown",
+      "Advertisement",
+      "elements",
+      "window"
+    ],
+    "ruleset": "ruleset_adguard_base"
+  },
+  {
+    "hostnames": [
+      "vsembed.com"
+    ],
+    "name": "json-prune",
+    "args": [
+      "data.ads_load"
+    ],
+    "ruleset": "ruleset_adguard_base"
+  },
+  {
+    "hostnames": [
+      "vidload.online"
+    ],
+    "name": "trusted-replace-node-text",
+    "args": [
+      "script",
+      "PLAYER_CONFIG",
+      "\"popup_enabled\":1",
+      "\"popup_enabled\":0"
     ],
     "ruleset": "ruleset_adguard_base"
   },
@@ -37558,17 +37630,6 @@
   },
   {
     "hostnames": [
-      "mega4upload.net"
-    ],
-    "name": "prevent-addEventListener",
-    "args": [
-      "click",
-      "popupOpened"
-    ],
-    "ruleset": "ruleset_adguard_base"
-  },
-  {
-    "hostnames": [
       "91mobiles.com"
     ],
     "name": "prevent-addEventListener",
@@ -37626,6 +37687,7 @@
   },
   {
     "hostnames": [
+      "mega4upload.net",
       "jouasbgo.com",
       "gosbagotui.com",
       "fileguard.cc",
@@ -78113,6 +78175,37 @@
   },
   {
     "hostnames": [
+      "watchnow7.space"
+    ],
+    "name": "prevent-constructor",
+    "args": [
+      "Promise",
+      "0===e.offsetHeight"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
+      "watchnow7.space"
+    ],
+    "name": "prevent-fetch",
+    "args": [
+      "pagead2.googlesyndication.com"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
+      "vyce.cloud"
+    ],
+    "name": "prevent-fetch",
+    "args": [
+      "/adsbygoogle|highrevenueformat\\.com/"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
       "functioncube.com"
     ],
     "name": "prevent-element-src-loading",
@@ -78268,6 +78361,30 @@
     "name": "prevent-fetch",
     "args": [
       "method:HEAD"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
+      "content.st"
+    ],
+    "name": "set-constant",
+    "args": [
+      "Fingerprint",
+      "emptyObj"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
+      "content.st"
+    ],
+    "name": "trusted-replace-argument",
+    "args": [
+      "Promise.prototype.then",
+      "0",
+      "throwFunc",
+      "hit.join"
     ],
     "ruleset": "ruleset_english_outside_top1m"
   },
@@ -90628,7 +90745,7 @@
     "name": "remove-node-text",
     "args": [
       "script",
-      "/(?<![\\s\\S])(?![\\s\\S]*?(?:,\\\\\"))[\\s\\S]*?(?:admiral|\\[\\]\\)\\.push\\(arguments\\))/"
+      "/(?<![\\s\\S])(?![\\s\\S]*?(?:,\\\\\"|self\\.__next|pageProps))[\\s\\S]*?(?:admiral|\\[\\]\\)\\.push\\(arguments\\)|adblockerDisabled)/"
     ],
     "ruleset": "ruleset_antiadmiral"
   },
@@ -95469,17 +95586,6 @@
   },
   {
     "hostnames": [
-      "kiiitv.com"
-    ],
-    "name": "ubo-rmnt",
-    "args": [
-      "script",
-      "_abtest"
-    ],
-    "ruleset": "ruleset_antiadmiral"
-  },
-  {
-    "hostnames": [
       "kinobox.cz"
     ],
     "name": "ubo-prevent-innerHTML",
@@ -96467,6 +96573,7 @@
       "realgreekrecipes.com",
       "realhousemoms.com",
       "realmenrealstyle.com",
+      "realoem.com",
       "realsimplegood.com",
       "recipegirl.com",
       "recipesthatcrock.com",
@@ -96505,10 +96612,10 @@
       "rvlife.com",
       "rvtravel.com"
     ],
-    "name": "ubo-rmnt",
+    "name": "remove-node-text",
     "args": [
       "script",
-      "/__adblocker|html-load/"
+      "/(?<![\\s\\S])(?![\\s\\S]*?(?:self\\.__next))[\\s\\S]*?(?:__adblocker|html-load)/"
     ],
     "ruleset": "ruleset_antiadmiral"
   },

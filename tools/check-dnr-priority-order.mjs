@@ -29,6 +29,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as B from '../js/core/dnr-budgets.js';
+import { TRACKING_ALLOW_COMPANIONS } from '../js/data/ruleset-companions.js';
 import { loadEnabledRules, evaluate, probeUrls, EXTRA_LIST_IDS } from './dnr-precedence-eval.mjs';
 
 // ── Config (one place) ───────────────────────────────────────────────────────
@@ -64,7 +65,7 @@ const items = [ B.SCP_PRIVACY_BLOCKLIST_PRIORITY, B.SCP_PRIVACY_SUPPRESS_PRIORIT
 const eff = SIM ?? L;
 for ( const t of tldAllows ) { if ( !(eff > t) ) { fail(`A: extra lists (${eff}) must be above every TLD allow, but ${t} >= ${eff}`); } }
 for ( const t of items ) { if ( !(eff > t) ) { fail(`A: extra lists (${eff}) must be above Worry-free/Privacy/Security item ${t}`); } }
-if ( !(eff < B.WORRY_FREE_EXTRA_ALLOW_PRIORITY) ) { fail(`A: extra lists (${eff}) must be below the per-list off-switch (${B.WORRY_FREE_EXTRA_ALLOW_PRIORITY})`); }
+// (11.2.1) The per-list off-switch (9 000) was retired with the Seamless coupling — no rule sits there any more.
 if ( !(eff < B.STATIC_FILTER_LIST_PRIORITY) ) { fail(`A: extra lists (${eff}) must be below default filter lists (${B.STATIC_FILTER_LIST_PRIORITY})`); }
 if ( eff >= B.RETIRED_ADVANCED_PRIORITY_MIN && eff <= B.RETIRED_ADVANCED_PRIORITY_MAX ) {
     fail(`A: extra lists (${eff}) sit inside the retired band ${B.RETIRED_ADVANCED_PRIORITY_MIN}-${B.RETIRED_ADVANCED_PRIORITY_MAX}`);
@@ -87,7 +88,7 @@ const LADDER = [
     [ 'STATIC_FILTER_LIST_PRIORITY',         10_000 ],   // default filter lists
     [ 'WORRY_FREE_SITE_ALLOW_PRIORITY',       9_500 ],   // "@@site$worryfree" (10.0.0): the whole site is outside Worry-free
     [ 'CMP_LOADER_BLOCK_PRIORITY',            9_200 ],   // (10.7.16) CMP loader block while Seamless surfing declines banners
-    [ 'WORRY_FREE_EXTRA_ALLOW_PRIORITY',      9_000 ],   // per-list off-switch
+    [ 'WORRY_FREE_EXTRA_ALLOW_PRIORITY',      9_000 ],   // per-list off-switch — RETIRED 11.2.1, number reserved
     [ 'WORRY_FREE_EXTRA_LISTS_PRIORITY',      8_000 ],   // Worry-free extra lists
     [ 'SECURITY_PORT_ALLOW_PRIORITY',         1_001 ],
     [ 'SECURITY_RULES_PRIORITY',              1_000 ],   // security toggles
@@ -129,7 +130,6 @@ for ( const id of EXTRA_LIST_IDS ) {
         .find(({ r, url }) => new URL(url).hostname.endsWith(CONFIG.HOST_SUFFIX) && r.condition.domainType !== 'firstParty' && !r.condition.initiatorDomains);
     if ( !pick ) { fail(`C: ${id}: no third-party ${CONFIG.HOST_SUFFIX} probe host found`); continue; }
     const host = new URL(pick.url).hostname;
-    const sw = { id: 1, priority: B.WORRY_FREE_EXTRA_ALLOW_PRIORITY, action: { type: 'allow' }, condition: { requestDomains: [ host ] }, _list: 'session-suppress' };
     const hdrOff = { id: 2, priority: B.SCP_SECURITY_SUPPRESS_PRIORITY, action: { type: 'allow' }, condition: { resourceTypes: [ 'main_frame', 'sub_frame' ] }, _list: 'security-off' };
     for ( const type of CONFIG.TYPES ) {
         if ( pick.r.condition.resourceTypes && !pick.r.condition.resourceTypes.includes(type) ) { continue; }
@@ -142,7 +142,6 @@ for ( const id of EXTRA_LIST_IDS ) {
         if ( base.outcome !== 'BLOCK' && base.winner?.priority !== B.STATIC_FILTER_LIST_PRIORITY + B.STATIC_EXCEPTION_PRIORITY_OFFSET ) {
             fail(`C: ${id}: ${type} ${host} -> ${base.outcome}, winner ${base.winner?._list}@${base.winner?.priority} (expected BLOCK by the list)`);
         }
-        if ( evaluate([ ...scope, sw ], req).outcome !== 'ALLOW' ) { fail(`C: ${id}: ${type} ${host} still blocked with the per-list off-switch (${B.WORRY_FREE_EXTRA_ALLOW_PRIORITY}) present`); }
         if ( type === 'sub_frame' && base.outcome === 'BLOCK' && evaluate([ ...scope, hdrOff ], req).outcome !== 'BLOCK' ) {
             fail(`C: ${id}: sub_frame ${host} no longer blocked once Security is off (${B.SCP_SECURITY_SUPPRESS_PRIORITY} must not beat the list)`);
         }
@@ -175,33 +174,29 @@ for ( const id of EXTRA_LIST_IDS ) {
     if ( got.winner?._list !== 'redirect' ) { fail(`C2: a $redirect no longer beats a plain block of the same request (winner ${got.winner?._list})`); }
 }
 
-// ── D. (10.7.1) hidden tracking-server allow list ─────────────────────────────
-// Its allows sit exactly on the extra lists' "@@" step (11.1.3: list priority + STATIC_EXCEPTION_PRIORITY_OFFSET; until
-// then they TIED the blocks and won on Chrome's tie-break) — above those lists' blocks and redirects, below their
-// $important and far below 9 000. Any other number is a silent, unreviewed change; lower makes every exception dead.
-// Then a real rule from the shipped file must actually beat the extra list it was selected for.
-const ALLOWLIST_ID = 'ruleset_tracking_servers_allowlist';
+// ── D. (11.2.1) each tracking filter's OWN hidden allow companion ───────────────
+// Its allows sit exactly on the extra lists' "@@" step (11.1.3: list priority + STATIC_EXCEPTION_PRIORITY_OFFSET) —
+// above those lists' blocks and redirects, below their $important. Any other number is a silent, unreviewed change;
+// lower makes every exception dead. Then a real rule from each companion must be blocked by ITS OWN parent list (the
+// selection is per list — the owner's rule) and the exception must beat that block.
 if ( B.WORRY_FREE_EXTRA_LISTS_ALLOWLIST_PRIORITY !== B.WORRY_FREE_EXTRA_LISTS_PRIORITY ) {
     fail(`D: WORRY_FREE_EXTRA_LISTS_ALLOWLIST_PRIORITY (${B.WORRY_FREE_EXTRA_LISTS_ALLOWLIST_PRIORITY}) must equal WORRY_FREE_EXTRA_LISTS_PRIORITY (${L})`);
 }
-{
-    const own = rules.filter(r => r._list === ALLOWLIST_ID);
-    if ( own.length === 0 ) { fail(`D: ${ALLOWLIST_ID} has no enabled rules`); }
+for ( const [ parentId, allowId ] of Object.entries(TRACKING_ALLOW_COMPANIONS) ) {
+    const own = rules.filter(r => r._list === allowId);
+    if ( own.length === 0 ) { fail(`D: ${allowId} has no enabled rules`); continue; }
     const atStep = B.WORRY_FREE_EXTRA_LISTS_ALLOWLIST_PRIORITY + B.STATIC_EXCEPTION_PRIORITY_OFFSET;
     const off = own.filter(r => r.action?.type !== 'allow' || r.priority !== atStep);
-    if ( off.length ) { fail(`D: ${ALLOWLIST_ID}: ${off.length} rule(s) not an allow at ${atStep}`); }
-    // Probe: a site-less, host-only exception (e.g. '||kiplinger.112.2o7.net^') against the extra lists' blocks.
+    if ( off.length ) { fail(`D: ${allowId}: ${off.length} rule(s) not an allow at ${atStep}`); }
+    // Probe: a site-less, host-only exception (e.g. '||kiplinger.112.2o7.net^') against its parent's blocks.
     const probe = own.find(r => !r.condition.initiatorDomains && !r.condition.domainType
-        && /^\|\|[a-z0-9.-]+[\^|]?$/.test(r.condition.urlFilter ?? '') && !r.condition.resourceTypes);   // 10.7.6: "||host^" (the separator is kept now)
-    if ( probe ) {
-        const host = probe.condition.urlFilter.replace(/^\|\||[\^|]$/g, '');
-        const req = { url: `https://${host}/x.js`, type: 'script', initiator: CONFIG.INITIATOR };
-        const extras = rules.filter(r => EXTRA_LIST_IDS.includes(r._list));
-        if ( evaluate(extras, req).outcome !== 'BLOCK' ) { fail(`D: probe ${host} is not blocked by any extra list — selection drifted`); }
-        if ( evaluate([ ...extras, probe ], req).outcome !== 'ALLOW' ) { fail(`D: ${ALLOWLIST_ID} exception for ${host} does not beat the extra lists`); }
-    } else {
-        fail(`D: ${ALLOWLIST_ID}: no site-less host-only exception found to probe`);
-    }
+        && /^\|\|[a-z0-9.-]+[\^|]?$/.test(r.condition.urlFilter ?? '') && !r.condition.resourceTypes);
+    if ( !probe ) { fail(`D: ${allowId}: no site-less host-only exception found to probe`); continue; }
+    const host = probe.condition.urlFilter.replace(/^\|\||[\^|]$/g, '');
+    const req = { url: `https://${host}/x.js`, type: 'script', initiator: CONFIG.INITIATOR };
+    const parent = rules.filter(r => r._list === parentId);
+    if ( evaluate(parent, req).outcome !== 'BLOCK' ) { fail(`D: probe ${host} of ${allowId} is not blocked by ${parentId} — selection drifted`); }
+    if ( evaluate([ ...parent, probe ], req).outcome !== 'ALLOW' ) { fail(`D: ${allowId} exception for ${host} does not beat ${parentId}`); }
 }
 
 console.log(`Rules modelled: ${rules.length}; not modelled (skipped, counted): ${JSON.stringify(Object.fromEntries(unmodeled))}`);
@@ -210,4 +205,4 @@ if ( findings.length ) {
     for ( const f of findings ) { console.error(`  - ${f}`); }
     process.exit(1);
 }
-console.log(`PASS: extra lists at ${eff}: above every TLD allow and Privacy/Security item, below the off-switch (9 000) and the default lists (10 000), outside the retired band; ladder exact.`);
+console.log(`PASS: tracking filters at ${eff}: above every TLD allow and Privacy/Security item, below the default lists (10 000), outside the retired band; each list's own exceptions beat it; ladder exact.`);

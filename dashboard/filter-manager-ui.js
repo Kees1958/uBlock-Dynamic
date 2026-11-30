@@ -6,7 +6,7 @@ import { sendMessage } from '../js/data/ext.js';
 import { formatSandboxApplyNotice } from '../js/data/editor-annotations.js';
 import { dom, qs$ } from '../js/ui/dom.js';
 import { loadRulesetDetailsMap } from '../js/data/ruleset-details-loader.js';
-import { WORRY_FREE_NAME } from '../js/data/ui-names.js';
+import { TRACKING_FILTERS, TRACKING_FILTER_RULESET_IDS } from '../js/data/tracking-filters.js';
 import { checkImportFileSize } from '../js/util/input-limits.js';
 
 /******************************************************************************/
@@ -198,12 +198,12 @@ async function requestRulesetEnabled(id, enabled) {
 // tools/build/filter-lists.mjs), the same source the language filters and the DNR monitor use, so a
 // rename is made once, in the build config. The id list itself stays hand-maintained on purpose: these
 // are a curated subset of always-visible rows (no add/remove dropdown) that also feed the aggregate
-// summary line (updateDefaultFiltersSummary()), and most other 'default'-category rulesets (e.g.
+// summary line (updateFilterGroupSummary()), and most other 'default'-category rulesets (e.g.
 // ruleset_peterlowe) have no row here. Folding that into a generated list would need an explicit
 // "show in this panel" flag per entry, which is a real option but not one this change made unasked.
 const DEFAULT_FILTER_IDS = Object.freeze([
-    // Row order in the panel = order here. (11.0.0) ruleset_hagezi_light moved to the Seamless surfing tracker rows
-    // (worryFreeHageziToggle), owner's decision.
+    // Row order in the panel = order here. (11.2.1) Shown under "Advertising filters"; the tracking filters (HaGeZi
+    // Light among them) are the second group, declared in js/data/tracking-filters.js.
     'ruleset_adguard_base',
     // (10.0.7) always-on Built-in default, moved out of the Worry-free rows.
     'ruleset_annoyances',
@@ -328,8 +328,8 @@ function renderLanguageFilterRow(id, entry, enabled, country) {
 
 // Sums rawLineCount/ruleCount across only the language filter rows
 // currently in the DOM AND toggled on — same shape as
-// updateDefaultFiltersSummary()/updateWorryFreeFiltersSummary(), same
-// rawLineCount-not-domainCount reasoning (see updateDefaultFiltersSummary()'s
+// updateFilterGroupSummary(), same
+// rawLineCount-not-domainCount reasoning (see updateFilterGroupSummary()'s
 // own inline comment). A language filter can be added-then-toggled-off
 // without being removed (the switch vs. the × button are two different
 // actions), so this checks .checked, not just row presence.
@@ -378,14 +378,29 @@ async function updateLanguageFiltersSummary() {
 // callers can't race) carried over unchanged into the shared module.
 const loadRulesetDetails = loadRulesetDetailsMap;
 
-// Render one default-filter row — plain checkbox + label, same markup
-// shape as the Worry-free section's static rows (not the toggle-switch
-// styling — that's kept only for language filters, which are dynamically
-// added/removed from a dropdown and pair naturally with a switch + remove
-// button; these 7 are permanent, always-visible rows, so a plain
-// checkbox matches the rest of this panel instead).
-function renderDefaultFilterRow(id, enabled, name) {
-    const container = qs$('#defaultFilterRows');
+// ── Filter groups (11.2.1) ──────────────────────────────────────────────────
+// The two always-visible groups of on/off lists on this tab — "Advertising filters" and "Tracking filters" — declared
+// once here: rows, summary line, the order of ids and the info text of the summary. Both are ordinary filter lists,
+// switched through requestRulesetEnabled() (until 11.2.0 the tracking rows were Seamless surfing settings).
+// `labels` only where a row's text is not the ruleset's central name (ruleset-details.json).
+const ADVERTISING_SUMMARY_INFO = 'For performance reasons, generic (cosmetic) rules are dropped. Rules are kept only for websites in Europe (except Moldova, Belarus, Ukraine and Russia), the Americas, Australia and New Zealand. '
+    + 'This extension uses AdGuard\'s way of organizing filter lists and uBO-lite\'s way of applying them — almost all of AdGuard\'s functionality, with uBO-lite\'s speed and memory usage.';
+const TRACKING_SUMMARY_INFO = 'Counts only the lists ticked above. Each list brings its own exceptions for websites that would '
+    + 'otherwise break (AdGuard and EFF Privacy Badger); they are switched on and off with it.';
+const FILTER_GROUPS = Object.freeze([
+    Object.freeze({ rowsSelector: '#defaultFilterRows',  summarySelector: '#defaultFiltersSummary',
+        ids: DEFAULT_FILTER_IDS, labels: new Map(), info: ADVERTISING_SUMMARY_INFO }),
+    Object.freeze({ rowsSelector: '#trackingFilterRows', summarySelector: '#trackingFiltersSummary',
+        ids: TRACKING_FILTER_RULESET_IDS,
+        labels: new Map(TRACKING_FILTERS.filter(f => f.label !== undefined).map(f => [ f.rulesetId, f.label ])),
+        info: TRACKING_SUMMARY_INFO }),
+]);
+
+// Render one row — plain checkbox + label (not the toggle-switch styling — that's kept only for language filters,
+// which are dynamically added/removed from a dropdown and pair naturally with a switch + remove button; these rows
+// are permanent, so a plain checkbox matches the rest of this panel).
+function renderFilterRow(group, id, enabled, name) {
+    const container = qs$(group.rowsSelector);
     if ( !container ) { return; }
 
     const row = document.createElement('div');
@@ -394,67 +409,55 @@ function renderDefaultFilterRow(id, enabled, name) {
 
     const cb = document.createElement('input');
     cb.type = 'checkbox';
-    cb.id = `defaultFilter_${id}`;
+    cb.id = `filterRow_${id}`;
     cb.className = 'ruleset-toggle';
     cb.dataset.ruleset = id;
     cb.checked = enabled;
-    // Wiring (message send + summary refresh) happens once, uniformly,
-    // in initRulesetToggles()'s own `.ruleset-toggle` loop below — not
-    // here, to avoid double-attaching a change listener to the same
-    // checkbox (this row is appended to the DOM before that loop runs,
-    // so it's already included in it).
+    // Wiring (message send + summary refresh) happens once, uniformly, in initRulesetToggles()'s own
+    // `.ruleset-toggle` loop below — not here, to avoid double-attaching a change listener (this row is appended to
+    // the DOM before that loop runs, so it's already included in it).
 
     const nameLabel = document.createElement('label');
     nameLabel.className = 'static-filter-name';
     nameLabel.htmlFor = cb.id;
-    nameLabel.textContent = name ?? id;   // central name (ruleset-details.json); raw id only if it is missing
+    nameLabel.textContent = group.labels.get(id) ?? name ?? id;   // central name; raw id only if it is missing
 
     row.append(cb, nameLabel);
     container.appendChild(row);
 }
 
-// Sums rawLineCount/ruleCount across only the CURRENTLY-ENABLED default
-// filters (not all 7 unconditionally) — "blocked" should reflect what's
-// actually active right now, and this is meant to double as a live
-// debugging aid: toggle a list off, watch the totals drop, confirm which
-// source a given number of lines/rules came from. Deliberately
-// rawLineCount, NOT domainCount — see this function's own inline comment
-// below for why domainCount was misleading for a list like AdGuard Base.
-async function updateDefaultFiltersSummary() {
-    const el = qs$('#defaultFiltersSummary');
+// Sums rawLineCount/ruleCount across only the CURRENTLY-ENABLED lists of one group — "blocked" should reflect what's
+// actually active right now, and this doubles as a live debugging aid: toggle a list off, watch the totals drop.
+// Deliberately rawLineCount, NOT domainCount: domainCount only counts the coalesced-domain-shaped subset of rules
+// (ruleset_adguard_base has thousands of DNR rules but far fewer domainCount, since most of its rules are per-URL-path
+// patterns), so it understated such a list. rawLineCount is honest for ANY list shape: every non-comment line fetched
+// from upstream, computed once at build time, never re-derived here.
+async function updateFilterGroupSummary(group) {
+    const el = qs$(group.summarySelector);
     if ( !el ) { return; }
     const details = await loadRulesetDetails();
     let rawLines = 0;
     let rules = 0;
-    for ( const id of DEFAULT_FILTER_IDS ) {
-        const cb = document.querySelector(`#defaultFilterRows .ruleset-toggle[data-ruleset="${id}"]`);
+    for ( const id of group.ids ) {
+        const cb = document.querySelector(`${group.rowsSelector} .ruleset-toggle[data-ruleset="${id}"]`);
         if ( !cb || cb.checked !== true ) { continue; }
         const entry = details.get(id);
         if ( !entry ) { continue; }
         rawLines += entry.rawLineCount ?? 0;
         rules    += entry.ruleCount ?? 0;
     }
-    // "Raw filter lines" vs "DNR rules" — deliberately NOT domainCount,
-    // per explicit request: domainCount only counts the coalesced-
-    // domain-shaped subset of rules (ruleset_adguard_base has 8,949 DNR
-    // rules but only 1,314 domainCount, since most of its rules are
-    // per-URL-path patterns, not plain domain blocks — domainCount was
-    // silently understating it). rawLineCount is honest for ANY list
-    // shape: every non-comment, non-header line actually fetched from
-    // upstream, computed once at build time (tools/build-rulesets.mjs),
-    // never re-derived here.
     el.textContent = `Total of ${rawLines.toLocaleString()} raw filter lines blocked with ` +
         `DNR ${rules.toLocaleString()} rules `;
-    // Native title-attribute tooltip — same mechanism matrix/matrix-
-    // panel.js already uses for its own hover explanations (td.title =
-    // ...), not a custom dropdown component (C21: reused, not a second,
-    // different-looking mechanism for the same job).
+    // Native title-attribute tooltip — same mechanism matrix/matrix-panel.js uses for its hover explanations (C21).
     const marker = document.createElement('span');
     marker.className = 'static-filter-footnote-marker';
     marker.textContent = '(hover over for info)';
-    marker.title = 'For performance reasons, generic (cosmetic) rules are dropped. Rules are kept only for websites in Europe (except Moldova, Belarus, Ukraine and Russia), the Americas, Australia and New Zealand. '
-        + 'This extension uses AdGuard\'s way of organizing filter lists and uBO-lite\'s way of applying them — almost all of AdGuard\'s functionality, with uBO-lite\'s speed and memory usage.';
+    marker.title = group.info;
     el.appendChild(marker);
+}
+
+function updateFilterGroupSummaries() {
+    for ( const group of FILTER_GROUPS ) { updateFilterGroupSummary(group); }
 }
 
 /******************************************************************************/
@@ -463,12 +466,14 @@ async function initRulesetToggles() {
     const enabled = await sendMessage({ what: MSG_GET_ENABLED_RULESETS });
     const enabledSet = new Set(Array.isArray(enabled) ? enabled : []);
 
-    // Default filter rows — always visible, individually toggleable.
-    const defaultDetails = await loadRulesetDetails();
-    for ( const id of DEFAULT_FILTER_IDS ) {
-        renderDefaultFilterRow(id, enabledSet.has(id), defaultDetails.get(id)?.name);
+    // Advertising and tracking filter rows (11.2.1: FILTER_GROUPS) — always visible, individually toggleable.
+    const groupDetails = await loadRulesetDetails();
+    for ( const group of FILTER_GROUPS ) {
+        for ( const id of group.ids ) {
+            renderFilterRow(group, id, enabledSet.has(id), groupDetails.get(id)?.name);
+        }
     }
-    updateDefaultFiltersSummary();
+    updateFilterGroupSummaries();
 
     // Core static filter checkboxes (always-visible rows in HTML)
     for ( const cb of document.querySelectorAll('.ruleset-toggle') ) {
@@ -479,11 +484,8 @@ async function initRulesetToggles() {
             cb.disabled = true;
             if ( await requestRulesetEnabled(cb.dataset.ruleset, cb.checked) === false ) { cb.checked = !cb.checked; }
             cb.disabled = false;
-            // No-op for any checkbox outside #defaultFilterRows (guarded
-            // inside updateDefaultFiltersSummary() itself via the
-            // DEFAULT_FILTER_IDS lookup) — cheap enough to just
-            // always call rather than branch on which row this is.
-            updateDefaultFiltersSummary();
+            // Both group summaries: cheap enough to always refresh rather than branch on which row this is.
+            updateFilterGroupSummaries();
         });
     }
 
@@ -565,111 +567,7 @@ initRulesetToggles();
 // LOGIN_WITH_RULES_RETIRED_BASE_ID for the migration cleanup this left
 // behind for existing installs.
 
-/******************************************************************************/
-// Worry-free section checkboxes (v8.5.8: generalized from the single
-// "Enable ... at browser startup" wiring, v8.5.5, to cover all four rows
-// now that each is independently toggleable) — all plain securityConfig
-// keys, all reuse the existing getSecurityConfig/setSecurityConfig
-// message routes rather than new plumbing per checkbox. Each one's own
-// default already lives in config.js itself — this function just
-// reflects whatever that default (or the person's own saved choice) is,
-// never assumes one here.
-/******************************************************************************/
-
-// (10.3.0) The two Worry-free TIER checkboxes (worryFreeSecurityTldProtectionsToggle /
-// blockScpFingerprintFilterListToggle) that used to head this list were removed with the Privacy &
-// Security extra protections (moved to 3P-Matrix), and with them the tier cascade redraw and their
-// tooltips below.
-const WORRY_FREE_TOGGLE_IDS = [
-    // Four independently-toggleable blocklist items (was five —
-    // worryFreeGhosteryOtherToggle removed along with ruleset_ghostery_other
-    // entirely, see CHANGELOG) — each with its own genuinely domain-scoped
-    // suppression rule, safe to list here as ordinary independent
-    // settingKey checkboxes — see js/core/worry-free-extra-manager.js's
-    // own header. Also drive the summary line (see
-    // WORRY_FREE_BLOCKLIST_RULESET_IDS/updateWorryFreeFiltersSummary
-    // below) since they're the only worry-free items that map to a real
-    // ruleset with its own domainCount/ruleCount.
-    [ 'worryFreeHageziToggle', 'worryFreeHageziEnabled' ],                                  // 11.0.0 — moved here from the default rows
-    [ 'worryFreeAdguardTrackingToggle', 'worryFreeAdguardTrackingEnabled' ],
-    [ 'worryFreeKees1958Toggle', 'worryFreeKees1958Enabled' ],                              // 10.0.7 — moved here from Built-in
-    [ 'worryFreePeterloweToggle', 'worryFreePeterloweEnabled' ],                            // 10.1.1 — Peter Lowe's list restored
-    [ 'worryFreeAdguardRemoveparamToggle', 'worryFreeAdguardRemoveparamEnabled' ],          // 10.0.7 — replaces Kees1958 tracking params
-    // (Gate 3, unlockAdvancedOptionsToggle, removed in v9.6.8 with the advanced tier.)
-    // (10.5.0) startWorryFreeOnBrowserStartupToggle moved to the Options tab, where
-    // dashboard/security.js saves it with every other [data-setting] row — listing it here too
-    // would save it twice.
-];
-
-// Checkbox element id -> the static ruleset id whose domainCount/
-// ruleCount it drives — the 5 blocklist items only (Options,
-// TLD-protection, anti-fingerprint, and browser-startup aren't backed by
-// a ruleset with a domain/rule count, so they're excluded here, same
-// reasoning updateDefaultFiltersSummary() applies to DEFAULT_FILTER_IDS).
-// A checkbox may drive MORE THAN ONE ruleset (arrays below): the EasyList
-// item governs three lists together — the ad-server list plus the two
-// site-specific lists added this release — so its displayed counts must
-// sum all three, or the panel would understate what the checkbox does.
-const WORRY_FREE_BLOCKLIST_RULESET_IDS = {
-    worryFreeHageziToggle:           [ 'ruleset_hagezi_light' ],   // (11.0.0) moved here from the default rows
-    worryFreeAdguardTrackingToggle:  [ 'ruleset_adguard_tracking_servers' ],
-    worryFreeKees1958Toggle:         [ 'ruleset_kees1958' ],
-    worryFreePeterloweToggle:        [ 'ruleset_peterlowe' ],
-    worryFreeAdguardRemoveparamToggle: [ 'ruleset_adguard_base_removeparam' ],
-};
-
-// Same shape as updateDefaultFiltersSummary() above, scoped to just the
-// 5 worry-free blocklist items and their own numbers. rawLineCount, not
-// domainCount — same reasoning as updateDefaultFiltersSummary()'s own
-// inline comment (these 5 happen to be mostly plain domain lists so the
-// gap is small here, but using the same metric everywhere avoids a
-// silent inconsistency between panels).
-async function updateWorryFreeFiltersSummary() {
-    const el = qs$('#worryFreeFiltersSummary');
-    if ( !el ) { return; }
-    const details = await loadRulesetDetails();
-    let rawLines = 0;
-    let rules = 0;
-    for ( const [ elementId, rulesetIds ] of Object.entries(WORRY_FREE_BLOCKLIST_RULESET_IDS) ) {
-        const cb = qs$(`#${elementId}`);
-        if ( !cb || cb.checked !== true ) { continue; }
-        for ( const rulesetId of rulesetIds ) {
-            const entry = details.get(rulesetId);
-            if ( !entry ) { continue; }
-            rawLines += entry.rawLineCount ?? 0;
-            rules    += entry.ruleCount ?? 0;
-        }
-    }
-    el.textContent = `Total of ${rawLines.toLocaleString()} raw filter lines blocked with ` +
-        `DNR ${rules.toLocaleString()} rules `;
-    const marker = document.createElement('span');
-    marker.className = 'static-filter-footnote-marker';
-    marker.textContent = '(hover over for info)';
-    marker.title = `Only active during a ${WORRY_FREE_NAME} session, and only for the items checked above.`;
-    el.appendChild(marker);
-}
-
-async function initWorryFreeToggles() {
-    const config = await sendMessage({ what: 'getSecurityConfig' });
-    for ( const [ elementId, settingKey ] of WORRY_FREE_TOGGLE_IDS ) {
-        const cb = qs$(`#${elementId}`);
-        if ( !cb ) { continue; }
-        cb.checked = config?.[settingKey] === true;
-        cb.addEventListener('change', async ( ) => {
-            cb.disabled = true;
-            try {
-                await sendMessage({ what: 'setSecurityConfig', key: settingKey, value: cb.checked });
-            } finally {
-                cb.disabled = false;
-            }
-            if ( elementId in WORRY_FREE_BLOCKLIST_RULESET_IDS ) {
-                updateWorryFreeFiltersSummary();
-            }
-        });
-    }
-    updateWorryFreeFiltersSummary();
-}
-
-initWorryFreeToggles();
+// (11.2.1) The Worry-free / Seamless surfing tracker-list checkboxes (WORRY_FREE_TOGGLE_IDS, initWorryFreeToggles(),
+// updateWorryFreeFiltersSummary()) were removed: those lists are the "Tracking filters" group above (FILTER_GROUPS).
 
 // (10.3.0) The editable familiar-TLD ("safer region") list editor was removed with the feature.

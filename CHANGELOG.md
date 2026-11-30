@@ -4,6 +4,16 @@ Short, per-release summary of what changed — no implementation detail.
 Lives in the project's docs (since 10.1.4 it is no longer shipped inside the
 extension). The full technical account is CHANGELOG_HISTORY.md.
 
+## 11.2.1
+- **Filter lists tab: two groups, "Advertising filters" and "Tracking filters".** The tracking filters (HaGeZi Light,
+  Peter Lowe, Kees1958, AdGuard tracking servers, AdGuard remove tracking parameters) no longer depend on Seamless
+  surfing: a ticked list blocks all the time, an unticked one never. All five are on for a new install; a list you had
+  unticked stays off after the update. The two explanation lines under the old headings are gone.
+- **Each tracking filter brings only its own exceptions** — the AdGuard and EFF Privacy Badger fixes for websites the
+  list would otherwise break, limited to domains that list blocks, switched on and off together with it (they used
+  to be one shared hidden list for all four).
+- **Filter lists refreshed** (2026-11-30).
+
 ## 11.2.0
 - **The Ad & cookie leftover cleaner now also removes empty ad spaces** — the room a site keeps for an ad after the
   ad itself is gone (for example the large empty bar at the top of edition.cnn.com, and the "Advertentie" boxes on

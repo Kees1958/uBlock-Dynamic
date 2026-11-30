@@ -73,9 +73,8 @@ import {
     registerScriptletContentScripts,
 } from './scripting-manager.js';
 
-import {
-    onWorryFreeSessionStart, onWorryFreeSessionEnd,
-} from './worry-free-extra-manager.js';
+// (11.2.1) The tracking filters no longer follow the session (js/data/tracking-filters.js): the
+// onWorryFreeSessionStart/End calls into the removed worry-free-extra-manager.js are gone.
 
 /******************************************************************************/
 // Config — magic numbers declared once, here. Referenced by: this module,
@@ -160,7 +159,6 @@ async function restoreNow() {
     await registerCookieClickerAutoDenyContentScripts(); // RELEASE — sees active:false, unregisters (D11)
     await registerScriptletContentScripts(); // RELEASE — re-reads the session state; the annoyances list is an always-on default since 10.0.7, so it is unaffected
     await registerCosmeticContentScripts(); // RELEASE — same: annoyances' hide rules are unaffected (10.0.7)
-    await onWorryFreeSessionEnd(); // RELEASE — re-adds the WORRY_FREE_EXTRA_ALLOW_PRIORITY suppression rules (the extra filter lists switch off)
     // (10.3.0) The Worry-free security scriptlets, high-risk-site headers and security-toggle DNR rules that
     // used to be released here were removed with the Privacy & Security extra protections (moved to 3P-Matrix).
     broadcastMessage({ cookieClickerAutoDeny: { active: false } });
@@ -180,7 +178,6 @@ async function activateSession(startedAtMs) {
     await registerCookieClickerAutoDenyContentScripts(); // INIT — sees active:true, registers (D11)
     await registerScriptletContentScripts(); // INIT — re-reads the session state (annoyances is an always-on default since 10.0.7, so unaffected)
     await registerCosmeticContentScripts(); // INIT — same
-    await onWorryFreeSessionStart(); // INIT — removes the WORRY_FREE_EXTRA_ALLOW_PRIORITY suppression rule of every extra filter list whose own toggle is on
     // (10.3.0) The Worry-free security scriptlets, high-risk-site headers and security-toggle DNR rules that
     // used to be applied here were removed with the Privacy & Security extra protections (moved to 3P-Matrix).
     broadcastMessage({ cookieClickerAutoDeny: { active: true, untilMs: null } });
@@ -212,12 +209,7 @@ export async function retireTimedSession() {
 //
 // BUG FIXED: previously the untilMs deadline (persisted in
 // chrome.storage.local, which survives a genuine browser restart by
-// design) was left untouched on startup — only the session-scoped
-// suppression rule got reconciled to match whatever state was already
-// there (see reconcileWorryFreeExtraSuppressionRule() in worry-free-
-// extra-manager.js, still used for the separate SW-cold-start/version-
-// bump case in background.js's start(), where that IS the correct
-// behavior). The result: closing and reopening the browser mid-session
+// design) was left untouched on startup. The result: closing and reopening the browser mid-session
 // silently resumed the countdown instead of ending it. Reported as:
 // "closing and reopening the browser, the Worry-free timer just
 // continues, while a browser restart should turn all such timers off."

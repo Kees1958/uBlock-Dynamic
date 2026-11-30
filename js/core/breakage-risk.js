@@ -18,7 +18,9 @@
  *   HIGH    — on the built-in whitelist (matrix-classifier isBuiltinWhitelisted):
  *             payment, sign-in, CAPTCHA, players, libraries websites need.
  *   MEDIUM  — websites NEED this domain (or a parent of it, or a host under it), by either of:
- *             (a) the hidden tracker-exception ruleset (ruleset_tracking_servers_allowlist) has an allow for it;
+ *             (a) a hidden tracker-exception ruleset (11.2.1: each tracking filter's allow companion,
+ *                 js/data/ruleset-companions.js TRACKING_ALLOW_COMPANIONS — read whether the list is on or not)
+ *                 has an allow for it;
  *             (b) (owner, same day) Disconnect or Ghostery classify it as a tracker sites need — their
  *                 "Content"/"Anti-fraud"/"ConsentManagers" and player/hosting/utilities/consent/customer-
  *                 interaction categories, bundled as js/data/needed-trackers-data.json by
@@ -58,13 +60,15 @@ import { isBuiltinWhitelisted } from './matrix-classifier.js';
 import { isKnownTracker, preloadTrackerRadarData } from './tracker-radar-lookup.js';
 import { isDescendantHostnameOfIter } from '../util/utils.js';
 import { catchExpected } from '../data/expected-errors.js';
+import { TRACKING_ALLOW_COMPANIONS } from '../data/ruleset-companions.js';
 
 /******************************************************************************/
 // Config
 /******************************************************************************/
 
-// The hidden tracker-exception ruleset (manifest rule_resources id). Its path is read from the manifest, never retyped.
-export const TRACKER_EXCEPTION_RULESET_ID = 'ruleset_tracking_servers_allowlist';
+// The hidden tracker-exception rulesets (manifest rule_resources ids) — (11.2.1) one per tracking filter, DERIVED from
+// TRACKING_ALLOW_COMPANIONS (was the single ruleset_tracking_servers_allowlist). Paths are read from the manifest.
+export const TRACKER_EXCEPTION_RULESET_IDS = Object.freeze(Object.values(TRACKING_ALLOW_COMPANIONS));
 // Disconnect + Ghostery "needed" trackers (tools/build-needed-trackers.mjs): { domains: { <domain>: [...] } }.
 export const NEEDED_TRACKERS_FILE = '/js/data/needed-trackers-data.json';
 
@@ -153,15 +157,16 @@ async function fetchBundledJson(file, context) {
 async function loadNeededHosts() {
     const generation = loadGeneration;
     const resources = browser.runtime.getManifest().declarative_net_request?.rule_resources ?? [];
-    const resource = resources.find(r => r.id === TRACKER_EXCEPTION_RULESET_ID);
+    const exceptionResources = resources.filter(r => TRACKER_EXCEPTION_RULESET_IDS.includes(r.id));
     // GUARD (init): start empty, so a missing/unreadable file degrades to "not needed", never a throw.
     const anchored = new Set();
     const exact = new Set();
-    const [ rules, needed ] = await Promise.all([
-        resource !== undefined ? fetchBundledJson(resource.path, 'read tracker-exception ruleset for breakage risk') : null,
+    const [ needed, ...ruleFiles ] = await Promise.all([
         fetchBundledJson(NEEDED_TRACKERS_FILE, 'read needed-trackers data for breakage risk'),
+        ...exceptionResources.map(r => fetchBundledJson(r.path, 'read tracker-exception ruleset for breakage risk')),
     ]);
-    if ( rules !== null ) {
+    for ( const rules of ruleFiles ) {
+        if ( rules === null ) { continue; }
         const hosts = extractExceptionHosts(rules);
         for ( const h of hosts.anchored ) { anchored.add(h); }
         for ( const h of hosts.exact ) { exact.add(h); }

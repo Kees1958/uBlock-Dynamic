@@ -24,7 +24,9 @@ const MODULE = 'js/core/breakage-risk.js';
 const TRACKER_RADAR_FILE = 'js/data/tracker-radar-data.json';
 const NEEDED_TRACKERS_FILE = 'js/data/needed-trackers-data.json';
 const BUILD_TOOL = 'tools/build-needed-trackers.mjs';
-const MAX_SKIPPED = 2;                       // exception rules whose urlFilter names no host (11.0.4: 1, '.2o7.net/')
+// Exception rules whose urlFilter names no host (11.0.4: 1, '.2o7.net/'). (11.2.1) Summed over the four companions: the
+// same upstream line can land in more than one of them, so the ceiling is 2 per companion.
+const MAX_SKIPPED = 8;
 const UNLISTED_HOST = 'no-such-host.invalid'; // reserved TLD: on no list, ever
 const EXIT_PASS = 0, EXIT_FAIL = 1, EXIT_DID_NOT_RUN = 2;
 
@@ -70,11 +72,18 @@ for ( const whitelisted of [ false, true ] ) {
     }
 }
 
-// ── Parser: the shipped exception ruleset ───────────────────────────────────────────────────────
-const resource = manifest.declarative_net_request.rule_resources.find(r => r.id === M.TRACKER_EXCEPTION_RULESET_ID);
-if ( resource === undefined ) { didNotRun(`manifest has no ruleset ${M.TRACKER_EXCEPTION_RULESET_ID}`); }
-const rules = readJson(resource.path);
-const parsed = M.extractExceptionHosts(rules);
+// ── Parser: the shipped exception rulesets (11.2.1: one allow companion per tracking filter) ────────────────
+const exceptionResources = manifest.declarative_net_request.rule_resources.filter(r => M.TRACKER_EXCEPTION_RULESET_IDS.includes(r.id));
+if ( exceptionResources.length !== M.TRACKER_EXCEPTION_RULESET_IDS.length ) {
+    didNotRun(`manifest lacks a tracker-exception ruleset: has ${exceptionResources.map(r => r.id).join(', ')}`);
+}
+const parsed = { anchored: new Set(), exact: new Set(), skipped: 0 };
+for ( const resource of exceptionResources ) {
+    const one = M.extractExceptionHosts(readJson(resource.path));
+    for ( const h of one.anchored ) { parsed.anchored.add(h); }
+    for ( const h of one.exact ) { parsed.exact.add(h); }
+    parsed.skipped += one.skipped;
+}
 check(`parser: at most ${MAX_SKIPPED} exception rule(s) name no host`, parsed.skipped <= MAX_SKIPPED, `${parsed.skipped} skipped`);
 check('parser: anchored and exact hosts both found', parsed.anchored.size > 0 && parsed.exact.size > 0,
     `${parsed.anchored.size} anchored, ${parsed.exact.size} exact`);

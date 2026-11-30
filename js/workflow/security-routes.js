@@ -33,8 +33,7 @@ import {
     saveSecurityConfig,
 } from '../data/config.js';
 
-import { applySeamlessSwitch, getAutoDenyState } from '../core/cookie-clicker-autodeny-manager.js';
-import { reconcileWorryFreeExtraSuppressionRule } from '../core/worry-free-extra-manager.js';
+import { applySeamlessSwitch } from '../core/cookie-clicker-autodeny-manager.js';
 import { registerCookieClickerAutoDenyContentScripts } from '../core/scripting-manager.js';
 import { COOKIE_BANNER_ACTIONS, COOKIE_BANNER_SETTING_KEY } from '../data/cookie-banner-action.js';
 import { POWER_TOOLS_EXPANDED_SETTING_KEY, POWER_TOOLS_SETTING_KEY, arePowerToolsShown } from '../data/power-tools.js';
@@ -50,14 +49,8 @@ import { SEAMLESS_ENABLED_SETTING_KEY } from '../data/seamless-switch.js';
 // its two always-false branches below. (The registration function itself, registerSecurityContentScripts(),
 // was removed in the same audit.)
 
-// The Worry-free extra filter lists: each one's switch is a session suppression rule
-// (worry-free-extra-manager.js), re-derived from the current session state. (10.3.0 bug fix: these keys
-// used to fall through to updateSecurityRules(), which never touched the list switches, so toggling a
-// list DURING a session only took effect at the next session.)
-const WORRY_FREE_LIST_KEYS = new Set([
-    'worryFreeAdguardTrackingEnabled', 'worryFreeKees1958Enabled',
-    'worryFreePeterloweEnabled', 'worryFreeAdguardRemoveparamEnabled', 'worryFreeHageziEnabled',
-]);
+// (11.2.1) WORRY_FREE_LIST_KEYS removed with those settings: the tracking filters are ordinary filter lists,
+// switched through MSG_SET_RULESET_ENABLED like every other list (js/data/tracking-filters.js).
 
 // Persisted only, consulted at the next browser.runtime.onStartup (nothing to register right now; see
 // history-cleaner.js and cookie-clicker-autodeny-manager.js).
@@ -122,9 +115,6 @@ export async function handleSetSecurityConfig(request) {
         await applyPowerToolsChange(value);
     } else if ( SEAMLESS_SWITCH_KEYS.has(key) ) {
         await applySeamlessSwitch(value);
-    } else if ( WORRY_FREE_LIST_KEYS.has(key) ) {
-        const autoDenyState = await getAutoDenyState();
-        await reconcileWorryFreeExtraSuppressionRule(autoDenyState?.active === true, 'setSecurityConfig');
     } else if ( SECURITY_STARTUP_ONLY_KEYS.has(key) === false && POPUP_STATE_KEYS.has(key) === false ) {
         console.warn(`[uBlock-Dynamic] setSecurityConfig: '${key}' has no re-apply route — saved only`);
     }

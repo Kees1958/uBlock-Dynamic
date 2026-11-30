@@ -22,10 +22,9 @@
 //   - Per-site rules (hide rules, scriptlets) are kept ONLY for a site that is inside the
 //     in-scope TLD set AND in the CrUX top-1M. Rules for sites nobody visits cost download
 //     size and give no benefit.
-//   - Network rules must be host-anchored with a LITERAL host (`||host…`). This ruleset is
-//     suppressed outside Worry-free sessions by a requestDomains-scoped allow rule
-//     (worry-free-extra-manager.js); a rule with no literal host (path-only pattern, or a
-//     `*` in the host) cannot be suppressed that way and would block outside a session.
+//   - Network rules must be host-anchored with a LITERAL host (`||host…`). (Written when this ruleset was
+//     suppressed outside Worry-free sessions by a requestDomains-scoped allow rule; it is an always-on default since
+//     10.0.7 and that mechanism was removed in 11.2.1 — the gate is kept as the list's shape rule.)
 //   - Only ONE upstream list (AdGuard popups_specific) is category-filtered: it is a broad
 //     "everything popup-like" list, and only the newsletter / notification / promo /
 //     cookie-flag / survey / login-wall / chat prompts were wanted from it. The other five

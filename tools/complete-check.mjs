@@ -158,10 +158,9 @@
 //      scope would block outside a session), one category-filtered source. The runtime
 //      half (session gate + $worryfree exemption) is in step 40's test, section 4.
 //  44. Worry-free annoyances list network suppression (tools/test-annoyances-suppression.mjs)
-//      — drives the REAL reconcileWorryFreeExtraSuppressionRule() against the SHIPPED
-//      rulesets/ruleset_annoyances.json: every block rule's host must be inside the
-//      suppression rule's requestDomains, or that rule would block outside a Worry-free
-//      session. (A first build produced exactly one such rule; this is the guard.)
+//      — the retired suppression mechanism stays retired: no live id, no source using the
+//      retired id (11.2.1: static, the session-rule manager was removed), every shipped
+//      block rule at the default priority.
 //  45. Worry-free annoyances list content-script gate (tools/test-annoyances-registration.mjs)
 //      — drives the REAL registerScriptletContentScripts()/registerCosmeticContentScripts()
 //      against the shipped registries: not registered without a session or with the checkbox
@@ -934,6 +933,13 @@ await run('105. AdGuard scriptlet patches — abort rejections, unload policy (1
 // keeps only the ad-word selector, and the saved one holds on the next visit (fault-verified: fails without the pass).
 await run('106. Empty ad placeholders — CNN wrapper, Volkskrant container, look-alikes kept (11.2.0; skipped without Chrome)', () => {
     execFileSync(process.execPath, [ 'tools/e2e-ad-placeholders.mjs' ], { stdio: 'inherit', cwd: ROOT });
+});
+
+// ── 107. Tracking filters (11.2.1, owner's decision 2026-11-30) ──
+// Ordinary on/off lists independent of Seamless surfing, each with ONLY the exceptions for domains it blocks; the old
+// Seamless checkboxes are converted once (old storage shape), leftover off-switches released, retry on failure.
+await run('107. Tracking filters — independent on/off lists, per-list exceptions, one-time conversion (11.2.1)', () => {
+    execFileSync(process.execPath, [ 'tools/test-tracking-filters.mjs' ], { stdio: 'inherit', cwd: ROOT });
 });
 
 // ── Summary ───────────────────────────────────────────────────────────

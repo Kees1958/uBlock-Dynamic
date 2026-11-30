@@ -119,12 +119,13 @@
  *                                                                      DECLINES banners (js/core/cmp-loader-block-manager.js)
  *      9 200  COOKIE_NOTICE_BLOCK_PRIORITY                 session     (11.0.0) cookie-notice block rules, same manager,
  *                                                                      same rule (decline only, saved-rule sites excluded)
- *      9 000  WORRY_FREE_EXTRA_ALLOW_PRIORITY              session     Per-list off-switch for the extra lists
- *      8 000  WORRY_FREE_EXTRA_LISTS_PRIORITY              static      The Worry-free extra lists (AdGuard tracking,
- *                                                                      Kees1958, Peter Lowe; Disconnect removed 10.7.1)
- *      8 000  WORRY_FREE_EXTRA_LISTS_ALLOWLIST_PRIORITY    static      (10.7.1) Hidden, always-on AdGuard @@ exceptions for
- *                                                                      those three lists — same number on purpose: on a tie
- *                                                                      an allow beats a block, and it stays below 9 000/10 000
+ *     (9 000  WORRY_FREE_EXTRA_ALLOW_PRIORITY              session     RETIRED 11.2.1: per-list off-switch for the extra
+ *                                                                      lists — they are ordinary on/off lists now. Reserved.)
+ *      8 000  WORRY_FREE_EXTRA_LISTS_PRIORITY              static      The tracking filters (HaGeZi Light, Peter Lowe,
+ *                                                                      Kees1958, AdGuard tracking servers; 11.2.1: on/off lists)
+ *      8 000  WORRY_FREE_EXTRA_LISTS_ALLOWLIST_PRIORITY    static      Their hidden @@ exceptions — (11.2.1) one companion per
+ *                                                                      list, switched with it — same number on purpose: on a
+ *                                                                      tie an allow beats a block, and it stays below 10 000
  *  (1 000-1 002 SECURITY_RULES_/PORT_/LOCAL_NETWORK_PRIORITY — RETIRED 10.3.0: the Privacy & Security
  *            security-toggle rules moved to 3P-Matrix. 900 HIGH_RISK_HEADERS_PRIORITY — RETIRED 10.3.0 too.
  *            Not reused — see RETIRED_PROTECTION_RULE_RANGES at the end of this file.)
@@ -452,12 +453,10 @@ export const WORRY_FREE_EXTRA_LISTS_PRIORITY = 8_000;   // 9.9.1 ladder: was 170
 /** @alias Named role: the hidden allow list sits at exactly the extra lists' priority (tie -> allow wins); both names are imported. */
 export const WORRY_FREE_EXTRA_LISTS_ALLOWLIST_PRIORITY = WORRY_FREE_EXTRA_LISTS_PRIORITY;
 // (10.0.7) ruleset_adguard_base_removeparam ("AdGuard remove tracking parameters") — a pure $removeparam
-// (redirect-action) list with no domain list to scope a suppression rule to. Its priority pair sits
-// deliberately LOW: below the per-list off-switch (9 000), the Worry-free extras (8 000) and any
-// default-list `@@` exception (10 000) — all of which still take precedence — because this is a narrow,
-// single-purpose suppression. The suppression rule (+1) beats the list itself while the toggle is off.
+// (redirect-action) list. Its priority sits deliberately LOW: below the other tracking filters (8 000) and any
+// default-list `@@` exception (10 000) — all of which still take precedence. (11.2.1) An ordinary on/off list now;
+// its suppression rule at 501 (WORRY_FREE_ADGUARD_REMOVEPARAM_SUPPRESS_PRIORITY) was removed with the off-switches.
 export const WORRY_FREE_ADGUARD_REMOVEPARAM_PRIORITY = 500;
-export const WORRY_FREE_ADGUARD_REMOVEPARAM_SUPPRESS_PRIORITY = 501;
 // The retired advanced-tier priority band (see the RETIRED note by the SCP
 // constants). Declared so tools/check-dnr-priority-order.mjs can assert that
 // nothing is placed inside it, instead of the band living only in comments.
@@ -538,6 +537,9 @@ export const COOKIE_NOTICE_BLOCK_PRIORITY = 9_200;
 export const COOKIE_NOTICE_BLOCK_RULES_BASE_ID = 20_100_000;
 export const COOKIE_NOTICE_BLOCK_RULES_MAX = 3_000;
 
+// RETIRED (11.2.1): the per-list off-switch of the tracking filters (session allow rules) was removed — they are ordinary
+// on/off lists. Kept, unused, so 9 000 is not reassigned and tools/check-dnr-priority-order.mjs keeps the ladder.
+/** @public Reserved/retired priority — never reassigned; asserted by tools/check-dnr-priority-order.mjs. */
 export const WORRY_FREE_EXTRA_ALLOW_PRIORITY = 9_000;   // 9.9.1 ladder: was 200. Just above the extras (8 000), just BELOW the default lists (10 000)
 
 // ID range for the WORRY_FREE_EXTRA_ALLOW_PRIORITY (160) allow rule — a
@@ -663,8 +665,8 @@ export const WORRY_FREE_EASYLIST_ADSERVERS_RULES_RETIRED_BASE_ID = 13_000_007;
 // (same ruleset, same purpose, so no other meaning is attached to the number).
 export const WORRY_FREE_PETERLOWE_RULES_BASE_ID          = 13_000_008;
 // RETIRED (10.7.1): ruleset_disconnect_other (Disconnect Cryptomining + Fingerprinting) was removed, per
-// explicit request. Its id is kept, unused, and never reassigned; worry-free-extra-manager.js removes a
-// leftover session rule with this id (RETIRED_SUPPRESSION_RULE_IDS).
+// explicit request. Its id is kept, unused, and never reassigned; (11.2.1) js/core/tracking-filters-retirement.js
+// removes a leftover session rule with this id.
 export const WORRY_FREE_DISCONNECT_OTHER_RULES_RETIRED_BASE_ID = 13_000_009;
 
 // RETIRED (this release) — was the domain-scoped suppression rule for
@@ -722,6 +724,9 @@ export const WORRY_FREE_ADGUARD_REMOVEPARAM_RULES_BASE_ID = 13_000_026;
 // lists. ID CHECK — 027: the next free id after 026 (grep of the whole 13_000_0xx band + check-dnr-id-ranges).
 //   027 — ruleset_hagezi_light: domain-scoped suppression (worryFreeHageziEnabled)
 export const WORRY_FREE_HAGEZI_RULES_BASE_ID = 13_000_027;
+// RETIRED (11.2.1): every per-list off-switch above (13_000_006, 008, 025, 026, 027) — the tracking filters are
+// ordinary on/off lists. Ids kept, unused, never reassigned; js/core/tracking-filters-retirement.js removes a leftover
+// session rule with any of them once, at the update.
 
 
 // (10.0.3) Declared separately from GPC_RULES_RETIRED_BASE_ID above (a

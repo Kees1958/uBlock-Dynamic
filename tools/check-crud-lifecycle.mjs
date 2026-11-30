@@ -78,7 +78,7 @@ const PROCESS_REGISTRY = Object.freeze({
 const LEGACY_UNAUDITED = Object.freeze([
     'js/core/cookie-clicker-autodeny-manager.js', 'js/core/filter-manager.js', 'js/core/mode-manager.js',
     'js/core/ruleset-manager.js', 'js/core/scripting-manager.js', 'js/core/site-mode-manager.js',
-    'js/core/worry-free-extra-manager.js',
+    // (11.2.1) js/core/worry-free-extra-manager.js removed — the file is deleted with the tracking-filter off-switches.
 ]);
 const PROCESS_MODULE_RE = /(-manager\.js|^exempt-domains\.js)$/;
 
