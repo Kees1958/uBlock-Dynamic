@@ -40,7 +40,7 @@ convention and are kept as they are.
   `:root.mobile label { flex-grow: 1 }` had stretched every label across its row (the spread-out rows).
 - Warning line 2 (owner's text): "Start with low risk fingerprint signals, then try medium, all often breaks websites".
 
-## 11.3.0 — (tools 3.0.20) Fake values (phase 1), identifiability, same-site host scope, restored-rule conversion; Options row (owner's decisions 2026-11-30)
+## 11.3.0 — (tools 3.0.20, re-zipped with tools 3.0.21) Fake values (phase 1), identifiability, same-site host scope, restored-rule conversion; Options row (owner's decisions 2026-11-30)
 - **Fake values, phase 1** (design doc "uBD — Fake values instead of blocking, with an identifiability indicator").
   Owner's answers: where a fake exists Block is dropped completely (row and bulk) — Block only for signals without a
   fake; one "Fake all"; strength Balanced only (no answer -> recommended); saved Block rules that have a Fake are
