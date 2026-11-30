@@ -77,6 +77,26 @@ still exempts a site from the tracking filters — the per-site way out. **tools
     placeholder without an ad word of its own (nothing keepable). `run.unsavedPlaceholderCount` now counts those, and
     Apply reports "saved; N stay hidden for this visit only" or "cannot be saved: hidden for this visit only".
   - Tests: test-ad-cleaner (three buttons, disabled states, Apply texts), e2e-ad-placeholders (click target moved).
+- Re-checked placeholders (owner, after reading the Volkskrant box's markup `div._1jlvvjg0._1jlvvjg3.h1-container >
+  div#h1` — no ad word in any id / class / data-*, "Advertentie" drawn by CSS ::before). The 11.2.0 rule saved only
+  ad-word selectors because a saved selector is applied blindly; such a box was hidden for that page view only.
+  - js/data/ad-cleaner.js: `isReadableClassName()` (lower-case words joined by - / _; a 4+ character word with a digit,
+    a leading underscore or upper case means a generated class — Volkskrant's `_1jlvvjg0`, emotion `css-…`,
+    styled-components `sc-…`, styled-jsx `jsx-…`), `CHECKED_PLACEHOLDER_TAGS`, `CHECKED_LABEL_PLACES` (box / inside ×
+    ::before / ::after, or the box's whole text), `isCheckedPlaceholderRequest()`, `buildCheckedPlaceholderRule()`.
+  - The rule is a procedural cosmetic filter in the picker's compiled format, run by css-procedural-api.js on every
+    visit and page change: `tag.cls:not(:has(<content elements, links>)):not(:has-text(<any text but one ad label>))`
+    plus the label where it was found (`:matches-css-before/after(content: <label>)`, on the box or `:has(*…)`, or
+    `:has-text(<label>)`). The filterer un-hides a node that stops matching, so a box that fills shows again.
+  - The page script reports only `{ tag, cls, place }` (`checkedPlaceholderOf()`, `labelPlaceOf()`); the service worker
+    validates the report and builds the rule (`handleAdCleanerKeep` `checked`) — a page never sends rule text.
+  - Tests: test-ad-cleaner — mirrors (tags, places, isReadableClassName on 15 samples), the built rule equals
+    ExtSelectorCompiler's output for its raw text for all five places, refusals (tag, generated class, unknown place,
+    injected text, limit); e2e-ad-placeholders (real Chrome) — saved as a re-checked rule, hidden again next visit, two
+    `.h1-container` look-alikes with real content stay, the box shows again when content arrives. Fault-verified:
+    without the `:not(:has-text())` condition the labelled look-alike is hidden and a filled box stays hidden.
+- **tools 3.0.18:** the re-zip of 11.2.1 (owner: "build it as 11.2.1") after the tests above changed — 3.0.17 was the
+  first 11.2.1 zip, before the re-checked placeholders.
 
 ## 11.2.0 — Empty ad placeholders; cookie banners (DPG gate, OneTrust late banners, Sourcepoint frame, BBC bar); scriptlet error reports (owner's live tests 2026-11-29)
 

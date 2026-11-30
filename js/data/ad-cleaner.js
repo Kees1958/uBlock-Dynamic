@@ -26,6 +26,12 @@
 //   AD_PLACEHOLDER_WORDS, AD_PLACEHOLDER_LABELS — (11.2.0) the empty-ad-placeholder heuristic's words (MIRRORED in the
 //                                         page script, proven equal by tools/test-ad-cleaner.mjs)
 //   isAdPlaceholderSelector(selector)   — (11.2.0) a selector the page script may ask to keep for an empty placeholder
+//   CHECKED_PLACEHOLDER_TAGS, CHECKED_LABEL_PLACES — (11.2.1) re-checked placeholders: allowed box tags, label places
+//   isReadableClassName(cls)            — (11.2.1) a class a person could have written (not a generated hash class);
+//                                         MIRRORED in the page script, proven equal by tools/test-ad-cleaner.mjs
+//   isCheckedPlaceholderRequest(req)    — (11.2.1) shape check of the page script's { tag, cls, place } report
+//   buildCheckedPlaceholderRule(req)    — (11.2.1) the compiled procedural rule that hides that box only while it
+//                                         is still empty and still labelled as an ad (null for a refused request)
 //
 // Pure data + pure functions: nothing to initialise, clear or release.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -135,4 +141,79 @@ export function isAdCleanerData(data) {
         && Array.isArray(data.unkeyed)
         && data.exceptions !== null && typeof data.exceptions === 'object'
         && Array.isArray(data.exemptSites);
+}
+
+// ── (11.2.1, owner's decision 2026-11-30) Re-checked placeholders ─────────────────────────────────────────────────────
+// A box with no ad word in its own name (Volkskrant: div.h1-container > div#h1, "Advertentie" drawn by CSS ::before)
+// used to be hidden for that page view only. Apply now saves it for the site through its READABLE class, as a procedural
+// rule that repeats the page script's test on every visit (js/scripting/css-procedural-api.js re-runs it on every page
+// change and shows the box again when it no longer matches):
+//   - no content element inside (CHECKED_CONTENT_SELECTOR) — a picture, frame, link or form field means real content;
+//   - no text other than an ad label (`:not(:has-text(/…/))`);
+//   - and still labelled as an ad, where the page script found the label (CHECKED_LABEL_PLACES).
+// The page script reports only { tag, cls, place }; the service worker builds the rule here — a page never sends a rule.
+export const CHECKED_PLACEHOLDER_TAGS = Object.freeze([ 'div', 'section', 'aside', 'span', 'li', 'figure' ]);
+export const CHECKED_LABEL_PLACES = Object.freeze({
+    BOX_BEFORE:    'box-before',      // the box's own ::before content is an ad label
+    BOX_AFTER:     'box-after',       // ...its own ::after
+    INSIDE_BEFORE: 'inside-before',   // an element inside the box (Volkskrant's #h1) has it as ::before
+    INSIDE_AFTER:  'inside-after',    // ...as ::after
+    TEXT:          'text',            // the box's whole text is an ad label
+});
+// MIRROR of the page script's PLACEHOLDER_CONTENT_TAGS (lower case) plus links: any of these inside = real content.
+const CHECKED_CONTENT_SELECTOR = 'img, picture, video, audio, iframe, canvas, svg, object, embed, input, select, textarea, button, a';
+// Readable class: lower case, starts with a letter, words joined by - or _ (h1-container, top-banner__box). A generated
+// class (Volkskrant's _1jlvvjg0, emotion's css-1x2y3z, styled-components' sc-AbCdE) fails: leading underscore, upper
+// case, or a word of READABLE_HASH_WORD_MIN_LEN+ characters with a digit in it (styled-jsx's jsx-3456789 too).
+const READABLE_CLASS_RE = /^[a-z][a-z0-9]*(?:(?:-|_|--|__)[a-z0-9]+)*$/;
+const READABLE_CLASS_MAX_LEN = 48;
+const READABLE_HASH_WORD_MIN_LEN = 4;
+export function isReadableClassName(cls) {
+    if ( typeof cls !== 'string' || cls.length > READABLE_CLASS_MAX_LEN || READABLE_CLASS_RE.test(cls) === false ) { return false; }
+    return cls.split(/[-_]+/).every(w => w.length < READABLE_HASH_WORD_MIN_LEN || /\d/.test(w) === false);
+}
+export function isCheckedPlaceholderRequest(req) {
+    return req !== null && typeof req === 'object'
+        && CHECKED_PLACEHOLDER_TAGS.includes(req.tag)
+        && isReadableClassName(req.cls)
+        && Object.values(CHECKED_LABEL_PLACES).includes(req.place);
+}
+function regexEscape(s) { return s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&'); }
+const LABEL_ALTERNATION = AD_PLACEHOLDER_LABELS.map(regexEscape).join('|');
+// Text of the box that is NOT (nothing or one ad label): matching it means real text, so the rule must not hide.
+const NON_LABEL_TEXT_RE = `/^(?!\\s*(?:${LABEL_ALTERNATION})?\\s*$)/i`;
+// The whole text is one ad label.
+const LABEL_TEXT_RE = `/^\\s*(?:${LABEL_ALTERNATION})\\s*$/i`;
+// CSS content is reported with its quotes: "Advertentie".
+const LABEL_CONTENT_RE = [ `^"(?:${LABEL_ALTERNATION})"$`, 'i' ];
+const LABEL_CONTENT_RAW = `/^"(?:${LABEL_ALTERNATION})"$/i`;
+
+// The compiled form is what js/core/ext-selector-compiler.js produces for `raw` (the picker's format, stored as JSON in
+// the custom filters); tools/test-ad-cleaner.mjs compiles `raw` with the real compiler and requires the same object.
+export function buildCheckedPlaceholderRule(req) {
+    if ( isCheckedPlaceholderRequest(req) === false ) { return null; }
+    const base = `${req.tag}.${req.cls}:not(:has(${CHECKED_CONTENT_SELECTOR}))`;
+    const baseRaw = `${req.tag}.${req.cls}:not(:has(${CHECKED_CONTENT_SELECTOR.replace(/, /g, ',')}))`;
+    const notText = [ 'not', { selector: '', tasks: [ [ 'has-text', NON_LABEL_TEXT_RE.replace(/\\\\/g, '\\') ] ] } ];
+    const notTextRaw = `:not(:has-text(${NON_LABEL_TEXT_RE.replace(/\\\\/g, '\\')}))`;
+    const pseudo = req.place.endsWith('after') ? 'after' : 'before';
+    const cssTask = [ `matches-css-${pseudo}`, { name: 'content', pseudo, value: LABEL_CONTENT_RE } ];
+    const cssRaw = `:matches-css-${pseudo}(content: ${LABEL_CONTENT_RAW})`;
+    let tasks, raw;
+    switch ( req.place ) {
+    case CHECKED_LABEL_PLACES.TEXT:
+        tasks = [ [ 'has-text', LABEL_TEXT_RE.replace(/\\\\/g, '\\') ] ];
+        raw = `${baseRaw}:has-text(${LABEL_TEXT_RE.replace(/\\\\/g, '\\')})`;
+        break;
+    case CHECKED_LABEL_PLACES.BOX_BEFORE:
+    case CHECKED_LABEL_PLACES.BOX_AFTER:
+        tasks = [ notText, cssTask ];
+        raw = `${baseRaw}${notTextRaw}${cssRaw}`;
+        break;
+    default:   // INSIDE_BEFORE / INSIDE_AFTER
+        tasks = [ notText, [ 'has', { selector: '*', tasks: [ cssTask ] } ] ];
+        raw = `${baseRaw}${notTextRaw}:has(*${cssRaw})`;
+        break;
+    }
+    return JSON.stringify({ selector: base, tasks, raw });
 }

@@ -105,7 +105,7 @@
     "id": "ruleset_adguard_german",
     "specificDataFile": "rulesets/ruleset_adguard_german-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_adguard_german-cosmetic-loader.js",
-    "v": "odl50v"
+    "v": "1goco6v"
   },
   {
     "id": "ruleset_adguard_french",

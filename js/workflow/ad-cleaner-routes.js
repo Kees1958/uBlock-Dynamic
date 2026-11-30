@@ -29,7 +29,7 @@
 //
 // Public interface:
 //   handleAdCleanerLaunch({ tabId })             — MSG_AD_CLEANER_LAUNCH (popup) and the right-click item
-//   handleAdCleanerKeep({ selectors }, sender)   — MSG_AD_CLEANER_KEEP (the page script's Apply button)
+//   handleAdCleanerKeep({ selectors, placeholders, checked }, sender) — MSG_AD_CLEANER_KEEP (the page script's Apply)
 //
 // Guards:
 //   launch — a numeric tab id; an http(s) page; a data file of the expected shape; failures are console warnings
@@ -42,7 +42,9 @@
 //            shipped list's selectors, not exempted for this site by EasyList, and passing the stylesheet guard; the
 //            hostname comes from the sender (Chrome's record), never from the message. (11.2.0) `placeholders`: empty
 //            ad placeholders the page script found — each must have one of the ad-word shapes of
-//            js/data/ad-cleaner.js isAdPlaceholderSelector() and pass the same stylesheet guard.
+//            js/data/ad-cleaner.js isAdPlaceholderSelector() and pass the same stylesheet guard. (11.2.1) `checked`:
+//            { tag, cls, place } reports of boxes without an ad word — each must pass isCheckedPlaceholderRequest(); the
+//            rule is BUILT HERE (buildCheckedPlaceholderRule()), never taken from the page.
 //
 // State owned: none. The data file is read per call and dropped when the call ends — nothing to clear or release.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -50,7 +52,8 @@
 import { browser } from '../data/ext.js';
 import {
     AD_CLEANER_DATA_FILE, AD_CLEANER_DATA_GLOBAL, AD_CLEANER_KEEP_MAX, AD_CLEANER_SCRIPT_FILES,
-    adCleanerExceptionsFor, isAdCleanerData, isAdCleanerSiteExempt, isAdPlaceholderSelector,
+    adCleanerExceptionsFor, buildCheckedPlaceholderRule, isAdCleanerData, isAdCleanerSiteExempt, isAdPlaceholderSelector,
+    isCheckedPlaceholderRequest,
 } from '../data/ad-cleaner.js';
 import { COOKIE_BANNER_ACTIONS, COOKIE_BANNER_BUNDLES } from '../data/cookie-banner-action.js';
 import { applyCookieBannerBundle } from '../core/cookie-banner-apply.js';
@@ -119,8 +122,11 @@ export async function handleAdCleanerKeep(request, sender) {
     if ( sender?.frameId !== 0 ) { return { ok: false }; }
     const selectors = request?.selectors ?? [];
     const placeholders = request?.placeholders ?? [];   // (11.2.0) optional; older page scripts send none
-    if ( Array.isArray(selectors) === false || Array.isArray(placeholders) === false
-        || selectors.length + placeholders.length === 0 || selectors.length + placeholders.length > AD_CLEANER_KEEP_MAX ) {
+    const checked = request?.checked ?? [];             // (11.2.1) optional
+    const total = (Array.isArray(selectors) ? selectors.length : 0) + (Array.isArray(placeholders) ? placeholders.length : 0)
+        + (Array.isArray(checked) ? checked.length : 0);
+    if ( Array.isArray(selectors) === false || Array.isArray(placeholders) === false || Array.isArray(checked) === false
+        || total === 0 || total > AD_CLEANER_KEEP_MAX ) {
         console.warn(`${LOG_PREFIX} keep refused: expected 1..${AD_CLEANER_KEEP_MAX} selectors`);
         return { ok: false };
     }
@@ -148,8 +154,17 @@ export async function handleAdCleanerKeep(request, sender) {
         console.warn(`${LOG_PREFIX} keep refused: a placeholder selector has no allowed shape`);
         return { ok: false };
     }
+    if ( checked.every(isCheckedPlaceholderRequest) === false ) {
+        console.warn(`${LOG_PREFIX} keep refused: a re-checked placeholder report has no allowed shape`);
+        return { ok: false };
+    }
+    const checkedRules = checked.map(buildCheckedPlaceholderRule);
+    if ( checkedRules.every(r => typeof r === 'string' && isSafePickedSelector(r)) === false ) {
+        console.warn(`${LOG_PREFIX} keep refused: a re-checked placeholder rule did not pass the stylesheet guard`);
+        return { ok: false };
+    }
     try {
-        await saveCustomCosmeticSelectors(hostname, [ ...new Set([ ...selectors, ...placeholders ]) ]);
+        await saveCustomCosmeticSelectors(hostname, [ ...new Set([ ...selectors, ...placeholders, ...checkedRules ]) ]);
         return { ok: true };
     } catch (reason) {
         console.warn(`${LOG_PREFIX} keep failed for`, hostname, reason);

@@ -16,8 +16,11 @@ extension). The full technical account is CHANGELOG_HISTORY.md.
 - **Ad & cookie leftover cleaner: three buttons, always — Apply, Undo, Close.** Apply saves what it found for that
   site, Undo shows everything again, Close ends and keeps them hidden for this visit. The Stop button is gone: the
   search now ends by itself after 8 seconds without page changes and never runs longer than 20 seconds (was 30 / 60,
-  which looked like it hung on busy pages). Empty boxes that have no ad name of their own cannot be saved for a site;
-  Apply now says so instead of the save button silently missing.
+  which looked like it hung on busy pages).
+- **Apply now also saves empty ad boxes without an ad name** (for example Volkskrant's "Advertentie" box,
+  `div.h1-container`): it saves them by their readable class with a check that runs again on every visit — the box
+  is hidden only while it is still empty and still labelled as an ad, and shows again as soon as real content
+  appears. Boxes with only computer-generated class names stay hidden for that visit only, and Apply says so.
 - **Filter lists refreshed** (2026-11-30).
 
 ## 11.2.0

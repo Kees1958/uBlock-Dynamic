@@ -99,6 +99,19 @@ const PLACEHOLDER_MAX_SCAN = 20000;       // elements looked at per pass, at mos
 const PLACEHOLDER_DELAY_MS = 400;         // after a pass hid list matches: their CSS is inserted asynchronously
 const PLACEHOLDER_MARK_ATTR = 'data-usd-ad-placeholder';   // marks a hidden placeholder for this page view
 const PLACEHOLDER_HIDE_CSS = `[${PLACEHOLDER_MARK_ATTR}]{display:none!important;}`;
+// (11.2.1) Re-checked placeholders — MIRROR of js/data/ad-cleaner.js CHECKED_PLACEHOLDER_TAGS / CHECKED_LABEL_PLACES /
+// isReadableClassName(), proven equal by tools/test-ad-cleaner.mjs. The service worker builds the rule from the report.
+const CHECKED_PLACEHOLDER_TAGS = Object.freeze([ 'div', 'section', 'aside', 'span', 'li', 'figure' ]);
+const CHECKED_LABEL_PLACES = Object.freeze({
+    BOX_BEFORE: 'box-before', BOX_AFTER: 'box-after', INSIDE_BEFORE: 'inside-before', INSIDE_AFTER: 'inside-after', TEXT: 'text',
+});
+const READABLE_CLASS_RE = /^[a-z][a-z0-9]*(?:(?:-|_|--|__)[a-z0-9]+)*$/;
+const READABLE_CLASS_MAX_LEN = 48;
+const READABLE_HASH_WORD_MIN_LEN = 4;
+function isReadableClassName(cls) {
+    if ( typeof cls !== 'string' || cls.length > READABLE_CLASS_MAX_LEN || READABLE_CLASS_RE.test(cls) === false ) { return false; }
+    return cls.split(/[-_]+/).every(w => w.length < READABLE_HASH_WORD_MIN_LEN || /\d/.test(w) === false);
+}
 // Never a placeholder: the page itself and its landmarks (a header with an empty ad slot still holds the menu).
 const PLACEHOLDER_NEVER_TAGS = Object.freeze(new Set([ 'HTML', 'BODY', 'MAIN', 'HEADER', 'NAV', 'FOOTER', 'FORM', 'ARTICLE', 'DIALOG' ]));
 // Rendered elements that are content, not an empty box.
@@ -208,7 +221,8 @@ const run = {
     hiddenCount: 0,
     placeholders: new Set(),       // (11.2.0) the empty ad placeholders hidden in this page view (elements)
     placeholderSelectors: new Set(),   // (11.2.0) ...and the ones of them that can be kept for the site (ad-word selectors)
-    unsavedPlaceholderCount: 0,        // (11.2.1) hidden boxes with no keepable selector — for the Apply message
+    checkedPlaceholders: new Map(),    // (11.2.1) key -> { tag, cls, place }: boxes saved as a re-checked rule
+    unsavedPlaceholderCount: 0,        // (11.2.1) hidden boxes with neither — for the Apply message
     placeholderCssInserted: false,
     cookieBannersAccepted: 0,      // (11.1.8) from the launch; shown on the panel
     // resources (released by stopRun / closePanel)
@@ -346,7 +360,8 @@ function survey() {
 //     siblings: a lazily loaded section (CNN's headline "stack": an empty ad slot beside headlines not rendered yet) is
 //     no ad space although it is empty for a moment.
 // The outermost such box is hidden (one CSS rule on a marker attribute, released by Undo). A box whose ad word is its
-// own (or its direct child's) id / class / data-* also gets a selector Apply can keep for the site.
+// own (or its direct child's) id / class / data-* also gets a selector Apply can keep for the site. (11.2.1) Any other
+// box with a readable class gets a re-checked rule instead (js/data/ad-cleaner.js buildCheckedPlaceholderRule()).
 
 function adWordTokens(text) {
     return String(text).replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
@@ -417,6 +432,28 @@ function isPlaceholderBox(el) {
     const info = emptyBoxInfo(el);
     return info !== null && info.signal;
 }
+// (11.2.1) Where the box's ad label is — the place the saved rule checks again on later visits — or null.
+function labelPlaceOf(box) {
+    if ( isAdLabelContent(pseudoText(box, '::before')) ) { return CHECKED_LABEL_PLACES.BOX_BEFORE; }
+    if ( isAdLabelContent(pseudoText(box, '::after')) ) { return CHECKED_LABEL_PLACES.BOX_AFTER; }
+    for ( const el of box.querySelectorAll('*') ) {
+        if ( isAdLabelContent(pseudoText(el, '::before')) ) { return CHECKED_LABEL_PLACES.INSIDE_BEFORE; }
+        if ( isAdLabelContent(pseudoText(el, '::after')) ) { return CHECKED_LABEL_PLACES.INSIDE_AFTER; }
+    }
+    const text = box.textContent.replace(/\s+/g, ' ').trim();
+    return text !== '' && isAdLabel(text) ? CHECKED_LABEL_PLACES.TEXT : null;
+}
+function isAdLabelContent(content) { return content !== '' && isAdLabel(content); }
+// (11.2.1) A box without an ad-word selector: its first readable class, for a rule the service worker builds and that
+// re-checks the box on every visit — or null (then it stays hidden for this visit only).
+function checkedPlaceholderOf(box) {
+    const tag = box.tagName.toLowerCase();
+    if ( CHECKED_PLACEHOLDER_TAGS.includes(tag) === false ) { return null; }
+    const cls = [ ...box.classList ].find(isReadableClassName);
+    const place = labelPlaceOf(box);
+    return cls === undefined || place === null ? null : { tag, cls, place };
+}
+
 // A keepable selector: the box's own ad word, else its only child's (as `tag:has(> …)`), else none.
 function placeholderSelector(box) {
     const own = adWordSelectorPart(box);
@@ -442,7 +479,10 @@ function placeholderPass() {
         box.setAttribute(PLACEHOLDER_MARK_ATTR, '');
         run.placeholders.add(box);
         const selector = placeholderSelector(box);
-        if ( selector !== null ) { run.placeholderSelectors.add(selector); } else { run.unsavedPlaceholderCount += 1; }
+        if ( selector !== null ) { run.placeholderSelectors.add(selector); continue; }
+        const checked = checkedPlaceholderOf(box);   // (11.2.1)
+        if ( checked !== null ) { run.checkedPlaceholders.set(`${checked.tag}.${checked.cls}|${checked.place}`, checked); }
+        else { run.unsavedPlaceholderCount += 1; }
     }
     run.hiddenCount += found.length;
     if ( run.placeholderCssInserted === false ) {
@@ -461,6 +501,7 @@ function releasePlaceholders() {
     for ( const box of run.placeholders ) { box.removeAttribute(PLACEHOLDER_MARK_ATTR); }
     run.placeholders.clear();
     run.placeholderSelectors.clear();
+    run.checkedPlaceholders.clear();
     run.unsavedPlaceholderCount = 0;
     run.placeholderCssInserted = false;
 }
@@ -541,6 +582,7 @@ function finish() {
     closePanel();
     run.matched.clear();
     run.placeholderSelectors.clear();   // (11.2.0) the markers stay while the page keeps the hidden boxes (no Undo)
+    run.checkedPlaceholders.clear();    // (11.2.1)
     run.placeholders.clear();
     if ( self[RUN_GLOBAL] === instance ) { self[RUN_GLOBAL] = undefined; }
 }
@@ -674,19 +716,20 @@ function closePanel() {
 // stays hidden for this visit only — and the panel says so instead of offering no way to save.
 const APPLY_TEXT = Object.freeze({
     all:     'Applied: removed on this site from now on.',
-    partly:  n => `Applied: saved for this site. ${n} of them have no ad name of their own and stay hidden for this visit only.`,
-    none:    'These have no ad name of their own, so they cannot be saved: hidden for this visit only.',
+    partly:  n => `Applied: saved for this site. ${n} of them have no name to save them by and stay hidden for this visit only.`,
+    none:    'These have no name to save them by: hidden for this visit only.',
     failed:  'Could not save this for this site.',
 });
 async function applyForSite() {
     const selectors = [ ...run.matched ];
     const placeholders = [ ...run.placeholderSelectors ];   // (11.2.0) checked by the background (isAdPlaceholderSelector)
+    const checked = [ ...run.checkedPlaceholders.values() ];   // (11.2.1) the background builds the re-checked rules
     const unsaved = run.unsavedPlaceholderCount;
     stopRun(STOP_REASONS.KEPT);
-    if ( selectors.length === 0 && placeholders.length === 0 ) { renderDone(APPLY_TEXT.none); return; }
+    if ( selectors.length === 0 && placeholders.length === 0 && checked.length === 0 ) { renderDone(APPLY_TEXT.none); return; }
     let response;
     try {
-        response = await sendToExtension({ what: MSG_KEEP, selectors, placeholders });
+        response = await sendToExtension({ what: MSG_KEEP, selectors, placeholders, checked });
     } catch (reason) {
         console.warn(`${LOG_PREFIX} apply failed:`, reason);
     }

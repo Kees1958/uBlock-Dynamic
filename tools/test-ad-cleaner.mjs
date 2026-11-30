@@ -72,6 +72,37 @@ check('isAdPlaceholderSelector: ad-word shapes only', ac.isAdPlaceholderSelector
     && ac.isAdPlaceholderSelector('#ad-top') && ac.isAdPlaceholderSelector('div[data-ad-slot="top"]')
     && ac.isAdPlaceholderSelector('div.h1-container') === false && ac.isAdPlaceholderSelector('div:has(> #h1)') === false
     && ac.isAdPlaceholderSelector('div .ad') === false && ac.isAdPlaceholderSelector('div.ad-x{}') === false && ac.isAdPlaceholderSelector('body') === false);
+// (11.2.1) Re-checked placeholders: tags, label places and the readable-class test mirrored in the page script.
+check('page script CHECKED_PLACEHOLDER_TAGS = js/data/ad-cleaner.js',
+    JSON.stringify(mirroredList('CHECKED_PLACEHOLDER_TAGS')) === JSON.stringify(ac.CHECKED_PLACEHOLDER_TAGS));
+{
+    const placesSrc = /const CHECKED_LABEL_PLACES = Object\.freeze\(\{([\s\S]*?)\}\);/.exec(pageSource)?.[1] ?? '';
+    const pagePlaces = Object.fromEntries([ ...placesSrc.matchAll(/(\w+): '([\w-]+)'/g) ].map(m => [ m[1], m[2] ]));
+    check('page script CHECKED_LABEL_PLACES = js/data/ad-cleaner.js', JSON.stringify(pagePlaces) === JSON.stringify(ac.CHECKED_LABEL_PLACES), JSON.stringify(pagePlaces));
+    const fnSrc = /const READABLE_CLASS_RE[\s\S]*?\nfunction isReadableClassName\(cls\) \{[\s\S]*?\n\}/.exec(pageSource)?.[0] ?? '';
+    const pageReadable = new Function(`${fnSrc}; return isReadableClassName;`)();
+    const samples = [ 'h1-container', 'container', 'top-banner__box', 'grid-col-12', 'ad-slot', '_1jlvvjg0', '_169qmbj1',
+        'css-1x2y3z', 'sc-AbCdE', 'jsx-3456789', 'Banner', 'a'.repeat(49), '', 'x--y', 'box_2024' ];
+    const diff = samples.filter(s => pageReadable(s) !== ac.isReadableClassName(s));
+    check('page script isReadableClassName() = js/data/ad-cleaner.js on every sample', fnSrc !== '' && diff.length === 0, diff.join(', '));
+    check('readable: Volkskrant h1-container yes; its generated _1jlvvjg0 / _169qmbj1 and css-/sc- hashes no',
+        ac.isReadableClassName('h1-container') && [ '_1jlvvjg0', '_169qmbj1', 'css-1x2y3z', 'sc-AbCdE', 'jsx-3456789' ].every(s => ac.isReadableClassName(s) === false));
+}
+// (11.2.1) The built rule is exactly what uBO's selector compiler makes of its own `raw` text, for every label place.
+{
+    const { ExtSelectorCompiler } = await import(path.join(ROOT, 'js/core/static-filtering-parser.js'));
+    const compiler = new ExtSelectorCompiler({ nativeCssHas: true });
+    for ( const place of Object.values(ac.CHECKED_LABEL_PLACES) ) {
+        const built = ac.buildCheckedPlaceholderRule({ tag: 'div', cls: 'h1-container', place });
+        const out = {};
+        const ok = built !== null && compiler.compile(JSON.parse(built).raw, out);
+        check(`built rule (${place}) = the compiler's output for its raw text`, ok && out.compiled === built);
+    }
+    check('builder refuses a body tag, a generated class and an unknown place', [
+        { tag: 'body', cls: 'h1-container', place: 'text' }, { tag: 'div', cls: '_1jlvvjg0', place: 'text' },
+        { tag: 'div', cls: 'h1-container', place: 'anywhere' }, null, 'div.h1-container',
+    ].every(r => ac.buildCheckedPlaceholderRule(r) === null));
+}
 check('page script keep message = MSG_AD_CLEANER_KEEP', pageSource.includes(`const MSG_KEEP = '${msgs.MSG_AD_CLEANER_KEEP}';`));
 check('page script hash seeds = AD_CLEANER_HASH_TYPES', pageSource.includes(`HASH_TYPE_ID = 0x${T.ID.toString(16)};`) && pageSource.includes(`HASH_TYPE_CLASS = 0x${T.CLASS.toString(16).toUpperCase()};`));
 
@@ -356,6 +387,18 @@ try {
         && local.get('site.www.example.com')?.includes('div.ad-slot-header__wrapper') === true);
     check('keep (11.2.0): a placeholder selector without an ad word is refused',
         (await routes.handleAdCleanerKeep({ selectors: [ knownKeyed ], placeholders: [ 'div.h1-container' ] }, sender)).ok === false);
+    {   // (11.2.1) re-checked placeholders: the page reports { tag, cls, place }, the service worker builds the rule
+        const report = { tag: 'div', cls: 'h1-container', place: ac.CHECKED_LABEL_PLACES.INSIDE_BEFORE };
+        const res = await routes.handleAdCleanerKeep({ selectors: [], checked: [ report ] }, sender);
+        check('keep (11.2.1): a re-checked placeholder is saved as the BUILT rule',
+            res.ok === true && local.get('site.www.example.com')?.includes(ac.buildCheckedPlaceholderRule(report)) === true);
+        check('keep (11.2.1): a report with a generated class is refused',
+            (await routes.handleAdCleanerKeep({ selectors: [], checked: [ { ...report, cls: '_1jlvvjg0' } ] }, sender)).ok === false);
+        check('keep (11.2.1): a report that carries its own rule text is refused (shape check)',
+            (await routes.handleAdCleanerKeep({ selectors: [], checked: [ { ...report, cls: 'x{display:block}' } ] }, sender)).ok === false);
+        check('keep (11.2.1): checked reports count towards the limit',
+            (await routes.handleAdCleanerKeep({ selectors: [], checked: Array(ac.AD_CLEANER_KEEP_MAX + 1).fill(report) }, sender)).ok === false);
+    }
     check('keep: refuses too many', (await routes.handleAdCleanerKeep({ selectors: Array(ac.AD_CLEANER_KEEP_MAX + 1).fill(knownKeyed) }, sender)).ok === false);
     const exemptSite = shipped.exemptSites[0];
     injected.length = 0;
