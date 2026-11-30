@@ -942,6 +942,13 @@ await run('107. Tracking filters — independent on/off lists, per-list exceptio
     execFileSync(process.execPath, [ 'tools/test-tracking-filters.mjs' ], { stdio: 'inherit', cwd: ROOT });
 });
 
+// ── 108. Fingerprint inspector rule scope (11.2.2, owner's decision 2026-11-30) ──
+// Rules saved for the site's domain; tracking frames/pixels for their third-party source host (unless sites need it) or
+// same-site folder; beacons in the do-nothing form; the one-time widening + merging of older rules; owner-held data.
+await run('108. Fingerprint inspector rule scope — domain, source host / folder, safe beacon, conversion (11.2.2)', () => {
+    execFileSync(process.execPath, [ 'tools/test-privacy-rule-scope.mjs' ], { stdio: 'inherit', cwd: ROOT });
+});
+
 // ── Summary ───────────────────────────────────────────────────────────
 console.log(`\n${'═'.repeat(70)}\nSUMMARY\n${'═'.repeat(70)}`);
 for ( const r of results ) {

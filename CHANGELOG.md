@@ -4,6 +4,17 @@ Short, per-release summary of what changed — no implementation detail.
 Lives in the project's docs (since 10.1.4 it is no longer shipped inside the
 extension). The full technical account is CHANGELOG_HISTORY.md.
 
+## 11.2.2
+- **Fingerprint inspector rules cover more, so they pile up less.** A rule is now saved for the site's whole domain
+  (nu.nl instead of www.nu.nl, cnn.com instead of edition.cnn.com). A "Hidden 1x1 tracking frame" or "Tracking pixel
+  image" rule now covers the whole source host for a third party (cdn.flipboard.com), or the first folder for the
+  site's own frames (www.nu.nl/sport/) — no longer one rule per article. Hosts websites need (payment such as Stripe,
+  sign-in services) keep the exact address, so checkout and log-in keep working. Your existing rules are converted and
+  merged once at the update.
+- **"Silent beacon tracking" is now low risk.** The rule no longer throws an error when a page touches sendBeacon (that
+  stopped scripts on some sites); it now quietly does nothing and tells the page it was sent. Existing beacon rules are
+  converted at the update.
+
 ## 11.2.1
 - **Filter lists tab: two groups, "Advertising filters" and "Tracking filters".** The tracking filters (HaGeZi Light,
   Peter Lowe, Kees1958, AdGuard tracking servers, AdGuard remove tracking parameters) no longer depend on Seamless

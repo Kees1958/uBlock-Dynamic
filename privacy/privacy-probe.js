@@ -18,6 +18,7 @@
     });
     function hasRule(name) { return activeRules.some(r => r.name === name); }
     function abortsProperty(path) { return activeRules.some(r => r.name === 'abort-on-property-read' && r.args?.[0] === path); }
+    function setsConstant(path) { return activeRules.some(r => r.name === 'set-constant' && r.args?.[0] === path); }   // (11.2.2)
 
     // De-dupe window: a single fingerprinting check often fires the exact
     // same {category, api, details} combination dozens of times per minute
@@ -246,7 +247,8 @@
             // for :visited link-color sniffing, not for pushState/
             // replaceState).
             if ( win.navigator ) {
-                wrapMethod(win.navigator, 'sendBeacon', 'beacon', args => String(args[0] || ''), () => abortsProperty('navigator.sendBeacon'));
+                // (11.2.2) Mitigated by the do-nothing form (set-constant) or the old throwing form (abort-on-property-read).
+                wrapMethod(win.navigator, 'sendBeacon', 'beacon', args => String(args[0] || ''), () => abortsProperty('navigator.sendBeacon') || setsConstant('navigator.sendBeacon'));
             }
             if ( win.navigator?.permissions ) {
                 wrapMethod(win.navigator.permissions, 'query', 'permissions', args => String(args[0]?.name || ''), () => abortsProperty('navigator.permissions.query'));

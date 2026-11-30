@@ -26,6 +26,8 @@
  *                                              the existing one instead of a
  *                                              duplicate if content already
  *                                              matches), returns { ok, error?, rule? }
+ *   rescopeCustomScriptletRules(scope)       — (11.2.2) one-time widening + merging of the Fingerprint
+ *                                              inspector's own rules (privacy-rule-scope.js)
  *   importCustomScriptletRules(rules, source) — same, but for many rules
  *                                              from one payload — batches
  *                                              the stored-rules read/write
@@ -570,6 +572,39 @@ export function getPrivacyInspectorScriptletRules() {
 
 export function clearPrivacyInspectorScriptletRules() {
     return clearScriptletRulesBySource(PRIVACY_SCRIPTLET_SOURCES);
+}
+
+// (11.2.2, owner's decision) The sources whose rules the Fingerprint inspector made itself, so their scope is ours to
+// widen (js/core/privacy-rule-scope.js). Never 'import' (a person's own ABP rules keep the site they named) and never
+// sandbox-authored rules.
+const RESCOPABLE_SOURCES = Object.freeze([ 'privacy-inspector', AUTO_PRIVACY_SOURCE ]);
+
+// (11.2.2) One-time conversion of rules saved before 11.2.2: each Fingerprint-inspector rule is rewritten by `scope`
+// ({ hostname, name, args } -> same, wider) and rules that become the same are merged into the first stored one (its
+// uid stays, so an open rule list keeps working) carrying the EARLIEST creation date of the merged rules. Exception rules are left alone. One read, one write — and none when nothing changes, so it
+// is idempotent. Returns { before, after } (the number of rescopable rules).
+export async function rescopeCustomScriptletRules(scope) {
+    const stored = await getCustomScriptletRules();
+    const kept = [];
+    let before = 0, after = 0, changed = false;
+    for ( const rule of stored ) {
+        if ( RESCOPABLE_SOURCES.includes(rule.source) === false || rule.exception === true ) { kept.push(rule); continue; }
+        before++;
+        const scoped = scope({ hostname: rule.hostname, name: rule.name, args: rule.args });
+        const next = { ...rule, hostname: scoped.hostname, name: scoped.name, args: scoped.args };
+        if ( next.hostname !== rule.hostname || next.name !== rule.name
+            || (next.args || []).join('\u0000') !== (rule.args || []).join('\u0000') ) { changed = true; }
+        const twin = kept.find(r => RESCOPABLE_SOURCES.includes(r.source) && isSameRuleContent(r, next));
+        if ( twin !== undefined ) {
+            changed = true;
+            if ( String(next.createdAt) < String(twin.createdAt) ) { twin.createdAt = next.createdAt; }
+            continue;
+        }
+        kept.push(next);
+        after++;
+    }
+    if ( changed ) { await writeCustomScriptletRules(kept); }
+    return { before, after };
 }
 
 // Manage Custom Rules' "Delete rules" toolbar button — same

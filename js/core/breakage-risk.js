@@ -4,15 +4,19 @@
  * indicator the Fingerprint Inspector shows, now per domain).
  *
  * Public interface:
- *   ensureBreakageRiskDataReady() — loads the two lazily-fetched inputs
+ *   BREAKAGE_RISK_OWNERS          — (11.2.2) who may hold the loaded data: the DNR tracking filter session and the
+ *                                   Fingerprint inspector (privacy-rule-scope.js widening its rules)
+ *   ensureBreakageRiskDataReady(owner) — loads the two lazily-fetched inputs
  *                                   (tracker-exception hosts below, and the
  *                                   DDG Tracker Radar dataset) once; idempotent,
  *                                   safe to call on every session start / SW wake
  *   breakageRiskOf(host)          — RISK_HIGH | RISK_MEDIUM | RISK_LOW | RISK_UNKNOWN
  *   classifyBreakageRisk(signals) — the pure rule (exported for the test)
  *   extractExceptionHosts(rules)  — the pure ruleset parser (exported for the test)
- *   resetBreakageRiskCache()      — release guard: matrix-panel.js stopMatrix() drops the host sets with the
- *                                   session; the next session start loads them again
+ *   releaseBreakageRiskData(owner) — (11.2.2) release guard: an owner is done; the host sets are dropped when no
+ *                                   owner holds them any more (matrix-panel.js stopMatrix(), privacy-inspector.js
+ *                                   stopPrivacyInspector()); the next ensure loads them again
+ *   resetBreakageRiskCache()      — drops them at once, whoever holds them (tests, and the release above)
  *
  * THE RULE (owner's decision 2026-11-23) — first match wins, highest risk first:
  *   HIGH    — on the built-in whitelist (matrix-classifier isBuiltinWhitelisted):
@@ -181,15 +185,29 @@ async function loadNeededHosts() {
     exceptionCoveredHosts = covered;
 }
 
-export async function ensureBreakageRiskDataReady() {
+// (11.2.2) Owners holding the loaded data. INIT: ensure adds its owner; RELEASE: releaseBreakageRiskData() removes it
+// and drops the data when the set is empty — so one feature ending never pulls the data from under the other.
+export const BREAKAGE_RISK_OWNERS = Object.freeze({
+    MATRIX: 'dnr-tracking-filter', INSPECTOR: 'fingerprint-inspector', CONVERSION: 'rule-scope-conversion',
+});
+const owners = new Set();
+
+export async function ensureBreakageRiskDataReady(owner = BREAKAGE_RISK_OWNERS.MATRIX) {
+    owners.add(owner);
     if ( loadPromise === null ) {
         loadPromise = Promise.all([ loadNeededHosts(), preloadTrackerRadarData() ]);
     }
     await loadPromise;
 }
 
-// Release guard — drops the cached host sets; the next ensureBreakageRiskDataReady() reloads them.
+export function releaseBreakageRiskData(owner) {
+    owners.delete(owner);
+    if ( owners.size === 0 ) { resetBreakageRiskCache(); }
+}
+
+// Drops the cached host sets at once; the next ensureBreakageRiskDataReady() reloads them.
 export function resetBreakageRiskCache() {
+    owners.clear();
     loadGeneration++;
     exceptionAnchoredHosts = null;
     exceptionCoveredHosts = null;

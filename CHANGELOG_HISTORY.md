@@ -17,6 +17,38 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
+## 11.2.2 — Fingerprint inspector rule scope, safe beacon mitigation (tools 3.0.19, owner's decisions 2026-11-30)
+
+**What / why.** The owner's Manage custom rules list showed one "Hidden 1x1 tracking frame" rule per nu.nl article
+(`prevent-element-src-loading iframe https://www.nu.nl/<section>/<article>` — the address without query string) and
+asked to block on a higher level. That scriptlet stops EVERY element of the tag whose address contains the match,
+whatever its size, so a whole-host rule can hit a site's own players or a payment frame. Decisions asked: "safe mix"
+for the address, the site's whole domain for every inspector rule. Asked separately: beacons were rated High because
+`abort-on-property-read navigator.sendBeacon` throws on read (nos.nl / bnr.nl broke); owner chose the do-nothing form.
+
+**How.**
+1. `js/core/privacy-rule-scope.js` (new, pure): `siteDomainOf()` (matrix-classifier `etldPlusOne`, IP / single label /
+   `*` kept), `elementSrcMatch()` (third-party -> `origin/` unless `breakageRiskOf()` is HIGH or MEDIUM -> exact;
+   same-site -> first folder, never the whole host), `scopePrivacyRule()` (also replaces RETIRED_MITIGATIONS: the
+   throwing beacon form -> `set-constant navigator.sendBeacon trueFunc`), `isElementSrcRuleCovering()`.
+2. `handleAddPrivacyScriptletRule` widens every Select / Block All rule there (one place); Block All's extras are
+   applied for the domain too. The inspector page decides "already blocked" by coverage (`isRowMitigated()`), not by
+   exact key, and its Select tooltip names the domain.
+3. Breakage data owners (`BREAKAGE_RISK_OWNERS`, `releaseBreakageRiskData()`): the DNR tracking filter, the
+   Fingerprint inspector (released in `stopPrivacyInspector()`) and the conversion each hold it; it is dropped when the
+   last owner releases — one feature ending no longer pulls it from under another.
+4. Conversion: `js/core/privacy-rule-rescope.js` from `runVersionMigration()` (retried on failure) ->
+   `custom-scriptlets.js rescopeCustomScriptletRules()`: only 'privacy-inspector' / 'auto-privacy' rules, never
+   imported or exception rules; merged rules keep the first uid and the earliest date; no write when nothing changes.
+5. Beacon: inspector map -> set-constant, group moved to the Low tier, help text rewritten; RULE_INFO entry (Low)
+   for the new form; the probe treats either form as mitigated.
+6. Found by the new test: `tracker-radar-lookup.js` threw when its data file parsed to null — now degrades to "no
+   match" (and looks up own keys only).
+
+**Tests.** New `tools/test-privacy-rule-scope.mjs` (check 108): domains, address levels incl. Stripe via the real
+verdict, other rules, the route, coverage, conversion of the owner's screenshot rules (merge, earliest date, Stripe
+exact, imported / exception untouched, beacon converted, idempotent), wiring. **tools 3.0.19.**
+
 ## 11.2.1 — Tracking filters independent of Seamless surfing, each with its own exceptions (tools 3.0.17, owner's decisions 2026-11-30)
 
 **What / why.** The owner asked to clean up the Filter lists tab: "Built-in filter lists" becomes **Advertising

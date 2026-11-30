@@ -88,7 +88,9 @@ export function preloadTrackerRadarData() {
     if ( preloadPromise === undefined ) {
         preloadPromise = fetch(webext.runtime.getURL('/js/data/tracker-radar-data.json'))
             .then(resp => resp.json())
-            .then(data => { trackerRadarDomains = data; })
+            // GUARD (11.2.2): a file that parses to null or a non-object (found by tools/test-privacy-rule-scope.mjs)
+            // must not replace the empty map — lookupTracker() then threw instead of degrading to "no match".
+            .then(data => { trackerRadarDomains = data !== null && typeof data === 'object' ? data : {}; })
             .catch(reason => {
                 console.error(`[uBlock-Dynamic] preloadTrackerRadarData/${reason}`);
             });
@@ -107,7 +109,7 @@ export function lookupTracker(hostname) {
     if ( typeof hostname !== 'string' || hostname === '' ) { return null; }
     let host = hostname.toLowerCase();
     for (;;) {
-        const entry = trackerRadarDomains[host];
+        const entry = Object.hasOwn(trackerRadarDomains, host) ? trackerRadarDomains[host] : undefined;   // own keys only ('constructor' is no tracker)
         if ( entry !== undefined ) { return entry; }
         const dot = host.indexOf('.');
         if ( dot === -1 ) { return null; }

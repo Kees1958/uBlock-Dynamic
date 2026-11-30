@@ -427,6 +427,7 @@ import {
 import { clearBrowsingDataOnBrowserStartup } from '../core/history-cleaner.js';
 import { retirePauseFiltering } from '../core/pause-filtering-retirement.js';
 import { retireSeamlessTrackingSwitches } from '../core/tracking-filters-retirement.js';
+import { rescopeFingerprintInspectorRules } from '../core/privacy-rule-rescope.js';
 import { registerBlockedPopupCloser } from '../core/blocked-popup-closer.js';
 import { applySeamlessSwitch, clearAutoDenyOnBrowserStartup, retireTimedSession, startAutoDeny } from '../core/cookie-clicker-autodeny-manager.js';
 import { catchExpected, EXPECTED_ERRORS } from '../data/expected-errors.js';
@@ -771,6 +772,14 @@ async function runVersionMigration(currentVersion) {
     } catch (reason) {
         retryAtNextStart = true;
         console.error('[uBlock-Dynamic] runVersionMigration: 11.2.1 tracking-filter conversion failed (retried at the next start):', reason);
+    }
+    // (11.2.2) Fingerprint inspector rules saved before 11.2.2 are widened like new ones (site domain; a tracking frame /
+    // pixel for its source host or folder) and per-article duplicates merged. Idempotent; retried on failure.
+    try {
+        await rescopeFingerprintInspectorRules();
+    } catch (reason) {
+        retryAtNextStart = true;
+        console.error('[uBlock-Dynamic] runVersionMigration: 11.2.2 Fingerprint inspector rule rescope failed (retried at the next start):', reason);
     }
     // (10.5.0, audit finding) Persist the version the steps above ran for. It used to be set in memory
     // only, so after every browser restart rulesetConfig.version was '' again: every browser start was

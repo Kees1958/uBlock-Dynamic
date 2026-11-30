@@ -52,6 +52,8 @@ import {
     clearPrivacyInspectorScriptletRules,
 } from '../core/custom-scriptlets.js';
 import { catchExpected, EXPECTED_ERRORS } from '../data/expected-errors.js';
+import { BREAKAGE_RISK_OWNERS, breakageRiskOf, ensureBreakageRiskDataReady } from '../core/breakage-risk.js';
+import { scopePrivacyRule, siteDomainOf } from '../core/privacy-rule-scope.js';
 
 /******************************************************************************/
 // Session lifecycle
@@ -119,9 +121,15 @@ export async function handleGetMatchingScriptletRules(request, sender) {
 // (webrtc, webgl, canvas, beacon — see CATEGORY_SCRIPTLET_MAP in
 // privacy/privacy-inspector.js). Delegates straight to the existing,
 // already-used-by-the-sandbox-editor addCustomScriptletRule() — no new
-// storage or dispatch logic here.
+// storage or dispatch logic here. (11.2.2, owner's decision) The rule is first
+// widened by core/privacy-rule-scope.js — saved for the site's domain, a tracking
+// frame / pixel for its source host or folder — so the panel sends the rule exactly
+// as observed and the scope is decided in one place. The breakage data it needs is
+// held for the Fingerprint inspector until its session stops.
 export async function handleAddPrivacyScriptletRule(request) {
-    return addCustomScriptletRule(request.rule, 'privacy-inspector');
+    if ( request?.rule === null || typeof request?.rule !== 'object' ) { return { ok: false, error: 'no rule' }; }
+    await ensureBreakageRiskDataReady(BREAKAGE_RISK_OWNERS.INSPECTOR);
+    return addCustomScriptletRule(scopePrivacyRule(request.rule, breakageRiskOf), 'privacy-inspector');
 }
 
 // Sent once by the Privacy Inspector panel after "Block All" finishes
@@ -131,7 +139,7 @@ export async function handleAddPrivacyScriptletRule(request) {
 // toggle this used to be gated on), "Block All" itself is the only
 // remaining condition.
 export async function handleApplyPrivacyExtras(request) {
-    await applyPrivacyExtrasForHost(request.hostname);
+    await applyPrivacyExtrasForHost(siteDomainOf(request.hostname));   // (11.2.2) the site's domain, like its rules
 }
 
 export async function handleGetPrivacyScriptletRules() {

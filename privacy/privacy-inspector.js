@@ -10,6 +10,7 @@
 import { createInfoDropdown } from '../js/ui/info-tooltip.js';
 import { BROADCAST_CHANNEL_NAME } from '../js/data/broadcast.js';
 import { sendMessage } from '../js/data/ext.js';
+import { ELEMENT_SRC_SCRIPTLET, isElementSrcRuleCovering, siteDomainOf } from '../js/core/privacy-rule-scope.js';
 import { DEFAULT_SESSION_TIMEOUT_MS } from '../js/data/timing-constants.js';
 import { LOGICAL_LABELS, getScriptletRuleRisk, RISK_HIGH, RISK_MEDIUM, RISK_LOW } from '../js/data/scriptlet-rule-labels.js';
 import { RISK_BADGE, RISK_UNKNOWN, UNKNOWN_RISK_REASON_SIGNAL } from '../js/data/risk-badge.js';
@@ -86,7 +87,11 @@ const CATEGORY_SCRIPTLET_MAP = {
     // how every other High-risk category here already works (WebRTC/
     // WebGL/Time zone/Clipboard all use hard-blocking mechanisms too,
     // with only the badge as the warning, no extra disabling on top).
-    beacon: { name: 'abort-on-property-read', args: [ 'navigator.sendBeacon' ] },
+    // (11.2.2, owner's decision) No longer abort-on-property-read (it THROWS on every read of navigator.sendBeacon, so
+    // a site's unguarded call — often its own error reporting — stopped its script: nos.nl, bnr.nl). set-constant makes
+    // sendBeacon a do-nothing that answers "sent": scripts carry on, nothing is sent. Low risk. Rules saved in the old
+    // form are converted once (js/core/privacy-rule-scope.js RETIRED_MITIGATIONS).
+    beacon: { name: 'set-constant', args: [ 'navigator.sendBeacon', 'trueFunc' ] },
     permissions: { name: 'abort-on-property-read', args: [ 'navigator.permissions.query' ] },
     audio: entry => ({ name: 'abort-on-property-read', args: [ entry.api || 'OfflineAudioContext' ] }),
     clipboard: entry => ({ name: 'abort-on-property-read', args: [ `navigator.clipboard.${entry.api}` ] }),
@@ -181,6 +186,7 @@ const FILTER_GROUPS = [
     { key: 'nfc', categories: [ 'nfc' ], tier: RISK_LOW },
     { key: 'tracking-ping', categories: [ 'tracking-ping' ], tier: RISK_LOW },
     { key: 'tracking-pixel', categories: [ 'tracking-pixel' ], tier: RISK_LOW },
+    { key: 'beacon', categories: [ 'beacon' ], tier: RISK_LOW },   // (11.2.2) Low: a do-nothing, no longer a throw
     // ── Medium risk ──
     { key: 'canvas', categories: [ 'canvas' ], tier: RISK_MEDIUM },
     { key: 'audio', categories: [ 'audio' ], tier: RISK_MEDIUM },
@@ -211,7 +217,7 @@ const FILTER_GROUPS = [
     // SHORT_LABELS — 'Tracking beacons' for beacon, 'Device & network'
     // for legit-signals.
     { key: 'legit-signals', categories: [ 'legit-signals' ], tier: RISK_HIGH },
-    { key: 'beacon', categories: [ 'beacon' ], tier: RISK_HIGH },   // (10.7.0) last, owner's request
+    // (11.2.2) 'beacon' moved to the Low tier above (its mitigation no longer throws).
 ];
 
 // (10.7.0) The marker shown after the last group of each tier in the checkbox bar.
@@ -273,7 +279,7 @@ const CATEGORY_INFO = {
     webgl: 'Requests a canvas drawing context (2D or WebGL). Neutral on its own — precedes the actual canvas or GPU reads below.',
     canvas: 'Reads the pixel/image content of a canvas element. Classic canvas-fingerprinting technique.',
     clipboard: 'Reads or writes the system clipboard.',
-    beacon: 'Sends a background request (navigator.sendBeacon), typically on page exit, for analytics — but also commonly used for crash/error reporting. No Select mitigation is offered here: sendBeacon is often called unguarded (no feature-detection), and abort-on-property-read throwing on read broke a real site (confirmed on bnr.nl). Use Block Monitor\u2019s DNR rule option instead for a destination-scoped block. Counts toward the aggregate signal banner at the top of this panel, alongside the device/network signals below.',
+    beacon: 'Sends a background request (navigator.sendBeacon), typically on page exit, for analytics \u2014 sometimes also crash/error reports. Select turns sendBeacon into a do-nothing on this site: the page\u2019s scripts carry on as if it was sent, nothing leaves your browser.',
     permissions: 'Checks the status of a browser permission (e.g. camera, microphone, location).',
     audio: 'Creates an AudioContext to measure subtle audio-processing differences between devices. A recognisable silent technique, typical of audio fingerprinting.',
     'webgl-fingerprint': 'Specifically requests the GPU vendor/renderer string via the WEBGL_debug_renderer_info extension. Used almost exclusively for fingerprinting.',
@@ -324,14 +330,16 @@ const active = new Set(
 );
 
 // ── Applied-mitigation tracking ─────────────────────────────────────────────
-// Set of "hostname|name|args" keys with an already-existing Privacy-Inspector
-// scriptlet rule — used to hide entries whose mitigation has already been
+// The already-existing Privacy-Inspector scriptlet rules — used to hide entries whose mitigation has already been
 // applied entirely (see applyRowVisibility()), mirroring Block Monitor's own
 // already-blocked-row treatment (monitor/monitor-panel.js). Previously this
 // showed a red strikethrough via the shared .monitor-row--blocked class
 // instead of hiding — changed for consistency with Block Monitor and because
 // the strikethrough was hard to read once the dark-mode fix made it visible.
-let appliedRules = new Set();
+// (11.2.2) The rules themselves, not exact keys: a rule is saved wider than the row it came from (the site's domain,
+// a tracking frame's whole source host or folder — js/core/privacy-rule-scope.js), so "is this row covered" is a
+// match, not an equality (isRowMitigated()).
+let appliedRules = [];
 
 // ── Block All row registry ──────────────────────────────────────────────────
 // Maps each <tr class="monitor-row"> currently in the table to the
@@ -349,8 +357,16 @@ function clearRowRegistry() {
     rowRegistry.clear();
 }
 
-function appliedRuleKey(hostname, name, args) {
-    return `${hostname}|${name}|${(args || []).join(',')}`;
+// (11.2.2) Covered when a saved rule would act on this row: the same scriptlet with the same arguments on a site that
+// covers the row's host — or, for a tracking frame / pixel, a rule whose address match contains the row's address.
+function isRowMitigated(entry, mapping) {
+    if ( mapping.name === ELEMENT_SRC_SCRIPTLET ) {
+        return appliedRules.some(r => isElementSrcRuleCovering(r, entry.host, mapping.args[0], entry.details));
+    }
+    const host = String(entry.host || '').toLowerCase();
+    const args = (mapping.args || []).join(',');
+    return appliedRules.some(r => r.name === mapping.name && (r.args || []).join(',') === args
+        && (r.hostname === '*' || host === r.hostname || host.endsWith(`.${r.hostname}`)));
 }
 
 // Re-fetches the authoritative rule list. Called on initial load and again
@@ -358,9 +374,7 @@ function appliedRuleKey(hostname, name, args) {
 // checks against current data rather than a stale snapshot taken once.
 async function refreshAppliedRules() {
     const rules = await sendMessage({ what: MSG_GET_PRIVACY_SCRIPTLET_RULES });
-    appliedRules = new Set(
-        (Array.isArray(rules) ? rules : []).map(r => appliedRuleKey(r.hostname, r.name, r.args))
-    );
+    appliedRules = Array.isArray(rules) ? rules : [];
 }
 
 for ( const [ index, group ] of FILTER_GROUPS.entries() ) {
@@ -557,7 +571,7 @@ function buildRow(entry) {
     // the single source of truth for this "hidden reason", kept separate
     // from the type-filter checkboxes' own reason (see applyRowVisibility()).
     row.dataset.mitigated = scriptletMapping &&
-        appliedRules.has(appliedRuleKey(entry.host, scriptletMapping.name, scriptletMapping.args))
+        isRowMitigated(entry, scriptletMapping)
         ? '1' : '';
     applyRowVisibility(row);
 
@@ -569,7 +583,7 @@ function buildRow(entry) {
     const button = document.createElement('button');
     button.type = 'button'; button.className = 'cr-select-btn'; button.textContent = 'Select';
     if ( scriptletMapping ) {
-        button.title = `Block this on ${entry.host} via the "${scriptletMapping.name}" scriptlet`;
+        button.title = `Block this on ${siteDomainOf(entry.host)} via the "${scriptletMapping.name}" scriptlet`;   // (11.2.2) saved for the domain
         button.addEventListener('click', () => createScriptletRule(entry, scriptletMapping));
     } else {
         button.disabled = true;

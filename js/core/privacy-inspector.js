@@ -11,6 +11,7 @@ import {
     unregisterContentScriptsByIds,
 } from './scripting-manager.js';
 import { catchExpected, EXPECTED_ERRORS } from '../data/expected-errors.js';
+import { BREAKAGE_RISK_OWNERS, releaseBreakageRiskData } from './breakage-risk.js';
 
 const SESSION_TIMEOUT_MS = DEFAULT_SESSION_TIMEOUT_MS;
 const FIFO_MAX = 100;
@@ -152,6 +153,7 @@ export async function stopPrivacyInspector(reason = 'user') {
     clearSessionTimeoutHandle();
     await deadline.disarm();   // GUARD (release): no timer or alarm outlives the session
     await unregisterProbe();
+    releaseBreakageRiskData(BREAKAGE_RISK_OWNERS.INSPECTOR);   // (11.2.2) loaded by its Select / Block All (rule scope)
     session = null;
     entries = [];
     await persist();

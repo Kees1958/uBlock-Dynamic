@@ -74,7 +74,7 @@ import { etldPlusOne, isBuiltinWhitelisted, isSignalDomain, getBuiltinCategory, 
 import { getMatrixOverridesForSite } from './matrix-block-rules.js';
 import { isDomainStaticallyBlocked, ensureStaticBlockSetReady, SIMPLE_DOMAIN_RULE } from './static-block-check.js';
 import { isKnownTracker } from './tracker-radar-lookup.js';
-import { breakageRiskOf, ensureBreakageRiskDataReady, resetBreakageRiskCache } from './breakage-risk.js';
+import { BREAKAGE_RISK_OWNERS, breakageRiskOf, ensureBreakageRiskDataReady, releaseBreakageRiskData } from './breakage-risk.js';
 import { catchExpected, EXPECTED_ERRORS } from '../data/expected-errors.js';
 
 const SESSION_TIMEOUT_MS = DEFAULT_SESSION_TIMEOUT_MS;
@@ -215,7 +215,7 @@ export async function stopMatrix(reason = 'user') {
     // drop them with it (rebuilt by refreshUserRuleBlockCache() on the next start/reconcile).
     userRuleBlockedDomains = new Set();
     userRuleAllowedDomains = new Set();
-    resetBreakageRiskCache();   // GUARD (release, 11.1.0): the exception host sets go with the session
+    releaseBreakageRiskData(BREAKAGE_RISK_OWNERS.MATRIX);   // GUARD (release, 11.1.0; owners 11.2.2): the session is done with the host sets
     syncRequestListener();   // GUARD (release): no request listener outlives the session
     await persist();
     if ( hadSession ) {

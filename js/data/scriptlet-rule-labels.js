@@ -262,6 +262,13 @@ const RULE_INFO = [
     // the way an unmirrored override always eventually does (see this
     // project's own reuse-a-proven-fix principle). The override itself
     // is removed from privacy-inspector.js as part of this same fix.
+    // (11.2.2, owner's decision) The beacon mitigation the Fingerprint inspector saves now: a do-nothing, not a throw.
+    { name: 'set-constant', match: a => arg0(a) === 'navigator.sendBeacon',
+      label: LOGICAL_LABELS.beacon,
+      risk: RISK_LOW,
+      reason: 'Makes sendBeacon a do-nothing that reports success: the page\'s scripts carry on normally and nothing is sent. Only what the beacon was for stops — mostly analytics, rarely a "save on leaving the page".',
+      api: ( ) => 'sendBeacon' },
+    // The old, throwing form — still recognised for rules saved before 11.2.2 or imported (converted at the update).
     { name: 'abort-on-property-read', match: a => arg0(a) === 'navigator.sendBeacon',
       label: LOGICAL_LABELS.beacon,
       risk: RISK_HIGH,
