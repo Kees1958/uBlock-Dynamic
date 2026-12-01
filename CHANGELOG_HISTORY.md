@@ -17,7 +17,7 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
-## 11.3.0 (part) — AppConsent cookie banners (owner's report 2026-12-01, station-drivers.com)
+## 11.3.1 — (tools 3.0.23) AppConsent cookie banners (owner's report 2026-12-01, station-drivers.com)
 - vendor/autoconsent/rules/rules.json + "AppConsent": detect iframe[srcdoc*='cdn.appconsent.io/'] (current tcf2-clear)
   or iframe[srcdoc*='frame-root'] (legacy tcf2); accept .button__acceptAll. Adapted from duckduckgo/autoconsent
   appconsent.json + appconsent-legacy.json (MPL-2.0); the live site is not reachable from the workspace.
@@ -26,6 +26,10 @@ convention and are kept as they are.
   EVAL_ACCEPT_ALL: a same-origin IFRAME root contributes its contentDocument once it holds one of the CMP's own
   buttons (not ready before). RECORDED_HASH 4c930458… (build-autodeny-bundle.mjs); bundles regenerated (51 rules).
 - e2e-cookie-banners 1c: AppConsent srcdoc frame with late buttons — "Accept all" clicked by Seamless surfing.
+- Verified read-only on the live page (owner's Chrome, no click): the banner frame's srcdoc is
+  `<div class="frame-root">` (no cdn.appconsent.io text — the frame-root half of the detect matches); buttons carry
+  stable BEM names beside the styled-components hashes (button__acceptAll "Accepteer alle", button__skip "Doorgaan
+  zonder te accepteren", button__openPrivacyCenter); no button__refuseAll there, so decline = skip.
 
 ## 11.3.0 (part) — Brave-covered signals greyed out; WebGPU is Brave's (owner 2026-11-30)
 - privacy-inspector.js markBrowserCoveredGroups(): same resolve rule as probeSkipFiles(); a filter group whose categories

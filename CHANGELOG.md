@@ -4,6 +4,11 @@ Short, per-release summary of what changed — no implementation detail.
 Lives in the project's docs (since 10.1.4 it is no longer shipped inside the
 extension). The full technical account is CHANGELOG_HISTORY.md.
 
+## 11.3.1
+- **Cookie consent clicker handles AppConsent (SFBX)** — e.g. station-drivers.com. Its banner sits in its own frame; the
+  clicker now answers inside it: "Accept all", or "Refuse all" / "Continue without accepting" when you decline. It uses
+  AppConsent's fixed button names, not the random style classes that change with each AppConsent update.
+
 ## 11.3.0
 - **Fingerprint inspector: Fake instead of Block.** Canvas drawing, audio fingerprint, CPU core count, device memory and
   battery status now offer **Fake** instead of **Block** (Block stays only for signals that cannot be faked). The website gets a plausible answer instead of an error,
@@ -19,8 +24,6 @@ extension). The full technical account is CHANGELOG_HISTORY.md.
   fingerprint is the canvas readback row, which has the fake).
 - **"Block low risk", "Block medium" and "Block all"** apply each row's protection: the fake where there is one, else
   the block.
-- **Cookie consent clicker handles AppConsent (SFBX)** — e.g. station-drivers.com. Its banner sits in its own frame; the
-  clicker now answers inside it: "Accept all", or "Refuse all" / "Skip" when you decline.
 - **With "Exclude fingerprinting signals in Inspector which Brave already covers" on, the signals Brave covers are
   greyed out** in the Fingerprint inspector (canvas, audio, WebGL, GPU fingerprint, installed plugins and — new —
   WebGPU, which Brave 1.93 empties itself); hover says why.
