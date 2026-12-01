@@ -8,6 +8,16 @@ extension). The full technical account is CHANGELOG_HISTORY.md.
 - **Cookie consent clicker handles AppConsent (SFBX)** — e.g. station-drivers.com. Its banner sits in its own frame; the
   clicker now answers inside it: "Accept all", or "Refuse all" / "Continue without accepting" when you decline. It uses
   AppConsent's fixed button names, not the random style classes that change with each AppConsent update.
+- **Decline mode blocks more cookie banners outright.** When Seamless surfing is set to decline, the scripts of
+  AppConsent and Didomi (privacy-center.org, e.g. nrc.nl) are blocked like Sourcepoint's, so their banner never appears.
+- **15 more cookie banners handled** (from DuckDuckGo's autoconsent, each checked on a live site): Orejime, CCM19,
+  WebToffee, Sitevision, Consent Studio, Avacy, Atruvia, c15t, Gravito, Consentmo, Mindshape, SG Cookies, Shopware 5,
+  Amasty and Tealium. When declining, a "save my choices" button is only used when no optional box is ticked; if there
+  is no safe button, the banner is hidden instead. German "Zustimmen" buttons are now recognised for accepting.
+- **Cookie banner blocks are remembered per site.** In decline mode, when such a block stops a cookie banner on a site,
+  a DNR tracking filter rule for that site is saved, so the banner stays away after the browser restarts. Manage custom
+  rules shows it with the label **Cookie banner block (name of the banner)**; delete it there to get the banner back.
+  A rule you set yourself for that site is never changed.
 
 ## 11.3.0
 - **Fingerprint inspector: Fake instead of Block.** Canvas drawing, audio fingerprint, CPU core count, device memory and

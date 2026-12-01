@@ -38,6 +38,17 @@
  *                                      pair matching filter on either
  *                                      field ('' = delete all); Manage
  *                                      Custom Rules' "Delete rules" button
+ *   learnCookieBannerBlock(site, domain, cmp) — (11.3.1) saves a 3P-code
+ *                                      block labelled with origin
+ *                                      'cookie-banner' (js/data/matrix-rule-origins.js)
+ *                                      for a pair that has NO override yet;
+ *                                      an existing pair is the user's
+ *                                      choice and is never touched.
+ *                                      Returns true when saved.
+ *
+ * (11.3.1) Entry fields: { all, code, createdAt } plus, for a rule the
+ * extension saved itself, { origin, cmp }. A user change to such a pair
+ * (applyOverrideChange) drops origin/cmp — it is the user's rule from then on.
  *
  * PER-SITE, NOT global — confirmed explicitly against the real
  * 3P-Matrix-lite source (its own matrixRules is a flat, global,
@@ -72,6 +83,7 @@ import {
     MATRIX_RULES_CODE_PRIORITY,
     MATRIX_OVERRIDES_MAX,
 } from './dnr-budgets.js';
+import { MATRIX_RULE_ORIGINS, MATRIX_RULE_CMP_NAME_MAX, isMatrixRuleOrigin } from '../data/matrix-rule-origins.js';
 
 const STORAGE_KEY = 'matrixOverrides';
 
@@ -304,6 +316,9 @@ function applyOverrideChange(site, domain, scope, action) {
     // override", not "when was it last touched".
     const entry = siteEntries.get(domain) ?? { all: null, code: null, createdAt: todayISODate() };
     entry[scope] = (action === 'allow' || action === 'block') ? action : null;
+    // (11.3.1) A user change makes it the user's rule: the "saved by the extension" label no longer describes it.
+    delete entry.origin;
+    delete entry.cmp;
     if ( isEmptyEntry(entry) ) {
         siteEntries.delete(domain);
     } else {
@@ -334,6 +349,7 @@ export async function getMatrixBlockRules() {
                 all: entry.all,   // 'block' | 'allow' | null
                 code: entry.code, // 'block' | 'allow' | null
                 createdAt: isValidISODate(entry.createdAt) ? entry.createdAt : todayISODate(),
+                ...originFieldsOf(entry),   // (11.3.1) { origin, cmp } for a rule the extension saved, else nothing
             });
         }
     }
@@ -426,7 +442,7 @@ export async function importMatrixOverrides(rulesArray) {
         let available = Math.max(0, MATRIX_OVERRIDES_MAX - totalOverrideCount());
         for ( const rule of rulesArray ) {
             if ( !rule || typeof rule !== 'object' ) { continue; }
-            const { site, domain, all, code, createdAt } = rule;
+            const { site, domain, all, code, createdAt, origin, cmp } = rule;
             if ( typeof site !== 'string' || site === '' ) { continue; }
             if ( typeof domain !== 'string' || domain === '' ) { continue; }
             if ( !isValidActionValue(all) || !isValidActionValue(code) ) { continue; }
@@ -445,6 +461,7 @@ export async function importMatrixOverrides(rulesArray) {
                 createdAt: isValidISODate(existingCreatedAt)
                     ? existingCreatedAt
                     : (isValidISODate(createdAt) ? createdAt : todayISODate()),
+                ...originFieldsOf({ origin, cmp }),   // (11.3.1) validated; anything else is dropped
             };
             if ( isEmptyEntry(entry) ) { continue; }
             const siteEntries = overrides.get(site) ?? new Map();
@@ -465,3 +482,32 @@ export async function importMatrixOverrides(rulesArray) {
 // that stamped a createdAt date onto any override that predated
 // date-tracking — was removed along with every other pre-10.0.3 upgrade
 // step; see CHANGELOG_HISTORY.md's 10.0.3 entry.
+
+/******************************************************************************/
+// (11.3.1, owner's decision 2026-12-01) Rules the extension saves itself
+/******************************************************************************/
+
+// { origin, cmp } of an entry when both are valid, else {} — the one validation used for storage reads, exports and
+// imports (an imported file is user input: an unknown origin or an over-long / non-string CMP name is dropped).
+function originFieldsOf(entry) {
+    if ( !isMatrixRuleOrigin(entry?.origin) ) { return {}; }
+    const cmp = typeof entry.cmp === 'string' && entry.cmp !== '' && entry.cmp.length <= MATRIX_RULE_CMP_NAME_MAX
+        ? entry.cmp : '';
+    return { origin: entry.origin, cmp };
+}
+
+// Saves a 3P-code block for (site, domain), labelled as a cookie banner block, ONLY when the pair has no override at all:
+// whatever the user set for that pair (block OR allow) wins and is left untouched. Same cap as a user click
+// (applyOverrideChange's MATRIX_OVERRIDES_MAX guard). One storage write and one DNR sync when saved, none otherwise.
+export async function learnCookieBannerBlock(site, domain, cmp) {
+    await ensureLoaded();
+    if ( typeof site !== 'string' || site === '' || typeof domain !== 'string' || domain === '' ) { return false; }
+    if ( site === domain ) { return false; }   // matrix rules are third-party only
+    if ( overrides.get(site)?.has(domain) ) { return false; }
+    if ( !applyOverrideChange(site, domain, 'code', 'block') ) { return false; }
+    const entry = overrides.get(site).get(domain);
+    Object.assign(entry, originFieldsOf({ origin: MATRIX_RULE_ORIGINS.COOKIE_BANNER, cmp }));
+    await persistOverrides();
+    await syncDNRRules();
+    return true;
+}

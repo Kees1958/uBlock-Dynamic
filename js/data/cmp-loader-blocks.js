@@ -22,6 +22,11 @@
 //   cmp           — display name; matches that CMP's `name` in vendor/autoconsent/rules/rules.json
 //   urlFilter     — DNR urlFilter for the loader script (path-anchored, so a self-hosted copy is covered too)
 //   resourceTypes — DNR resource types the block covers (script only: nothing else of the CMP is touched)
+//
+// (11.3.1, owner's decision 2026-12-01) LEARNED SITE RULES: when one of these blocks stops a THIRD-PARTY CMP script on a
+// site in decline mode, js/core/cmp-learned-blocks.js saves a per-site 3P-code block for that CMP's domain (a DNR tracking
+// filter rule labelled "Cookie banner block" in Manage custom rules). Only the two urlFilter shapes used here are
+// understood there: '||host^' and '/path^'; a new shape must be added to its matcher too.
 // At most CMP_LOADER_BLOCK_RULES_MAX entries (js/core/dnr-budgets.js) — one DNR rule id each.
 //
 // Pure data: no imports, no state — nothing to initialise, clear or release.
@@ -43,6 +48,15 @@ export const CMP_LOADER_BLOCKS = Object.freeze([
         // appconsent.io there left the site working. Blocking the host stops the whole CMP before its banner frame
         // exists.
         urlFilter: '||cdn.appconsent.io^',
+        resourceTypes: Object.freeze([ 'script' ]),
+    }),
+    Object.freeze({
+        cmp: 'Didomi',
+        // (11.3.1, owner's decision 2026-12-01) Didomi serves its SDK (loader.js) from sdk.privacy-center.org and its API
+        // from api.privacy-center.org (Didomi developer docs, "Getting started"). The owner's own rule
+        // ||privacy-center.org^$domain=nrc.nl leaves nrc.nl working. A site that serves Didomi from its own domain
+        // (Didomi's custom-domain option) is not covered; the click rule stays the fallback there.
+        urlFilter: '||privacy-center.org^',
         resourceTypes: Object.freeze([ 'script' ]),
     }),
 ]);

@@ -96,7 +96,7 @@ export async function handleExportCustomRules() {
         exportFormat: CUSTOM_RULES_EXPORT_FORMAT,
         extensionVersion: getCurrentVersion(),
         exportedAt: new Date().toISOString(),
-        matrixOverrides: matrixRules.map(({ site, domain, all, code, createdAt }) => ({ site, domain, all, code, createdAt })),
+        matrixOverrides: matrixRules.map(({ site, domain, all, code, createdAt, origin, cmp }) => ({ site, domain, all, code, createdAt, ...(origin ? { origin, cmp } : {}) })),   // (11.3.1) origin kept
         cosmeticRules,
         scriptletRules: scriptletRules.map(({ hostname, name, args, createdAt }) => ({ hostname, name, args, createdAt })),
         cookieClickerRules: cookieClickerRules.map(({ siteHostname, frameHostname, selector, shadowHostSelector, textFilter, enabled, createdAt }) => (

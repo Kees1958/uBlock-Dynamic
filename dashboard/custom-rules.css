@@ -396,6 +396,19 @@ section[data-pane="customrules"] {
        as the one bold anchor. */
     }
 
+/* (11.3.1) Origin label of a rule Seamless surfing saved itself ("Cookie banner block (Didomi)"), shown after the
+   third-party domain in the same column — see renderMatrixRules() in custom-rules.js. Muted, smaller, so the domain stays
+   the column's content and the label reads as a note on it. */
+#matrixRulesList .rule-origin-tag {
+    margin-inline-start: var(--default-gap-small);
+    padding: 0 0.4em;
+    border: 1px solid var(--border-1);
+    border-radius: 3px;
+    color: var(--ink-2);
+    font-size: var(--font-size-smaller);
+    white-space: nowrap;
+    }
+
 /* Column 1 — the site this override is scoped to ("on foxnews.com").
    Fixed width via the shared --rule-domain-col-width token (section 1),
    not flex — the SAME token #scriptletRulesList / #cosmeticRulesList's

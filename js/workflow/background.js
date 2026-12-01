@@ -429,6 +429,7 @@ import { retirePauseFiltering } from '../core/pause-filtering-retirement.js';
 import { retireSeamlessTrackingSwitches } from '../core/tracking-filters-retirement.js';
 import { rescopeFingerprintInspectorRules } from '../core/privacy-rule-rescope.js';
 import { registerBlockedPopupCloser } from '../core/blocked-popup-closer.js';
+import { registerCmpLearnedBlocks } from '../core/cmp-learned-blocks.js';
 import { applySeamlessSwitch, clearAutoDenyOnBrowserStartup, retireTimedSession, startAutoDeny } from '../core/cookie-clicker-autodeny-manager.js';
 import { catchExpected, EXPECTED_ERRORS } from '../data/expected-errors.js';
 import { createLock } from '../util/async-lock.js';
@@ -1148,6 +1149,11 @@ browser.tabs.onRemoved.addListener(tabId => {
 // (10.7.3) Close a tab a page opened when Chrome blocks its page load (e.g. an s.pemsrv.com ad popup) — see
 // js/core/blocked-popup-closer.js. Registered at top level so Chrome can wake the worker for its events.
 registerBlockedPopupCloser();
+
+// (11.3.1, owner's decision 2026-12-01) Learned cookie banner blocks (js/core/cmp-learned-blocks.js): in DECLINE mode,
+// a CMP script our loader block stopped becomes a lasting per-site DNR tracking filter rule labelled "Cookie banner block".
+// Registered at top level so Chrome can wake the worker for its events.
+registerCmpLearnedBlocks();
 
 // (10.7.2 branch, merged in 10.7.5) Tab-under guard (js/core/tab-under-guard.js): remember which tabs show a site
 // configured with a "prevent-popunder" line, and send such a tab back when that site turns it into an ad. Top frame

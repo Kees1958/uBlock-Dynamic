@@ -72,6 +72,7 @@ import {
     MSG_DELETE_COOKIE_CLICKER_RULE,
 } from '../js/data/message-types.js';
 import { DOWNLOAD_URL_REVOKE_DELAY_MS } from '../js/data/timing-constants.js';
+import { MATRIX_RULE_ORIGIN_LABELS } from '../js/data/matrix-rule-origins.js';   // (11.3.1) "Cookie banner block" label
 import { checkImportFileSize } from '../js/util/input-limits.js';
 
 /******************************************************************************/
@@ -468,6 +469,18 @@ function renderMatrixRules(rules) {
         target.className = 'dnr-domain';
         target.textContent = rule.domain;
         target.title = `${rule.domain} — ${rowAction} while browsing ${rule.site}`;
+        // (11.3.1, owner's decision 2026-12-01) A rule Seamless surfing saved itself gets its origin label inside this
+        // column (not a seventh column: the row keeps the six columns that line up with the scriptlet rows above).
+        const origin = MATRIX_RULE_ORIGIN_LABELS[rule.origin];
+        if ( origin !== undefined ) {
+            const cmpName = rule.cmp || 'a cookie banner';
+            const tag = dom.create('span');
+            tag.className = 'rule-origin-tag';
+            tag.textContent = rule.cmp ? `${origin.label} (${rule.cmp})` : origin.label;
+            tag.title = origin.title.replace('{cmp}', cmpName);
+            target.appendChild(tag);
+            target.title = `${target.title}. ${tag.title}`;
+        }
 
         const dateEl = createRuleDateCell(rule.createdAt);
 

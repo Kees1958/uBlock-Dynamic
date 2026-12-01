@@ -17,6 +17,22 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
+## 11.3.1 (part) — (tools 3.0.24) CMP loader blocks: AppConsent + Didomi; 15 CMPs; learned per-site blocks (owner 2026-12-01)
+- cmp-loader-blocks.js: AppConsent '||cdn.appconsent.io^' and Didomi '||privacy-center.org^' (Didomi docs: SDK on
+  sdk.privacy-center.org, API on api.privacy-center.org; owner's rule ||privacy-center.org^$domain=nrc.nl keeps nrc.nl
+  working). Script only, decline mode only, saved-rule sites exempt (unchanged manager).
+- rules.json: 15 rules on EVAL_DECLINE_BY_SELECTORS (data-driven decline/accept selector lists; no root = not ready;
+  no decline button after DECLINE_WAIT_PASSES=3 = done, the bundle hides the banner); Mindshape/Amasty save buttons
+  guarded against ticked optional boxes. ACCEPT_LABEL_RE + zustimmen. RECORDED_HASH 8538cbdb…; e2e 1d.
+- NEW js/core/cmp-learned-blocks.js: webRequest.onErrorOccurred (scripts, registered at top level) — an
+  ERR_BLOCKED_BY_CLIENT script matching a CMP_LOADER_BLOCKS urlFilter ('||host^' / '/path^'), whose session rule is
+  present and does not exempt the site, third-party to it → matrix-block-rules.js learnCookieBannerBlock(): 3P-code block,
+  only for a pair with NO override (user choice wins), MATRIX_OVERRIDES_MAX applies. learnedThisLife bounded (500).
+- NEW js/data/matrix-rule-origins.js: origin 'cookie-banner' + label/hover; entries carry { origin, cmp }; validated on
+  read/import/export (unknown origin dropped, CMP name ≤ 40); a user change drops the label. Manage custom rules shows
+  .rule-origin-tag in the domain column (six columns kept); Matrix panel block-reason hover names it.
+- tools/test-cmp-learned-blocks.mjs (complete-check 82b, 26 checks; dropping the decline-mode check fails 3).
+
 ## 11.3.1 — (tools 3.0.23) AppConsent cookie banners (owner's report 2026-12-01, station-drivers.com)
 - vendor/autoconsent/rules/rules.json + "AppConsent": detect iframe[srcdoc*='cdn.appconsent.io/'] (current tcf2-clear)
   or iframe[srcdoc*='frame-root'] (legacy tcf2); accept .button__acceptAll. Adapted from duckduckgo/autoconsent

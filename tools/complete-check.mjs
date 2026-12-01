@@ -784,6 +784,14 @@ await run('82. CMP loader blocks — decline mode only, saved-rule sites exempt,
     execFileSync(process.execPath, [ 'tools/test-cmp-loader-block.mjs' ], { stdio: 'inherit', cwd: ROOT });
 });
 
+// (11.3.1) Learned cookie banner blocks — in DECLINE mode a CMP script the loader block stopped becomes a per-site
+// DNR tracking filter rule labelled "Cookie banner block"; never outside decline mode, on saved-rule sites, for a
+// first-party copy or over a user's own override. Real modules, chrome API mocked. Fault-verified: dropping the
+// decline-mode check fails 3 assertions.
+await run('82b. Learned cookie banner blocks — decline mode only, labelled, user overrides win, removable', () => {
+    execFileSync(process.execPath, [ 'tools/test-cmp-learned-blocks.mjs' ], { stdio: 'inherit', cwd: ROOT });
+});
+
 // (11.0.0) Seamless surfing's site-specific cookie-notice sets (AdGuard Cookie Notices, EasyList Cookie uBO, EasyList Cookie
 // hide/block) — classified accept/decline, built per mode ("accept, else decline" included), registered only during a
 // session in its mode, saved clicker-rule sites excluded from every part, all released with the session.

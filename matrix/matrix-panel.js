@@ -88,6 +88,7 @@ import { DEFAULT_SESSION_TIMEOUT_MS } from '../js/data/timing-constants.js';
 import { DNR_TRACKING_FILTER_NAME, WORRY_FREE_NAME } from '../js/data/ui-names.js';
 import { RISK_HIGH, RISK_MEDIUM, RISK_LOW } from '../js/data/scriptlet-rule-labels.js';
 import { RISK_BADGE, RISK_UNKNOWN, DOMAIN_RISK_REASON } from '../js/data/risk-badge.js';
+import { MATRIX_RULE_ORIGIN_LABELS } from '../js/data/matrix-rule-origins.js';   // (11.3.1) cookie banner block label
 import {
     MSG_MATRIX_ENTRY,
     MSG_MATRIX_CLOSED,
@@ -606,7 +607,13 @@ function blockReasonTitle(entry) {
     if ( entry.staticallyBlocked ) { reasons.push('bundled filter list'); }
     if ( entry.userRuleBlocked ) { reasons.push('your custom rule (Import ABP rules)'); }
     if ( entry.override?.all === 'block' ) { reasons.push('3P-all blocked (your override, this site)'); }
-    if ( entry.override?.code === 'block' ) { reasons.push('3P-code blocked (your override, this site)'); }
+    if ( entry.override?.code === 'block' ) {
+        // (11.3.1) A rule Seamless surfing saved itself says so (same label as Manage custom rules).
+        const origin = MATRIX_RULE_ORIGIN_LABELS[entry.override.origin];
+        reasons.push(origin === undefined
+            ? '3P-code blocked (your override, this site)'
+            : `3P-code blocked (${origin.label.toLowerCase()}${entry.override.cmp ? ` for ${entry.override.cmp}` : ''} saved by Seamless surfing, this site)`);
+    }
     if ( entry.override?.all === 'allow' ) { reasons.push('3P-all allowed (your override, this site)'); }
     if ( entry.override?.code === 'allow' ) { reasons.push('3P-code allowed (your override, this site)'); }
 
