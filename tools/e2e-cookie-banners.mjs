@@ -17,7 +17,7 @@
 // with Sourcepoint's documented button classes; the live frame itself could not be read from outside.
 // Chrome: the first of CHROME_CANDIDATES that exists, and openssl for a throw-away certificate; without either the step
 // is SKIPPED (exit 0) and says so. Exit 0 = pass or skipped, 1 = failed assertion, 2 = could not run (C38).
-/* global document, chrome -- these callbacks run inside Chrome pages (page.evaluate), where they exist */
+/* global document, chrome, getComputedStyle -- these callbacks run inside Chrome pages (page.evaluate), where they exist */
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -28,7 +28,8 @@ import puppeteer from 'puppeteer-core';
 // ── Config ────────────────────────────────────────────────────────────────────────────────────────
 const ROOT = path.resolve(import.meta.dirname, '..');
 const CHROME_CANDIDATES = Object.freeze([ '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser' ]);
-const HOSTS = Object.freeze({ DPG: 'myprivacy.dpgmedia.nl', BBC: 'www.bbc.com', SP: 'cdn.privacy-mgmt.com', CNN: 'edition.cnn.com', SD: 'www.station-drivers.com' });
+const HOSTS = Object.freeze({ DPG: 'myprivacy.dpgmedia.nl', BBC: 'www.bbc.com', SP: 'cdn.privacy-mgmt.com', CNN: 'edition.cnn.com', SD: 'www.station-drivers.com',
+    CCM: 'www.hm.edu', AM: 'www.jarbo.se' });
 const CNN_BANNER_DELAY_MS = 3000;      // OneTrust builds its banner after its own config/geo lookups
 const DPG_RENDER_DELAY_MS = 1500;      // the gate renders after the clicker's first (document_idle) pass
 const APPCONSENT_RENDER_DELAY_MS = 2000;   // AppConsent draws its buttons inside its frame after its own bundle loads
@@ -107,7 +108,21 @@ const APPCONSENT_FRAME = `<html><head><script src='https://cdn.appconsent.io/tcf
     + ` document.querySelector('.button__refuseAll').addEventListener('click', () => parent.document.documentElement.setAttribute('${ACCEPTED_ATTR}', 'appconsent-refuse')); }, ${APPCONSENT_RENDER_DELAY_MS});</script></body></html>`;
 const SD_PAGE = `<!doctype html><html><head><title>Station-Drivers</title></head><body><p>drivers</p>
 <iframe id="appconsent" srcdoc="${APPCONSENT_FRAME.replace(/"/g, '&quot;')}" style="width:600px;height:300px"></iframe></body></html>`;
-const PAGES = Object.freeze({ [HOSTS.DPG]: DPG_PAGE, [HOSTS.BBC]: BBC_PAGE, [HOSTS.SP]: SP_FRAME, [HOSTS.CNN]: CNN_PAGE, [HOSTS.SD]: SD_PAGE });
+// (11.3.1) Two of the 15 CMPs added from duckduckgo/autoconsent, shapes as read live on 2026-12-01 (owner's Chrome):
+// CCM19 on hm.edu ("Ablehnen" = .ccm--decline-cookies inside #ccm-widget) and Amasty on jarbo.se (no decline button —
+// "Godkänn" saves the selection). The Amasty stand-in has an OPTIONAL group pre-ticked: declining must then NOT click
+// save (that would save the tick) — the banner is only hidden.
+const CCM_PAGE = `<!doctype html><html><head><title>HM</title></head><body><p>uni</p>
+<div id="ccm-widget" class="ccm-show"><p>Cookies</p>
+<button class="ccm--decline-cookies" onclick="${mark('ccm-decline')}">Ablehnen</button>
+<button class="ccm--save-settings" data-full-consent="true" onclick="${mark('ccm-accept')}">Alles akzeptieren</button></div></body></html>`;
+const AM_PAGE = `<!doctype html><html><head><title>Jarbo</title></head><body><p>shop</p>
+<aside class="modal-popup amgdprcookie-modal-container _show"><form class="amgdprcookie-settings-form">
+<input class="amgdprcookie-input" type="checkbox" checked disabled><input class="amgdprcookie-input" type="checkbox" checked>
+<button data-amgdprcookie-js="accept" onclick="${mark('amasty-save')}">Godkänn</button>
+<button data-amgdprcookie-js="allow" onclick="${mark('amasty-allow')}">Godkänn alla</button></form></aside></body></html>`;
+const PAGES = Object.freeze({ [HOSTS.DPG]: DPG_PAGE, [HOSTS.BBC]: BBC_PAGE, [HOSTS.SP]: SP_FRAME, [HOSTS.CNN]: CNN_PAGE, [HOSTS.SD]: SD_PAGE,
+    [HOSTS.CCM]: CCM_PAGE, [HOSTS.AM]: AM_PAGE });
 
 let server = null, browser = null;
 try {
@@ -154,6 +169,18 @@ try {
     await page.goto(`https://${HOSTS.SD}/`, { waitUntil: 'load' });
     await sleep(APPCONSENT_RENDER_DELAY_MS + CLICK_WAIT_MS);
     check('AppConsent (station-drivers.com): "Accept all" inside its srcdoc frame clicked by Seamless surfing', await accepted(page) === 'appconsent-accept', String(await accepted(page)));
+
+    // 1d. (11.3.1) Decline mode: the data-driven decline (EVAL_DECLINE_BY_SELECTORS) — the prompt's own route switches the mode
+    await send({ what: 'cookieClickerAutoDenyStart', cookieBannerAction: 'decline' });
+    await sleep(SETTING_SETTLE_MS);
+    await page.goto(`https://${HOSTS.CCM}/`, { waitUntil: 'load' });
+    await sleep(CLICK_WAIT_MS);
+    check('CCM19 (hm.edu), decline mode: "Ablehnen" clicked', await accepted(page) === 'ccm-decline', String(await accepted(page)));
+    await page.goto(`https://${HOSTS.AM}/`, { waitUntil: 'load' });
+    await sleep(CLICK_WAIT_MS);
+    const amHidden = await page.evaluate(() => getComputedStyle(document.querySelector('.amgdprcookie-modal-container')).display === 'none');
+    check('Amasty with an optional group ticked, decline mode: save NOT clicked, banner hidden', await accepted(page) === null && amHidden,
+        `${String(await accepted(page))} hidden=${amHidden}`);
 
     // 2. bbc.com — Seamless surfing OFF (advanced user), so only the cleaner can act
     await send({ what: 'setSecurityConfig', key: 'advancedUser', value: true });

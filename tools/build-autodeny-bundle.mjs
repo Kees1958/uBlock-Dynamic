@@ -50,7 +50,7 @@ const BUNDLES = Object.freeze([
 // RECORDED_HASH — the sha256 of eval-snippets.js at the last conscious,
 // reviewed re-vendor. Update ONLY via `--update-hash`, never by hand —
 // see this file's own header for why the trip-wire exists at all.
-const RECORDED_HASH = '4c9304582e9119172b6bdb10e0b67838d3208aaafa28a8fcd56c7ec6697caebb'; // vendor/autoconsent/eval-snippets.js @ 11.3.0 (added EVAL_APPCONSENT_REJECT — AppConsent / SFBX, owner's station-drivers.com report; EVAL_ACCEPT_ALL also searches a same-origin iframe root's document). Previous: d65aa6c1… @ 11.2.0 (EVAL_ACCEPT_ALL: own button first, API once the banner is there, returns false while the banner is not on the page yet — owner's edition.cnn.com report; no other function changed). Previous: 41ecaf63… @ 11.0.0 (added EVAL_GOOGLEFC_REJECT — Google Funding Choices, owner's bbc.com report; no other function changed). Previous: f9e63bd8… @ 10.7.16 (EVAL_HIDE_ONLY, accept.hideOnly)
+const RECORDED_HASH = '8538cbdb0b7f887d7f19f5a8e5620879227a56ed235dcffd4280c2e86b6ede2e'; // vendor/autoconsent/eval-snippets.js @ 11.3.1 (added EVAL_DECLINE_BY_SELECTORS — data-driven decline for batch 5's 15 CMPs; accept labels + zustimmen / alle zustimmen). Previous: 4c930458… @ 11.3.0 (added EVAL_APPCONSENT_REJECT — AppConsent / SFBX, owner's station-drivers.com report; EVAL_ACCEPT_ALL also searches a same-origin iframe root's document). Previous: d65aa6c1… @ 11.2.0 (EVAL_ACCEPT_ALL: own button first, API once the banner is there, returns false while the banner is not on the page yet — owner's edition.cnn.com report; no other function changed). Previous: 41ecaf63… @ 11.0.0 (added EVAL_GOOGLEFC_REJECT — Google Funding Choices, owner's bbc.com report; no other function changed). Previous: f9e63bd8… @ 10.7.16 (EVAL_HIDE_ONLY, accept.hideOnly)
 
 // Must match js/scripting/cookie-clicker-click.js's own
 // PRECEDENCE_MARKER_ATTR constant exactly (D5) — the DOM attribute the
@@ -198,7 +198,9 @@ function writeBundle({ mode, outputPath, fileName, what }, fns, rulesDoc) {
     const actionable = rulesDoc.rules.filter(r => r.action !== null && fns[r.action] !== undefined);
     const rulesForBundle = actionable.map(r => ({ name: r.name, detect: r.detect, hideSelector: r.hideSelector ?? null,
         action: mode === 'accept' ? ACCEPT_FN : r.action,
-        ...(mode === 'accept' ? { accept: r.accept ?? {} } : {}) }));
+        ...(mode === 'accept' ? { accept: r.accept ?? {} } : {}),
+        // (11.3.1) EVAL_DECLINE_BY_SELECTORS reads its buttons from the rule — only rules that use it carry them.
+        ...(mode !== 'accept' && r.decline ? { decline: r.decline } : {}) }));
     const usedKeys = [ ...new Set(rulesForBundle.map(r => r.action)) ];
     const fnsBody = usedKeys
         .map(key => `    ${key}: function(${fns[key].param}) {${fns[key].body}\n    },`)

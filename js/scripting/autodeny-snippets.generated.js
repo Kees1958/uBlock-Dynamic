@@ -654,6 +654,35 @@
         } catch {}
     
     },
+    EVAL_DECLINE_BY_SELECTORS: function(rule) {
+        try {
+            const DECLINE_WAIT_PASSES = 3;
+            const selectors = (rule.decline && rule.decline.selectors) || [];
+            const scopes = [];
+            const rootSel = rule.hideSelector || rule.detect.selector;
+            for ( const root of (rootSel ? document.querySelectorAll(rootSel) : []) ) {
+                if ( root.tagName === 'IFRAME' ) {
+                    let doc = null;
+                    try { doc = root.contentDocument; } catch {}
+                    if ( doc ) { scopes.push(doc); }
+                    continue;
+                }
+                scopes.push(root);
+                if ( root.shadowRoot ) { scopes.push(root.shadowRoot); }
+            }
+            if ( scopes.length === 0 ) { return false; }
+            for ( const scope of scopes ) {
+                for ( const sel of selectors ) {
+                    const btn = scope.querySelector(sel);
+                    if ( btn ) { btn.click(); return true; }
+                }
+            }
+            rule.declinePasses = (rule.declinePasses || 0) + 1;
+            return rule.declinePasses > DECLINE_WAIT_PASSES;
+        } catch {}
+        return true;   // an unexpected failure must not keep the bundle retrying forever
+    
+    },
     };
 
     const RULES = [
@@ -1070,6 +1099,213 @@
         },
         "hideSelector": null,
         "action": "EVAL_APPCONSENT_REJECT"
+    },
+    {
+        "name": "Orejime",
+        "detect": {
+            "selector": ".orejime-Notice, .orejime-Banner"
+        },
+        "hideSelector": null,
+        "action": "EVAL_DECLINE_BY_SELECTORS",
+        "decline": {
+            "selectors": [
+                ".orejime-Notice-declineButton",
+                ".orejime-Notice-link-decline",
+                ".orejime-Banner-declineButton"
+            ]
+        }
+    },
+    {
+        "name": "CCM19",
+        "detect": {
+            "selector": "#ccm-widget"
+        },
+        "hideSelector": null,
+        "action": "EVAL_DECLINE_BY_SELECTORS",
+        "decline": {
+            "selectors": [
+                ".ccm--decline-cookies"
+            ]
+        }
+    },
+    {
+        "name": "WebToffee Cookie Consent",
+        "detect": {
+            "selector": ".wcc-consent-container"
+        },
+        "hideSelector": null,
+        "action": "EVAL_DECLINE_BY_SELECTORS",
+        "decline": {
+            "selectors": [
+                "[data-tag=reject-button]"
+            ]
+        }
+    },
+    {
+        "name": "Sitevision",
+        "detect": {
+            "selector": ".sv-cookie-consent-banner, .sv-cookie-consent-modal"
+        },
+        "hideSelector": null,
+        "action": "EVAL_DECLINE_BY_SELECTORS",
+        "decline": {
+            "selectors": [
+                "form:has(input[name='necessary']):not(:has(input[name='analytics'])) button[type='submit']"
+            ]
+        }
+    },
+    {
+        "name": "Consent Studio",
+        "detect": {
+            "selector": ".consent-studio [cs-role=consent-banner]"
+        },
+        "hideSelector": null,
+        "action": "EVAL_DECLINE_BY_SELECTORS",
+        "decline": {
+            "selectors": [
+                "[data-cs-button=reject_all]",
+                "[cs-consent=reject]"
+            ]
+        }
+    },
+    {
+        "name": "Avacy",
+        "detect": {
+            "selector": ".as-oil, .AvacyBanner"
+        },
+        "hideSelector": null,
+        "action": "EVAL_DECLINE_BY_SELECTORS",
+        "decline": {
+            "selectors": [
+                ".as-js-reject-all",
+                ".as-js-only-essentials",
+                ".as-js-close-banner"
+            ]
+        }
+    },
+    {
+        "name": "Atruvia Consent Layer",
+        "detect": {
+            "selector": "section.consent-layer:has(cl-consent-actions)"
+        },
+        "hideSelector": null,
+        "action": "EVAL_DECLINE_BY_SELECTORS",
+        "decline": {
+            "selectors": [
+                "[data-automation-id='consent-layer-accept-required']"
+            ]
+        }
+    },
+    {
+        "name": "c15t",
+        "detect": {
+            "selector": "[data-testid='cookie-banner-root'][class*='c15t-'], [data-testid='consent-banner-root'][class*='c15t-']"
+        },
+        "hideSelector": null,
+        "action": "EVAL_DECLINE_BY_SELECTORS",
+        "decline": {
+            "selectors": [
+                "[data-testid='cookie-banner-reject-button']",
+                "[data-testid='consent-banner-reject-button']"
+            ]
+        }
+    },
+    {
+        "name": "Gravito",
+        "detect": {
+            "selector": "#gravitoCMPRoot"
+        },
+        "hideSelector": null,
+        "action": "EVAL_DECLINE_BY_SELECTORS",
+        "decline": {
+            "selectors": [
+                "[id^=gravito][id$=-layer1-reject-all]"
+            ]
+        }
+    },
+    {
+        "name": "Consentmo",
+        "detect": {
+            "selector": "csm-cookie-consent"
+        },
+        "hideSelector": null,
+        "action": "EVAL_DECLINE_BY_SELECTORS",
+        "decline": {
+            "selectors": [
+                ".csm-wrapper .cc-deny",
+                ".csm-wrapper [data-csm-button-type='reject']"
+            ]
+        }
+    },
+    {
+        "name": "Mindshape Cookie Consent",
+        "detect": {
+            "selector": "#cookie-consent:has(button[name^='tx_mindshapecookieconsent_consent[consent]'])"
+        },
+        "hideSelector": null,
+        "action": "EVAL_DECLINE_BY_SELECTORS",
+        "decline": {
+            "selectors": [
+                "button[name='tx_mindshapecookieconsent_consent[consent][deny]']",
+                "#cookie-consent:not(:has(input[type=checkbox]:checked:not([disabled]))) button[name='tx_mindshapecookieconsent_consent[consent][selectAll]'][value='0']"
+            ]
+        }
+    },
+    {
+        "name": "SG Cookies",
+        "detect": {
+            "selector": "#sg-cookiesBar"
+        },
+        "hideSelector": null,
+        "action": "EVAL_DECLINE_BY_SELECTORS",
+        "decline": {
+            "selectors": [
+                "#cookies-bar .btn-disable-all",
+                ".cookies-decline-all"
+            ]
+        }
+    },
+    {
+        "name": "Shopware 5",
+        "detect": {
+            "selector": "[data-cookie-permission]:not(.spx-cookie-wrapper):has(.cookie-permission--decline-button)"
+        },
+        "hideSelector": null,
+        "action": "EVAL_DECLINE_BY_SELECTORS",
+        "decline": {
+            "selectors": [
+                ".cookie-permission--decline-button"
+            ]
+        }
+    },
+    {
+        "name": "Amasty GDPR Cookie",
+        "detect": {
+            "selector": ".amgdprcookie-modal-container._show"
+        },
+        "hideSelector": null,
+        "action": "EVAL_DECLINE_BY_SELECTORS",
+        "decline": {
+            "selectors": [
+                "[data-amgdprcookie-js='decline']:not([disabled])",
+                ".amgdprcookie-modal-container:not(:has(input.amgdprcookie-input:checked:not([disabled]))) [data-amgdprcookie-js='accept']:not([disabled])"
+            ]
+        }
+    },
+    {
+        "name": "Tealium",
+        "detect": {
+            "selector": "#__tealiumGDPRecModal, #__tealiumGDPRcpPrefs"
+        },
+        "hideSelector": null,
+        "action": "EVAL_DECLINE_BY_SELECTORS",
+        "decline": {
+            "selectors": [
+                "#rejectAll",
+                "#preferences_prompt_reject_all_submit",
+                ".button.decline"
+            ]
+        }
     }
 ];
 

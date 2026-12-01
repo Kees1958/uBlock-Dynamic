@@ -941,6 +941,45 @@ const FNS = {
         } catch {}
     },
 
+    // ── DECLINE BY SELECTORS (11.3.1, owner's decision 2026-12-01) ─────────────
+    // ONE data-driven decline for every CMP whose "no" is a single button (adapted from duckduckgo/autoconsent's
+    // optOut steps, MPL-2.0). Data per CMP in rules.json's `decline` field:
+    //   selectors — the CMP's own decline / reject / essentials-only button(s), most specific first.
+    // Search scope: like EVAL_ACCEPT_ALL — inside the CMP's own root (rule.hideSelector || rule.detect.selector), plus
+    // an open shadowRoot of it, or a same-origin iframe root's document. Returns false ("not ready, retry") while the
+    // root is absent, and for DECLINE_WAIT_PASSES passes while the root is there but its button is not yet; after that
+    // true, so the bundle hides the banner — no answer is the same outcome as declining.
+    // The pass counter lives on the rule object (the bundle's RULES entry, page-lifetime) — this function is inlined
+    // into the bundle, so it cannot close over file-level state.
+    EVAL_DECLINE_BY_SELECTORS: function(rule) {
+        try {
+            const DECLINE_WAIT_PASSES = 3;
+            const selectors = (rule.decline && rule.decline.selectors) || [];
+            const scopes = [];
+            const rootSel = rule.hideSelector || rule.detect.selector;
+            for ( const root of (rootSel ? document.querySelectorAll(rootSel) : []) ) {
+                if ( root.tagName === 'IFRAME' ) {
+                    let doc = null;
+                    try { doc = root.contentDocument; } catch {}
+                    if ( doc ) { scopes.push(doc); }
+                    continue;
+                }
+                scopes.push(root);
+                if ( root.shadowRoot ) { scopes.push(root.shadowRoot); }
+            }
+            if ( scopes.length === 0 ) { return false; }
+            for ( const scope of scopes ) {
+                for ( const sel of selectors ) {
+                    const btn = scope.querySelector(sel);
+                    if ( btn ) { btn.click(); return true; }
+                }
+            }
+            rule.declinePasses = (rule.declinePasses || 0) + 1;
+            return rule.declinePasses > DECLINE_WAIT_PASSES;
+        } catch {}
+        return true;   // an unexpected failure must not keep the bundle retrying forever
+    },
+
     // ── ACCEPT (10.7.1, owner's decision) ───────────────────────────────────
     // ONE data-driven function for every CMP, used only by the ACCEPT bundle
     // (js/scripting/autoaccept-snippets.generated.js) — which is registered
@@ -972,7 +1011,7 @@ const FNS = {
                 CONSENTMANAGER:    () => window.__cmp('setConsent', 1),
                 TARTEAUCITRON:     () => window.tarteaucitron.userInterface.respondAll(true),
             };
-            const ACCEPT_LABEL_RE = /^(accept( all( cookies)?)?|allow( all( cookies)?)?|agree( to all)?|i agree|i accept|ok(ay)?|got it|alle akzeptieren|akzeptieren|alle cookies akzeptieren|alles accepteren|accepteren|akkoord|alle cookies accepteren|tout accepter|accepter( tout)?|j\u0027accepte|aceptar( todo| todas)?|accetta( tutto| tutti)?|aceitar( todos)?|zaakceptuj( wszystko)?|acceptera alla|godkänn alla|hyväksy kaikki|accepter alle|godta alle|tillad alle)$/i;
+            const ACCEPT_LABEL_RE = /^(accept( all( cookies)?)?|allow( all( cookies)?)?|agree( to all)?|i agree|i accept|ok(ay)?|got it|alle akzeptieren|akzeptieren|alle cookies akzeptieren|alles accepteren|accepteren|akkoord|alle cookies accepteren|tout accepter|accepter( tout)?|j\u0027accepte|aceptar( todo| todas)?|accetta( tutto| tutti)?|aceitar( todos)?|zaakceptuj( wszystko)?|acceptera alla|godkänn alla|hyväksy kaikki|accepter alle|godta alle|tillad alle|zustimmen|alle zustimmen)$/i;
             const accept = (rule && rule.accept) || {};
             // (10.7.16, owner's decision 2026-11-19) hideOnly: never click this CMP, not even to accept — the
             // accept bundle then only hides its banner (hideBannerContainer() right after this). For a CMP whose

@@ -2,6 +2,10 @@
 // (10.7.16, owner's decision 2026-11-19) Recognized CMPs whose consent dialog is handled by BLOCKING the CMP's own
 // loader script, instead of clicking a button in it. The one place these loaders are listed.
 //
+// (11.3.1, owner's decision) Not only for CMPs we cannot click: in DECLINE mode, blocking is the stronger answer for any
+// CMP whose sites keep working without it (no banner, nothing for its partners to read). Added per CMP after a live
+// check that sites still work with the CMP blocked; the click rule stays as the fallback (e.g. a first-party copy).
+//
 // Why a block instead of a click: Sourcepoint draws its dialog inside its own cross-origin iframe
 // (cdn.privacy-mgmt.com). The click bundles recognize Sourcepoint in the page, but its buttons live in that
 // iframe, so on sites like bbc.com and nrc.nl nothing gets clicked. Blocking the loader means the dialog never
@@ -30,6 +34,15 @@ export const CMP_LOADER_BLOCKS = Object.freeze([
         // so a first-party copy (e.g. Schibsted's cmp.<site> hosts) is covered too — 11.0.0: vg.no
         // confirmed loading cmp.vg.no/unified/wrapperMessagingWithoutDetection.js.
         urlFilter: '/wrapperMessagingWithoutDetection.js^',
+        resourceTypes: Object.freeze([ 'script' ]),
+    }),
+    Object.freeze({
+        cmp: 'AppConsent',
+        // (11.3.1, owner's decision 2026-12-01) SFBX's AppConsent: loader.js and core.bundle.js (tcf2 / tcf2-clear) all
+        // come from cdn.appconsent.io — read live on station-drivers.com; a user's matrix override blocking
+        // appconsent.io there left the site working. Blocking the host stops the whole CMP before its banner frame
+        // exists.
+        urlFilter: '||cdn.appconsent.io^',
         resourceTypes: Object.freeze([ 'script' ]),
     }),
 ]);

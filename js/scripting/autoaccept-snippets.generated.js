@@ -52,7 +52,7 @@
                 CONSENTMANAGER:    () => window.__cmp('setConsent', 1),
                 TARTEAUCITRON:     () => window.tarteaucitron.userInterface.respondAll(true),
             };
-            const ACCEPT_LABEL_RE = /^(accept( all( cookies)?)?|allow( all( cookies)?)?|agree( to all)?|i agree|i accept|ok(ay)?|got it|alle akzeptieren|akzeptieren|alle cookies akzeptieren|alles accepteren|accepteren|akkoord|alle cookies accepteren|tout accepter|accepter( tout)?|j\u0027accepte|aceptar( todo| todas)?|accetta( tutto| tutti)?|aceitar( todos)?|zaakceptuj( wszystko)?|acceptera alla|godkänn alla|hyväksy kaikki|accepter alle|godta alle|tillad alle)$/i;
+            const ACCEPT_LABEL_RE = /^(accept( all( cookies)?)?|allow( all( cookies)?)?|agree( to all)?|i agree|i accept|ok(ay)?|got it|alle akzeptieren|akzeptieren|alle cookies akzeptieren|alles accepteren|accepteren|akkoord|alle cookies accepteren|tout accepter|accepter( tout)?|j\u0027accepte|aceptar( todo| todas)?|accetta( tutto| tutti)?|aceitar( todos)?|zaakceptuj( wszystko)?|acceptera alla|godkänn alla|hyväksy kaikki|accepter alle|godta alle|tillad alle|zustimmen|alle zustimmen)$/i;
             const accept = (rule && rule.accept) || {};
             // (10.7.16, owner's decision 2026-11-19) hideOnly: never click this CMP, not even to accept — the
             // accept bundle then only hides its banner (hideBannerContainer() right after this). For a CMP whose
@@ -772,6 +772,205 @@
         "accept": {
             "selectors": [
                 ".button__acceptAll"
+            ]
+        }
+    },
+    {
+        "name": "Orejime",
+        "detect": {
+            "selector": ".orejime-Notice, .orejime-Banner"
+        },
+        "hideSelector": null,
+        "action": "EVAL_ACCEPT_ALL",
+        "accept": {
+            "selectors": [
+                ".orejime-Notice-saveButton",
+                ".orejime-Banner-saveButton"
+            ]
+        }
+    },
+    {
+        "name": "CCM19",
+        "detect": {
+            "selector": "#ccm-widget"
+        },
+        "hideSelector": null,
+        "action": "EVAL_ACCEPT_ALL",
+        "accept": {
+            "selectors": [
+                ".ccm--save-settings[data-full-consent='true']"
+            ]
+        }
+    },
+    {
+        "name": "WebToffee Cookie Consent",
+        "detect": {
+            "selector": ".wcc-consent-container"
+        },
+        "hideSelector": null,
+        "action": "EVAL_ACCEPT_ALL",
+        "accept": {
+            "selectors": [
+                "[data-tag=accept-button]"
+            ]
+        }
+    },
+    {
+        "name": "Sitevision",
+        "detect": {
+            "selector": ".sv-cookie-consent-banner, .sv-cookie-consent-modal"
+        },
+        "hideSelector": null,
+        "action": "EVAL_ACCEPT_ALL",
+        "accept": {
+            "selectors": [
+                "form:has(input[name='analytics']) button[type='submit']"
+            ]
+        }
+    },
+    {
+        "name": "Consent Studio",
+        "detect": {
+            "selector": ".consent-studio [cs-role=consent-banner]"
+        },
+        "hideSelector": null,
+        "action": "EVAL_ACCEPT_ALL",
+        "accept": {
+            "selectors": [
+                "[data-cs-button=accept_all]"
+            ]
+        }
+    },
+    {
+        "name": "Avacy",
+        "detect": {
+            "selector": ".as-oil, .AvacyBanner"
+        },
+        "hideSelector": null,
+        "action": "EVAL_ACCEPT_ALL",
+        "accept": {
+            "selectors": [
+                ".as-js-optin",
+                ".as-js-accept-all"
+            ]
+        }
+    },
+    {
+        "name": "Atruvia Consent Layer",
+        "detect": {
+            "selector": "section.consent-layer:has(cl-consent-actions)"
+        },
+        "hideSelector": null,
+        "action": "EVAL_ACCEPT_ALL",
+        "accept": {
+            "selectors": [
+                "[data-automation-id='consent-layer-accept-all']"
+            ]
+        }
+    },
+    {
+        "name": "c15t",
+        "detect": {
+            "selector": "[data-testid='cookie-banner-root'][class*='c15t-'], [data-testid='consent-banner-root'][class*='c15t-']"
+        },
+        "hideSelector": null,
+        "action": "EVAL_ACCEPT_ALL",
+        "accept": {
+            "selectors": [
+                "[data-testid='cookie-banner-accept-button']",
+                "[data-testid='consent-banner-accept-button']"
+            ]
+        }
+    },
+    {
+        "name": "Gravito",
+        "detect": {
+            "selector": "#gravitoCMPRoot"
+        },
+        "hideSelector": null,
+        "action": "EVAL_ACCEPT_ALL",
+        "accept": {
+            "selectors": [
+                "[id^=gravito][id$=-layer1-accept-all]"
+            ]
+        }
+    },
+    {
+        "name": "Consentmo",
+        "detect": {
+            "selector": "csm-cookie-consent"
+        },
+        "hideSelector": null,
+        "action": "EVAL_ACCEPT_ALL",
+        "accept": {
+            "selectors": [
+                ".csm-wrapper [data-csm-button-type='accept']",
+                ".csm-wrapper .cc-allow:not([data-csm-button-type])"
+            ]
+        }
+    },
+    {
+        "name": "Mindshape Cookie Consent",
+        "detect": {
+            "selector": "#cookie-consent:has(button[name^='tx_mindshapecookieconsent_consent[consent]'])"
+        },
+        "hideSelector": null,
+        "action": "EVAL_ACCEPT_ALL",
+        "accept": {
+            "selectors": [
+                "button[name='tx_mindshapecookieconsent_consent[consent][selectAll]'][value='1']"
+            ]
+        }
+    },
+    {
+        "name": "SG Cookies",
+        "detect": {
+            "selector": "#sg-cookiesBar"
+        },
+        "hideSelector": null,
+        "action": "EVAL_ACCEPT_ALL",
+        "accept": {
+            "selectors": [
+                "#cookies-bar .btn-accept-all"
+            ]
+        }
+    },
+    {
+        "name": "Shopware 5",
+        "detect": {
+            "selector": "[data-cookie-permission]:not(.spx-cookie-wrapper):has(.cookie-permission--decline-button)"
+        },
+        "hideSelector": null,
+        "action": "EVAL_ACCEPT_ALL",
+        "accept": {
+            "selectors": [
+                ".cookie-permission--accept-button"
+            ]
+        }
+    },
+    {
+        "name": "Amasty GDPR Cookie",
+        "detect": {
+            "selector": ".amgdprcookie-modal-container._show"
+        },
+        "hideSelector": null,
+        "action": "EVAL_ACCEPT_ALL",
+        "accept": {
+            "selectors": [
+                "[data-amgdprcookie-js='allow']:not([disabled])"
+            ]
+        }
+    },
+    {
+        "name": "Tealium",
+        "detect": {
+            "selector": "#__tealiumGDPRecModal, #__tealiumGDPRcpPrefs"
+        },
+        "hideSelector": null,
+        "action": "EVAL_ACCEPT_ALL",
+        "accept": {
+            "selectors": [
+                "#acceptAll"
             ]
         }
     }
