@@ -27,6 +27,12 @@
     const PRECEDENCE_PENDING_ATTR = "data-ubol-cookie-clicker-pending";
     const RETRY_INTERVAL_MS = 1500;
     const RETRY_MAX_ATTEMPTS = 8;
+    // (11.3.1, owner's decision 2026-12-01) Click-loop guard — values from js/data/cookie-loop-guard.js (how it counts:
+    // that file). After LOOP_MAX_LOADS loads in a row that started right after our own action on this page, this load
+    // does not act: the banner is only hidden (no answer is given), so a CMP whose button reloads the page cannot loop.
+    const LOOP_KEY = "uBolSeamlessLoopGuard";
+    const LOOP_NAV_MS = 5000;
+    const LOOP_MAX_LOADS = 3;
     // (8.2.21) — after the fast retry window above gives up, fall back to
     // a much lower-frequency, MutationObserver-driven watch for up to
     // this long before finally giving up for good. Exists specifically
@@ -1370,6 +1376,30 @@
         return hidAny;
     }
 
+    // INIT: read once per load. Every storage access guarded — denied storage means no guard, never a throw.
+    function readLoopRun() {
+        try {
+            const v = JSON.parse(self.sessionStorage.getItem(LOOP_KEY) ?? 'null');
+            if ( v === null || typeof v.count !== 'number' || typeof v.lastClickAt !== 'number' ) { return 0; }
+            const startedAt = performance.timeOrigin;
+            return startedAt >= v.lastClickAt && startedAt - v.lastClickAt <= LOOP_NAV_MS ? v.count : 0;
+        } catch {
+            return 0;
+        }
+    }
+    const loopRunAtLoad = readLoopRun();
+    const holdBackActions = loopRunAtLoad >= LOOP_MAX_LOADS;
+    let actionCountedThisLoad = false;   // one count per load, however many CMPs act on it
+    // actedAt: taken BEFORE the action ran — a click that navigates starts the next page (its timeOrigin) before the
+    // action returns, so a time taken afterwards would lie after that start and the next load would not count.
+    function countActionThisLoad(actedAt) {
+        if ( actionCountedThisLoad ) { return; }
+        actionCountedThisLoad = true;
+        try {
+            self.sessionStorage.setItem(LOOP_KEY, JSON.stringify({ count: loopRunAtLoad + 1, lastClickAt: actedAt }));
+        } catch {}
+    }
+
     function matchesRule(rule) {
         try {
             if ( rule.detect.global && window[rule.detect.global] !== undefined ) { return true; }
@@ -1395,8 +1425,18 @@
                 logDebug(`matched CMP "${rule.name}" but no action fn "${rule.action}" found — bundle/rules mismatch`);
                 continue;
             }
+            if ( holdBackActions ) {
+                // (11.3.1) Loop guard: this page came back right after our action LOOP_MAX_LOADS times — hide only.
+                const hid = hideBannerContainer(rule);
+                if ( hid ) {
+                    console.warn(`[uBlock-Dynamic] Seamless surfing: "${rule.name}" brought the page back after each of ${LOOP_MAX_LOADS} answers, so its banner is only hidden now.`);
+                    matched.push({ name: rule.name, cosmeticHide: true, loopGuard: true });
+                }
+                continue;
+            }
             logDebug(`matched CMP "${rule.name}" — firing ${rule.action}`);
             let outcome;
+            const actedAt = Date.now();   // (11.3.1) loop guard — see countActionThisLoad()
             try { outcome = fn(rule); } catch (reason) { logDebug(`${rule.action} threw:`, reason); }
             // (11.2.0) An action that returns false found the CMP (e.g. its global) but not its banner yet: not a
             // match — the retries go on until the banner is there. Every other result (undefined included) is a match.
@@ -1404,6 +1444,7 @@
                 logDebug(`"${rule.name}" detected, banner not on the page yet — retrying`);
                 continue;
             }
+            countActionThisLoad(actedAt);   // (11.3.1) loop guard: this load acted
             const cosmeticHide = hideBannerContainer(rule);
             if ( cosmeticHide ) { logDebug(`also cosmetically hid "${rule.name}"'s banner container (Option A fallback)`); }
             matched.push({ name: rule.name, cosmeticHide });

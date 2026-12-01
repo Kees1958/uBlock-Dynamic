@@ -792,6 +792,13 @@ await run('82b. Learned cookie banner blocks — decline mode only, labelled, us
     execFileSync(process.execPath, [ 'tools/test-cmp-learned-blocks.mjs' ], { stdio: 'inherit', cwd: ROOT });
 });
 
+// (11.3.1) Click-loop guard — one source (js/data/cookie-loop-guard.js), mirrored by the saved-rule clicker and inlined
+// into both Seamless surfing bundles; each holds back an action once the limit is reached, one click per press.
+// Real-browser behaviour: e2e-cookie-banners 1e/1f (old code: 312 and 333 hits in 12 s, guarded: 3).
+await run('82c. Cookie click-loop guard — one source, both clickers hold back after 3 looping loads', () => {
+    execFileSync(process.execPath, [ 'tools/test-cookie-loop-guard.mjs' ], { stdio: 'inherit', cwd: ROOT });
+});
+
 // (11.0.0) Seamless surfing's site-specific cookie-notice sets (AdGuard Cookie Notices, EasyList Cookie uBO, EasyList Cookie
 // hide/block) — classified accept/decline, built per mode ("accept, else decline" included), registered only during a
 // session in its mode, saved clicker-rule sites excluded from every part, all released with the session.

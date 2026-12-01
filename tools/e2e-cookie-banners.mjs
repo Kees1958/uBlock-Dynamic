@@ -132,6 +132,12 @@ const MT_ACCEPT_PATH = '/misc/cookies';
 const MT_LOOP_WATCH_MS = 12_000;   // long enough for an unguarded loop (~1 load/s) to run far past the guard's limit
 const MT_MAX_ACCEPT_HITS = 3;      // the guard: at most LOOP_GUARD_MAX_CLICK_LOADS clicks (cookie-clicker-click.js)
 let mtAcceptHits = 0;
+// (11.3.1) The same loop for Seamless surfing itself: a CCM19 stand-in whose "Ablehnen" goes to LOOP_DECLINE_PATH,
+// which records nothing and sends the browser back — every load shows the banner again.
+const CCM_LOOP_PATH = '/loop';
+const CCM_LOOP_DECLINE_PATH = '/loop-decline';
+const CCM_LOOP_PAGE = CCM_PAGE.replace(`onclick="${mark('ccm-decline')}"`, `onclick="location.href='${CCM_LOOP_DECLINE_PATH}'"`);
+let ccmDeclineHits = 0;
 const PAGES = Object.freeze({ [HOSTS.DPG]: DPG_PAGE, [HOSTS.BBC]: BBC_PAGE, [HOSTS.SP]: SP_FRAME, [HOSTS.CNN]: CNN_PAGE, [HOSTS.SD]: SD_PAGE,
     [HOSTS.CCM]: CCM_PAGE, [HOSTS.AM]: AM_PAGE, [HOSTS.MT]: MT_PAGE });
 
@@ -143,6 +149,17 @@ try {
             mtAcceptHits += 1;
             res.writeHead(302, { location: '/' });
             res.end();
+            return;
+        }
+        if ( host === HOSTS.CCM && String(req.url).startsWith(CCM_LOOP_DECLINE_PATH) ) {   // (11.3.1) "declined", then back
+            ccmDeclineHits += 1;
+            res.writeHead(302, { location: CCM_LOOP_PATH });
+            res.end();
+            return;
+        }
+        if ( host === HOSTS.CCM && String(req.url).startsWith(CCM_LOOP_PATH) ) {
+            res.writeHead(200, { 'content-type': 'text/html' });
+            res.end(CCM_LOOP_PAGE);
             return;
         }
         const body = PAGES[host];
@@ -213,6 +230,19 @@ try {
     check('saved rule on a link that brings the banner back (malwaretips.com): imported', imported?.ok === true, JSON.stringify(imported));
     check(`malwaretips.com: the click loop stops (${hitsAfterWatch} accept hits, at most ${MT_MAX_ACCEPT_HITS}; at least 1)`,
         hitsAfterWatch >= 1 && hitsAfterWatch <= MT_MAX_ACCEPT_HITS && mtAcceptHits === hitsAfterWatch, `final ${mtAcceptHits}`);
+
+    // 1f. (11.3.1) Seamless surfing (decline mode, set in 1d) on a CMP whose decline button brings the banner back: the
+    // bundle's own loop guard stops answering after LOOP_MAX_LOADS loads and only hides the banner.
+    ccmDeclineHits = 0;
+    // With no guard the page never settles: the goto's own timeout is caught, so the check below reports it as a FAIL.
+    await page.goto(`https://${HOSTS.CCM}${CCM_LOOP_PATH}`, { waitUntil: 'load', timeout: MT_LOOP_WATCH_MS }).catch(() => {});
+    await sleep(MT_LOOP_WATCH_MS);
+    const ccmHitsAfterWatch = ccmDeclineHits;
+    await sleep(PAGE_SETTLE_MS);
+    const ccmHidden = await page.evaluate(() => getComputedStyle(document.querySelector('#ccm-widget')).display === 'none').catch(() => false);
+    check(`Seamless surfing on a decline button that brings the banner back: the loop stops (${ccmHitsAfterWatch} hits, at most ${MT_MAX_ACCEPT_HITS}; at least 1), banner hidden`,
+        ccmHitsAfterWatch >= 1 && ccmHitsAfterWatch <= MT_MAX_ACCEPT_HITS && ccmDeclineHits === ccmHitsAfterWatch && ccmHidden,
+        `final ${ccmDeclineHits} hidden=${ccmHidden}`);
 
     // 2. bbc.com — Seamless surfing OFF (advanced user), so only the cleaner can act
     await send({ what: 'setSecurityConfig', key: 'advancedUser', value: true });

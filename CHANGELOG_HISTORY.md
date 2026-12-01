@@ -17,7 +17,7 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
-## 11.3.1 (part) — (tools 3.0.26) saved clicker rule reload loop (owner's report 2026-12-01, malwaretips.com)
+## 11.3.1 (part) — (tools 3.0.26) cookie-banner click-loop guard, saved rules and Seamless surfing (owner's report 2026-12-01, malwaretips.com)
 - Read live (owner's Chrome, read-only, no click by Claude): the page reloaded every ~0.7 s; logged per load two
   untrusted clicks 2 ms apart on a.button--notice "Accept all cookies" (XenForo link /misc/cookies?update=1&accept=1&t=…),
   then unload. The shipped XenForo rule only hides; the clicks came from a saved Cookie consent clicker rule (saved rules
@@ -29,6 +29,13 @@ convention and are kept as they are.
   storage = no guard (never throws).
 - e2e-cookie-banners 1e: XenForo stand-in whose accept link 302s back without consent + imported saved rule → 3 accept
   hits in 12 s (old code: 312).
+- Generic (owner's decision 2026-12-01): NEW js/data/cookie-loop-guard.js COOKIE_LOOP_GUARD { SAVED_RULE_KEY,
+  SEAMLESS_KEY, NAV_MS 5000, MAX_LOADS 3 } — a load counts when it started (performance.timeOrigin) within NAV_MS after
+  our own click on that page (window-based count replaced: fast manual browsing no longer trips it). Mirrored in
+  cookie-clicker-click.js; inlined by build-autodeny-bundle.mjs into both bundles: held back = hideBannerContainer()
+  only. The bundle takes the action time BEFORE fn(rule) (a navigating click starts the next page before fn returns).
+  test-cookie-loop-guard.mjs (complete-check 82c); e2e 1f: CCM19 stand-in whose "Ablehnen" 302s back → 3 hits
+  (old bundle: 333, page never settles).
 
 ## 11.3.1 (part) — (tools 3.0.25) refused cookie-notice regexes repaired (70z-64, MalwareTips 2026-12-01)
 - Console: "regex rule skipped, Chrome refuses it (memoryLimitExceeded)" for \/wp-content\/[a-f0-9]{32}.js and

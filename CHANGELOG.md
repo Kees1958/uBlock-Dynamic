@@ -21,10 +21,9 @@ extension). The full technical account is CHANGELOG_HISTORY.md.
 - **Two cookie banner block rules work again** (reported by 70z-64 on MalwareTips): Chrome refused two rules from
   EasyList's cookie list as too complex, so they were skipped with a console message. They are now rewritten in a form
   Chrome accepts, with the same effect.
-- **No more endless reloading with a saved Cookie consent clicker rule** (malwaretips.com). A saved rule on a button
-  that reloads the page while the banner keeps coming back (XenForo's "Accept all cookies") clicked on every load: the
-  page reloaded without end and flickered. The clicker now stops after 3 loads in a row and leaves the banner for you
-  to answer once; the console says why. It also presses a button once instead of twice.
+- **No more endless reloading on cookie banners** (malwaretips.com). When answering a banner reloads the page and
+  the banner comes back, the Cookie consent clicker and Seamless surfing now stop after 3 times: a saved rule leaves the
+  banner for you to answer once, Seamless surfing only hides it. Buttons are also pressed once instead of twice.
 
 ## 11.3.0
 - **Fingerprint inspector: Fake instead of Block.** Canvas drawing, audio fingerprint, CPU core count, device memory and

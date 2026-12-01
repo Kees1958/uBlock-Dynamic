@@ -233,15 +233,15 @@ const RELOAD_GUARD_COOKIE = 'uBolCookieClickerReloaded';
 const RELOAD_GUARD_MAX_AGE_S = 20;
 
 // (11.3.1, owner's report 2026-12-01, malwaretips.com) CLICK-LOOP GUARD. A saved rule whose button is a LINK that
-// reloads the page (XenForo's "Accept all cookies" -> /misc/cookies?…, then back) found the notice again on every load
-// and clicked again: an endless reload loop ("continuous flicker"). Seen live: two clicks, then unload, ~0.7 s per load.
-// Every page load on which a saved rule clicked is counted per tab (sessionStorage — per tab and site, never sent to
-// the website, gone with the tab); once LOOP_GUARD_MAX_CLICK_LOADS loads in a row clicked within
-// LOOP_GUARD_WINDOW_MS, the rules stop clicking on this site for the rest of LOOP_GUARD_WINDOW_MS (the banner stays
-// so the user can answer it once by hand) and the console says why.
-const LOOP_GUARD_KEY = 'uBolCookieClickerLoopGuard';   // sessionStorage item: JSON { count, firstAt } (epoch ms)
-const LOOP_GUARD_WINDOW_MS = 30_000;                    // loads that clicked within this window count as one run
-const LOOP_GUARD_MAX_CLICK_LOADS = 3;                   // a 4th load in the window that would click is held back
+// brings the page back (XenForo's "Accept all cookies" -> /misc/cookies?…, then back) found the notice again on every
+// load and clicked again: an endless reload loop ("continuous flicker", seen live: ~0.7 s per load). How it counts:
+// js/data/cookie-loop-guard.js. After LOOP_GUARD_MAX_LOADS loads in a row brought back by our click, the next load
+// does not click (the banner stays so the user can answer it once) and the console says why.
+// MIRROR of js/data/cookie-loop-guard.js COOKIE_LOOP_GUARD (a content script cannot import) — proven equal by
+// tools/test-cookie-loop-guard.mjs.
+const LOOP_GUARD_KEY = 'uBolCookieClickerLoopGuard';   // = COOKIE_LOOP_GUARD.SAVED_RULE_KEY; JSON { count, lastClickAt }
+const LOOP_GUARD_NAV_MS = 5000;                         // = COOKIE_LOOP_GUARD.NAV_MS
+const LOOP_GUARD_MAX_LOADS = 3;                         // = COOKIE_LOOP_GUARD.MAX_LOADS
 
 // Attribute names the observer below watches, IN ADDITION TO element
 // insertion/removal (childList) — this is the fix for a real, confirmed
@@ -517,26 +517,27 @@ function clickElement(el) {
 
 // ── (11.3.1) Click-loop guard — see LOOP_GUARD_KEY in Config. Every storage access is guarded: a frame whose
 // sessionStorage is denied simply has no guard (the old behaviour), it never throws into this script.
-function readLoopGuard() {
+// INIT: read once per load — how many loads in a row (this one included) were brought back by our own click.
+function readLoopRun() {
     try {
         const v = JSON.parse(self.sessionStorage.getItem(LOOP_GUARD_KEY) ?? 'null');
-        if ( v === null || typeof v.count !== 'number' || typeof v.firstAt !== 'number' ) { return null; }
-        if ( Date.now() - v.firstAt > LOOP_GUARD_WINDOW_MS ) { return null; }   // window over: start again
-        return v;
+        if ( v === null || typeof v.count !== 'number' || typeof v.lastClickAt !== 'number' ) { return 0; }
+        const startedAt = performance.timeOrigin;
+        return startedAt >= v.lastClickAt && startedAt - v.lastClickAt <= LOOP_GUARD_NAV_MS ? v.count : 0;
     } catch {
-        return null;
+        return 0;
     }
 }
+const loopRunAtLoad = readLoopRun();
 function isClickLoopDetected() {
-    return (readLoopGuard()?.count ?? 0) >= LOOP_GUARD_MAX_CLICK_LOADS;
+    return loopRunAtLoad >= LOOP_GUARD_MAX_LOADS;
 }
 let clickCountedThisLoad = false;   // one count per page load, however many rules click on it
 function countClickThisLoad() {
     if ( clickCountedThisLoad ) { return; }
     clickCountedThisLoad = true;
-    const v = readLoopGuard() ?? { count: 0, firstAt: Date.now() };
     try {
-        self.sessionStorage.setItem(LOOP_GUARD_KEY, JSON.stringify({ count: v.count + 1, firstAt: v.firstAt }));
+        self.sessionStorage.setItem(LOOP_GUARD_KEY, JSON.stringify({ count: loopRunAtLoad + 1, lastClickAt: Date.now() }));
     } catch {
     }
 }
@@ -622,7 +623,7 @@ async function tryRulesOnce(rules) {
         if ( isClickLoopDetected() ) {
             // (11.3.1) Hold back: this rule's click keeps bringing the same page back (see LOOP_GUARD_KEY).
             console.warn(`[uBlock-Dynamic] Cookie consent clicker: the saved rule for ${topHostname} clicked on `
-                + `${LOOP_GUARD_MAX_CLICK_LOADS} page loads in a row and the banner kept coming back, so it is not `
+                + `${LOOP_GUARD_MAX_LOADS} page loads in a row and the page kept coming back, so it is not `
                 + 'clicked again for now. Answer the banner yourself, or delete the rule in Manage custom rules.');
             stopObserving();
             return { remaining: [], clickedAny };
