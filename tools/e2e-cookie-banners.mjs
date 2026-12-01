@@ -28,9 +28,10 @@ import puppeteer from 'puppeteer-core';
 // ── Config ────────────────────────────────────────────────────────────────────────────────────────
 const ROOT = path.resolve(import.meta.dirname, '..');
 const CHROME_CANDIDATES = Object.freeze([ '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser' ]);
-const HOSTS = Object.freeze({ DPG: 'myprivacy.dpgmedia.nl', BBC: 'www.bbc.com', SP: 'cdn.privacy-mgmt.com', CNN: 'edition.cnn.com' });
+const HOSTS = Object.freeze({ DPG: 'myprivacy.dpgmedia.nl', BBC: 'www.bbc.com', SP: 'cdn.privacy-mgmt.com', CNN: 'edition.cnn.com', SD: 'www.station-drivers.com' });
 const CNN_BANNER_DELAY_MS = 3000;      // OneTrust builds its banner after its own config/geo lookups
 const DPG_RENDER_DELAY_MS = 1500;      // the gate renders after the clicker's first (document_idle) pass
+const APPCONSENT_RENDER_DELAY_MS = 2000;   // AppConsent draws its buttons inside its frame after its own bundle loads
 const INSTALL_SETTLE_MS = 8000;        // rulesets + content-script registration after install
 const CLICK_WAIT_MS = 6000;            // the built-in clicker's wait window is 8 s; the click comes well before
 const PAGE_SETTLE_MS = 2500;
@@ -95,7 +96,18 @@ window.OneTrust = { AllowAll() { if ( document.getElementById('onetrust-banner-s
   document.body.appendChild(sdk);
   document.getElementById('onetrust-accept-btn-handler').addEventListener('click', () => ${mark('cnn-button')});
 }, ${CNN_BANNER_DELAY_MS});</script></body></html>`;
-const PAGES = Object.freeze({ [HOSTS.DPG]: DPG_PAGE, [HOSTS.BBC]: BBC_PAGE, [HOSTS.SP]: SP_FRAME, [HOSTS.CNN]: CNN_PAGE });
+// (11.3.0) AppConsent (SFBX) — owner's report 2026-12-01 (station-drivers.com, "appconsent.io" on the page). Its banner
+// is a same-origin srcdoc iframe that loads cdn.appconsent.io/tcf2-clear/…/core.bundle.js and then draws its buttons
+// (.button__acceptAll, .button__refuseAll) — shape per duckduckgo/autoconsent rules/autoconsent/appconsent.json; the
+// live page could not be read from the workspace. The bundle script is not fetched here: the frame draws its buttons
+// itself after a delay, as the real bundle does.
+const APPCONSENT_FRAME = `<html><head><script src='https://cdn.appconsent.io/tcf2-clear/current/core.bundle.js'></script></head><body class='frame-root'>`
+    + `<script>setTimeout(() => { document.body.innerHTML = '<div class=banner><button class=button__refuseAll>Refuse all</button><button class=button__acceptAll>Accept all</button></div>';`
+    + ` document.querySelector('.button__acceptAll').addEventListener('click', () => parent.document.documentElement.setAttribute('${ACCEPTED_ATTR}', 'appconsent-accept'));`
+    + ` document.querySelector('.button__refuseAll').addEventListener('click', () => parent.document.documentElement.setAttribute('${ACCEPTED_ATTR}', 'appconsent-refuse')); }, ${APPCONSENT_RENDER_DELAY_MS});</script></body></html>`;
+const SD_PAGE = `<!doctype html><html><head><title>Station-Drivers</title></head><body><p>drivers</p>
+<iframe id="appconsent" srcdoc="${APPCONSENT_FRAME.replace(/"/g, '&quot;')}" style="width:600px;height:300px"></iframe></body></html>`;
+const PAGES = Object.freeze({ [HOSTS.DPG]: DPG_PAGE, [HOSTS.BBC]: BBC_PAGE, [HOSTS.SP]: SP_FRAME, [HOSTS.CNN]: CNN_PAGE, [HOSTS.SD]: SD_PAGE });
 
 let server = null, browser = null;
 try {
@@ -137,6 +149,11 @@ try {
     await page.goto(`https://${HOSTS.CNN}/`, { waitUntil: 'load' });
     await sleep(CNN_BANNER_DELAY_MS + CLICK_WAIT_MS);
     check('OneTrust with a late banner (CNN): its own "Accept All" clicked by Seamless surfing', await accepted(page) === 'cnn-button', String(await accepted(page)));
+
+    // 1c. (11.3.0) AppConsent in its same-origin srcdoc frame (station-drivers.com) — Seamless surfing on (default mode)
+    await page.goto(`https://${HOSTS.SD}/`, { waitUntil: 'load' });
+    await sleep(APPCONSENT_RENDER_DELAY_MS + CLICK_WAIT_MS);
+    check('AppConsent (station-drivers.com): "Accept all" inside its srcdoc frame clicked by Seamless surfing', await accepted(page) === 'appconsent-accept', String(await accepted(page)));
 
     // 2. bbc.com — Seamless surfing OFF (advanced user), so only the cleaner can act
     await send({ what: 'setSecurityConfig', key: 'advancedUser', value: true });

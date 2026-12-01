@@ -19,6 +19,8 @@ extension). The full technical account is CHANGELOG_HISTORY.md.
   fingerprint is the canvas readback row, which has the fake).
 - **"Block low risk", "Block medium" and "Block all"** apply each row's protection: the fake where there is one, else
   the block.
+- **Cookie consent clicker handles AppConsent (SFBX)** — e.g. station-drivers.com. Its banner sits in its own frame; the
+  clicker now answers inside it: "Accept all", or "Refuse all" / "Skip" when you decline.
 - **With "Exclude fingerprinting signals in Inspector which Brave already covers" on, the signals Brave covers are
   greyed out** in the Fingerprint inspector (canvas, audio, WebGL, GPU fingerprint, installed plugins and — new —
   WebGPU, which Brave 1.93 empties itself); hover says why.

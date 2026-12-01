@@ -71,6 +71,14 @@
             } else {
                 const rootSel = rule.hideSelector || rule.detect.selector;
                 for ( const root of (rootSel ? document.querySelectorAll(rootSel) : []) ) {
+                    // (11.3.0, AppConsent) A same-origin iframe root (srcdoc): its document is the banner. It counts
+                    // only once that document holds one of the CMP's own buttons — before, the banner is not ready.
+                    if ( root.tagName === 'IFRAME' ) {
+                        let doc = null;
+                        try { doc = root.contentDocument; } catch {}
+                        if ( doc && selectors.some(sel => doc.querySelector(sel) !== null) ) { scopes.push(doc); }
+                        continue;
+                    }
                     scopes.push(root);
                     if ( root.shadowRoot ) { scopes.push(root.shadowRoot); }
                 }
@@ -751,6 +759,19 @@
         "accept": {
             "selectors": [
                 "#bbccookies-continue-button"
+            ]
+        }
+    },
+    {
+        "name": "AppConsent",
+        "detect": {
+            "selector": "iframe[srcdoc*='cdn.appconsent.io/'], iframe[srcdoc*='frame-root']"
+        },
+        "hideSelector": null,
+        "action": "EVAL_ACCEPT_ALL",
+        "accept": {
+            "selectors": [
+                ".button__acceptAll"
             ]
         }
     }

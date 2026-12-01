@@ -909,6 +909,38 @@ const FNS = {
         } catch {}
     },
 
+    // AppConsent (SFBX) — owner's report 2026-12-01 (station-drivers.com, "appconsent.io" on the page). The banner
+    // is a SAME-ORIGIN iframe built from srcdoc (cdn.appconsent.io/tcf2-clear/ current, /tcf2/ legacy with
+    // 'frame-root'), so its document is reachable through contentDocument. Buttons and order adapted from
+    // duckduckgo/autoconsent rules/autoconsent/appconsent.json and appconsent-legacy.json (MPL-2.0): "Refuse all",
+    // else "Skip"; legacy without either: open the privacy center, then "Refuse all" and "Save" — a bounded wait
+    // (APPCONSENT_STEP_MS × APPCONSENT_MAX_STEPS) because those appear only after the privacy center opens.
+    EVAL_APPCONSENT_REJECT: function() {
+        try {
+            const APPCONSENT_STEP_MS = 300;
+            const APPCONSENT_MAX_STEPS = 10;
+            const frame = document.querySelector('iframe[srcdoc*="cdn.appconsent.io/"], iframe[srcdoc*="frame-root"]');
+            const doc = frame && frame.contentDocument;
+            if ( !doc ) { return; }   // not reachable (cross-origin or not rendered): nothing to click
+            const direct = doc.querySelector('.button__refuseAll') || doc.querySelector('.button__skip');
+            if ( direct ) { direct.click(); return; }
+            const open = doc.querySelector('.button__openPrivacyCenter');
+            if ( !open ) { return; }
+            open.click();
+            let steps = 0;
+            const timer = setInterval(() => {
+                steps += 1;
+                const refuse = doc.querySelector('.button__refuseAll');
+                if ( refuse ) {
+                    refuse.click();
+                    const save = doc.querySelector('.button__save');
+                    if ( save ) { save.click(); }
+                }
+                if ( refuse || steps >= APPCONSENT_MAX_STEPS ) { clearInterval(timer); }   // GUARD: always released
+            }, APPCONSENT_STEP_MS);
+        } catch {}
+    },
+
     // ── ACCEPT (10.7.1, owner's decision) ───────────────────────────────────
     // ONE data-driven function for every CMP, used only by the ACCEPT bundle
     // (js/scripting/autoaccept-snippets.generated.js) — which is registered
@@ -959,6 +991,14 @@ const FNS = {
             } else {
                 const rootSel = rule.hideSelector || rule.detect.selector;
                 for ( const root of (rootSel ? document.querySelectorAll(rootSel) : []) ) {
+                    // (11.3.0, AppConsent) A same-origin iframe root (srcdoc): its document is the banner. It counts
+                    // only once that document holds one of the CMP's own buttons — before, the banner is not ready.
+                    if ( root.tagName === 'IFRAME' ) {
+                        let doc = null;
+                        try { doc = root.contentDocument; } catch {}
+                        if ( doc && selectors.some(sel => doc.querySelector(sel) !== null) ) { scopes.push(doc); }
+                        continue;
+                    }
                     scopes.push(root);
                     if ( root.shadowRoot ) { scopes.push(root.shadowRoot); }
                 }

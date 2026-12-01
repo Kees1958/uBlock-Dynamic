@@ -628,6 +628,32 @@
         } catch {}
     
     },
+    EVAL_APPCONSENT_REJECT: function() {
+        try {
+            const APPCONSENT_STEP_MS = 300;
+            const APPCONSENT_MAX_STEPS = 10;
+            const frame = document.querySelector('iframe[srcdoc*="cdn.appconsent.io/"], iframe[srcdoc*="frame-root"]');
+            const doc = frame && frame.contentDocument;
+            if ( !doc ) { return; }   // not reachable (cross-origin or not rendered): nothing to click
+            const direct = doc.querySelector('.button__refuseAll') || doc.querySelector('.button__skip');
+            if ( direct ) { direct.click(); return; }
+            const open = doc.querySelector('.button__openPrivacyCenter');
+            if ( !open ) { return; }
+            open.click();
+            let steps = 0;
+            const timer = setInterval(() => {
+                steps += 1;
+                const refuse = doc.querySelector('.button__refuseAll');
+                if ( refuse ) {
+                    refuse.click();
+                    const save = doc.querySelector('.button__save');
+                    if ( save ) { save.click(); }
+                }
+                if ( refuse || steps >= APPCONSENT_MAX_STEPS ) { clearInterval(timer); }   // GUARD: always released
+            }, APPCONSENT_STEP_MS);
+        } catch {}
+    
+    },
     };
 
     const RULES = [
@@ -1036,6 +1062,14 @@
         },
         "hideSelector": "#bbccookies",
         "action": "EVAL_HIDE_ONLY"
+    },
+    {
+        "name": "AppConsent",
+        "detect": {
+            "selector": "iframe[srcdoc*='cdn.appconsent.io/'], iframe[srcdoc*='frame-root']"
+        },
+        "hideSelector": null,
+        "action": "EVAL_APPCONSENT_REJECT"
     }
 ];
 

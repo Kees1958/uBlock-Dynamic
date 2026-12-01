@@ -676,6 +676,19 @@
           "#bbccookies-continue-button"
         ]
       }
+    },
+    {
+      "name": "AppConsent",
+      "detect": {
+        "selector": "iframe[srcdoc*='cdn.appconsent.io/'], iframe[srcdoc*='frame-root']"
+      },
+      "action": "EVAL_APPCONSENT_REJECT",
+      "_source": "adapted from duckduckgo/autoconsent rules/autoconsent/appconsent.json + appconsent-legacy.json (MPL-2.0); owner's report 2026-12-01 (station-drivers.com)",
+      "accept": {
+        "selectors": [
+          ".button__acceptAll"
+        ]
+      }
     }
   ],
   "_comment_accept": "(10.7.1) `accept` — data for EVAL_ACCEPT_ALL in eval-snippets.js, used only by the ACCEPT bundle (autoaccept-snippets.generated.js, registered while the person deletes cookies at every browser start): `api` (optional) names a documented accept-all call in that function's ACCEPT_APIS; `selectors` the CMP's own accept-all button(s), most specific first; `scope` 'document' only for a CMP whose banner is its own iframe. Empty selectors = exact-label text fallback inside the CMP's own root only. Every actionable rule has one (tools/check-autoconsent-cmp-consistency.mjs). (10.7.16) `hideOnly: true` (optional): never click this CMP, not even in the accept bundle — only hide its banner (owner's decision for XenForo: always declined)."
