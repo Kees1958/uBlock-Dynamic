@@ -33,7 +33,7 @@
 //                                                   { regex, reason } (Chrome's reason, e.g. 'memoryLimitExceeded')
 //
 // State owned:
-//   regexValidationCache {Map} — regex -> true | reason, bounded to REGEX_VALIDATION_CACHE_MAX (delete-then-set
+//   regexValidationCache {Map} — 'cs:'|'ci:' + regex -> true | reason, bounded to REGEX_VALIDATION_CACHE_MAX (delete-then-set
 //   refreshes recency, oldest evicted on overflow). In-memory only, lost on SW restart — safe: a cold cache only means
 //   re-asking Chrome.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -45,11 +45,16 @@ const REGEX_VALIDATION_CACHE_MAX = 500;
 const regexValidationCache = new Map();
 
 export async function pruneInvalidRegexRules(rulesIn, rejected = []) {
-    function validateRegex(regex) {
-        return dnr.isRegexSupported({ regex, isCaseSensitive: false }).then(result => {
+    // (11.3.1) Checked in the rule's OWN case mode (isUrlFilterCaseSensitive, DNR default false) — the compiled size
+    // differs per mode, so checking every rule case-insensitive could refuse a case-sensitive rule Chrome accepts. The
+    // cache key carries the mode for the same reason.
+    function cacheKeyOf(regex, isCaseSensitive) { return `${isCaseSensitive ? 'cs' : 'ci'}:${regex}`; }
+    function validateRegex(regex, isCaseSensitive) {
+        const key = cacheKeyOf(regex, isCaseSensitive);
+        return dnr.isRegexSupported({ regex, isCaseSensitive }).then(result => {
             // Cache: delete-then-set refreshes recency for FIFO eviction.
-            regexValidationCache.delete(regex);
-            regexValidationCache.set(regex, result?.reason || true);
+            regexValidationCache.delete(key);
+            regexValidationCache.set(key, result?.reason || true);
             if ( regexValidationCache.size > REGEX_VALIDATION_CACHE_MAX ) {
                 regexValidationCache.delete(regexValidationCache.keys().next().value);
             }
@@ -66,7 +71,8 @@ export async function pruneInvalidRegexRules(rulesIn, rejected = []) {
             continue;
         }
         const { regexFilter } = rule.condition;
-        const cached = regexValidationCache.get(regexFilter);
+        const isCaseSensitive = rule.condition.isUrlFilterCaseSensitive === true;
+        const cached = regexValidationCache.get(cacheKeyOf(regexFilter, isCaseSensitive));
         if ( cached !== undefined ) {
             toCheck.push(cached === true);
             if ( cached !== true ) {
@@ -74,7 +80,7 @@ export async function pruneInvalidRegexRules(rulesIn, rejected = []) {
             }
             continue;
         }
-        toCheck.push(validateRegex(regexFilter));
+        toCheck.push(validateRegex(regexFilter, isCaseSensitive));
     }
 
     const isValid = await Promise.all(toCheck);

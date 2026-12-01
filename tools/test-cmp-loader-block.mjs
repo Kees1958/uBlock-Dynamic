@@ -35,10 +35,20 @@ function didNotRun(reason) {
 
 // ── Minimal declarativeNetRequest mock: a real session-rule store with Chrome's remove-then-add semantics ──
 let sessionRules = [];
-// (11.0.0) The regex Chrome really refused (2 KB compiled limit): a long counted repetition like {32}.
-const REFUSED_REGEX_RE = /\{3\d\}/;
+// (11.0.0) The regexes Chrome really refused (2 KB compiled limit, memoryLimitExceeded). (11.3.1) The build now repairs
+// them (tools/build/cookie-notice-sources.mjs BLOCK_REGEX_REPAIRS, each checked in Chrome 153), so the shipped file no
+// longer holds them: the fetch mock adds the original upstream form of each as ONE extra rule, and the mock refuses
+// exactly those strings — the guard must still drop only them.
+const { BLOCK_REGEX_REPAIRS } = await import(path.join(ROOT, 'tools/build/cookie-notice-sources.mjs'));
+const REFUSED_REGEXES = new Set(BLOCK_REGEX_REPAIRS.map(r => r.from));
+function isRefused(regex) { return REFUSED_REGEXES.has(regex ?? ''); }
 const COOKIE_NOTICE_BLOCK_FILE = 'rulesets/cookie-notice-block-decline.json';
-globalThis.fetch = async url => ({ json: async () => JSON.parse(fs.readFileSync(path.join(ROOT, String(url).replace(/^\//, '')), 'utf8')) });
+function readShipped(file) { return JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8')); }
+function withRefused(rules) {
+    return [ ...rules, ...[ ...REFUSED_REGEXES ].map(regexFilter => ({ priority: 9200, action: { type: 'block' },
+        condition: { initiatorDomains: [ 'refused.example' ], regexFilter } })) ];
+}
+globalThis.fetch = async url => ({ json: async () => withRefused(readShipped(String(url).replace(/^\//, ''))) });
 let writeCount = 0;
 // Deep copy so the mock never shares objects with the module under test (rules are plain JSON data).
 function cloneJson(value) { return JSON.parse(JSON.stringify(value)); }
@@ -48,10 +58,10 @@ globalThis.chrome = globalThis.browser = {
     declarativeNetRequest: {
         getSessionRules: async () => cloneJson(sessionRules),
         // (11.0.0) Chrome's own regex check, and its all-or-nothing update: one refused regex fails the whole batch.
-        isRegexSupported: async ({ regex }) => (REFUSED_REGEX_RE.test(regex)
+        isRegexSupported: async ({ regex }) => (isRefused(regex)
             ? { isSupported: false, reason: 'memoryLimitExceeded' } : { isSupported: true }),
         updateSessionRules: async ({ removeRuleIds = [], addRules = [] }) => {
-            if ( addRules.some(r => REFUSED_REGEX_RE.test(r.condition?.regexFilter ?? '')) ) {
+            if ( addRules.some(r => isRefused(r.condition?.regexFilter)) ) {
                 throw new Error('Rule was skipped as the "regexFilter" value exceeded the 2KB memory limit when compiled.');
             }
             writeCount += 1;
@@ -126,16 +136,19 @@ await mgr.syncCmpLoaderBlockRules('yes', CONFIG.RULE_SITES);
 ok(ownRules().length === 0, 'end: a non-boolean switch is treated as off (input guard)');
 
 // ── (11.0.0) A regex Chrome refuses must not take the other rules down (real incident, 11.0.0 first load) ──
-const shipped = JSON.parse(fs.readFileSync(path.join(ROOT, COOKIE_NOTICE_BLOCK_FILE), 'utf8'));
-const refusedInFile = shipped.filter(r => REFUSED_REGEX_RE.test(r.condition?.regexFilter ?? '')).length;
+const shipped = readShipped(COOKIE_NOTICE_BLOCK_FILE);
+const served = withRefused(shipped);
+const refusedInFile = served.filter(r => isRefused(r.condition?.regexFilter)).length;
 function cookieNoticeRules() {
     return sessionRules.filter(r => r.id >= B.COOKIE_NOTICE_BLOCK_RULES_BASE_ID
         && r.id < B.COOKIE_NOTICE_BLOCK_RULES_BASE_ID + B.COOKIE_NOTICE_BLOCK_RULES_MAX);
 }
 await mgr.syncCmpLoaderBlockRules(true, [], COOKIE_NOTICE_BLOCK_FILE);
-ok(refusedInFile !== 0, 'regex guard: the shipped file still holds the regex Chrome refused (test input is real)');
-ok(ownRules().length === data.CMP_LOADER_BLOCKS.length && cookieNoticeRules().length === shipped.length - refusedInFile
-    && cookieNoticeRules().every(r => REFUSED_REGEX_RE.test(r.condition?.regexFilter ?? '') === false),
+ok(refusedInFile === REFUSED_REGEXES.size && refusedInFile !== 0, 'regex guard: the served file holds the regexes Chrome refused (real upstream strings)');
+ok(shipped.every(r => isRefused(r.condition?.regexFilter) === false),
+    'regex guard (11.3.1): the shipped files hold only the repaired forms (BLOCK_REGEX_REPAIRS applied)');
+ok(ownRules().length === data.CMP_LOADER_BLOCKS.length && cookieNoticeRules().length === served.length - refusedInFile
+    && cookieNoticeRules().every(r => isRefused(r.condition?.regexFilter) === false),
     'regex guard: only the refused regex rule is dropped — every other loader and cookie-notice block rule is installed');
 await mgr.syncCmpLoaderBlockRules(false);
 ok(ownRules().length === 0 && cookieNoticeRules().length === 0, 'regex guard: release still removes everything');

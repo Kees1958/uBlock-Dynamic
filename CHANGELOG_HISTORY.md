@@ -17,6 +17,19 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
+## 11.3.1 (part) — (tools 3.0.25) refused cookie-notice regexes repaired (70z-64, MalwareTips 2026-12-01)
+- Console: "regex rule skipped, Chrome refuses it (memoryLimitExceeded)" for \/wp-content\/[a-f0-9]{32}.js and
+  stereotypedsugar…[a-z0-9]{15,25}\.index\.js$. Checked with isRegexSupported() in Chrome 153: the first fails because of
+  the unescaped "." (any character), not the {32}; "\.js" is accepted. The second fails on {15,25} in both case modes;
+  {15,} is accepted.
+- tools/build/cookie-notice-sources.mjs BLOCK_REGEX_REPAIRS (from/to/why, exact match, report.blockRegexRepaired);
+  shipped cookie-notice-block-decline/prefer-accept.json patched with the same table (2 rules each); every regex in
+  both files accepted by Chrome 153 in its own case mode.
+- regex-rule-guard.js: checks each rule in its own case mode (isUrlFilterCaseSensitive, default false) instead of always
+  case-insensitive; cache key carries the mode.
+- test-cmp-loader-block.mjs: the refused strings are served as extra rules (the shipped files no longer hold them) and
+  a new check proves the shipped files hold only repaired forms.
+
 ## 11.3.1 (part) — (tools 3.0.24) CMP loader blocks: AppConsent + Didomi; 15 CMPs; learned per-site blocks (owner 2026-12-01)
 - cmp-loader-blocks.js: AppConsent '||cdn.appconsent.io^' and Didomi '||privacy-center.org^' (Didomi docs: SDK on
   sdk.privacy-center.org, API on api.privacy-center.org; owner's rule ||privacy-center.org^$domain=nrc.nl keeps nrc.nl

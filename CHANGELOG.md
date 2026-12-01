@@ -18,6 +18,9 @@ extension). The full technical account is CHANGELOG_HISTORY.md.
   a DNR tracking filter rule for that site is saved, so the banner stays away after the browser restarts. Manage custom
   rules shows it with the label **Cookie banner block (name of the banner)**; delete it there to get the banner back.
   A rule you set yourself for that site is never changed.
+- **Two cookie banner block rules work again** (reported by 70z-64 on MalwareTips): Chrome refused two rules from
+  EasyList's cookie list as too complex, so they were skipped with a console message. They are now rewritten in a form
+  Chrome accepts, with the same effect.
 
 ## 11.3.0
 - **Fingerprint inspector: Fake instead of Block.** Canvas drawing, audio fingerprint, CPU core count, device memory and

@@ -319,6 +319,24 @@ function siteAndParents(host) {
 // Block rules (DNR, from the shared network parser) for the decline set. A rule with `$domain=` keeps only gated,
 // non-skipped sites; a `||host` rule without one must name a literal in-scope host not belonging to a skipped site.
 // Allow rules and site-less path rules are not carried (too broad for a site-specific list).
+// (11.3.1, report by 70z-64 on MalwareTips 2026-12-01) Upstream regexes Chrome refuses (memoryLimitExceeded), rewritten
+// to a form it accepts — each pair checked with chrome.declarativeNetRequest.isRegexSupported() in Chrome 153, both
+// case modes. Exact-match on the compiled regexFilter; a pair that no longer occurs upstream simply does nothing.
+//   from — the regex as compiled from the list;  to — the accepted rewrite;  why — what changed and what it costs.
+export const BLOCK_REGEX_REPAIRS = Object.freeze([
+    Object.freeze({
+        from: String.raw`\/wp-content\/[a-f0-9]{32}.js`,
+        to:   String.raw`\/wp-content\/[a-f0-9]{32}\.js`,
+        why:  'unescaped "." before js (any character) made the compiled program too big; "\\." is what the list means',
+    }),
+    Object.freeze({
+        from: String.raw`stereotypedsugar\.com\/[a-z]?\/[a-z0-9]+\/[a-z]{4}[a-z0-9]{15,25}\.index\.js$`,
+        to:   String.raw`stereotypedsugar\.com\/[a-z]?\/[a-z0-9]+\/[a-z]{4}[a-z0-9]{15,}\.index\.js$`,
+        why:  'the {15,25} range is refused; {15,} drops only the upper bound (still anchored on ".index.js" at the end)',
+    }),
+]);
+const BLOCK_REGEX_REPAIR_MAP = new Map(BLOCK_REGEX_REPAIRS.map(r => [ r.from, r.to ]));
+
 function blockRules(lines, { topSites, skipSites, report }) {
     const out = [];
     function siteOk(h) { return isTLDKept(h) && isPopularHostname(h, topSites); }
@@ -328,6 +346,10 @@ function blockRules(lines, { topSites, skipSites, report }) {
         const rule = parseBlockRule(t, 1, COOKIE_NOTICE_BLOCK_PRIORITY);
         if ( rule === null || rule.action?.type !== 'block' ) { continue; }
         const c = rule.condition;
+        if ( BLOCK_REGEX_REPAIR_MAP.has(c.regexFilter) ) {   // (11.3.1) see BLOCK_REGEX_REPAIRS
+            c.regexFilter = BLOCK_REGEX_REPAIR_MAP.get(c.regexFilter);
+            report.blockRegexRepaired = (report.blockRegexRepaired ?? 0) + 1;
+        }
         if ( Array.isArray(c.initiatorDomains) ) {
             c.initiatorDomains = c.initiatorDomains.filter(d => siteOk(d) && !siteAndParents(d).some(s => skipSites.has(s)));
             if ( c.initiatorDomains.length === 0 ) { report.blockOutOfScope++; continue; }
