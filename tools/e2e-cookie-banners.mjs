@@ -29,7 +29,7 @@ import puppeteer from 'puppeteer-core';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const CHROME_CANDIDATES = Object.freeze([ '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser' ]);
 const HOSTS = Object.freeze({ DPG: 'myprivacy.dpgmedia.nl', BBC: 'www.bbc.com', SP: 'cdn.privacy-mgmt.com', CNN: 'edition.cnn.com', SD: 'www.station-drivers.com',
-    CCM: 'www.hm.edu', AM: 'www.jarbo.se' });
+    CCM: 'www.hm.edu', AM: 'www.jarbo.se', MT: 'malwaretips.com' });
 const CNN_BANNER_DELAY_MS = 3000;      // OneTrust builds its banner after its own config/geo lookups
 const DPG_RENDER_DELAY_MS = 1500;      // the gate renders after the clicker's first (document_idle) pass
 const APPCONSENT_RENDER_DELAY_MS = 2000;   // AppConsent draws its buttons inside its frame after its own bundle loads
@@ -121,13 +121,31 @@ const AM_PAGE = `<!doctype html><html><head><title>Jarbo</title></head><body><p>
 <input class="amgdprcookie-input" type="checkbox" checked disabled><input class="amgdprcookie-input" type="checkbox" checked>
 <button data-amgdprcookie-js="accept" onclick="${mark('amasty-save')}">Godkänn</button>
 <button data-amgdprcookie-js="allow" onclick="${mark('amasty-allow')}">Godkänn alla</button></form></aside></body></html>`;
+// (11.3.1) XenForo's cookie notice as read live on malwaretips.com (2026-12-01): "Accept all cookies" is a LINK to
+// /misc/cookies?update=1&accept=1&t=… that comes back to the page. The stand-in's link never records consent, so every
+// load shows the notice again — what a saved Cookie consent clicker rule on that link looped on (owner's report).
+const MT_PAGE = `<!doctype html><html><head><title>MalwareTips</title></head><body><p>forum</p>
+<div class="notice js-notice notice--primary notice--cookieAdvanced" data-notice-id="-1"><p>This site uses cookies.</p>
+<a href="/misc/cookies?update=1&accept=1" class="button button--notice button--primary" data-xf-click="cookie-consent">Accept all cookies</a>
+</div></body></html>`;
+const MT_ACCEPT_PATH = '/misc/cookies';
+const MT_LOOP_WATCH_MS = 12_000;   // long enough for an unguarded loop (~1 load/s) to run far past the guard's limit
+const MT_MAX_ACCEPT_HITS = 3;      // the guard: at most LOOP_GUARD_MAX_CLICK_LOADS clicks (cookie-clicker-click.js)
+let mtAcceptHits = 0;
 const PAGES = Object.freeze({ [HOSTS.DPG]: DPG_PAGE, [HOSTS.BBC]: BBC_PAGE, [HOSTS.SP]: SP_FRAME, [HOSTS.CNN]: CNN_PAGE, [HOSTS.SD]: SD_PAGE,
-    [HOSTS.CCM]: CCM_PAGE, [HOSTS.AM]: AM_PAGE });
+    [HOSTS.CCM]: CCM_PAGE, [HOSTS.AM]: AM_PAGE, [HOSTS.MT]: MT_PAGE });
 
 let server = null, browser = null;
 try {
     server = https.createServer({ key: fs.readFileSync(path.join(tmpDir, 'k.pem')), cert: fs.readFileSync(path.join(tmpDir, 'c.pem')) }, (req, res) => {
-        const body = PAGES[String(req.headers.host ?? '').split(':')[0]];
+        const host = String(req.headers.host ?? '').split(':')[0];
+        if ( host === HOSTS.MT && String(req.url).startsWith(MT_ACCEPT_PATH) ) {   // (11.3.1) "accept", then back
+            mtAcceptHits += 1;
+            res.writeHead(302, { location: '/' });
+            res.end();
+            return;
+        }
+        const body = PAGES[host];
         if ( body === undefined ) { res.writeHead(404); res.end(); return; }
         res.writeHead(200, { 'content-type': 'text/html' });
         res.end(body);
@@ -181,6 +199,20 @@ try {
     const amHidden = await page.evaluate(() => getComputedStyle(document.querySelector('.amgdprcookie-modal-container')).display === 'none');
     check('Amasty with an optional group ticked, decline mode: save NOT clicked, banner hidden', await accepted(page) === null && amHidden,
         `${String(await accepted(page))} hidden=${amHidden}`);
+
+    // 1e. (11.3.1) A saved Cookie consent clicker rule on a link that brings the notice back (malwaretips.com): the
+    // click-loop guard stops it after LOOP_GUARD_MAX_CLICK_LOADS loads, and each load clicks the link ONCE (not twice).
+    const imported = await send({ what: 'importCustomRules', payload: { cookieClickerRules: [ { siteHostname: HOSTS.MT,
+        frameHostname: HOSTS.MT, selector: 'a.button.button--notice.button--primary', enabled: true } ] } });
+    await sleep(SETTING_SETTLE_MS);
+    mtAcceptHits = 0;
+    await page.goto(`https://${HOSTS.MT}/`, { waitUntil: 'load' });
+    await sleep(MT_LOOP_WATCH_MS);
+    const hitsAfterWatch = mtAcceptHits;
+    await sleep(PAGE_SETTLE_MS);
+    check('saved rule on a link that brings the banner back (malwaretips.com): imported', imported?.ok === true, JSON.stringify(imported));
+    check(`malwaretips.com: the click loop stops (${hitsAfterWatch} accept hits, at most ${MT_MAX_ACCEPT_HITS}; at least 1)`,
+        hitsAfterWatch >= 1 && hitsAfterWatch <= MT_MAX_ACCEPT_HITS && mtAcceptHits === hitsAfterWatch, `final ${mtAcceptHits}`);
 
     // 2. bbc.com — Seamless surfing OFF (advanced user), so only the cleaner can act
     await send({ what: 'setSecurityConfig', key: 'advancedUser', value: true });

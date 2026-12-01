@@ -232,6 +232,17 @@ const CLICK_VERIFY_DELAY_MS = 400;
 const RELOAD_GUARD_COOKIE = 'uBolCookieClickerReloaded';
 const RELOAD_GUARD_MAX_AGE_S = 20;
 
+// (11.3.1, owner's report 2026-12-01, malwaretips.com) CLICK-LOOP GUARD. A saved rule whose button is a LINK that
+// reloads the page (XenForo's "Accept all cookies" -> /misc/cookies?…, then back) found the notice again on every load
+// and clicked again: an endless reload loop ("continuous flicker"). Seen live: two clicks, then unload, ~0.7 s per load.
+// Every page load on which a saved rule clicked is counted per tab (sessionStorage — per tab and site, never sent to
+// the website, gone with the tab); once LOOP_GUARD_MAX_CLICK_LOADS loads in a row clicked within
+// LOOP_GUARD_WINDOW_MS, the rules stop clicking on this site for the rest of LOOP_GUARD_WINDOW_MS (the banner stays
+// so the user can answer it once by hand) and the console says why.
+const LOOP_GUARD_KEY = 'uBolCookieClickerLoopGuard';   // sessionStorage item: JSON { count, firstAt } (epoch ms)
+const LOOP_GUARD_WINDOW_MS = 30_000;                    // loads that clicked within this window count as one run
+const LOOP_GUARD_MAX_CLICK_LOADS = 3;                   // a 4th load in the window that would click is held back
+
 // Attribute names the observer below watches, IN ADDITION TO element
 // insertion/removal (childList) — this is the fix for a real, confirmed
 // failure mode: a cookie-consent banner that's already present in the
@@ -497,8 +508,37 @@ function clickElement(el) {
     const opts = { bubbles: true, cancelable: true, view: window };
     try { el.dispatchEvent(new MouseEvent('mousedown', opts)); } catch {}
     try { el.dispatchEvent(new MouseEvent('mouseup', opts)); } catch {}
-    try { el.dispatchEvent(new MouseEvent('click', opts)); } catch {}
-    try { el.click(); } catch {} // fallback for elements/frameworks that only wire up an 'onclick'-style handler
+    // (11.3.1) ONE click, not two. This used to dispatch a 'click' MouseEvent AND call el.click(): each one fires the
+    // click handlers and the element's own action, so a link was followed twice (seen on malwaretips.com: two clicks
+    // 2 ms apart, the second navigation cutting off the first) and a checkbox ended up unchanged. el.click() fires the
+    // same click event (onclick handlers included) and runs the element's action once.
+    try { el.click(); } catch {}
+}
+
+// ── (11.3.1) Click-loop guard — see LOOP_GUARD_KEY in Config. Every storage access is guarded: a frame whose
+// sessionStorage is denied simply has no guard (the old behaviour), it never throws into this script.
+function readLoopGuard() {
+    try {
+        const v = JSON.parse(self.sessionStorage.getItem(LOOP_GUARD_KEY) ?? 'null');
+        if ( v === null || typeof v.count !== 'number' || typeof v.firstAt !== 'number' ) { return null; }
+        if ( Date.now() - v.firstAt > LOOP_GUARD_WINDOW_MS ) { return null; }   // window over: start again
+        return v;
+    } catch {
+        return null;
+    }
+}
+function isClickLoopDetected() {
+    return (readLoopGuard()?.count ?? 0) >= LOOP_GUARD_MAX_CLICK_LOADS;
+}
+let clickCountedThisLoad = false;   // one count per page load, however many rules click on it
+function countClickThisLoad() {
+    if ( clickCountedThisLoad ) { return; }
+    clickCountedThisLoad = true;
+    const v = readLoopGuard() ?? { count: 0, firstAt: Date.now() };
+    try {
+        self.sessionStorage.setItem(LOOP_GUARD_KEY, JSON.stringify({ count: v.count + 1, firstAt: v.firstAt }));
+    } catch {
+    }
 }
 
 /******************************************************************************/
@@ -579,7 +619,16 @@ async function tryRulesOnce(rules) {
             // down by this at all.
             await sleep(CLICK_SEQUENCE_DELAY_MS);
         }
+        if ( isClickLoopDetected() ) {
+            // (11.3.1) Hold back: this rule's click keeps bringing the same page back (see LOOP_GUARD_KEY).
+            console.warn(`[uBlock-Dynamic] Cookie consent clicker: the saved rule for ${topHostname} clicked on `
+                + `${LOOP_GUARD_MAX_CLICK_LOADS} page loads in a row and the banner kept coming back, so it is not `
+                + 'clicked again for now. Answer the banner yourself, or delete the rule in Manage custom rules.');
+            stopObserving();
+            return { remaining: [], clickedAny };
+        }
         logDebug('clicking:', rule.selector, el);
+        countClickThisLoad();
         clickElement(el);
         clickedAny = true;
 

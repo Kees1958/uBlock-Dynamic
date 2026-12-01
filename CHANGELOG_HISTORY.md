@@ -17,6 +17,19 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
+## 11.3.1 (part) — (tools 3.0.26) saved clicker rule reload loop (owner's report 2026-12-01, malwaretips.com)
+- Read live (owner's Chrome, read-only, no click by Claude): the page reloaded every ~0.7 s; logged per load two
+  untrusted clicks 2 ms apart on a.button--notice "Accept all cookies" (XenForo link /misc/cookies?update=1&accept=1&t=…),
+  then unload. The shipped XenForo rule only hides; the clicks came from a saved Cookie consent clicker rule (saved rules
+  prevail), and the notice comes back after every accept.
+- cookie-clicker-click.js clickElement(): mousedown + mouseup + ONE el.click() (was a dispatched click AND el.click():
+  two activations — a link followed twice, a checkbox toggled back).
+- Click-loop guard: sessionStorage uBolCookieClickerLoopGuard { count, firstAt }, one count per load that clicked;
+  LOOP_GUARD_MAX_CLICK_LOADS=3 within LOOP_GUARD_WINDOW_MS=30 s → no click, observer released, console.warn. Denied
+  storage = no guard (never throws).
+- e2e-cookie-banners 1e: XenForo stand-in whose accept link 302s back without consent + imported saved rule → 3 accept
+  hits in 12 s (old code: 312).
+
 ## 11.3.1 (part) — (tools 3.0.25) refused cookie-notice regexes repaired (70z-64, MalwareTips 2026-12-01)
 - Console: "regex rule skipped, Chrome refuses it (memoryLimitExceeded)" for \/wp-content\/[a-f0-9]{32}.js and
   stereotypedsugar…[a-z0-9]{15,25}\.index\.js$. Checked with isRegexSupported() in Chrome 153: the first fails because of
