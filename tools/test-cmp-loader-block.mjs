@@ -109,8 +109,17 @@ ok(sp !== undefined, 'perform: the Sourcepoint loader (wrapperMessagingWithoutDe
 ok(sp?.action.type === 'block' && sp?.priority === B.CMP_LOADER_BLOCK_PRIORITY && sp?.priority === 9_200,
     'perform: a block rule at CMP_LOADER_BLOCK_PRIORITY (9 200)');
 ok(JSON.stringify(sp?.condition.resourceTypes) === JSON.stringify([ 'script' ]), 'perform: scripts only — nothing else of the CMP is touched');
-ok(JSON.stringify([ ...(sp?.condition.excludedInitiatorDomains ?? []) ].sort()) === JSON.stringify([ ...CONFIG.RULE_SITES ].sort()),
-    'perform: sites with a saved cookie-clicker rule are exempt (saved rules prevail)');
+// (11.3.2) Exempt = saved-rule sites + the lists' known-breakage sites for that CMP (generated file).
+const { CMP_LOADER_BLOCK_EXEMPTIONS: KNOWN } = await import(path.join(ROOT, 'js/data/cmp-loader-block-exemptions.generated.js'));
+function expectedExempt(cmp, saved) { return JSON.stringify([ ...new Set([ ...saved, ...(KNOWN[cmp] ?? []) ]) ].sort()); }
+ok(JSON.stringify([ ...(sp?.condition.excludedInitiatorDomains ?? []) ].sort()) === expectedExempt('Sourcepoint', CONFIG.RULE_SITES),
+    'perform: sites with a saved cookie-clicker rule are exempt (saved rules prevail), plus the known-breakage sites');
+const didomiIndex = data.CMP_LOADER_BLOCKS.findIndex(e => e.cmp === 'Didomi');
+const didomi = ownRules().find(r => r.id === B.CMP_LOADER_BLOCK_RULES_BASE_ID + didomiIndex);
+ok((KNOWN.Didomi ?? []).length !== 0 && (KNOWN.Didomi ?? []).every(h => didomi?.condition.excludedInitiatorDomains?.includes(h)),
+    `perform (11.3.2): Didomi's block skips every site the cookie lists found broken by it (${(KNOWN.Didomi ?? []).length})`);
+ok(ownRules().length === data.CMP_LOADER_BLOCKS.length && data.CMP_LOADER_BLOCKS.length <= B.CMP_LOADER_BLOCK_RULES_MAX,
+    `perform (11.3.2): all ${data.CMP_LOADER_BLOCKS.length} loader blocks installed, within the ${B.CMP_LOADER_BLOCK_RULES_MAX} reserved ids`);
 ok(B.CMP_LOADER_BLOCK_PRIORITY < B.STATIC_FILTER_LIST_PRIORITY && B.CMP_LOADER_BLOCK_PRIORITY < B.WORRY_FREE_SITE_ALLOW_PRIORITY,
     'perform: below the default lists and "@@site$worryfree", so their allows still win');
 
@@ -120,12 +129,15 @@ ok(writeCount === writesBefore, 'perform: an unchanged state (same sites, any or
 
 await mgr.syncCmpLoaderBlockRules(true, [ ...CONFIG.RULE_SITES, ...CONFIG.BAD_SITES ]);
 const sp2 = ownRules()[0];
-ok(JSON.stringify([ ...(sp2?.condition.excludedInitiatorDomains ?? []) ].sort()) === JSON.stringify([ ...CONFIG.RULE_SITES ].sort()),
+ok(JSON.stringify([ ...(sp2?.condition.excludedInitiatorDomains ?? []) ].sort()) === expectedExempt('Sourcepoint', CONFIG.RULE_SITES),
     'perform: malformed exempt hostnames are filtered out (one bad entry would fail the whole DNR update)');
 
 await mgr.syncCmpLoaderBlockRules(true, []);
-ok(ownRules().length === data.CMP_LOADER_BLOCKS.length && ownRules()[0].condition.excludedInitiatorDomains === undefined,
-    'perform: with no saved rules the block covers every site (no empty exclusion list)');
+ok(ownRules().length === data.CMP_LOADER_BLOCKS.length && ownRules().every((r, i) => {
+    const known = KNOWN[data.CMP_LOADER_BLOCKS[i].cmp] ?? [];
+    return known.length === 0 ? r.condition.excludedInitiatorDomains === undefined
+        : JSON.stringify([ ...r.condition.excludedInitiatorDomains ].sort()) === JSON.stringify([ ...known ].sort());
+}), 'perform: with no saved rules only the known-breakage sites are exempt (never an empty exclusion list)');
 
 // ── End ───────────────────────────────────────────────────────────────────────
 await mgr.syncCmpLoaderBlockRules(false);

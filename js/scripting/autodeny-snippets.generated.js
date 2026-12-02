@@ -27,12 +27,22 @@
     const PRECEDENCE_PENDING_ATTR = "data-ubol-cookie-clicker-pending";
     const RETRY_INTERVAL_MS = 1500;
     const RETRY_MAX_ATTEMPTS = 8;
+    // (11.3.2) Decline mode's shared reject fallback — see REJECT_FALLBACK_WAIT_PASSES in the builder for the rules.
+    const USE_REJECT_FALLBACK = true;
+    const REJECT_SELF_MANAGED_ACTIONS = ["EVAL_DECLINE_BY_SELECTORS","EVAL_APPCONSENT_REJECT","EVAL_HIDE_ONLY"];
+    const REJECT_FALLBACK_WAIT_PASSES = 3;
+    const REJECT_RE = new RegExp("\\b(reject|decline|deny|refuse|disagree|opt.?out)|do ?n[o']t (accept|agree|consent)|only (necessary|essential|required)|ablehnen|verweigern|nur (notwendige|essenzielle|erforderliche)|weigeren|afwijzen|alleen (noodzakelijke|functionele|essenti)|niet akkoord|refuser|rejeter|continu(e|er) (without|sans) accept|rechazar|rifiuta|rejeitar|recusar|odrzu|avvisa|afvis|hylk|odmítn|elutasít", 'i');
+    const NOT_REJECT_RE = new RegExp("\\b(accept|agree|allow|ok|got it)\\b|akzept|zustimm|erlaub|accepte|aceptar|accett|accepteren|akkoord gaan|toestaan|setting|preferen|manage|customi|\\boptions\\b|einstellung|instelling|paramètr|parametr|configur|impostaz|personali|more|details|info|policy|richtlijn", 'i');
     // (11.3.1, owner's decision 2026-12-01) Click-loop guard — values from js/data/cookie-loop-guard.js (how it counts:
     // that file). After LOOP_MAX_LOADS loads in a row that started right after our own action on this page, this load
     // does not act: the banner is only hidden (no answer is given), so a CMP whose button reloads the page cannot loop.
     const LOOP_KEY = "uBolSeamlessLoopGuard";
     const LOOP_NAV_MS = 5000;
     const LOOP_MAX_LOADS = 3;
+    // (11.3.2) Remembered loop sites: the isolated precedence script sets LOOP_HOLD_ATTR on a remembered site (hide
+    // only from the first load); this bundle sets LOOP_TRIPPED_ATTR when its own guard trips, which that script reports.
+    const LOOP_HOLD_ATTR = "data-ubol-cookie-loop-hold";
+    const LOOP_TRIPPED_ATTR = "data-ubol-cookie-loop-tripped";
     // (8.2.21) — after the fast retry window above gives up, fall back to
     // a much lower-frequency, MutationObserver-driven watch for up to
     // this long before finally giving up for good. Exists specifically
@@ -56,7 +66,7 @@
                 window.OneTrust.RejectAll();
                 return;
             }
-            const scope = document.querySelector('#onetrust-banner-sdk, #onetrust-consent-sdk') || document;
+            const scope = document.querySelector('#onetrust-banner-sdk, #onetrust-consent-sdk') || document.createDocumentFragment();   // (11.3.2) no banner: empty scope, never the whole page
             const rejectRe = /\breject\b|\bdisagree\b|\bdecline\b|\bopt.?out\b|do not (consent|agree|accept)/i;
             for ( const el of scope.querySelectorAll('button, [role="button"], a') ) {
                 const label = (el.textContent || el.getAttribute('aria-label') || el.getAttribute('title') || '').trim();
@@ -75,7 +85,7 @@
                 window.Cookiebot.decline();
                 return;
             }
-            const scope = document.querySelector('#CybotCookiebotDialog') || document;
+            const scope = document.querySelector('#CybotCookiebotDialog') || document.createDocumentFragment();   // (11.3.2) no banner: empty scope, never the whole page
             const rejectRe = /\breject\b|\bdisagree\b|\bdecline\b|\bopt.?out\b|do not (consent|agree|accept)/i;
             for ( const el of scope.querySelectorAll('button, [role="button"], a') ) {
                 const label = (el.textContent || el.getAttribute('aria-label') || el.getAttribute('title') || '').trim();
@@ -94,7 +104,7 @@
                 manager.saveAndApplyConsents?.();
                 return;
             }
-            const scope = document.querySelector('.klaro') || document;
+            const scope = document.querySelector('.klaro') || document.createDocumentFragment();   // (11.3.2) no banner: empty scope, never the whole page
             const rejectRe = /\breject\b|\bdisagree\b|\bdecline\b|\bopt.?out\b|do not (consent|agree|accept)/i;
             for ( const el of scope.querySelectorAll('button, [role="button"], a') ) {
                 const label = (el.textContent || el.getAttribute('aria-label') || el.getAttribute('title') || '').trim();
@@ -109,7 +119,7 @@
                 '.cky-btn-reject, #cookie_action_close_header_reject, .cky-btn.cky-btn-reject'
             );
             if ( btn ) { btn.click(); return; }
-            const scope = document.querySelector('#cookie-law-info-bar, .cky-consent-container') || document;
+            const scope = document.querySelector('#cookie-law-info-bar, .cky-consent-container') || document.createDocumentFragment();   // (11.3.2) no banner: empty scope, never the whole page
             const rejectRe = /\breject\b|\bdisagree\b|\bdecline\b|\bopt.?out\b|do not (consent|agree|accept)/i;
             for ( const el of scope.querySelectorAll('button, [role="button"], a') ) {
                 const label = (el.textContent || el.getAttribute('aria-label') || el.getAttribute('title') || '').trim();
@@ -122,7 +132,7 @@
         try {
             const btn = document.querySelector('.cmplz-deny, .cmplz-btn.cmplz-deny');
             if ( btn ) { btn.click(); return; }
-            const scope = document.querySelector('#cmplz-cookiebanner-container') || document;
+            const scope = document.querySelector('#cmplz-cookiebanner-container') || document.createDocumentFragment();   // (11.3.2) no banner: empty scope, never the whole page
             const rejectRe = /\breject\b|\bdisagree\b|\bdecline\b|\bopt.?out\b|do not (consent|agree|accept)/i;
             for ( const el of scope.querySelectorAll('button, [role="button"], a') ) {
                 const label = (el.textContent || el.getAttribute('aria-label') || el.getAttribute('title') || '').trim();
@@ -139,7 +149,7 @@
                 window.Osano.cm.denyAll();
                 return;
             }
-            const scope = document.querySelector('.osano-cm-dialog') || document;
+            const scope = document.querySelector('.osano-cm-dialog') || document.createDocumentFragment();   // (11.3.2) no banner: empty scope, never the whole page
             const rejectRe = /\breject\b|\bdisagree\b|\bdecline\b|\bopt.?out\b|do not (consent|agree|accept)/i;
             for ( const el of scope.querySelectorAll('button, [role="button"], a') ) {
                 const label = (el.textContent || el.getAttribute('aria-label') || el.getAttribute('title') || '').trim();
@@ -174,7 +184,7 @@
             }
             const btn = document.querySelector('#didomi-notice-disagree-button');
             if ( btn ) { btn.click(); return; }
-            const scope = document.querySelector('#didomi-host') || document;
+            const scope = document.querySelector('#didomi-host') || document.createDocumentFragment();   // (11.3.2) no banner: empty scope, never the whole page
             const rejectRe = /\breject\b|\bdisagree\b|\bdecline\b|\bopt.?out\b|do not (consent|agree|accept)/i;
             for ( const el of scope.querySelectorAll('button, [role="button"], a') ) {
                 const label = (el.textContent || el.getAttribute('aria-label') || el.getAttribute('title') || '').trim();
@@ -202,19 +212,26 @@
     
     },
     EVAL_FIDES_REJECT: function() {
+        // (11.3.2, owner's report 2026-12-02: nytimes.com) Fides' own "Reject all" (#fides-reject-all-button, the
+        // class uBO's nytimes.com rule uses) first, inside the banner or the preferences modal only. Returns false while
+        // no Fides banner is on the page: window.Fides exists BEFORE the banner is drawn, and treating that moment as
+        // done left NYT's banner untouched. The bundle's shared reject fallback covers a banner without this button.
         try {
-            const scope = document.querySelector('#fides-banner, #fides-modal') || document;
-            const candidates = scope.querySelectorAll('button');
-            for ( const el of candidates ) {
+            const scope = document.querySelector('#fides-banner, #fides-modal, #fides-banner-container');
+            if ( scope === null ) { return false; }
+            const own = scope.querySelector('#fides-reject-all-button, .fides-reject-all-button');
+            if ( own ) { own.click(); return true; }
+            for ( const el of scope.querySelectorAll('button') ) {
                 const label = ((el.getAttribute('data-testid') || '') + ' ' + (el.textContent || '')).toLowerCase();
                 const isReject = /opt.?out|reject|decline/.test(label);
                 const isAccept = /opt.?in|accept/.test(label);
                 if ( isReject && !isAccept ) {
                     el.click();
-                    return;
+                    return true;
                 }
             }
         } catch {}
+        return false;
     
     },
     EVAL_USERCENTRICS_REJECT: function() {
@@ -238,7 +255,7 @@
                 '[data-search-key-button="reject_all_text"], .cookie_consent-consent_banner__action-reject-all button'
             );
             if ( btn ) { btn.click(); return; }
-            const scope = document.querySelector('#cookie_consent_banner_main_app') || document;
+            const scope = document.querySelector('#cookie_consent_banner_main_app') || document.createDocumentFragment();   // (11.3.2) no banner: empty scope, never the whole page
             const rejectRe = /\breject\b|\bdisagree\b|\bdecline\b|\bdeny\b|\bopt.?out\b|do not (consent|agree|accept)/i;
             for ( const el of scope.querySelectorAll('button, [role="button"]') ) {
                 const label = (el.textContent || el.getAttribute('data-search-key-button') || '').trim();
@@ -251,7 +268,7 @@
         try {
             const btn = document.querySelector('#shopify-pc__banner__btn-decline');
             if ( btn ) { btn.click(); return; }
-            const scope = document.querySelector('#shopify-pc__banner') || document;
+            const scope = document.querySelector('#shopify-pc__banner') || document.createDocumentFragment();   // (11.3.2) no banner: empty scope, never the whole page
             const rejectRe = /\breject\b|\bdisagree\b|\bdecline\b|\bdeny\b|\bopt.?out\b|do not (consent|agree|accept)/i;
             for ( const el of scope.querySelectorAll('button, [role="button"], a') ) {
                 const label = (el.textContent || el.getAttribute('aria-label') || '').trim();
@@ -262,7 +279,7 @@
     },
     EVAL_TRUSTARC_REJECT: function() {
         try {
-            const container = document.querySelector('.truste_popframe.trustarc_newcm_container') || document;
+            const container = document.querySelector('.truste_popframe.trustarc_newcm_container') || document.createDocumentFragment();   // (11.3.2) no banner: empty scope, never the whole page
             const btn = container.querySelector('a.required');
             if ( btn ) { btn.click(); }
         } catch {}
@@ -416,7 +433,7 @@
     },
     EVAL_SILKTIDE_REJECT: function() {
         try {
-            const scope = document.querySelector('#silktide-wrapper, #silktide-banner') || document;
+            const scope = document.querySelector('#silktide-wrapper, #silktide-banner') || document.createDocumentFragment();   // (11.3.2) no banner: empty scope, never the whole page
             const exactRe = /reject non-essential/i;
             for ( const el of scope.querySelectorAll('button, [role="button"], a') ) {
                 if ( exactRe.test(el.textContent || '') ) { el.click(); return; }
@@ -1376,6 +1393,62 @@
         return hidAny;
     }
 
+    // ── (11.3.2) Decline mode: banner first, then any reject button inside it ─────────────────────────────────────
+    function isShown(el) {
+        try { return el.isConnected && el.getClientRects().length !== 0; } catch { return false; }
+    }
+    function shownBanner(rule) {
+        const selector = rule.detect.selector;
+        if ( !selector ) { return null; }
+        try {
+            for ( const el of document.querySelectorAll(selector) ) { if ( isShown(el) ) { return el; } }
+        } catch {}
+        return null;
+    }
+    // The CMP's own function, with every click it makes watched (capture listener, ALWAYS removed: finally).
+    function runWatchingClicks(fn, rule) {
+        let clicked = false;
+        function onClick() { clicked = true; }
+        document.addEventListener('click', onClick, true);
+        let outcome;
+        try { outcome = fn(rule); } catch (reason) { logDebug(`${rule.action} threw:`, reason); }
+        finally { document.removeEventListener('click', onClick, true); }
+        return { outcome, clicked };
+    }
+    function labelOf(el) {
+        return [ el.id, typeof el.className === 'string' ? el.className : '', el.getAttribute('aria-label'),
+            el.getAttribute('title'), el.getAttribute('data-testid'), el.textContent ]
+            .filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
+    }
+    function findRejectIn(banner) {
+        const roots = [ banner ];
+        if ( banner.shadowRoot ) { roots.push(banner.shadowRoot); }
+        for ( const root of roots ) {
+            for ( const el of root.querySelectorAll('button, [role="button"], a[href="#"], a:not([href])') ) {
+                const label = labelOf(el);
+                if ( label === '' || isShown(el) === false ) { continue; }
+                if ( REJECT_RE.test(label) && NOT_REJECT_RE.test(label.replace(REJECT_RE, '')) === false ) { return el; }
+            }
+        }
+        return null;
+    }
+    // Returns 'answered' | 'not-ready' | 'give-up' (hide only). Pass counter lives on the page-lifetime rule object.
+    function declineWithFallback(fn, rule) {
+        const banner = shownBanner(rule);
+        if ( banner === null ) { return 'not-ready'; }
+        const { clicked } = runWatchingClicks(fn, rule);
+        if ( clicked || isShown(banner) === false ) { return 'answered'; }
+        const reject = findRejectIn(banner);
+        if ( reject !== null ) {
+            logDebug(`"${rule.name}": own reject not found, pressing "${labelOf(reject).slice(0, 60)}" in its banner`);
+            reject.click();
+            return 'answered';
+        }
+        // Banner shown, no reject anywhere in it (yet): its buttons may still be rendering — wait a few passes.
+        rule.fallbackPasses = (rule.fallbackPasses ?? 0) + 1;
+        return rule.fallbackPasses >= REJECT_FALLBACK_WAIT_PASSES ? 'give-up' : 'not-ready';
+    }
+
     // INIT: read once per load. Every storage access guarded — denied storage means no guard, never a throw.
     function readLoopRun() {
         try {
@@ -1388,7 +1461,17 @@
         }
     }
     const loopRunAtLoad = readLoopRun();
-    const holdBackActions = loopRunAtLoad >= LOOP_MAX_LOADS;
+    const loopTrippedThisLoad = loopRunAtLoad >= LOOP_MAX_LOADS;
+    function isHeldBack() {
+        if ( loopTrippedThisLoad ) { return true; }
+        try { return document.documentElement.hasAttribute(LOOP_HOLD_ATTR); } catch { return false; }
+    }
+    let trippedSignalled = false;   // signal once per load, and only when THIS load's guard tripped
+    function signalTripped() {
+        if ( trippedSignalled || loopTrippedThisLoad === false ) { return; }
+        trippedSignalled = true;
+        try { document.documentElement.setAttribute(LOOP_TRIPPED_ATTR, '1'); } catch {}
+    }
     let actionCountedThisLoad = false;   // one count per load, however many CMPs act on it
     // actedAt: taken BEFORE the action ran — a click that navigates starts the next page (its timeOrigin) before the
     // action returns, so a time taken afterwards would lie after that start and the next load would not count.
@@ -1425,11 +1508,14 @@
                 logDebug(`matched CMP "${rule.name}" but no action fn "${rule.action}" found — bundle/rules mismatch`);
                 continue;
             }
-            if ( holdBackActions ) {
+            if ( isHeldBack() ) {
+                signalTripped();   // (11.3.2) the precedence script asks the service worker to remember this site
                 // (11.3.1) Loop guard: this page came back right after our action LOOP_MAX_LOADS times — hide only.
                 const hid = hideBannerContainer(rule);
                 if ( hid ) {
-                    console.warn(`[uBlock-Dynamic] Seamless surfing: "${rule.name}" brought the page back after each of ${LOOP_MAX_LOADS} answers, so its banner is only hidden now.`);
+                    console.warn(loopTrippedThisLoad
+                        ? `[uBlock-Dynamic] Seamless surfing: "${rule.name}" brought the page back after each of ${LOOP_MAX_LOADS} answers, so its banner is only hidden now.`
+                        : `[uBlock-Dynamic] Seamless surfing: this site is remembered for reloading after an answer, so the "${rule.name}" banner is only hidden.`);
                     matched.push({ name: rule.name, cosmeticHide: true, loopGuard: true });
                 }
                 continue;
@@ -1437,7 +1523,13 @@
             logDebug(`matched CMP "${rule.name}" — firing ${rule.action}`);
             let outcome;
             const actedAt = Date.now();   // (11.3.1) loop guard — see countActionThisLoad()
-            try { outcome = fn(rule); } catch (reason) { logDebug(`${rule.action} threw:`, reason); }
+            if ( USE_REJECT_FALLBACK && REJECT_SELF_MANAGED_ACTIONS.includes(rule.action) === false ) {
+                // (11.3.2) banner first, own reject, then any reject button in the banner — see declineWithFallback()
+                const result = declineWithFallback(fn, rule);
+                outcome = result === 'not-ready' ? false : true;
+            } else {
+                try { outcome = fn(rule); } catch (reason) { logDebug(`${rule.action} threw:`, reason); }
+            }
             // (11.2.0) An action that returns false found the CMP (e.g. its global) but not its banner yet: not a
             // match — the retries go on until the banner is there. Every other result (undefined included) is a match.
             if ( outcome === false ) {

@@ -29,7 +29,7 @@ import puppeteer from 'puppeteer-core';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const CHROME_CANDIDATES = Object.freeze([ '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser' ]);
 const HOSTS = Object.freeze({ DPG: 'myprivacy.dpgmedia.nl', BBC: 'www.bbc.com', SP: 'cdn.privacy-mgmt.com', CNN: 'edition.cnn.com', SD: 'www.station-drivers.com',
-    CCM: 'www.hm.edu', AM: 'www.jarbo.se', MT: 'malwaretips.com' });
+    CCM: 'www.hm.edu', AM: 'www.jarbo.se', MT: 'malwaretips.com', NYT: 'www.nytimes.com' });
 const CNN_BANNER_DELAY_MS = 3000;      // OneTrust builds its banner after its own config/geo lookups
 const DPG_RENDER_DELAY_MS = 1500;      // the gate renders after the clicker's first (document_idle) pass
 const APPCONSENT_RENDER_DELAY_MS = 2000;   // AppConsent draws its buttons inside its frame after its own bundle loads
@@ -138,6 +138,25 @@ const CCM_LOOP_PATH = '/loop';
 const CCM_LOOP_DECLINE_PATH = '/loop-decline';
 const CCM_LOOP_PAGE = CCM_PAGE.replace(`onclick="${mark('ccm-decline')}"`, `onclick="location.href='${CCM_LOOP_DECLINE_PATH}'"`);
 let ccmDeclineHits = 0;
+// (11.3.2) Fides on nytimes.com, as read live in the owner's Chrome 2026-12-02 (screenshot): window.Fides exists before
+// the banner; the banner (#fides-overlay > #fides-banner-container > #fides-banner) holds "Manage preferences",
+// #fides-reject-all-button ("Reject all", text in a span) and #fides-accept-all-button. Two variants check the shared
+// decline fallback: a banner whose "no" has none of Fides' own ids, and one with no "no" at all (hidden, nothing pressed).
+const FIDES_RENDER_DELAY_MS = 2000;
+const FIDES_SETTLE_MS = 9000;   // render delay + REJECT_FALLBACK_WAIT_PASSES passes at RETRY_INTERVAL_MS, with room
+function fidesPage(buttons) {
+    return `<!doctype html><html><head><title>NYT</title><script>window.Fides = { version: 'stand-in' };</script></head>
+<body><p>news</p><script>setTimeout(() => { document.body.insertAdjacentHTML('beforeend', \`<div id="fides-overlay" class="fides-overlay">
+<div id="fides-banner-container" class="fides-banner" role="alertdialog"><div id="fides-banner"><div id="fides-button-group">${buttons}</div></div></div></div>\`); },
+${FIDES_RENDER_DELAY_MS});</script></body></html>`;
+}
+const FIDES_MANAGE = `<button type="button" id="fides-manage-preferences-button" class="fides-banner-button" onclick="${mark('fides-manage')}">Manage preferences</button>`;
+const FIDES_ACCEPT = `<button type="button" id="fides-accept-all-button" class="fides-banner-button fides-accept-all-button" onclick="${mark('fides-accept')}">Accept all</button>`;
+const NYT_PAGES = Object.freeze({
+    '/': fidesPage(`${FIDES_MANAGE}<button type="button" id="fides-reject-all-button" class="fides-banner-button fides-reject-all-button" onclick="${mark('fides-reject')}"><span>Reject all</span></button>${FIDES_ACCEPT}`),
+    '/generic': fidesPage(`${FIDES_MANAGE}<button type="button" class="b2" onclick="${mark('generic-reject')}">Alle ablehnen</button>${FIDES_ACCEPT}`),
+    '/noreject': fidesPage(`${FIDES_MANAGE}${FIDES_ACCEPT}`),
+});
 const PAGES = Object.freeze({ [HOSTS.DPG]: DPG_PAGE, [HOSTS.BBC]: BBC_PAGE, [HOSTS.SP]: SP_FRAME, [HOSTS.CNN]: CNN_PAGE, [HOSTS.SD]: SD_PAGE,
     [HOSTS.CCM]: CCM_PAGE, [HOSTS.AM]: AM_PAGE, [HOSTS.MT]: MT_PAGE });
 
@@ -160,6 +179,11 @@ try {
         if ( host === HOSTS.CCM && String(req.url).startsWith(CCM_LOOP_PATH) ) {
             res.writeHead(200, { 'content-type': 'text/html' });
             res.end(CCM_LOOP_PAGE);
+            return;
+        }
+        if ( host === HOSTS.NYT ) {   // (11.3.2) Fides stand-ins by path
+            res.writeHead(200, { 'content-type': 'text/html' });
+            res.end(NYT_PAGES[String(req.url).split('?')[0]] ?? NYT_PAGES['/']);
             return;
         }
         const body = PAGES[host];
@@ -231,6 +255,12 @@ try {
     check(`malwaretips.com: the click loop stops (${hitsAfterWatch} accept hits, at most ${MT_MAX_ACCEPT_HITS}; at least 1)`,
         hitsAfterWatch >= 1 && hitsAfterWatch <= MT_MAX_ACCEPT_HITS && mtAcceptHits === hitsAfterWatch, `final ${mtAcceptHits}`);
 
+    // 1e-2. (11.3.2) The site is now remembered: a later visit does not click at all (no flicker from the first load).
+    mtAcceptHits = 0;
+    await page.goto(`https://${HOSTS.MT}/`, { waitUntil: 'load' });
+    await sleep(MT_LOOP_WATCH_MS / 2);
+    check('malwaretips.com, next visit: remembered — the saved rule does not click at all', mtAcceptHits === 0, `hits ${mtAcceptHits}`);
+
     // 1f. (11.3.1) Seamless surfing (decline mode, set in 1d) on a CMP whose decline button brings the banner back: the
     // bundle's own loop guard stops answering after LOOP_MAX_LOADS loads and only hides the banner.
     ccmDeclineHits = 0;
@@ -243,6 +273,30 @@ try {
     check(`Seamless surfing on a decline button that brings the banner back: the loop stops (${ccmHitsAfterWatch} hits, at most ${MT_MAX_ACCEPT_HITS}; at least 1), banner hidden`,
         ccmHitsAfterWatch >= 1 && ccmHitsAfterWatch <= MT_MAX_ACCEPT_HITS && ccmDeclineHits === ccmHitsAfterWatch && ccmHidden,
         `final ${ccmDeclineHits} hidden=${ccmHidden}`);
+
+    // 1f-2. (11.3.2) The Seamless surfing guard tripped too: the site is remembered, the next visit only hides.
+    ccmDeclineHits = 0;
+    await page.goto(`https://${HOSTS.CCM}${CCM_LOOP_PATH}`, { waitUntil: 'load', timeout: MT_LOOP_WATCH_MS }).catch(() => {});
+    await sleep(MT_LOOP_WATCH_MS / 2);
+    const ccmHidden2 = await page.evaluate(() => getComputedStyle(document.querySelector('#ccm-widget')).display === 'none').catch(() => false);
+    check('Seamless surfing, next visit: remembered — no answer at all, banner hidden', ccmDeclineHits === 0 && ccmHidden2, `hits ${ccmDeclineHits} hidden=${ccmHidden2}`);
+
+    // 1g. (11.3.2) Decline mode (set in 1d) on Fides (nytimes.com): the banner comes after window.Fides; its own
+    // "Reject all" is pressed; a "no" without Fides' ids is found inside the banner; with no "no" nothing is pressed
+    // and the banner is hidden.
+    async function fidesRun(urlPath) {
+        await page.goto(`https://${HOSTS.NYT}${urlPath}`, { waitUntil: 'load' });
+        await sleep(FIDES_SETTLE_MS);
+        return page.evaluate(attr => ({ mark: document.documentElement.getAttribute(attr),
+            hidden: getComputedStyle(document.querySelector('#fides-overlay') ?? document.body).display === 'none'
+                || [ ...document.querySelectorAll('#fides-overlay, #fides-banner, #fides-banner-container') ].some(e => getComputedStyle(e).display === 'none') }), ACCEPTED_ATTR);
+    }
+    const fOwn = await fidesRun('/');
+    check('Fides (nytimes.com), banner drawn after window.Fides: its own "Reject all" pressed', fOwn.mark === 'fides-reject', JSON.stringify(fOwn));
+    const fGeneric = await fidesRun('/generic');
+    check('decline fallback: a "no" without the CMP\'s own ids ("Alle ablehnen") found inside the banner and pressed', fGeneric.mark === 'generic-reject', JSON.stringify(fGeneric));
+    const fNone = await fidesRun('/noreject');
+    check('decline fallback: no "no" in the banner — nothing pressed (not settings, not accept), banner hidden', fNone.mark === null && fNone.hidden, JSON.stringify(fNone));
 
     // 2. bbc.com — Seamless surfing OFF (advanced user), so only the cleaner can act
     await send({ what: 'setSecurityConfig', key: 'advancedUser', value: true });

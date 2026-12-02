@@ -242,6 +242,10 @@ const RELOAD_GUARD_MAX_AGE_S = 20;
 const LOOP_GUARD_KEY = 'uBolCookieClickerLoopGuard';   // = COOKIE_LOOP_GUARD.SAVED_RULE_KEY; JSON { count, lastClickAt }
 const LOOP_GUARD_NAV_MS = 5000;                         // = COOKIE_LOOP_GUARD.NAV_MS
 const LOOP_GUARD_MAX_LOADS = 3;                         // = COOKIE_LOOP_GUARD.MAX_LOADS
+// (11.3.2) Remembered loop sites — a site where the guard tripped is never clicked again (no first flickers either).
+const LOOP_SITES_STORAGE_KEY = 'cookieLoopGuard.sites';  // = COOKIE_LOOP_GUARD.SITES_STORAGE_KEY ([ { host, at } ])
+const LOOP_SITE_TTL_MS = 30 * 24 * 60 * 60 * 1000;       // = COOKIE_LOOP_GUARD.SITE_TTL_MS
+const LOOP_MESSAGE = 'cookieClickLoopDetected';          // = COOKIE_LOOP_GUARD.LOOP_MESSAGE
 
 // Attribute names the observer below watches, IN ADDITION TO element
 // insertion/removal (childList) — this is the fix for a real, confirmed
@@ -323,6 +327,10 @@ const topHostname = isolatedAPI.contexts.topHostname;
 const thisHostname = document.location.hostname || '';
 
 const stored = await localRead(STORAGE_KEY);
+// (11.3.2) INIT once per load: is this site remembered as a click-loop site? (read-only here — the service worker writes)
+const loopSites = await localRead(LOOP_SITES_STORAGE_KEY);
+const isRememberedLoopSite = Array.isArray(loopSites) && loopSites.some(e =>
+    e?.host === topHostname && typeof e.at === 'number' && Date.now() - e.at <= LOOP_SITE_TTL_MS);
 const userSiteRules = stored?.[topHostname];
 const builtinSiteRules = BUILTIN_SITE_RULES[topHostname] ?? [];
 // Collision guard — a site-scoped user rule alongside a built-in one for
@@ -491,6 +499,30 @@ function describeRuleState(rule) {
     return { selectorMatches: elements.length, textFilter: rule.textFilter, matched };
 }
 
+// ── (11.0.2) GUARD: the extension was reloaded or updated under this page ─────────────────────────────────────────────
+// Scripts left in an open page then lose their connection: chrome.runtime.id becomes undefined and
+// chrome.runtime.sendMessage() THROWS synchronously ("Extension context invalidated."), which a .catch() cannot see —
+// it surfaced on chrome://extensions as an error with no context. sendToExtension() always returns a promise: it
+// resolves to undefined once the extension is gone, and rejects (never throws) on any other failure. Same pattern as
+// css-specific.js cacheWrite(). Page scripts cannot import, so this block is copied word for word into every page
+// script that messages the extension; tools/test-content-script-context.mjs keeps the copies identical.
+function isExtensionGone() {
+    try {
+        return chrome.runtime?.id === undefined;
+    } catch {
+        return true;   // benign: no runtime at all means the same — the extension is gone
+    }
+}
+function sendToExtension(msg) {
+    if ( isExtensionGone() ) { return Promise.resolve(); }
+    try {
+        return chrome.runtime.sendMessage(msg);
+    } catch (reason) {
+        return Promise.reject(reason);
+    }
+}
+// ── end GUARD ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+
 function clickElement(el) {
     // Real, trusted-shaped click: a FULL mousedown → mouseup → click
     // sequence, not just click() alone — this is the concrete fix for a
@@ -530,7 +562,16 @@ function readLoopRun() {
 }
 const loopRunAtLoad = readLoopRun();
 function isClickLoopDetected() {
-    return loopRunAtLoad >= LOOP_GUARD_MAX_LOADS;
+    return isRememberedLoopSite || loopRunAtLoad >= LOOP_GUARD_MAX_LOADS;
+}
+// (11.3.2) The guard tripped on THIS load (not a remembered site): ask the service worker to remember the site, once.
+let loopReported = false;
+function reportClickLoop() {
+    if ( loopReported || isRememberedLoopSite || self !== self.top ) { return; }
+    loopReported = true;
+    sendToExtension({ what: LOOP_MESSAGE, hostname: topHostname }).catch(reason => {
+        console.warn('[uBlock-Dynamic] Cookie consent clicker: could not remember the click-loop site:', reason);
+    });
 }
 let clickCountedThisLoad = false;   // one count per page load, however many rules click on it
 function countClickThisLoad() {
@@ -622,9 +663,14 @@ async function tryRulesOnce(rules) {
         }
         if ( isClickLoopDetected() ) {
             // (11.3.1) Hold back: this rule's click keeps bringing the same page back (see LOOP_GUARD_KEY).
-            console.warn(`[uBlock-Dynamic] Cookie consent clicker: the saved rule for ${topHostname} clicked on `
-                + `${LOOP_GUARD_MAX_LOADS} page loads in a row and the page kept coming back, so it is not `
-                + 'clicked again for now. Answer the banner yourself, or delete the rule in Manage custom rules.');
+            // (11.3.2) …or did so before (a remembered site): then from the very first load, no flicker at all.
+            console.warn(isRememberedLoopSite
+                ? `[uBlock-Dynamic] Cookie consent clicker: ${topHostname} is remembered as a site whose banner keeps `
+                    + 'reloading the page, so the saved rule does not click there. A new pick for this site starts afresh.'
+                : `[uBlock-Dynamic] Cookie consent clicker: the saved rule for ${topHostname} clicked on `
+                    + `${LOOP_GUARD_MAX_LOADS} page loads in a row and the page kept coming back, so it is not `
+                    + 'clicked again on this site. Answer the banner yourself, or delete the rule in Manage custom rules.');
+            reportClickLoop();
             stopObserving();
             return { remaining: [], clickedAny };
         }

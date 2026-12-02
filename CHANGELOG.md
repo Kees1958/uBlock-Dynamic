@@ -4,6 +4,19 @@ Short, per-release summary of what changed — no implementation detail.
 Lives in the project's docs (since 10.1.4 it is no longer shipped inside the
 extension). The full technical account is CHANGELOG_HISTORY.md.
 
+## 11.3.2
+- **Declining works on The New York Times and other Fides sites.** The banner appears a moment after the page, and
+  the "Reject all" button was missed; it is now pressed.
+- **Declining finds the "no" button on more banners.** When a known banner's own reject button isn't found, uBD looks
+  inside that banner for a Reject / Decline / Ablehnen / Weigeren button. It never presses settings or accept.
+  If there is no "no" button, the banner is just hidden.
+- **Six more cookie banners blocked when declining:** InMobi, Quantcast, iubenda, Ketch, Google Funding Choices
+  and Transcend.
+- **Fewer broken sites when declining.** Sites where the cookie lists found that blocking a banner breaks the site
+  are left alone for that banner.
+- **No more flicker on sites whose banner keeps reloading the page.** After the loop guard stops such a site once,
+  uBD remembers it (up to 200 sites, 30 days) and leaves its banner alone from the start of the next visit.
+
 ## 11.3.1
 - **Cookie consent clicker handles AppConsent (SFBX)** — e.g. station-drivers.com. Its banner sits in its own frame; the
   clicker now answers inside it: "Accept all", or "Refuse all" / "Continue without accepting" when you decline. It uses

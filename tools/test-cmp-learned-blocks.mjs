@@ -101,6 +101,14 @@ check('match: ||privacy-center.org^ covers sdk.privacy-center.org (Didomi)', lea
 check('match: ||cdn.appconsent.io^ (AppConsent)', learn.cmpLoaderBlockFor(CASES.APPCONSENT_URL)?.entry.cmp === 'AppConsent');
 check('match: /wrapperMessagingWithoutDetection.js^ (Sourcepoint)', learn.cmpLoaderBlockFor(CASES.SP_FIRST_PARTY)?.entry.cmp === 'Sourcepoint');
 check('match: the path shape needs a separator after it (".jsx" is not the loader)', learn.cmpLoaderBlockFor(CASES.SP_PATH_NEAR) === null);
+check('match (11.3.2): ||global.ketchcdn.com/web/v*/config/*/boot.js', learn.cmpLoaderBlockFor('https://global.ketchcdn.com/web/v3/config/nyt/website/boot.js')?.entry.cmp === 'Ketch');
+check('match (11.3.2): Transcend ui.js yes, airgap.js no', learn.cmpLoaderBlockFor('https://transcend-cdn.com/cm/abc/ui.js')?.entry.cmp === 'Transcend'
+    && learn.cmpLoaderBlockFor('https://transcend-cdn.com/cm/abc/airgap.js') === null);
+check('match (11.3.2): iubenda cookie solution yes, its policy embed no', learn.cmpLoaderBlockFor('https://cdn.iubenda.com/cs/iubenda_cs.js')?.entry.cmp === 'iubenda'
+    && learn.cmpLoaderBlockFor('https://cdn.iubenda.com/iubenda.js') === null);
+check('match (11.3.2): InMobi, Quantcast, Funding Choices', learn.cmpLoaderBlockFor('https://cmp.inmobi.com/choice/x/site.com/choice.js')?.entry.cmp === 'InMobi CMP'
+    && learn.cmpLoaderBlockFor('https://cmp.quantcast.com/choice/x/choice.js')?.entry.cmp === 'Quantcast Choice'
+    && learn.cmpLoaderBlockFor('https://fundingchoicesmessages.google.com/i/pub-1?ers=1')?.entry.cmp === 'Google Funding Choices');
 check('match: an unrelated script matches nothing', learn.cmpLoaderBlockFor(CASES.OTHER_URL) === null);
 
 // ── Refuse: not decline mode ─────────────────────────────────────────────────

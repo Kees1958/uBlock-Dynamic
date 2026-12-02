@@ -13,6 +13,7 @@ import { pathToFileURL } from 'node:url';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const FILES = Object.freeze({
     CLICK:   'js/scripting/cookie-clicker-click.js',
+    PRECEDENCE: 'js/scripting/cookie-clicker-precedence.js',
     BUNDLES: Object.freeze([ 'js/scripting/autodeny-snippets.generated.js', 'js/scripting/autoaccept-snippets.generated.js' ]),
 });
 const EXIT_PASS = 0, EXIT_FAIL = 1, EXIT_DID_NOT_RUN = 2;
@@ -43,9 +44,54 @@ for ( const rel of FILES.BUNDLES ) {
     const b = read(rel);
     check(`${path.basename(rel)}: guard values inlined from the source`, b.includes(`const LOOP_KEY = ${JSON.stringify(G.SEAMLESS_KEY)};`)
         && b.includes(`const LOOP_NAV_MS = ${G.NAV_MS};`) && b.includes(`const LOOP_MAX_LOADS = ${G.MAX_LOADS};`));
-    check(`${path.basename(rel)}: held back = hide only, no action`, /if \( holdBackActions \) \{[\s\S]*?hideBannerContainer\(rule\)[\s\S]*?continue;\s*\}/.test(b));
+    check(`${path.basename(rel)}: held back = hide only, no action`, /if \( isHeldBack\(\) \) \{[\s\S]*?signalTripped\(\);[\s\S]*?hideBannerContainer\(rule\)[\s\S]*?continue;\s*\}/.test(b));
 }
 check('the two clickers keep separate counters', G.SAVED_RULE_KEY !== G.SEAMLESS_KEY);
+
+// (11.3.2) Remembered loop sites — names mirrored in both page scripts, inlined in both bundles.
+function msDays(ms) { return `${ms / (24 * 60 * 60 * 1000)} * 24 * 60 * 60 * 1000`; }
+check('saved-rule clicker: remembered-sites names mirrored', click.includes(`const LOOP_SITES_STORAGE_KEY = '${G.SITES_STORAGE_KEY}';`)
+    && click.includes(`const LOOP_SITE_TTL_MS = ${msDays(G.SITE_TTL_MS)};`) && click.includes(`const LOOP_MESSAGE = '${G.LOOP_MESSAGE}';`));
+check('saved-rule clicker: a remembered site counts as a detected loop', /return isRememberedLoopSite \|\| loopRunAtLoad >= LOOP_GUARD_MAX_LOADS;/.test(click));
+const prec = read(FILES.PRECEDENCE);
+check('precedence script: remembered-sites names mirrored', prec.includes(`const LOOP_SITES_STORAGE_KEY = '${G.SITES_STORAGE_KEY}';`)
+    && prec.includes(`const LOOP_SITE_TTL_MS = ${msDays(G.SITE_TTL_MS)};`) && prec.includes(`const LOOP_MESSAGE = '${G.LOOP_MESSAGE}';`)
+    && prec.includes(`const LOOP_HOLD_ATTR = '${G.HOLD_ATTR}';`) && prec.includes(`const LOOP_TRIPPED_ATTR = '${G.TRIPPED_ATTR}';`)
+    && prec.includes(`const LOOP_REPORT_WATCH_MS = ${G.REPORT_WATCH_MS};`));
+check('precedence script: the hold mark is set before PENDING is cleared', /setAttribute\(LOOP_HOLD_ATTR[\s\S]*?finally \{\s*try \{ root\.removeAttribute\(PRECEDENCE_PENDING_ATTR\)/.test(prec));
+for ( const rel of FILES.BUNDLES ) {
+    const b = read(rel);
+    check(`${path.basename(rel)}: hold / tripped marks inlined`, b.includes(`const LOOP_HOLD_ATTR = ${JSON.stringify(G.HOLD_ATTR)};`)
+        && b.includes(`const LOOP_TRIPPED_ATTR = ${JSON.stringify(G.TRIPPED_ATTR)};`));
+}
+
+// (11.3.2) The service-worker store: validated, capped at SITES_MAX (oldest dropped), expired after SITE_TTL_MS.
+const store = {};
+globalThis.self = globalThis;
+globalThis.chrome = globalThis.browser = {
+    runtime: { getManifest: () => ({ version: '0.0.0' }), getURL: p => p, lastError: null, id: 'test' },
+    storage: { local: {
+        get: async key => (key in store ? { [key]: JSON.parse(JSON.stringify(store[key])) } : {}),
+        set: async obj => { Object.assign(store, JSON.parse(JSON.stringify(obj))); },
+        remove: async key => { delete store[key]; },
+    } },
+};
+function listSites() {   // the stored list, unexpired — as both clickers read it
+    return (store[G.SITES_STORAGE_KEY] ?? []).filter(e => Date.now() - e.at <= G.SITE_TTL_MS);
+}
+const sites = await import(pathToFileURL(path.join(ROOT, 'js/core/cookie-loop-sites.js')).href);
+check('store: a bad hostname is refused', await sites.rememberCookieLoopSite('not a host') === false && await sites.rememberCookieLoopSite('') === false);
+check('store: a site is remembered', await sites.rememberCookieLoopSite('malwaretips.com') === true
+    && (await listSites()).some(e => e.host === 'malwaretips.com'));
+for ( let i = 0; i < G.SITES_MAX + 5; i++ ) { await sites.rememberCookieLoopSite(`site${i}.example`); }
+const kept = await listSites();
+check(`store: capped at ${G.SITES_MAX}, oldest dropped`, kept.length === G.SITES_MAX && kept.some(e => e.host === 'malwaretips.com') === false
+    && kept.some(e => e.host === `site${G.SITES_MAX + 4}.example`));
+store[G.SITES_STORAGE_KEY] = [ { host: 'old.example', at: Date.now() - G.SITE_TTL_MS - 1 }, { host: 'new.example', at: Date.now() } ];
+const fresh = await listSites();
+check('store: an entry older than SITE_TTL_MS is gone', fresh.length === 1 && fresh[0].host === 'new.example');
+check('store: forget removes the site (a new pick starts afresh)', await sites.forgetCookieLoopSite('new.example') === true
+    && (await listSites()).length === 0);
 
 if ( failures !== 0 ) { console.log(`\nFINDINGS: ${failures}`); process.exit(EXIT_FAIL); }
 console.log('\nPASS: one source for the loop guard; both clickers hold back once the limit is reached.');

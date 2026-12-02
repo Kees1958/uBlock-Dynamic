@@ -17,6 +17,33 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
+## 11.3.2 — (tools 3.0.27) Fides/NYT, shared decline fallback, 6 CMP loader blocks + known-breakage exemptions, remembered loop sites (owner 2026-12-02)
+- NYT (owner's screenshot): window.Fides exists before the banner; EVAL_FIDES_REJECT ran, found no button, returned
+  undefined = "done" → the banner drawn later was never touched. EVAL_FIDES_REJECT: false until #fides-banner /
+  #fides-modal / #fides-banner-container exists; #fides-reject-all-button / .fides-reject-all-button first (uBO's NYT rule);
+  no whole-page fallback. 11 other snippets' `|| document` scopes → empty fragment (never search the whole page).
+  RECORDED_HASH 46706eaa….
+- build-autodeny-bundle.mjs, decline bundle only (USE_REJECT_FALLBACK): declineWithFallback() for every action outside
+  REJECT_SELF_MANAGED_ACTIONS — banner (rule.detect.selector, shown) absent → not ready; own fn run with a capture
+  click listener (removed in finally); a click or the banner gone = answered; else findRejectIn(banner + open shadowRoot)
+  by REJECT_WORDS minus NOT_REJECT_WORDS (accept/settings/more/policy…); none after REJECT_FALLBACK_WAIT_PASSES=3 → hide.
+- cmp-loader-blocks.js: + InMobi CMP ||cmp.inmobi.com^, Quantcast Choice ||cmp.quantcast.com^, iubenda
+  ||cdn.iubenda.com/cs/ + ||cs.iubenda.com^, Ketch ||global.ketchcdn.com/web/v*/config/*/boot.js, Google Funding Choices
+  ||fundingchoicesmessages.google.com^, Transcend ||transcend-cdn.com/*/ui.js (airgap.js stays: AdGuard allows it
+  everywhere). Chosen by per-site list blocks vs breakage exceptions (counted 2026-12-02). CMP_LOADER_BLOCK_RULES_MAX 10 → 20.
+- NEW tools/build/cmp-loader-exemptions.mjs (build step COOKIE_NOTICE_WRITE + CLI): @@ exceptions (AdGuard cookies
+  allowlist, uBO annoyances-cookies, EasyList Cookie block/allowlist) whose host/path hits a block → its $domain sites
+  → js/data/cmp-loader-block-exemptions.generated.js (13.9 KB: Didomi 253, Sourcepoint 163, iubenda 50, …); generic,
+  $app, negated and wildcard (kleber.*, southpark.*) left out and reported. Manager adds them to excludedInitiatorDomains
+  (learned per-site blocks then skip those sites too). cmp-learned-blocks.js matcher: '||host/path' with '*'.
+- Remembered click-loop sites (owner: cap 200, 30 days): js/core/cookie-loop-sites.js (single writer, validated, capped,
+  expiring), route cookieClickLoopDetected (content-script gate, site = sender tab). Saved-rule clicker: reads the list
+  at start (hold from load 1), reports on trip (sendToExtension guard copied). Precedence script now also runs its read
+  in the top frame: sets data-ubol-cookie-loop-hold (bundle hides only) and relays the bundle's
+  data-ubol-cookie-loop-tripped (observer + 30 s timeout, released). A new pick for the site forgets it.
+- Tests: e2e 1e-2/1f-2 (next visit: 0 clicks), 1g Fides ×3 (old bundle: all 3 fail); test-cmp-loader-block (exemptions),
+  test-cmp-learned-blocks (new patterns), test-cookie-loop-guard (mirrors + store cap/expiry/forget).
+
 ## 11.3.1 (part) — (tools 3.0.26) cookie-banner click-loop guard, saved rules and Seamless surfing (owner's report 2026-12-01, malwaretips.com)
 - Read live (owner's Chrome, read-only, no click by Claude): the page reloaded every ~0.7 s; logged per load two
   untrusted clicks 2 ms apart on a.button--notice "Accept all cookies" (XenForo link /misc/cookies?update=1&accept=1&t=…),

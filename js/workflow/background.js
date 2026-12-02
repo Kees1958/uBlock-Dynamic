@@ -398,6 +398,7 @@ import { updateBuiltinFixExceptions } from '../core/builtin-fix-exceptions.js';
 import {
     handleCookieClickerAddRule,
     handleCookieClickerPickCancelled,
+    handleCookieClickLoopDetected,
     handleGetCookieClickerRules,
     handleDeleteCookieClickerRule,
     handleClearCookieClickerRules,
@@ -429,6 +430,7 @@ import { retirePauseFiltering } from '../core/pause-filtering-retirement.js';
 import { retireSeamlessTrackingSwitches } from '../core/tracking-filters-retirement.js';
 import { rescopeFingerprintInspectorRules } from '../core/privacy-rule-rescope.js';
 import { registerBlockedPopupCloser } from '../core/blocked-popup-closer.js';
+import { COOKIE_LOOP_GUARD } from '../data/cookie-loop-guard.js';
 import { registerCmpLearnedBlocks } from '../core/cmp-learned-blocks.js';
 import { applySeamlessSwitch, clearAutoDenyOnBrowserStartup, retireTimedSession, startAutoDeny } from '../core/cookie-clicker-autodeny-manager.js';
 import { catchExpected, EXPECTED_ERRORS } from '../data/expected-errors.js';
@@ -591,6 +593,7 @@ const ROUTE_HANDLERS = {
     [MSG_GET_TOOL_OVERLAY_SECRET]: handleGetToolOverlaySecret,
     [MSG_COOKIE_CLICKER_ADD_RULE]: handleCookieClickerAddRule,
     cookieClickerPickCancelled: handleCookieClickerPickCancelled,
+    [COOKIE_LOOP_GUARD.LOOP_MESSAGE]: handleCookieClickLoopDetected,   // (11.3.2) remembered click-loop sites
     [MSG_START_PRIVACY_INSPECTOR]: handleStartPrivacyInspector,
     [MSG_STOP_PRIVACY_INSPECTOR]: handleStopPrivacyInspector,
     [MSG_PAUSE_PRIVACY_INSPECTOR]: handlePausePrivacyInspector,

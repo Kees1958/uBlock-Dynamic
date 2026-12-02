@@ -60,7 +60,7 @@ const FNS = {
                 window.OneTrust.RejectAll();
                 return;
             }
-            const scope = document.querySelector('#onetrust-banner-sdk, #onetrust-consent-sdk') || document;
+            const scope = document.querySelector('#onetrust-banner-sdk, #onetrust-consent-sdk') || document.createDocumentFragment();   // (11.3.2) no banner: empty scope, never the whole page
             const rejectRe = /\breject\b|\bdisagree\b|\bdecline\b|\bopt.?out\b|do not (consent|agree|accept)/i;
             for ( const el of scope.querySelectorAll('button, [role="button"], a') ) {
                 const label = (el.textContent || el.getAttribute('aria-label') || el.getAttribute('title') || '').trim();
@@ -79,7 +79,7 @@ const FNS = {
                 window.Cookiebot.decline();
                 return;
             }
-            const scope = document.querySelector('#CybotCookiebotDialog') || document;
+            const scope = document.querySelector('#CybotCookiebotDialog') || document.createDocumentFragment();   // (11.3.2) no banner: empty scope, never the whole page
             const rejectRe = /\breject\b|\bdisagree\b|\bdecline\b|\bopt.?out\b|do not (consent|agree|accept)/i;
             for ( const el of scope.querySelectorAll('button, [role="button"], a') ) {
                 const label = (el.textContent || el.getAttribute('aria-label') || el.getAttribute('title') || '').trim();
@@ -98,7 +98,7 @@ const FNS = {
                 manager.saveAndApplyConsents?.();
                 return;
             }
-            const scope = document.querySelector('.klaro') || document;
+            const scope = document.querySelector('.klaro') || document.createDocumentFragment();   // (11.3.2) no banner: empty scope, never the whole page
             const rejectRe = /\breject\b|\bdisagree\b|\bdecline\b|\bopt.?out\b|do not (consent|agree|accept)/i;
             for ( const el of scope.querySelectorAll('button, [role="button"], a') ) {
                 const label = (el.textContent || el.getAttribute('aria-label') || el.getAttribute('title') || '').trim();
@@ -113,7 +113,7 @@ const FNS = {
                 '.cky-btn-reject, #cookie_action_close_header_reject, .cky-btn.cky-btn-reject'
             );
             if ( btn ) { btn.click(); return; }
-            const scope = document.querySelector('#cookie-law-info-bar, .cky-consent-container') || document;
+            const scope = document.querySelector('#cookie-law-info-bar, .cky-consent-container') || document.createDocumentFragment();   // (11.3.2) no banner: empty scope, never the whole page
             const rejectRe = /\breject\b|\bdisagree\b|\bdecline\b|\bopt.?out\b|do not (consent|agree|accept)/i;
             for ( const el of scope.querySelectorAll('button, [role="button"], a') ) {
                 const label = (el.textContent || el.getAttribute('aria-label') || el.getAttribute('title') || '').trim();
@@ -126,7 +126,7 @@ const FNS = {
         try {
             const btn = document.querySelector('.cmplz-deny, .cmplz-btn.cmplz-deny');
             if ( btn ) { btn.click(); return; }
-            const scope = document.querySelector('#cmplz-cookiebanner-container') || document;
+            const scope = document.querySelector('#cmplz-cookiebanner-container') || document.createDocumentFragment();   // (11.3.2) no banner: empty scope, never the whole page
             const rejectRe = /\breject\b|\bdisagree\b|\bdecline\b|\bopt.?out\b|do not (consent|agree|accept)/i;
             for ( const el of scope.querySelectorAll('button, [role="button"], a') ) {
                 const label = (el.textContent || el.getAttribute('aria-label') || el.getAttribute('title') || '').trim();
@@ -143,7 +143,7 @@ const FNS = {
                 window.Osano.cm.denyAll();
                 return;
             }
-            const scope = document.querySelector('.osano-cm-dialog') || document;
+            const scope = document.querySelector('.osano-cm-dialog') || document.createDocumentFragment();   // (11.3.2) no banner: empty scope, never the whole page
             const rejectRe = /\breject\b|\bdisagree\b|\bdecline\b|\bopt.?out\b|do not (consent|agree|accept)/i;
             for ( const el of scope.querySelectorAll('button, [role="button"], a') ) {
                 const label = (el.textContent || el.getAttribute('aria-label') || el.getAttribute('title') || '').trim();
@@ -178,7 +178,7 @@ const FNS = {
             }
             const btn = document.querySelector('#didomi-notice-disagree-button');
             if ( btn ) { btn.click(); return; }
-            const scope = document.querySelector('#didomi-host') || document;
+            const scope = document.querySelector('#didomi-host') || document.createDocumentFragment();   // (11.3.2) no banner: empty scope, never the whole page
             const rejectRe = /\breject\b|\bdisagree\b|\bdecline\b|\bopt.?out\b|do not (consent|agree|accept)/i;
             for ( const el of scope.querySelectorAll('button, [role="button"], a') ) {
                 const label = (el.textContent || el.getAttribute('aria-label') || el.getAttribute('title') || '').trim();
@@ -269,19 +269,26 @@ const FNS = {
         } catch {}
     },
     EVAL_FIDES_REJECT: function() {
+        // (11.3.2, owner's report 2026-12-02: nytimes.com) Fides' own "Reject all" (#fides-reject-all-button, the
+        // class uBO's nytimes.com rule uses) first, inside the banner or the preferences modal only. Returns false while
+        // no Fides banner is on the page: window.Fides exists BEFORE the banner is drawn, and treating that moment as
+        // done left NYT's banner untouched. The bundle's shared reject fallback covers a banner without this button.
         try {
-            const scope = document.querySelector('#fides-banner, #fides-modal') || document;
-            const candidates = scope.querySelectorAll('button');
-            for ( const el of candidates ) {
+            const scope = document.querySelector('#fides-banner, #fides-modal, #fides-banner-container');
+            if ( scope === null ) { return false; }
+            const own = scope.querySelector('#fides-reject-all-button, .fides-reject-all-button');
+            if ( own ) { own.click(); return true; }
+            for ( const el of scope.querySelectorAll('button') ) {
                 const label = ((el.getAttribute('data-testid') || '') + ' ' + (el.textContent || '')).toLowerCase();
                 const isReject = /opt.?out|reject|decline/.test(label);
                 const isAccept = /opt.?in|accept/.test(label);
                 if ( isReject && !isAccept ) {
                     el.click();
-                    return;
+                    return true;
                 }
             }
         } catch {}
+        return false;
     },
 
     // Usercentrics — confirmed present on siemens.com (real Inspect-
@@ -329,7 +336,7 @@ const FNS = {
                 '[data-search-key-button="reject_all_text"], .cookie_consent-consent_banner__action-reject-all button'
             );
             if ( btn ) { btn.click(); return; }
-            const scope = document.querySelector('#cookie_consent_banner_main_app') || document;
+            const scope = document.querySelector('#cookie_consent_banner_main_app') || document.createDocumentFragment();   // (11.3.2) no banner: empty scope, never the whole page
             const rejectRe = /\breject\b|\bdisagree\b|\bdecline\b|\bdeny\b|\bopt.?out\b|do not (consent|agree|accept)/i;
             for ( const el of scope.querySelectorAll('button, [role="button"]') ) {
                 const label = (el.textContent || el.getAttribute('data-search-key-button') || '').trim();
@@ -352,7 +359,7 @@ const FNS = {
         try {
             const btn = document.querySelector('#shopify-pc__banner__btn-decline');
             if ( btn ) { btn.click(); return; }
-            const scope = document.querySelector('#shopify-pc__banner') || document;
+            const scope = document.querySelector('#shopify-pc__banner') || document.createDocumentFragment();   // (11.3.2) no banner: empty scope, never the whole page
             const rejectRe = /\breject\b|\bdisagree\b|\bdecline\b|\bdeny\b|\bopt.?out\b|do not (consent|agree|accept)/i;
             for ( const el of scope.querySelectorAll('button, [role="button"], a') ) {
                 const label = (el.textContent || el.getAttribute('aria-label') || '').trim();
@@ -385,7 +392,7 @@ const FNS = {
     // both scoped inside the CMP's own named container class.
     EVAL_TRUSTARC_REJECT: function() {
         try {
-            const container = document.querySelector('.truste_popframe.trustarc_newcm_container') || document;
+            const container = document.querySelector('.truste_popframe.trustarc_newcm_container') || document.createDocumentFragment();   // (11.3.2) no banner: empty scope, never the whole page
             const btn = container.querySelector('a.required');
             if ( btn ) { btn.click(); }
         } catch {}
@@ -603,7 +610,7 @@ const FNS = {
     // this set already carries, hence the shared regex fallback too.
     EVAL_SILKTIDE_REJECT: function() {
         try {
-            const scope = document.querySelector('#silktide-wrapper, #silktide-banner') || document;
+            const scope = document.querySelector('#silktide-wrapper, #silktide-banner') || document.createDocumentFragment();   // (11.3.2) no banner: empty scope, never the whole page
             const exactRe = /reject non-essential/i;
             for ( const el of scope.querySelectorAll('button, [role="button"], a') ) {
                 if ( exactRe.test(el.textContent || '') ) { el.click(); return; }

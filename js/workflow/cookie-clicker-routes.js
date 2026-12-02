@@ -16,7 +16,7 @@
  *
  * Public interface — one function per MSG_* route this feature owns,
  * referenced by background.js's ROUTE_HANDLERS:
- *   handleCookieClickerAddRule, handleCookieClickerPickCancelled,
+ *   handleCookieClickerAddRule, handleCookieClickerPickCancelled, handleCookieClickLoopDetected (11.3.2),
  *   handleGetCookieClickerRules, handleDeleteCookieClickerRule,
  *   handleClearCookieClickerRules
  *   handleCookieClickerAutoDenyGet, handleCookieClickerAutoDenyStart,
@@ -49,6 +49,7 @@ import {
 } from '../core/cookie-clicker-rules.js';
 
 import { registerCookieClickerContentScripts } from '../core/scripting-manager.js';
+import { forgetCookieLoopSite, rememberCookieLoopSite } from '../core/cookie-loop-sites.js';   // (11.3.2)
 
 import {
     applySeamlessSwitch,
@@ -135,6 +136,8 @@ export async function handleCookieClickerAddRule(request, sender) {
         return { ok: false, error: 'Frame does not match the frame this pick came from.' };
     }
     const rule = await addCookieClickerRule({ siteHostname, frameHostname, selector, shadowHostSelector, textFilter });
+    // (11.3.2) A new pick for a site is a fresh start: forget that its banner once kept reloading the page.
+    if ( rule !== null ) { await forgetCookieLoopSite(siteHostname); }
     if ( rule === null ) {
         // addCookieClickerRule() returns null for two distinct reasons
         // (missing fields, already checked above and returned separately;
@@ -157,6 +160,16 @@ export async function handleCookieClickerAddRule(request, sender) {
     broadcastPickerStop(sender?.tab?.id);
     await resumeAfterPicker();   // 10.0.7: pick finished -> resume the paused Worry-free session (no-op if none)
     return { ok: true, rule };
+}
+
+// (11.3.2, owner's request 2026-12-02) A page's click-loop guard tripped (js/data/cookie-loop-guard.js): remember the
+// site so its banner is never clicked again (no more flicker on later visits). Same sender check as a pick: the
+// reported site must be the tab's own top-level site.
+export async function handleCookieClickLoopDetected(request, sender) {
+    const hostname = request?.hostname;
+    if ( typeof hostname !== 'string' || hostname === '' ) { return { ok: false, error: 'Missing hostname.' }; }
+    if ( hostname !== hostnameOf(sender?.tab?.url) ) { return { ok: false, error: 'Site does not match the tab.' }; }
+    return { ok: await rememberCookieLoopSite(hostname) };
 }
 
 export async function handleCookieClickerPickCancelled(request, sender) {

@@ -42,6 +42,7 @@ import { PLAIN_HOSTNAME_RE } from '../util/utils.js';
 import { dnr } from '../data/ext-compat.js';
 import { pruneInvalidRegexRules } from './regex-rule-guard.js';
 import { browser } from '../data/ext.js';
+import { CMP_LOADER_BLOCK_EXEMPTIONS } from '../data/cmp-loader-block-exemptions.generated.js';   // (11.3.2)
 import { CMP_LOADER_BLOCKS } from '../data/cmp-loader-blocks.js';
 import { COOKIE_NOTICE_MODE_FILES } from '../data/cookie-notice-sets.js';
 import {
@@ -63,6 +64,13 @@ const OWN_RULE_ID_SET = new Set(OWN_RULE_IDS);
 // A hostname that can safely go into excludedInitiatorDomains (one malformed entry fails the WHOLE update).
 const DNR_DOMAIN_RE = PLAIN_HOSTNAME_RE;   // (11.0.2) shared shape, underscores allowed
 
+// (11.3.2) The sites the cookie lists already found broken by blocking this CMP (generated file), validated like the
+// saved-rule sites — one malformed hostname would fail the whole DNR update.
+function knownBreakageSitesOf(entry) {
+    const list = CMP_LOADER_BLOCK_EXEMPTIONS[entry.cmp];
+    return Array.isArray(list) ? list.filter(h => typeof h === 'string' && DNR_DOMAIN_RE.test(h)) : [];
+}
+
 function buildLoaderBlockRules(exemptSites) {
     if ( CMP_LOADER_BLOCKS.length > CMP_LOADER_BLOCK_RULES_MAX ) {
         console.error(`[uBlock-Dynamic] cmp-loader-block-manager: ${CMP_LOADER_BLOCKS.length} loader blocks exceed `
@@ -73,7 +81,9 @@ function buildLoaderBlockRules(exemptSites) {
             urlFilter: entry.urlFilter,
             resourceTypes: [ ...entry.resourceTypes ],
         };
-        if ( exemptSites.length !== 0 ) { condition.excludedInitiatorDomains = [ ...exemptSites ]; }
+        // Saved-rule sites (the person's own answer wins) + (11.3.2) the lists' known-breakage sites for this CMP.
+        const exempt = [ ...new Set([ ...exemptSites, ...knownBreakageSitesOf(entry) ]) ];
+        if ( exempt.length !== 0 ) { condition.excludedInitiatorDomains = exempt; }
         return {
             id: CMP_LOADER_BLOCK_RULES_BASE_ID + i,
             priority: CMP_LOADER_BLOCK_PRIORITY,

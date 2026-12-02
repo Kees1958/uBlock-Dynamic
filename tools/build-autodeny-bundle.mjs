@@ -51,7 +51,7 @@ const BUNDLES = Object.freeze([
 // RECORDED_HASH — the sha256 of eval-snippets.js at the last conscious,
 // reviewed re-vendor. Update ONLY via `--update-hash`, never by hand —
 // see this file's own header for why the trip-wire exists at all.
-const RECORDED_HASH = '8538cbdb0b7f887d7f19f5a8e5620879227a56ed235dcffd4280c2e86b6ede2e'; // vendor/autoconsent/eval-snippets.js @ 11.3.1 (added EVAL_DECLINE_BY_SELECTORS — data-driven decline for batch 5's 15 CMPs; accept labels + zustimmen / alle zustimmen). Previous: 4c930458… @ 11.3.0 (added EVAL_APPCONSENT_REJECT — AppConsent / SFBX, owner's station-drivers.com report; EVAL_ACCEPT_ALL also searches a same-origin iframe root's document). Previous: d65aa6c1… @ 11.2.0 (EVAL_ACCEPT_ALL: own button first, API once the banner is there, returns false while the banner is not on the page yet — owner's edition.cnn.com report; no other function changed). Previous: 41ecaf63… @ 11.0.0 (added EVAL_GOOGLEFC_REJECT — Google Funding Choices, owner's bbc.com report; no other function changed). Previous: f9e63bd8… @ 10.7.16 (EVAL_HIDE_ONLY, accept.hideOnly)
+const RECORDED_HASH = '46706eaaac72cbda24a73f06ce8d04bc4a1bda31654fc894d5cc1589a4d2ed9f'; // vendor/autoconsent/eval-snippets.js @ 11.3.2 (EVAL_FIDES_REJECT waits for the banner and presses #fides-reject-all-button; 11 whole-page fallback scopes → empty scope)
 
 // Must match js/scripting/cookie-clicker-click.js's own
 // PRECEDENCE_MARKER_ATTR constant exactly (D5) — the DOM attribute the
@@ -70,6 +70,29 @@ const PRECEDENCE_PENDING_ATTR = 'data-ubol-cookie-clicker-pending';
 // leave a live interval running for the rest of its lifetime.
 const RETRY_INTERVAL_MS = 1500;
 const RETRY_MAX_ATTEMPTS = 8;
+
+// (11.3.2, owner's decisions 2026-12-02: nytimes.com / Fides) DECLINE MODE — SHARED "BANNER FIRST, THEN ANY REJECT
+// BUTTON IN IT". For every CMP whose action is a hand-written reject function (not those that manage their own
+// waiting, REJECT_SELF_MANAGED_ACTIONS):
+//   1. its banner (rule.detect.selector) is not on the page yet → not ready, retry (a CMP's script object such as
+//      window.Fides exists BEFORE the banner is drawn — acting then and calling it done left NYT's banner untouched);
+//   2. the CMP's own reject function runs; a click it makes (watched for the duration of the call), or the banner
+//      going away (an API decline), is an answer;
+//   3. otherwise the bundle looks INSIDE that banner only (never the whole page) for a button whose id, class, label
+//      or text means reject (REJECT_WORDS) and that does not mean accept / settings (NOT_REJECT_WORDS); a settings
+//      screen is never opened;
+//   4. still nothing after REJECT_FALLBACK_WAIT_PASSES passes → the banner is only hidden (no answer = declined).
+const REJECT_SELF_MANAGED_ACTIONS = Object.freeze([ 'EVAL_DECLINE_BY_SELECTORS', 'EVAL_APPCONSENT_REJECT', 'EVAL_HIDE_ONLY' ]);
+const REJECT_FALLBACK_WAIT_PASSES = 3;
+// "No" in the languages the shipped CMP rules meet; negated consent ("do not accept") counts as reject.
+const REJECT_WORDS = String.raw`\b(reject|decline|deny|refuse|disagree|opt.?out)|do ?n[o']t (accept|agree|consent)|`
+    + String.raw`only (necessary|essential|required)|ablehnen|verweigern|nur (notwendige|essenzielle|erforderliche)|`
+    + String.raw`weigeren|afwijzen|alleen (noodzakelijke|functionele|essenti)|niet akkoord|refuser|rejeter|`
+    + String.raw`continu(e|er) (without|sans) accept|rechazar|rifiuta|rejeitar|recusar|odrzu|avvisa|afvis|hylk|odmítn|elutasít`;
+// Never a "no": accepting, agreeing, allowing, or opening settings / more options.
+const NOT_REJECT_WORDS = String.raw`\b(accept|agree|allow|ok|got it)\b|akzept|zustimm|erlaub|accepte|aceptar|accett|`
+    + String.raw`accepteren|akkoord gaan|toestaan|setting|preferen|manage|customi|\boptions\b|einstellung|instelling|`
+    + String.raw`paramètr|parametr|configur|impostaz|personali|more|details|info|policy|richtlijn`;
 
 /******************************************************************************/
 
@@ -236,12 +259,22 @@ function writeBundle({ mode, outputPath, fileName, what }, fns, rulesDoc) {
     const PRECEDENCE_PENDING_ATTR = ${JSON.stringify(PRECEDENCE_PENDING_ATTR)};
     const RETRY_INTERVAL_MS = ${RETRY_INTERVAL_MS};
     const RETRY_MAX_ATTEMPTS = ${RETRY_MAX_ATTEMPTS};
+    // (11.3.2) Decline mode's shared reject fallback — see REJECT_FALLBACK_WAIT_PASSES in the builder for the rules.
+    const USE_REJECT_FALLBACK = ${mode !== 'accept'};
+    const REJECT_SELF_MANAGED_ACTIONS = ${JSON.stringify(REJECT_SELF_MANAGED_ACTIONS)};
+    const REJECT_FALLBACK_WAIT_PASSES = ${REJECT_FALLBACK_WAIT_PASSES};
+    const REJECT_RE = new RegExp(${JSON.stringify(REJECT_WORDS)}, 'i');
+    const NOT_REJECT_RE = new RegExp(${JSON.stringify(NOT_REJECT_WORDS)}, 'i');
     // (11.3.1, owner's decision 2026-12-01) Click-loop guard — values from js/data/cookie-loop-guard.js (how it counts:
     // that file). After LOOP_MAX_LOADS loads in a row that started right after our own action on this page, this load
     // does not act: the banner is only hidden (no answer is given), so a CMP whose button reloads the page cannot loop.
     const LOOP_KEY = ${JSON.stringify(COOKIE_LOOP_GUARD.SEAMLESS_KEY)};
     const LOOP_NAV_MS = ${COOKIE_LOOP_GUARD.NAV_MS};
     const LOOP_MAX_LOADS = ${COOKIE_LOOP_GUARD.MAX_LOADS};
+    // (11.3.2) Remembered loop sites: the isolated precedence script sets LOOP_HOLD_ATTR on a remembered site (hide
+    // only from the first load); this bundle sets LOOP_TRIPPED_ATTR when its own guard trips, which that script reports.
+    const LOOP_HOLD_ATTR = ${JSON.stringify(COOKIE_LOOP_GUARD.HOLD_ATTR)};
+    const LOOP_TRIPPED_ATTR = ${JSON.stringify(COOKIE_LOOP_GUARD.TRIPPED_ATTR)};
     // (8.2.21) — after the fast retry window above gives up, fall back to
     // a much lower-frequency, MutationObserver-driven watch for up to
     // this long before finally giving up for good. Exists specifically
@@ -321,6 +354,62 @@ ${fnsBody}
         return hidAny;
     }
 
+    // ── (11.3.2) Decline mode: banner first, then any reject button inside it ─────────────────────────────────────
+    function isShown(el) {
+        try { return el.isConnected && el.getClientRects().length !== 0; } catch { return false; }
+    }
+    function shownBanner(rule) {
+        const selector = rule.detect.selector;
+        if ( !selector ) { return null; }
+        try {
+            for ( const el of document.querySelectorAll(selector) ) { if ( isShown(el) ) { return el; } }
+        } catch {}
+        return null;
+    }
+    // The CMP's own function, with every click it makes watched (capture listener, ALWAYS removed: finally).
+    function runWatchingClicks(fn, rule) {
+        let clicked = false;
+        function onClick() { clicked = true; }
+        document.addEventListener('click', onClick, true);
+        let outcome;
+        try { outcome = fn(rule); } catch (reason) { logDebug(\`\${rule.action} threw:\`, reason); }
+        finally { document.removeEventListener('click', onClick, true); }
+        return { outcome, clicked };
+    }
+    function labelOf(el) {
+        return [ el.id, typeof el.className === 'string' ? el.className : '', el.getAttribute('aria-label'),
+            el.getAttribute('title'), el.getAttribute('data-testid'), el.textContent ]
+            .filter(Boolean).join(' ').replace(/\\s+/g, ' ').trim();
+    }
+    function findRejectIn(banner) {
+        const roots = [ banner ];
+        if ( banner.shadowRoot ) { roots.push(banner.shadowRoot); }
+        for ( const root of roots ) {
+            for ( const el of root.querySelectorAll('button, [role="button"], a[href="#"], a:not([href])') ) {
+                const label = labelOf(el);
+                if ( label === '' || isShown(el) === false ) { continue; }
+                if ( REJECT_RE.test(label) && NOT_REJECT_RE.test(label.replace(REJECT_RE, '')) === false ) { return el; }
+            }
+        }
+        return null;
+    }
+    // Returns 'answered' | 'not-ready' | 'give-up' (hide only). Pass counter lives on the page-lifetime rule object.
+    function declineWithFallback(fn, rule) {
+        const banner = shownBanner(rule);
+        if ( banner === null ) { return 'not-ready'; }
+        const { clicked } = runWatchingClicks(fn, rule);
+        if ( clicked || isShown(banner) === false ) { return 'answered'; }
+        const reject = findRejectIn(banner);
+        if ( reject !== null ) {
+            logDebug(\`"\${rule.name}": own reject not found, pressing "\${labelOf(reject).slice(0, 60)}" in its banner\`);
+            reject.click();
+            return 'answered';
+        }
+        // Banner shown, no reject anywhere in it (yet): its buttons may still be rendering — wait a few passes.
+        rule.fallbackPasses = (rule.fallbackPasses ?? 0) + 1;
+        return rule.fallbackPasses >= REJECT_FALLBACK_WAIT_PASSES ? 'give-up' : 'not-ready';
+    }
+
     // INIT: read once per load. Every storage access guarded — denied storage means no guard, never a throw.
     function readLoopRun() {
         try {
@@ -333,7 +422,17 @@ ${fnsBody}
         }
     }
     const loopRunAtLoad = readLoopRun();
-    const holdBackActions = loopRunAtLoad >= LOOP_MAX_LOADS;
+    const loopTrippedThisLoad = loopRunAtLoad >= LOOP_MAX_LOADS;
+    function isHeldBack() {
+        if ( loopTrippedThisLoad ) { return true; }
+        try { return document.documentElement.hasAttribute(LOOP_HOLD_ATTR); } catch { return false; }
+    }
+    let trippedSignalled = false;   // signal once per load, and only when THIS load's guard tripped
+    function signalTripped() {
+        if ( trippedSignalled || loopTrippedThisLoad === false ) { return; }
+        trippedSignalled = true;
+        try { document.documentElement.setAttribute(LOOP_TRIPPED_ATTR, '1'); } catch {}
+    }
     let actionCountedThisLoad = false;   // one count per load, however many CMPs act on it
     // actedAt: taken BEFORE the action ran — a click that navigates starts the next page (its timeOrigin) before the
     // action returns, so a time taken afterwards would lie after that start and the next load would not count.
@@ -370,11 +469,14 @@ ${fnsBody}
                 logDebug(\`matched CMP "\${rule.name}" but no action fn "\${rule.action}" found — bundle/rules mismatch\`);
                 continue;
             }
-            if ( holdBackActions ) {
+            if ( isHeldBack() ) {
+                signalTripped();   // (11.3.2) the precedence script asks the service worker to remember this site
                 // (11.3.1) Loop guard: this page came back right after our action LOOP_MAX_LOADS times — hide only.
                 const hid = hideBannerContainer(rule);
                 if ( hid ) {
-                    console.warn(\`[uBlock-Dynamic] Seamless surfing: "\${rule.name}" brought the page back after each of \${LOOP_MAX_LOADS} answers, so its banner is only hidden now.\`);
+                    console.warn(loopTrippedThisLoad
+                        ? \`[uBlock-Dynamic] Seamless surfing: "\${rule.name}" brought the page back after each of \${LOOP_MAX_LOADS} answers, so its banner is only hidden now.\`
+                        : \`[uBlock-Dynamic] Seamless surfing: this site is remembered for reloading after an answer, so the "\${rule.name}" banner is only hidden.\`);
                     matched.push({ name: rule.name, cosmeticHide: true, loopGuard: true });
                 }
                 continue;
@@ -382,7 +484,13 @@ ${fnsBody}
             logDebug(\`matched CMP "\${rule.name}" — firing \${rule.action}\`);
             let outcome;
             const actedAt = Date.now();   // (11.3.1) loop guard — see countActionThisLoad()
-            try { outcome = fn(rule); } catch (reason) { logDebug(\`\${rule.action} threw:\`, reason); }
+            if ( USE_REJECT_FALLBACK && REJECT_SELF_MANAGED_ACTIONS.includes(rule.action) === false ) {
+                // (11.3.2) banner first, own reject, then any reject button in the banner — see declineWithFallback()
+                const result = declineWithFallback(fn, rule);
+                outcome = result === 'not-ready' ? false : true;
+            } else {
+                try { outcome = fn(rule); } catch (reason) { logDebug(\`\${rule.action} threw:\`, reason); }
+            }
             // (11.2.0) An action that returns false found the CMP (e.g. its global) but not its banner yet: not a
             // match — the retries go on until the banner is there. Every other result (undefined included) is a match.
             if ( outcome === false ) {

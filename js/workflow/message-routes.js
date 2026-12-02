@@ -41,6 +41,7 @@
 // object-literal keys below can use the actual string values rather than
 // hardcoding a second copy of them (see uBol-stripped-code-review.md, "no
 // duplicated constants").
+import { COOKIE_LOOP_GUARD } from '../data/cookie-loop-guard.js';   // (11.3.2)
 import {
     MSG_GET_MATCHING_SCRIPTLET_RULES,
     MSG_GET_TOOL_OVERLAY_SECRET,
@@ -250,6 +251,12 @@ export const MESSAGE_ROUTES = Object.freeze({
         allowedSenders: SENDER_KINDS.CONTENT_SCRIPT,
     }),
     cookieClickerPickCancelled: Object.freeze({
+        requiresInit: true,
+        allowedSenders: SENDER_KINDS.CONTENT_SCRIPT,
+    }),
+    // (11.3.2) A page's cookie click-loop guard tripped — content-script-sourced; the handler checks the site
+    // against the sender's tab (js/workflow/cookie-clicker-routes.js handleCookieClickLoopDetected).
+    [COOKIE_LOOP_GUARD.LOOP_MESSAGE]: Object.freeze({
         requiresInit: true,
         allowedSenders: SENDER_KINDS.CONTENT_SCRIPT,
     }),

@@ -52,7 +52,12 @@ const learnedThisLife = new Set();
 // ── URL matching: the two urlFilter shapes CMP_LOADER_BLOCKS uses ─────────────
 function matchesUrlFilter(urlFilter, url) {
     const C = LEARN_CONFIG;
-    if ( typeof urlFilter !== 'string' || urlFilter.endsWith(C.SEPARATOR) === false ) { return false; }
+    if ( typeof urlFilter !== 'string' || urlFilter === '' ) { return false; }
+    // (11.3.2) '||host/path' with '*' wildcards (Ketch, Transcend, iubenda): host + path matched as one pattern.
+    if ( urlFilter.startsWith(C.HOST_PREFIX) && urlFilter.endsWith(C.SEPARATOR) === false ) {
+        return hostPathPatternOf(urlFilter).test(`${url.hostname}${url.pathname}`);
+    }
+    if ( urlFilter.endsWith(C.SEPARATOR) === false ) { return false; }
     const body = urlFilter.slice(0, -C.SEPARATOR.length);
     if ( urlFilter.startsWith(C.HOST_PREFIX) ) {
         const host = body.slice(C.HOST_PREFIX.length);
@@ -66,6 +71,19 @@ function matchesUrlFilter(urlFilter, url) {
         return next === '' || C.SEPARATOR_CHARS.includes(next);
     }
     return false;   // an unknown shape — see the note in js/data/cmp-loader-blocks.js
+}
+
+// '||host/a*/b.js' → /^(?:[^/]*\.)?host\/a.*\/b\.js/ — compiled once per pattern (a handful, fixed at build time).
+const hostPathPatterns = new Map();
+function hostPathPatternOf(urlFilter) {
+    let re = hostPathPatterns.get(urlFilter);
+    if ( re === undefined ) {
+        const body = urlFilter.slice(LEARN_CONFIG.HOST_PREFIX.length)
+            .split('*').map(part => part.replace(/[.+?^${}()|[\]\\/]/g, '\\$&')).join('.*');
+        re = new RegExp(`^(?:[^/]*\\.)?${body}`);
+        hostPathPatterns.set(urlFilter, re);
+    }
+    return re;
 }
 
 export function cmpLoaderBlockFor(urlString) {

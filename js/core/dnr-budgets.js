@@ -523,7 +523,7 @@ export const WORRY_FREE_SITE_ALLOW_PRIORITY = 9_500;
 // ID CHECK: 20_000_000 verified free — every *_BASE_ID / *_RULE_ID in this file is below 20_000_000.
 export const CMP_LOADER_BLOCK_PRIORITY = 9_200;
 export const CMP_LOADER_BLOCK_RULES_BASE_ID = 20_000_000;
-export const CMP_LOADER_BLOCK_RULES_MAX = 10;   // one id per CMP_LOADER_BLOCKS entry; room to grow
+export const CMP_LOADER_BLOCK_RULES_MAX = 20;   // one id per CMP_LOADER_BLOCKS entry (10 in 11.3.2); room to grow — (11.3.2) was 10
 
 // (11.0.0, owner's decisions 2026-11-19) Cookie-notice BLOCK rules — AdGuard Cookie Notices + EasyList Cookie specific
 // block, precompiled by tools/build/cookie-notice-sources.mjs into COOKIE_NOTICE_BLOCK_FILE (js/data/cookie-notice-sets.js)

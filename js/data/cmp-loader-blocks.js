@@ -26,7 +26,7 @@
 // (11.3.1, owner's decision 2026-12-01) LEARNED SITE RULES: when one of these blocks stops a THIRD-PARTY CMP script on a
 // site in decline mode, js/core/cmp-learned-blocks.js saves a per-site 3P-code block for that CMP's domain (a DNR tracking
 // filter rule labelled "Cookie banner block" in Manage custom rules). Only the two urlFilter shapes used here are
-// understood there: '||host^' and '/path^'; a new shape must be added to its matcher too.
+// understood there: '||host^', '/path^' and (11.3.2) '||host/path' with '*' wildcards.
 // At most CMP_LOADER_BLOCK_RULES_MAX entries (js/core/dnr-budgets.js) — one DNR rule id each.
 //
 // Pure data: no imports, no state — nothing to initialise, clear or release.
@@ -57,6 +57,45 @@ export const CMP_LOADER_BLOCKS = Object.freeze([
         // ||privacy-center.org^$domain=nrc.nl leaves nrc.nl working. A site that serves Didomi from its own domain
         // (Didomi's custom-domain option) is not covered; the click rule stays the fallback there.
         urlFilter: '||privacy-center.org^',
+        resourceTypes: Object.freeze([ 'script' ]),
+    }),
+    // (11.3.2, owner's decision 2026-12-02) Six more CMPs, chosen by how the cookie lists treat them: AdGuard / EasyList /
+    // uBO block each one's script per site on many sites with few or no breakage exceptions (counts 2026-12-02: sites
+    // blocked / exceptions). Every exception site is exempt (js/data/cmp-loader-block-exemptions.generated.js). The
+    // urlFilter is the lists' own pattern where they block only part of a host.
+    Object.freeze({
+        cmp: 'InMobi CMP',                       // 701 / 14 — InMobi Choice, successor of Quantcast Choice
+        urlFilter: '||cmp.inmobi.com^',
+        resourceTypes: Object.freeze([ 'script' ]),
+    }),
+    Object.freeze({
+        cmp: 'Quantcast Choice',                 // 643 / 22
+        urlFilter: '||cmp.quantcast.com^',
+        resourceTypes: Object.freeze([ 'script' ]),
+    }),
+    Object.freeze({
+        cmp: 'iubenda',                          // 297 / 0 — only the cookie solution; cdn.iubenda.com also serves policy embeds
+        urlFilter: '||cdn.iubenda.com/cs/',
+        resourceTypes: Object.freeze([ 'script' ]),
+    }),
+    Object.freeze({
+        cmp: 'iubenda',                          // 21 / 0 — the cookie solution's newer host
+        urlFilter: '||cs.iubenda.com^',
+        resourceTypes: Object.freeze([ 'script' ]),
+    }),
+    Object.freeze({
+        cmp: 'Ketch',                            // 178 / 0 — the lists block only its boot loader
+        urlFilter: '||global.ketchcdn.com/web/v*/config/*/boot.js',
+        resourceTypes: Object.freeze([ 'script' ]),
+    }),
+    Object.freeze({
+        cmp: 'Google Funding Choices',           // 141 / 0
+        urlFilter: '||fundingchoicesmessages.google.com^',
+        resourceTypes: Object.freeze([ 'script' ]),
+    }),
+    Object.freeze({
+        cmp: 'Transcend',                        // 61 / 2 — the banner UI only; airgap.js (Transcend's request gate) is
+        urlFilter: '||transcend-cdn.com/*/ui.js', //   allowed everywhere by AdGuard, blocking it can break the site
         resourceTypes: Object.freeze([ 'script' ]),
     }),
 ]);

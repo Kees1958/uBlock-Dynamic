@@ -28,6 +28,7 @@ import { convertUboScriptletSyntax } from './ubo-scriptlet-syntax.mjs';
 import { buildTrimmedCorelibs } from './scriptlet-corelibs.mjs';
 import { buildCookieNoticeSets, resetCookieNoticeCache } from './cookie-notice-sources.mjs';
 import { writeCookieNoticeFiles } from './cookie-notice-write.mjs';
+import { writeCmpLoaderExemptions } from './cmp-loader-exemptions.mjs';   // (11.3.2)
 import { buildAdCleanerData, writeAdCleanerData } from './ad-cleaner-sources.mjs';
 import { releasePrivacyBadgerNeededHosts } from './privacy-badger-unbreak.mjs';
 import { AD_CLEANER_DATA_FILE } from '../../js/data/ad-cleaner.js';
@@ -1080,6 +1081,10 @@ export async function stepWriteCookieNotices(ctx) {
     const shardSizes = written.sizes.filter(([ rel ]) => isShard(rel)).map(([ , b ]) => b);
     console.log(`  cookie notices: ${kb.filter(k => !/-hide-/.test(k)).join(', ')}; ${shardSizes.length} hide shards, ` +
         `largest ${(Math.max(...shardSizes) / 1024).toFixed(0)} KB`);
+    // (11.3.2) Known-breakage exemptions of the decline-mode CMP loader blocks, from the same cookie lists' exceptions.
+    const ex = await writeCmpLoaderExemptions();
+    console.log(`  CMP loader block exemptions: ${Object.entries(ex.exemptions).map(([ c, l ]) => `${c} ${l.length}`).join(', ')} `
+        + `(${(ex.bytes / 1024).toFixed(1)} KB; left out ${ex.report.wildcard.length} wildcard, ${ex.report.generic.length} generic)`);
     return STEP_OK;
 }
 

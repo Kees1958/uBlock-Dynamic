@@ -33,8 +33,15 @@
 // Ordering guard: PENDING is set synchronously first and removed only after the marker decision, so the bundle can
 // never act in the gap while the one storage read is in flight (it treats PENDING as "retry later").
 //
-// Resources: no listeners, no timers, no state kept; one storage read; both attributes it touches are set/cleared
-// within this single run (PENDING always cleared in `finally`).
+// Resources: one storage read; PENDING always cleared in `finally`. (11.3.2) In the TOP frame only: one
+// MutationObserver on <html>'s TRIPPED attribute plus one timeout, both released on the first report or after
+// LOOP_REPORT_WATCH_MS, whichever comes first.
+//
+// (11.3.2, owner's request 2026-12-02) REMEMBERED CLICK-LOOP SITES (js/data/cookie-loop-guard.js): this script now also
+// runs its storage read in the top frame. When the top site is remembered it sets LOOP_HOLD_ATTR before PENDING is
+// cleared, so the Seamless bundle only hides that banner from the very first load (no flicker). And it carries the
+// bundle's "guard tripped" signal (LOOP_TRIPPED_ATTR — the MAIN-world bundle cannot message the extension) to the
+// service worker, which remembers the site.
 /******************************************************************************/
 
 (async function uBOL_cookieClickerPrecedence() {
@@ -46,9 +53,15 @@ const PRECEDENCE_MARKER_ATTR = 'data-ubol-cookie-clicker-rule';
 const PRECEDENCE_PENDING_ATTR = 'data-ubol-cookie-clicker-pending';
 // js/core/scripting-manager.js COOKIE_CLICKER_RULE_SITES_KEY (written there, read here).
 const RULE_SITES_STORAGE_KEY = 'cookieClicker.ruleSites';
+// (11.3.2) MIRROR of js/data/cookie-loop-guard.js COOKIE_LOOP_GUARD (tools/test-cookie-loop-guard.mjs proves them equal).
+const LOOP_SITES_STORAGE_KEY = 'cookieLoopGuard.sites';
+const LOOP_SITE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+const LOOP_MESSAGE = 'cookieClickLoopDetected';
+const LOOP_HOLD_ATTR = 'data-ubol-cookie-loop-hold';
+const LOOP_TRIPPED_ATTR = 'data-ubol-cookie-loop-tripped';
+const LOOP_REPORT_WATCH_MS = 30000;
 
-// Guard: top frames are layer 1's job (excluded by registration) — exit without touching anything.
-if ( window.top === window ) { return; }
+const isTopFrame = window.top === window;
 const root = document.documentElement;
 if ( root === null ) { return; }
 
@@ -63,15 +76,71 @@ function topHostnameOfFrame() {
     }
 }
 
+// ── (11.0.2) GUARD: the extension was reloaded or updated under this page ─────────────────────────────────────────────
+// Scripts left in an open page then lose their connection: chrome.runtime.id becomes undefined and
+// chrome.runtime.sendMessage() THROWS synchronously ("Extension context invalidated."), which a .catch() cannot see —
+// it surfaced on chrome://extensions as an error with no context. sendToExtension() always returns a promise: it
+// resolves to undefined once the extension is gone, and rejects (never throws) on any other failure. Same pattern as
+// css-specific.js cacheWrite(). Page scripts cannot import, so this block is copied word for word into every page
+// script that messages the extension; tools/test-content-script-context.mjs keeps the copies identical.
+function isExtensionGone() {
+    try {
+        return chrome.runtime?.id === undefined;
+    } catch {
+        return true;   // benign: no runtime at all means the same — the extension is gone
+    }
+}
+function sendToExtension(msg) {
+    if ( isExtensionGone() ) { return Promise.resolve(); }
+    try {
+        return chrome.runtime.sendMessage(msg);
+    } catch (reason) {
+        return Promise.reject(reason);
+    }
+}
+// ── end GUARD ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+// (11.3.2) Top frame: report the bundle's tripped guard once, then release the observer and its timeout.
+function watchForTrippedGuard(topHostname) {
+    let observer;
+    let timer;
+    function release() {
+        if ( observer !== undefined ) { observer.disconnect(); observer = undefined; }
+        if ( timer !== undefined ) { clearTimeout(timer); timer = undefined; }
+    }
+    function check() {
+        if ( root.hasAttribute(LOOP_TRIPPED_ATTR) === false ) { return; }
+        release();
+        sendToExtension({ what: LOOP_MESSAGE, hostname: topHostname }).catch(reason => {
+            console.warn('[uBlock-Dynamic] Seamless surfing: could not remember the click-loop site:', reason);
+        });
+    }
+    try {
+        observer = new MutationObserver(check);
+        observer.observe(root, { attributes: true, attributeFilter: [ LOOP_TRIPPED_ATTR ] });
+        timer = setTimeout(release, LOOP_REPORT_WATCH_MS);
+        check();
+    } catch {
+        release();
+    }
+}
+
 try { root.setAttribute(PRECEDENCE_PENDING_ATTR, '1'); } catch { return; }   // a denied write: nothing to guard
 try {
-    const topHostname = topHostnameOfFrame();
+    const topHostname = isTopFrame ? location.hostname.toLowerCase() : topHostnameOfFrame();
     if ( topHostname !== '' ) {
-        const bin = await chrome.storage.local.get(RULE_SITES_STORAGE_KEY);
+        const bin = await chrome.storage.local.get([ RULE_SITES_STORAGE_KEY, LOOP_SITES_STORAGE_KEY ]);
         const ruleSites = bin?.[RULE_SITES_STORAGE_KEY];
-        if ( Array.isArray(ruleSites) && ruleSites.includes(topHostname) ) {
+        // Top frames are layer 1's job for the precedence marker (excluded by registration).
+        if ( isTopFrame === false && Array.isArray(ruleSites) && ruleSites.includes(topHostname) ) {
             root.setAttribute(PRECEDENCE_MARKER_ATTR, '1');   // set BEFORE PENDING is cleared (see header)
         }
+        // (11.3.2) A remembered click-loop site: the bundle only hides here (set BEFORE PENDING is cleared).
+        const loopSites = bin?.[LOOP_SITES_STORAGE_KEY];
+        const remembered = Array.isArray(loopSites) && loopSites.some(e =>
+            e?.host === topHostname && typeof e.at === 'number' && Date.now() - e.at <= LOOP_SITE_TTL_MS);
+        if ( remembered ) { root.setAttribute(LOOP_HOLD_ATTR, '1'); }
+        else if ( isTopFrame ) { watchForTrippedGuard(topHostname); }
     }
 } catch {
     // Benign: no marker means the generic bundle may act here — the pre-10.4.9 behaviour, never worse.
