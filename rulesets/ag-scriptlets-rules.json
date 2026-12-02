@@ -8505,6 +8505,8 @@
   },
   {
     "hostnames": [
+      "sexallarab.com",
+      "4gay.fans",
       "milffuck.fun",
       "str-cash.xyz",
       "pornvov.net",
@@ -8822,7 +8824,6 @@
       "boolwowgirls.com",
       "camarchive.tv",
       "camcam.cc",
-      "celebsepna.com",
       "cerdas.com",
       "clicporn.com",
       "daftsex.org",
@@ -8966,6 +8967,7 @@
   },
   {
     "hostnames": [
+      "sexallarab.com",
       "str-cash.xyz",
       "cum.st",
       "gaystream.pw",
@@ -9039,6 +9041,7 @@
   },
   {
     "hostnames": [
+      "sexallarab.com",
       "str-cash.xyz",
       "toon34.com",
       "supjav1.live",
@@ -10637,6 +10640,19 @@
       "kt_player",
       "/popunder_url: '.*?'/",
       "popunder_url: ''"
+    ],
+    "ruleset": "ruleset_adguard_base"
+  },
+  {
+    "hostnames": [
+      "sexallarab.com"
+    ],
+    "name": "trusted-replace-node-text",
+    "args": [
+      "script",
+      "kt_player.swf",
+      "popunder_url:",
+      "nopopunder_url:"
     ],
     "ruleset": "ruleset_adguard_base"
   },
@@ -12491,6 +12507,7 @@
   },
   {
     "hostnames": [
+      "fpgvjbo5k8c8rd.org",
       "n1mwq.org",
       "bysezoxexe.com",
       "dismz4n3wp6xnr3.org",
@@ -12577,6 +12594,7 @@
   },
   {
     "hostnames": [
+      "fpgvjbo5k8c8rd.org",
       "n1mwq.org",
       "bysezoxexe.com",
       "dismz4n3wp6xnr3.org",
@@ -12662,6 +12680,7 @@
   },
   {
     "hostnames": [
+      "fpgvjbo5k8c8rd.org",
       "n1mwq.org",
       "bysezoxexe.com",
       "dismz4n3wp6xnr3.org",
@@ -12751,6 +12770,7 @@
   },
   {
     "hostnames": [
+      "fpgvjbo5k8c8rd.org",
       "n1mwq.org",
       "bysezoxexe.com",
       "dismz4n3wp6xnr3.org",
@@ -25327,6 +25347,7 @@
   },
   {
     "hostnames": [
+      "babyledfeeding.com",
       "redhousespice.com",
       "thegirlinspired.com",
       "cherryonmysundae.com",
@@ -25743,6 +25764,7 @@
   },
   {
     "hostnames": [
+      "babyledfeeding.com",
       "redhousespice.com",
       "thegirlinspired.com",
       "cherryonmysundae.com",
@@ -26251,6 +26273,7 @@
   },
   {
     "hostnames": [
+      "thenation.com",
       "reverso.net",
       "keizai.biz",
       "netvasco.com.br",
@@ -29713,6 +29736,7 @@
   },
   {
     "hostnames": [
+      "thenation.com",
       "echo24.de",
       "theverge.com",
       "gumtree.com"
@@ -29802,6 +29826,7 @@
   },
   {
     "hostnames": [
+      "thenation.com",
       "reverso.net",
       "wykop.pl",
       "echo24.de",
@@ -30170,6 +30195,7 @@
   },
   {
     "hostnames": [
+      "birminghammail.co.uk",
       "dailystar.co.uk",
       "mirror.co.uk"
     ],
@@ -30275,6 +30301,7 @@
   },
   {
     "hostnames": [
+      "thenation.com",
       "echo24.de",
       "theverge.com",
       "mavericktruckclub.com",
@@ -31343,6 +31370,28 @@
   },
   {
     "hostnames": [
+      "patient.info"
+    ],
+    "name": "json-prune-fetch-response",
+    "args": [
+      "[].data.pageConfig.adAuctionConfigs",
+      "0.data.pageConfig.id"
+    ],
+    "ruleset": "ruleset_adguard_base"
+  },
+  {
+    "hostnames": [
+      "patient.info"
+    ],
+    "name": "json-prune",
+    "args": [
+      "[].data.pageConfig.adAuctionConfigs",
+      "0.data.pageConfig.id"
+    ],
+    "ruleset": "ruleset_adguard_base"
+  },
+  {
+    "hostnames": [
       "watchnow7.space"
     ],
     "name": "prevent-addEventListener",
@@ -31412,6 +31461,7 @@
   },
   {
     "hostnames": [
+      "gayforfans.com",
       "rule34porno.cc"
     ],
     "name": "remove-node-text",
@@ -31743,6 +31793,7 @@
   },
   {
     "hostnames": [
+      "isbfga.store",
       "faselhd.cc",
       "scanwp.net",
       "viddown.net",
@@ -32990,6 +33041,7 @@
   },
   {
     "hostnames": [
+      "zpaste.net",
       "datavaults.co",
       "fuckingfast.net",
       "fuckingfast.co",
@@ -33800,6 +33852,7 @@
   },
   {
     "hostnames": [
+      "filecrypt.co",
       "sazwe.com",
       "link.snipcash.com",
       "paymoney.click",
@@ -38553,6 +38606,7 @@
   },
   {
     "hostnames": [
+      "themepluginblog.com",
       "getav.net",
       "freexxx.to",
       "adultclips.xyz",
@@ -40763,7 +40817,7 @@
     ],
     "name": "json-prune",
     "args": [
-      "$.data..[\"entries\",\"items\"][?(@.*.content.promoted_metadata)]"
+      "$.data..[\"entries\",\"items\"][?(@.*.content.*.ad_metadata_container)]"
     ],
     "ruleset": "ruleset_adguard_base"
   },
@@ -40773,7 +40827,7 @@
     ],
     "name": "json-prune",
     "args": [
-      "data.*.home_timeline_urt.instructions.*.entries.[-].content.content.promoted_metadata data.threaded_conversation_with_injections_v2.instructions.*.entries.*.content.items.[-].item.content.promoted_metadata data.search_by_raw_query.search_timeline.timeline.instructions.*.entries.[-].content.content.promoted_metadata"
+      "data.*.home_timeline_urt.instructions.*.entries.[-].content.content.*.ad_metadata_container data.threaded_conversation_with_injections_v2.instructions.*.entries.*.content.items.[-].item.content.*.ad_metadata_container data.search_by_raw_query.search_timeline.timeline.instructions.*.entries.[-].content.content.*.ad_metadata_container"
     ],
     "ruleset": "ruleset_adguard_base"
   },
@@ -59107,6 +59161,7 @@
   },
   {
     "hostnames": [
+      "world-iptv.club",
       "ibooks.to",
       "fcportables.com",
       "hentailegendado.com",
@@ -59467,6 +59522,7 @@
   },
   {
     "hostnames": [
+      "arabrunnersteam.org",
       "niganpro.com",
       "loanbixby.com",
       "fcportables.com",
@@ -59990,6 +60046,16 @@
   },
   {
     "hostnames": [
+      "iwanttfc.com"
+    ],
+    "name": "json-prune",
+    "args": [
+      "ads adsUrl"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
       "themezon.net"
     ],
     "name": "trusted-suppress-native-method",
@@ -60034,12 +60100,12 @@
   },
   {
     "hostnames": [
+      "sextb.date",
       "sextb.net"
     ],
-    "name": "set-attr",
+    "name": "set-constant",
     "args": [
-      "html",
-      "data-adfree",
+      "__sxNoAds",
       "true"
     ],
     "ruleset": "ruleset_adguard_antiadblock"
@@ -76367,7 +76433,6 @@
       "csonline2.net",
       "asianhobbyist.com",
       "barboflacmusic.com",
-      "celebsepna.com",
       "civetta.tv",
       "culture-informatique.net",
       "dubs.top",
@@ -78228,6 +78293,18 @@
   },
   {
     "hostnames": [
+      "themepluginblog.com"
+    ],
+    "name": "trusted-suppress-native-method",
+    "args": [
+      "Element.prototype.getAttribute",
+      "\"data-adblock\"",
+      "prevent"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
       "peeplayer.com"
     ],
     "name": "abort-current-inline-script",
@@ -79706,6 +79783,7 @@
   },
   {
     "hostnames": [
+      "fpgvjbo5k8c8rd.org",
       "f7hyg4q.org",
       "q8y5z.com",
       "rupertisdivingintoocean.com",
@@ -88630,17 +88708,6 @@
     "args": [
       "noAdblock",
       "true"
-    ],
-    "ruleset": "ruleset_english_outside_top1m"
-  },
-  {
-    "hostnames": [
-      "nulledteam.com"
-    ],
-    "name": "abort-current-inline-script",
-    "args": [
-      "$",
-      "!document.getElementById(btoa"
     ],
     "ruleset": "ruleset_english_outside_top1m"
   },

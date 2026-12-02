@@ -18,6 +18,7 @@ Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
 ## 11.3.2 — (tools 3.0.27) Fides/NYT, shared decline fallback, 6 CMP loader blocks + known-breakage exemptions, remembered loop sites (owner 2026-12-02)
+- Filter update 2026-12-02 (tools/build-rulesets.mjs, all lists refreshed; 8 routine attention items, none new).
 - NYT (owner's screenshot): window.Fides exists before the banner; EVAL_FIDES_REJECT ran, found no button, returned
   undefined = "done" → the banner drawn later was never touched. EVAL_FIDES_REJECT: false until #fides-banner /
   #fides-modal / #fides-banner-container exists; #fides-reject-all-button / .fides-reject-all-button first (uBO's NYT rule);

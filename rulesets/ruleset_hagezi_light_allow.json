@@ -1,5 +1,19 @@
 [
   {
+    "id": 443807,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "visitorlando.com"
+      ],
+      "urlFilter": "||tourism.visitorlando.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 1533793,
     "priority": 8002,
     "action": {
@@ -324,6 +338,20 @@
         "farodevigo.es"
       ],
       "urlFilter": "||analytics.prensaiberica.es/api/delivery/recommendations",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 327592,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "plazavea.com.pe"
+      ],
+      "urlFilter": "||criteo.com/delivery/retailmedia",
       "isUrlFilterCaseSensitive": false
     }
   },

@@ -5,6 +5,7 @@ Lives in the project's docs (since 10.1.4 it is no longer shipped inside the
 extension). The full technical account is CHANGELOG_HISTORY.md.
 
 ## 11.3.2
+- **Filter lists updated** (2 December 2026).
 - **Declining works on The New York Times and other Fides sites.** The banner appears a moment after the page, and
   the "Reject all" button was missed; it is now pressed.
 - **Declining finds the "no" button on more banners.** When a known banner's own reject button isn't found, uBD looks

@@ -1,4 +1,4 @@
-Dropped $domain=example.* wildcard tokens — 2026-11-30
+Dropped $domain=example.* wildcard tokens — 2026-12-02
 629 total. Each was a "$domain=example.*" (or ~negated) token —
 invalid DNR syntax (no wildcard support) — for which the CrUX top-1M snapshot
 has no in-scope domain with that name (option C, 10.7.8: every "name.<tld>"

@@ -1,4 +1,4 @@
-Expanded $domain=example.* wildcard tokens — 2026-11-30
+Expanded $domain=example.* wildcard tokens — 2026-12-02
 242 total. Each was a "$domain=example.*" (or ~negated)
 token expanded to every in-scope domain with that name in the CrUX top-1M
 snapshot (real, visited sites — not guessed TLDs; option C, 10.7.8). The

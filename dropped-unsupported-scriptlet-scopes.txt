@@ -1,4 +1,4 @@
-Dropped scriptlet rule scopes that cannot be a hostname key — 2026-11-30
+Dropped scriptlet rule scopes that cannot be a hostname key — 2026-12-02
 42 total: 32 bracket-modifier lines (dropped whole), 5 negated hostnames (only the ~host entry dropped; the rule still applies to its other hostnames), 5 uBO rules whose extra arguments cannot be translated (dropped whole, 11.1.4).
 
 [bracket-modifier] [$url=/^https:\/\/[0-9a-z]{5}[0-9a-z]?[0-9a-z]?[0-9a-z]?[0-9a-z]?[0-9a-z]?[0-9a-z]?[0-9a-z]?\.[a-z]{3}\/e\/[0-9A-Za-z]{10}[0-9a-z]?[0-9a-z]?[0-9a-z]?[0-9a-z]?[0-9a-z]?$/]#%#//scriptlet('prevent-addEventListener', 'click', '/^function\(\)\{const t=Date\.now.+window\.open\(e\.url/')

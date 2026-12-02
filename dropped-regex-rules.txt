@@ -1,4 +1,4 @@
-Regex (regexFilter) rules — 2026-11-30
+Regex (regexFilter) rules — 2026-12-02
 Shipped: 224 in 22 ruleset(s): ruleset_adguard_base 121, ruleset_adguard_base_unsafe 1, ruleset_agbase_overflow_german 2, ruleset_agbase_overflow_polish 1, ruleset_agbase_overflow_czech_slovak 1, ruleset_agbase_overflow_bulgarian 1, ruleset_agbase_overflow_nordic 3, ruleset_agbase_overflow_other 1, ruleset_adguard_german 8, ruleset_adguard_french 2, ruleset_adguard_spanish 7, ruleset_easylist_italian 2, ruleset_easylist_polish 21, ruleset_easylist_portuguese 3, ruleset_easylist_latvian 3, ruleset_hungarian 1, ruleset_easylist_nordic 7, ruleset_easylist_bulgarian 7, ruleset_adguard_antiadblock 19, ruleset_english_outside_top1m 7, ruleset_english_outside_top1m_unsafe 1, ruleset_antiadmiral 5.
 Dropped: 77.
 

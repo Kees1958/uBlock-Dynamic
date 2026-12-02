@@ -7107,17 +7107,6 @@
     }
   },
   {
-    "id": 1969090,
-    "priority": 10002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "urlFilter": "||nulledteam.com/js/*/adsservice.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
     "id": 327946,
     "priority": 10002,
     "action": {
@@ -13429,17 +13418,6 @@
     },
     "condition": {
       "urlFilter": "||nu.nl/static/js/advertising.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 806353,
-    "priority": 10002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "urlFilter": "||nulledteam.com/js/svgadblockdetected/advertising.js",
       "isUrlFilterCaseSensitive": false
     }
   },
