@@ -80,39 +80,47 @@ SEAMLESS SURFING
 
 COOKIE CONSENT CLICKER 
 
-<img width="1280" height="800" alt="image" src="https://github.com/user-attachments/assets/de54f73a-5ae6-4a30-9248-35622d5e5b44" />
+<img width="1254" height="786" alt="image" src="https://github.com/user-attachments/assets/54f6f1c3-cfef-42f6-a7e7-11b3c08241e0" />
+
 
 .
 
 AD LEFT OVER CLEANER
 
-<img width="991" height="149" alt="image" src="https://github.com/user-attachments/assets/eb4a86a1-0449-41b7-85b6-4b2de3205165" />
+
 
 .
 
 COSMETIC ELEMENT PICKER 
 
-<img width="1280" height="800" alt="image" src="https://github.com/user-attachments/assets/959ab327-b3c1-49ff-b0fa-30e9481d6d51" />
+<img width="1204" height="755" alt="image" src="https://github.com/user-attachments/assets/6dd450aa-495d-4c2a-81bd-ec09e7e3ee31" />
+
 
 .
 
 DNR TRACKING FILTER
-<img width="903" height="512" alt="image" src="https://github.com/user-attachments/assets/f034df2f-9f49-48f8-ac6b-4779353d3b7a" />
+
+<img width="922" height="531" alt="image" src="https://github.com/user-attachments/assets/7a0d1aee-c7ac-4ec8-94e9-ad52cc9d2bcb" />
+
 
 .
 
 FINGERPRINT INSPECTOR
-<img width="900" height="512" alt="image" src="https://github.com/user-attachments/assets/b71afac5-0257-40ca-b262-6c8d225821f9" />
+
+<img width="922" height="529" alt="image" src="https://github.com/user-attachments/assets/562bce6e-274f-4461-a4a9-56784adf539b" />
+
 
 .
 IMPORT ABP RULES  
 
-<img width="849" height="718" alt="image" src="https://github.com/user-attachments/assets/65f7929a-fe98-447b-b9cf-9964d9a76b24" />
+<img width="865" height="508" alt="image" src="https://github.com/user-attachments/assets/e29787b5-f3ad-4317-97ef-08c5e96f4394" />
+
 
 .
 
 MANAGE CUSTOM RULES 
 
+<img width="941" height="792" alt="image" src="https://github.com/user-attachments/assets/2e117a2d-f499-4513-a817-965a9cba4bde" />
 
 
 .
@@ -127,14 +135,15 @@ FILTER (BLOCK) LISTS
 
 ALLOW (WHITE) LIST 
 
-<img width="930" height="477" alt="image" src="https://github.com/user-attachments/assets/457dbaec-09a5-4f99-8777-b7d95ab53079" />
+<img width="922" height="386" alt="image" src="https://github.com/user-attachments/assets/473286b1-4901-44cd-bfe5-7a0541c77e7b" />
 
 
 .
 
 OPTIONS
 
-<img width="890" height="656" alt="image" src="https://github.com/user-attachments/assets/a4fe1d23-9b0a-4dbc-9abb-f8b4fec998f4" />
+<img width="920" height="676" alt="image" src="https://github.com/user-attachments/assets/50b7fef0-1d91-4465-b183-e3b3cedc9930" />
+
 
 
 
