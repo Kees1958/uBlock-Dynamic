@@ -1,17 +1,17 @@
 {
   "docs": {
-    "hash": "0592a24a16767c789a6e552acf0041eb18206926306e979da1e7c0a13896219b",
-    "version": "11.3.2",
+    "hash": "3d4819414dc104584e981b9ed71f9d02c84a2ec40c7c361ba7b5e22996208d8d",
+    "version": "11.3.3",
     "files": 19
   },
   "tools": {
-    "hash": "befeacc064962f0102f01dd83ad4f937af25948bcf55cb8ff55e668e6386642d",
-    "version": "3.0.27",
+    "hash": "3d881604f19e4cff2bf733dedb9ceb3482c94dc3f88fe521f7ad425e17f047bf",
+    "version": "3.0.28",
     "files": 181
   },
   "extension": {
-    "hash": "5e3a6d828b404e8887ddfe8418b6a2aa4775253cd9a28a3670d5ce3accd805e2",
-    "version": "11.3.2",
+    "hash": "a3956217683fd7e4d137c651e59993e9cf965eaa64cce44221239b35d8c4ba21",
+    "version": "11.3.3",
     "files": 548,
     "shippedPermissions": {
       "permissions": [
