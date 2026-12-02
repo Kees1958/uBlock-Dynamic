@@ -151,6 +151,7 @@
  */
 
 
+import { getRememberedLoopHosts } from './cookie-loop-sites.js';   // (11.3.2) saved rules that loop stop prevailing
 import {
     browser,
     localKeys, localRead, localWrite, localRemove,
@@ -1098,7 +1099,11 @@ const BUILTIN_COOKIE_CLICKER_SITES = Object.freeze([ 'myprivacy.dpgmedia.nl' ]);
 const MATCH_PATTERN_HOSTNAME_RE = PLAIN_HOSTNAME_RE;   // (11.0.2) shared shape, underscores allowed
 
 // Every site (top hostname) with at least one enabled-or-unspecified cookie-clicker rule, sorted, de-duplicated.
+// (11.3.2, owner's report 2026-12-02: malwaretips.com banner left on screen) A saved rule prevails only while it works:
+// on a site remembered for a click loop (js/core/cookie-loop-sites.js) the saved rule holds back, so Seamless surfing
+// takes that site back (bundle, precedence, cookie-notice sets, CMP loader blocks) — e.g. XenForo's notice is hidden.
 async function getCookieClickerRuleSites() {
+    const loopSites = await getRememberedLoopHosts();
     const sites = new Set(BUILTIN_COOKIE_CLICKER_SITES);
     const stored = await localRead(COOKIE_CLICKER_STORAGE_KEY).catch(catchExpected('read cookie clicker rules', []));
     if ( typeof stored === 'object' && stored !== null ) {
@@ -1106,7 +1111,7 @@ async function getCookieClickerRuleSites() {
             if ( Array.isArray(rules) && rules.some(r => r?.enabled !== false) ) { sites.add(site.toLowerCase()); }
         }
     }
-    return [ ...sites ].filter(h => MATCH_PATTERN_HOSTNAME_RE.test(h)).sort();
+    return [ ...sites ].filter(h => MATCH_PATTERN_HOSTNAME_RE.test(h) && loopSites.has(h) === false).sort();
 }
 
 // ── (11.0.0, owner's decisions 2026-11-19) Seamless surfing's site-specific cookie-notice sets ────────────────────────

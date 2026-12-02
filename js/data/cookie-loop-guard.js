@@ -37,6 +37,11 @@ export const COOKIE_LOOP_GUARD = Object.freeze({
     SITES_MAX: 200,                                 // oldest dropped beyond this
     SITE_TTL_MS: 30 * 24 * 60 * 60 * 1000,          // 30 days: then the site gets a fresh try (it may have fixed it)
     LOOP_MESSAGE: 'cookieClickLoopDetected',        // page → service worker: { what, hostname } (top site)
+    // (11.3.2, owner's decision 2026-12-02) On a remembered site a SAVED rule still clicks ONCE per browser session (one
+    // flicker, so the site stores the answer), then holds back for the rest of the session. The service worker grants
+    // that one click (storage.session: cleared when the browser closes, page scripts cannot read it).
+    CLICK_ONCE_MESSAGE: 'cookieLoopSiteClickOnce',  // page → service worker: { what, hostname } → { allow }
+    CLICKED_SESSION_KEY: 'cookieLoopGuard.clickedThisSession',   // storage.session: [ host ]
     // Page-side signals between the isolated precedence script and the MAIN-world Seamless bundle (no messaging there):
     HOLD_ATTR: 'data-ubol-cookie-loop-hold',        // set by the precedence script: this site is remembered — hide only
     TRIPPED_ATTR: 'data-ubol-cookie-loop-tripped',  // set by the bundle when its guard trips — the precedence script reports it

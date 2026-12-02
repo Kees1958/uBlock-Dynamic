@@ -52,7 +52,9 @@ check('the two clickers keep separate counters', G.SAVED_RULE_KEY !== G.SEAMLESS
 function msDays(ms) { return `${ms / (24 * 60 * 60 * 1000)} * 24 * 60 * 60 * 1000`; }
 check('saved-rule clicker: remembered-sites names mirrored', click.includes(`const LOOP_SITES_STORAGE_KEY = '${G.SITES_STORAGE_KEY}';`)
     && click.includes(`const LOOP_SITE_TTL_MS = ${msDays(G.SITE_TTL_MS)};`) && click.includes(`const LOOP_MESSAGE = '${G.LOOP_MESSAGE}';`));
-check('saved-rule clicker: a remembered site counts as a detected loop', /return isRememberedLoopSite \|\| loopRunAtLoad >= LOOP_GUARD_MAX_LOADS;/.test(click));
+check('saved-rule clicker: a remembered site holds back unless granted its one click this session',
+    /if \( isRememberedLoopSite && sessionClickGranted === false \) \{ return true; \}/.test(click)
+    && click.includes(`const LOOP_CLICK_ONCE_MESSAGE = '${G.CLICK_ONCE_MESSAGE}';`) && /await askSessionClick\(\);[^\n]*\nawait waitAndClick/.test(click));
 const prec = read(FILES.PRECEDENCE);
 check('precedence script: remembered-sites names mirrored', prec.includes(`const LOOP_SITES_STORAGE_KEY = '${G.SITES_STORAGE_KEY}';`)
     && prec.includes(`const LOOP_SITE_TTL_MS = ${msDays(G.SITE_TTL_MS)};`) && prec.includes(`const LOOP_MESSAGE = '${G.LOOP_MESSAGE}';`)
@@ -67,10 +69,14 @@ for ( const rel of FILES.BUNDLES ) {
 
 // (11.3.2) The service-worker store: validated, capped at SITES_MAX (oldest dropped), expired after SITE_TTL_MS.
 const store = {};
+const sessionStore = {};
 globalThis.self = globalThis;
 globalThis.chrome = globalThis.browser = {
     runtime: { getManifest: () => ({ version: '0.0.0' }), getURL: p => p, lastError: null, id: 'test' },
-    storage: { local: {
+    storage: { session: {
+        get: async key => (key in sessionStore ? { [key]: JSON.parse(JSON.stringify(sessionStore[key])) } : {}),
+        set: async obj => { Object.assign(sessionStore, JSON.parse(JSON.stringify(obj))); },
+    }, local: {
         get: async key => (key in store ? { [key]: JSON.parse(JSON.stringify(store[key])) } : {}),
         set: async obj => { Object.assign(store, JSON.parse(JSON.stringify(obj))); },
         remove: async key => { delete store[key]; },
@@ -90,6 +96,9 @@ check(`store: capped at ${G.SITES_MAX}, oldest dropped`, kept.length === G.SITES
 store[G.SITES_STORAGE_KEY] = [ { host: 'old.example', at: Date.now() - G.SITE_TTL_MS - 1 }, { host: 'new.example', at: Date.now() } ];
 const fresh = await listSites();
 check('store: an entry older than SITE_TTL_MS is gone', fresh.length === 1 && fresh[0].host === 'new.example');
+check('session click: once per browser session for a remembered site, never for another',
+    await sites.grantSessionClick('new.example') === true && await sites.grantSessionClick('new.example') === false
+    && await sites.grantSessionClick('unknown.example') === false);
 check('store: forget removes the site (a new pick starts afresh)', await sites.forgetCookieLoopSite('new.example') === true
     && (await listSites()).length === 0);
 

@@ -42,6 +42,12 @@ convention and are kept as they are.
   at start (hold from load 1), reports on trip (sendToExtension guard copied). Precedence script now also runs its read
   in the top frame: sets data-ubol-cookie-loop-hold (bundle hides only) and relays the bundle's
   data-ubol-cookie-loop-tripped (observer + 30 s timeout, released). A new pick for the site forgets it.
+- Owner's test 2026-12-02 (malwaretips.com, saved accept rule + decline): flicker gone but the banner stayed — the saved
+  rule held back and Seamless stayed away (saved rules prevail). Now: getCookieClickerRuleSites() leaves remembered loop
+  sites out (the rule no longer prevails there; Seamless hides XenForo's notice), the route re-registers at once, and a
+  per-session switch per remembered site (owner): the saved rule may click ONCE per browser session — route
+  cookieLoopSiteClickOnce → grantSessionClick() (storage.session cookieLoopGuard.clickedThisSession, bounded by
+  SITES_MAX). e2e 1e-2 (1 click, hidden) / 1e-3 (0 clicks, hidden).
 - Tests: e2e 1e-2/1f-2 (next visit: 0 clicks), 1g Fides ×3 (old bundle: all 3 fail); test-cmp-loader-block (exemptions),
   test-cmp-learned-blocks (new patterns), test-cookie-loop-guard (mirrors + store cap/expiry/forget).
 

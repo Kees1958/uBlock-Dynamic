@@ -49,7 +49,7 @@ import {
 } from '../core/cookie-clicker-rules.js';
 
 import { registerCookieClickerContentScripts } from '../core/scripting-manager.js';
-import { forgetCookieLoopSite, rememberCookieLoopSite } from '../core/cookie-loop-sites.js';   // (11.3.2)
+import { forgetCookieLoopSite, grantSessionClick, rememberCookieLoopSite } from '../core/cookie-loop-sites.js';   // (11.3.2)
 
 import {
     applySeamlessSwitch,
@@ -169,7 +169,18 @@ export async function handleCookieClickLoopDetected(request, sender) {
     const hostname = request?.hostname;
     if ( typeof hostname !== 'string' || hostname === '' ) { return { ok: false, error: 'Missing hostname.' }; }
     if ( hostname !== hostnameOf(sender?.tab?.url) ) { return { ok: false, error: 'Site does not match the tab.' }; }
-    return { ok: await rememberCookieLoopSite(hostname) };
+    const ok = await rememberCookieLoopSite(hostname);
+    // (11.3.2) Re-register at once: a saved rule that loops no longer keeps Seamless surfing away from the site.
+    if ( ok ) { await registerCookieClickerContentScripts(); }
+    return { ok };
+}
+
+// (11.3.2, owner's decision 2026-12-02) A remembered loop site's saved rule asks whether it may click: once per browser
+// session (so the site stores the answer), then no more. Same sender check: the site must be the tab's own top site.
+export async function handleCookieLoopSiteClickOnce(request, sender) {
+    const hostname = request?.hostname;
+    if ( typeof hostname !== 'string' || hostname !== hostnameOf(sender?.tab?.url) ) { return { allow: false }; }
+    return { allow: await grantSessionClick(hostname) };
 }
 
 export async function handleCookieClickerPickCancelled(request, sender) {

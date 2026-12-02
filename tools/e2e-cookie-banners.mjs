@@ -259,7 +259,15 @@ try {
     mtAcceptHits = 0;
     await page.goto(`https://${HOSTS.MT}/`, { waitUntil: 'load' });
     await sleep(MT_LOOP_WATCH_MS / 2);
-    check('malwaretips.com, next visit: remembered — the saved rule does not click at all', mtAcceptHits === 0, `hits ${mtAcceptHits}`);
+    const mtHidden = await page.evaluate(() => getComputedStyle(document.querySelector('.notice--cookieAdvanced')).display === 'none').catch(() => false);
+    check('malwaretips.com, next visit: remembered — the saved rule clicks once this browser session, then Seamless surfing hides the notice (11.3.2)',
+        mtAcceptHits === 1 && mtHidden, `hits ${mtAcceptHits} hidden=${mtHidden}`);
+    // 1e-3. Same browser session, another visit: the one click is used — no click at all, notice hidden.
+    mtAcceptHits = 0;
+    await page.goto(`https://${HOSTS.MT}/`, { waitUntil: 'load' });
+    await sleep(MT_LOOP_WATCH_MS / 2);
+    const mtHidden3 = await page.evaluate(() => getComputedStyle(document.querySelector('.notice--cookieAdvanced')).display === 'none').catch(() => false);
+    check('malwaretips.com, later visit in the same session: no click, notice hidden', mtAcceptHits === 0 && mtHidden3, `hits ${mtAcceptHits} hidden=${mtHidden3}`);
 
     // 1f. (11.3.1) Seamless surfing (decline mode, set in 1d) on a CMP whose decline button brings the banner back: the
     // bundle's own loop guard stops answering after LOOP_MAX_LOADS loads and only hides the banner.

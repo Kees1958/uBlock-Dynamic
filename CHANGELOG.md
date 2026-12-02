@@ -16,7 +16,8 @@ extension). The full technical account is CHANGELOG_HISTORY.md.
 - **Fewer broken sites when declining.** Sites where the cookie lists found that blocking a banner breaks the site
   are left alone for that banner.
 - **No more flicker on sites whose banner keeps reloading the page.** After the loop guard stops such a site once,
-  uBD remembers it (up to 200 sites, 30 days) and leaves its banner alone from the start of the next visit.
+  uBD remembers it (up to 200 sites, 30 days). A saved Cookie consent clicker rule there still clicks once per
+  browser session, so the site keeps your answer; after that Seamless surfing simply hides the banner.
 
 ## 11.3.1
 - **Cookie consent clicker handles AppConsent (SFBX)** — e.g. station-drivers.com. Its banner sits in its own frame; the

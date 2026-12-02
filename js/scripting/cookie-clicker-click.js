@@ -246,6 +246,7 @@ const LOOP_GUARD_MAX_LOADS = 3;                         // = COOKIE_LOOP_GUARD.M
 const LOOP_SITES_STORAGE_KEY = 'cookieLoopGuard.sites';  // = COOKIE_LOOP_GUARD.SITES_STORAGE_KEY ([ { host, at } ])
 const LOOP_SITE_TTL_MS = 30 * 24 * 60 * 60 * 1000;       // = COOKIE_LOOP_GUARD.SITE_TTL_MS
 const LOOP_MESSAGE = 'cookieClickLoopDetected';          // = COOKIE_LOOP_GUARD.LOOP_MESSAGE
+const LOOP_CLICK_ONCE_MESSAGE = 'cookieLoopSiteClickOnce';  // = COOKIE_LOOP_GUARD.CLICK_ONCE_MESSAGE
 
 // Attribute names the observer below watches, IN ADDITION TO element
 // insertion/removal (childList) — this is the fix for a real, confirmed
@@ -561,8 +562,21 @@ function readLoopRun() {
     }
 }
 const loopRunAtLoad = readLoopRun();
+// (11.3.2, owner's decision 2026-12-02) A remembered site still gets ONE click per browser session (one flicker, so
+// the site stores the answer); the service worker grants it. Asked once per load, top frame only, before any click.
+let sessionClickGranted = false;
+async function askSessionClick() {
+    if ( isRememberedLoopSite === false || self !== self.top ) { return; }
+    try {
+        const reply = await sendToExtension({ what: LOOP_CLICK_ONCE_MESSAGE, hostname: topHostname });
+        sessionClickGranted = reply?.allow === true;
+    } catch {
+        sessionClickGranted = false;
+    }
+}
 function isClickLoopDetected() {
-    return isRememberedLoopSite || loopRunAtLoad >= LOOP_GUARD_MAX_LOADS;
+    if ( isRememberedLoopSite && sessionClickGranted === false ) { return true; }
+    return loopRunAtLoad >= LOOP_GUARD_MAX_LOADS;
 }
 // (11.3.2) The guard tripped on THIS load (not a remembered site): ask the service worker to remember the site, once.
 let loopReported = false;
@@ -664,9 +678,10 @@ async function tryRulesOnce(rules) {
         if ( isClickLoopDetected() ) {
             // (11.3.1) Hold back: this rule's click keeps bringing the same page back (see LOOP_GUARD_KEY).
             // (11.3.2) …or did so before (a remembered site): then from the very first load, no flicker at all.
-            console.warn(isRememberedLoopSite
+            console.warn(isRememberedLoopSite && sessionClickGranted === false
                 ? `[uBlock-Dynamic] Cookie consent clicker: ${topHostname} is remembered as a site whose banner keeps `
-                    + 'reloading the page, so the saved rule does not click there. A new pick for this site starts afresh.'
+                    + 'reloading the page; its saved rule clicked once this browser session, so it does not click again '
+                    + 'until the next one (Seamless surfing hides the banner meanwhile). A new pick for this site starts afresh.'
                 : `[uBlock-Dynamic] Cookie consent clicker: the saved rule for ${topHostname} clicked on `
                     + `${LOOP_GUARD_MAX_LOADS} page loads in a row and the page kept coming back, so it is not `
                     + 'clicked again on this site. Answer the banner yourself, or delete the rule in Manage custom rules.');
@@ -790,6 +805,7 @@ async function waitAndClick(rules) {
     }, WAIT_TIMEOUT_MS);
 }
 
+await askSessionClick();   // (11.3.2) a remembered loop site: may its saved rule click once this browser session?
 await waitAndClick(applicableRules);
 
 /******************************************************************************/

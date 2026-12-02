@@ -399,6 +399,7 @@ import {
     handleCookieClickerAddRule,
     handleCookieClickerPickCancelled,
     handleCookieClickLoopDetected,
+    handleCookieLoopSiteClickOnce,
     handleGetCookieClickerRules,
     handleDeleteCookieClickerRule,
     handleClearCookieClickerRules,
@@ -594,6 +595,7 @@ const ROUTE_HANDLERS = {
     [MSG_COOKIE_CLICKER_ADD_RULE]: handleCookieClickerAddRule,
     cookieClickerPickCancelled: handleCookieClickerPickCancelled,
     [COOKIE_LOOP_GUARD.LOOP_MESSAGE]: handleCookieClickLoopDetected,   // (11.3.2) remembered click-loop sites
+    [COOKIE_LOOP_GUARD.CLICK_ONCE_MESSAGE]: handleCookieLoopSiteClickOnce,   // (11.3.2) one click per browser session
     [MSG_START_PRIVACY_INSPECTOR]: handleStartPrivacyInspector,
     [MSG_STOP_PRIVACY_INSPECTOR]: handleStopPrivacyInspector,
     [MSG_PAUSE_PRIVACY_INSPECTOR]: handlePausePrivacyInspector,

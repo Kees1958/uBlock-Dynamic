@@ -260,6 +260,11 @@ export const MESSAGE_ROUTES = Object.freeze({
         requiresInit: true,
         allowedSenders: SENDER_KINDS.CONTENT_SCRIPT,
     }),
+    // (11.3.2) A remembered loop site's saved rule asks for its one click per browser session (handler checks the site).
+    [COOKIE_LOOP_GUARD.CLICK_ONCE_MESSAGE]: Object.freeze({
+        requiresInit: true,
+        allowedSenders: SENDER_KINDS.CONTENT_SCRIPT,
+    }),
     // getWorryFreeItemStates removed (per explicit request) —
     // js/scripting/worry-free-picker.js switched from a per-item dynamic
     // explanation list to fixed text and no longer needs this route.
