@@ -4,6 +4,11 @@ Short, per-release summary of what changed — no implementation detail.
 Lives in the project's docs (since 10.1.4 it is no longer shipped inside the
 extension). The full technical account is CHANGELOG_HISTORY.md.
 
+## 11.3.3
+- **Saved cookie rules work again on sites whose banner reloads the page** (e.g. MalwareTips). 11.3.2 stopped the
+  flicker but left the banner on screen. Now a saved Cookie consent clicker rule there clicks once per browser
+  session, so the site keeps your answer; after that Seamless surfing simply hides the banner.
+
 ## 11.3.2
 - **Filter lists updated** (2 December 2026).
 - **Declining works on The New York Times and other Fides sites.** The banner appears a moment after the page, and
@@ -16,8 +21,7 @@ extension). The full technical account is CHANGELOG_HISTORY.md.
 - **Fewer broken sites when declining.** Sites where the cookie lists found that blocking a banner breaks the site
   are left alone for that banner.
 - **No more flicker on sites whose banner keeps reloading the page.** After the loop guard stops such a site once,
-  uBD remembers it (up to 200 sites, 30 days). A saved Cookie consent clicker rule there still clicks once per
-  browser session, so the site keeps your answer; after that Seamless surfing simply hides the banner.
+  uBD remembers it (up to 200 sites, 30 days) and leaves its banner alone from the start of the next visit.
 
 ## 11.3.1
 - **Cookie consent clicker handles AppConsent (SFBX)** — e.g. station-drivers.com. Its banner sits in its own frame; the
