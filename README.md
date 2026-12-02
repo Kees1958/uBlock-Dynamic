@@ -71,7 +71,7 @@ ICON POPUP
 
 .
 
-SEAMLESS SURFING
+SEAMLESS SURFING & AD & COOKIE LEFT OVER CLEANER
 
 <img width="1280" height="800" alt="image" src="https://github.com/user-attachments/assets/95852aa1-951c-4028-addc-57a11476f4e8" />
 
@@ -81,13 +81,6 @@ SEAMLESS SURFING
 COOKIE CONSENT CLICKER 
 
 <img width="1254" height="786" alt="image" src="https://github.com/user-attachments/assets/54f6f1c3-cfef-42f6-a7e7-11b3c08241e0" />
-
-
-.
-
-AD LEFT OVER CLEANER
-
-
 
 .
 
