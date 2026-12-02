@@ -119,7 +119,8 @@ MANAGE CUSTOM RULES
 
 FILTER (BLOCK) LISTS
 
-<img width="1378" height="802" alt="image" src="https://github.com/user-attachments/assets/4fd55a4e-743e-4eaf-9fbc-c4b41f808062" />
+<img width="948" height="557" alt="image" src="https://github.com/user-attachments/assets/a2503e6d-4da9-4ebc-b99a-4b3f6537fc43" />
+
 
 
 .
