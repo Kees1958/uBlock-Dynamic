@@ -68,7 +68,7 @@ const DOC_FILES = [
     'STYLE_GUIDE_DARK.md',
     'STYLE_GUIDE_LIGHT.md',
     'Xplainer_Injection-architecture-evaluation.md',
-    'Xplainer_Programming_principles_conscript.md',
+    'PRINCIPLES.md',                                   // points to the shared principles (Shared_Extension_Utilities, 2026-12-04)
     // Working proposal/evaluation doc, same genre as the Xplainer_*
     // entries above (analysis, not end-user documentation) — added
     // here so guardInit()'s drift check doesn't fail on it and so it
