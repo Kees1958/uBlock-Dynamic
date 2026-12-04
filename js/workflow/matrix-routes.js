@@ -80,7 +80,7 @@ export async function handleMatrixSetOverride(request) {
 }
 
 // (11.1.0) The tracking filter's Block/Allow-by-risk buttons — many overrides in one message. Input checked before
-// anything is written (C49): an array, at most MATRIX_BULK_OVERRIDES_MAX entries; a larger or malformed message is
+// anything is written (C50): an array, at most MATRIX_BULK_OVERRIDES_MAX entries; a larger or malformed message is
 // refused whole. Per-entry checks (domain string, scope, action) are setMatrixOverrides()'s, the same as one click.
 // Site from the current session only, as handleMatrixSetOverride() above.
 export async function handleMatrixSetOverrides(request) {

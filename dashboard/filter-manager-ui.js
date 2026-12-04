@@ -111,7 +111,7 @@ async function exportSandboxFilters() {
 }
 
 async function importSandboxFiltersFromFile(file) {
-    // (11.0.2, C49) Size checked before the file is read.
+    // (11.0.2, C50) Size checked before the file is read.
     const sizeCheck = checkImportFileSize(file);
     if ( sizeCheck.ok === false ) {
         showSandboxIoStatus(`Import failed — ${sizeCheck.error}.`, true);

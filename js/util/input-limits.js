@@ -1,5 +1,5 @@
 // ── input-limits.js ───────────────────────────────────────────────────────────
-// Size limits for outside input, checked BEFORE the input is read or parsed (manual C49, F-INPUT-1).
+// Size limits for outside input, checked BEFORE the input is read or parsed (manual C50, F-INPUT-1).
 //
 // Public interface:
 //   INPUT_LIMITS                    — the declared limits (frozen)

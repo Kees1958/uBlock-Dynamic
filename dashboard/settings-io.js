@@ -75,7 +75,7 @@ async function exportAllSettings() {
 }
 
 async function importAllSettingsFromFile(file) {
-    // (11.0.2, C49) Size checked before the file is read or parsed.
+    // (11.0.2, C50) Size checked before the file is read or parsed.
     const sizeCheck = checkImportFileSize(file);
     if ( sizeCheck.ok === false ) {
         showStatus(`Restore failed — ${sizeCheck.error}.`, true);

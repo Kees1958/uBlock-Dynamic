@@ -851,9 +851,9 @@ await run('91. Live smoke test in real Chrome (skipped without Chrome)', () => {
     execFileSync(process.execPath, [ 'tools/e2e-live-smoke.mjs' ], { stdio: 'inherit', cwd: ROOT });
 });
 
-// (11.0.2, manual v15 C49 / F-INPUT-1) Outside input is size-checked before it is read: every whole-file read is
+// (11.0.2, manual C50 — C49 in the v15 manual — / F-INPUT-1) Outside input is size-checked before it is read: every whole-file read is
 // gated by checkImportFileSize() or classified with a reason; the helper itself is driven with edge sizes.
-await run('92. Input size checked before reading (C49, F-INPUT-1)', () => {
+await run('92. Input size checked before reading (C50, F-INPUT-1)', () => {
     execFileSync(process.execPath, [ 'tools/check-input-size-limits.mjs' ], { stdio: 'inherit', cwd: ROOT });
 });
 
