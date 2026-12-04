@@ -51,7 +51,7 @@ const BUNDLES = Object.freeze([
 // RECORDED_HASH — the sha256 of eval-snippets.js at the last conscious,
 // reviewed re-vendor. Update ONLY via `--update-hash`, never by hand —
 // see this file's own header for why the trip-wire exists at all.
-const RECORDED_HASH = '37f9c60d9cb26b4de5e266c9c2841edbda0844b4a2226397ecee69cacf552e1f'; // vendor/autoconsent/eval-snippets.js @ 11.3.4 (+EVAL_DPG_PRIVACY_GATE: DPG's in-page gate in a random-id shadow host; 11.3.2: Fides waits for its banner, no whole-page scopes)
+const RECORDED_HASH = '8e96255e45e4e30ecbdf509373ff76328dac4a0a4eef07c38a8c13d6a3fe8cc4'; // vendor/autoconsent/eval-snippets.js @ 11.3.4 (EVAL_DPG_PRIVACY_GATE: DPG's in-page gate in a random-id shadow host drops untrusted clicks — press, then hide + release the body scroll lock; 11.3.2: Fides waits for its banner, no whole-page scopes)
 
 // Must match js/scripting/cookie-clicker-click.js's own
 // PRECEDENCE_MARKER_ATTR constant exactly (D5) — the DOM attribute the

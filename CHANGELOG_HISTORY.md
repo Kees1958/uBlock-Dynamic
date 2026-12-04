@@ -17,6 +17,19 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
+## 11.3.5 — (tools 3.0.30) DPG in-page gate drops untrusted clicks → hide + release scroll lock (owner 2026-12-04)
+- Owner: 11.3.4 still not working. Live (owner's Chrome, debug log): the bundle matched "DPG Media privacy gate" and
+  pressed #pg-accept-btn; no request followed and the gate stayed. myprivacy-static.dpgmedia.net/consent.js (read
+  2026-12-04) adds a CAPTURE click listener on the gate's shadow root that stops and cancels every event with
+  isTrusted false — no extension can answer it. DPG's own myprivacy.dpgmedia.nl page still accepts the built-in rule's
+  click (seen live: redirected back to nu.nl), but nu.nl then shows the in-page gate again.
+- EVAL_DPG_PRIVACY_GATE: still presses "Akkoord", then hides the host (display:none !important) and removes the gate's
+  body scroll lock (inline overflow:hidden / height:100vh, only those values). Verified live on nu.nl (same steps run by
+  hand, no consent click by Claude): gate gone, body overflow visible, page scrolls with the mouse wheel, not re-locked.
+  Owner noted: blocking the frame and removing the lock by hand used to lose scrolling — this keeps it.
+- e2e 1h stand-in now drops untrusted clicks like consent.js and locks <body>; expects hidden + scroll released +
+  "Instellen" never pressed. RECORDED_HASH 8e96255e….
+
 ## 11.3.4 — (tools 3.0.29) DPG Media's in-page privacy gate (owner's report 2026-12-04: nu.nl)
 - Filter update 2026-12-04 (tools/build-rulesets.mjs, all lists refreshed; 8 routine attention items, none new).
 - Read live 2026-12-04 (owner's Chrome, read-only): nu.nl and ad.nl no longer redirect to myprivacy.dpgmedia.nl; the
@@ -30,7 +43,15 @@ convention and are kept as they are.
   like the built-in myprivacy rule (owner 11.2.0: pay or accept, no "no"); acceptAction keeps it in the accept bundle
   (builder + check-autoconsent-cmp-consistency taught acceptAction); added to REJECT_SELF_MANAGED_ACTIONS.
   RECORDED_HASH 37f9c60d….
-- e2e 1h: stand-in with a random shadow-host id → "Akkoord" pressed, never "Instellen".
+- Owner's retest the same evening ("still does not work"), read live: the bundle matched and fired, no request
+  followed. DPG's consent.js (myprivacy-static.dpgmedia.net, read 2026-12-04) attaches the gate's shadow root with a
+  capture click listener: `e.isTrusted || (e.stopImmediatePropagation(), e.preventDefault())` — untrusted clicks are
+  dropped by design. EVAL_DPG_PRIVACY_GATE now presses "Akkoord" (harmless; DPG's myprivacy page does accept it), then
+  hides the host (display:none !important) and releases the gate's inline body lock (overflow:hidden; height:100vh,
+  removed only when they are exactly those values). Owner's alternative (blocking the gate's script, consent.js) not
+  built: untested whether nu.nl then falls back to the myprivacy redirect.
+- e2e 1h: stand-in with a random shadow-host id AND DPG's untrusted-click drop → gate hidden, scrolling released,
+  "Instellen" never pressed.
 
 ## 11.3.3 — (tools 3.0.28) saved rule on a remembered loop site: once per browser session, then Seamless hides (owner 2026-12-02)
 - Owner's test 2026-12-02 (malwaretips.com, saved accept rule + decline): flicker gone but the banner stayed — the saved

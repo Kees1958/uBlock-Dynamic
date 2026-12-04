@@ -978,7 +978,7 @@
     },
     {
       "name": "DPG Media privacy gate",
-      "_comment": "(11.3.4, owner's report 2026-12-04) In-page DPG gate (nu.nl, ad.nl): open shadow root on a body > div with a random id; detect.shadowSelector is looked up in the open shadow roots of <body>'s children. Pay-or-accept, no 'no': EVAL_DPG_PRIVACY_GATE presses 'Akkoord' in every mode (acceptAction keeps it in the accept bundle).",
+      "_comment": "(11.3.4, owner's report 2026-12-04) In-page DPG gate (nu.nl, ad.nl): open shadow root on a body > div with a random id; detect.shadowSelector is looked up in the open shadow roots of <body>'s children. The gate drops untrusted clicks (isTrusted capture listener), so EVAL_DPG_PRIVACY_GATE presses 'Akkoord' (works on DPG's myprivacy page), then hides the gate and releases its body scroll lock, in every mode (acceptAction keeps it in the accept bundle).",
       "detect": {
         "shadowSelector": "#pg-accept-btn"
       },

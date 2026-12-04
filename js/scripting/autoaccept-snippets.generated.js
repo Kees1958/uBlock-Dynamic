@@ -124,7 +124,13 @@
         try {
             for ( const host of (document.body ? document.body.children : []) ) {
                 const btn = host.shadowRoot ? host.shadowRoot.querySelector('#pg-accept-btn') : null;
-                if ( btn ) { btn.click(); return true; }
+                if ( !btn ) { continue; }
+                btn.click();
+                host.style.setProperty('display', 'none', 'important');
+                const body = document.body.style;
+                if ( body.overflow === 'hidden' ) { body.removeProperty('overflow'); }
+                if ( body.height === '100vh' ) { body.removeProperty('height'); }
+                return true;
             }
         } catch {}
         return false;

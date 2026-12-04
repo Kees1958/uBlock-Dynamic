@@ -161,8 +161,10 @@ const NYT_PAGES = Object.freeze({
 // body > div whose id is random per load; #pg-accept-btn "Akkoord", #pg-configure-btn "Instellen" (pay or accept).
 const DPG_INPAGE_PAGE = `<!doctype html><html><head><title>AD</title></head><body><p>nieuws</p><script>
 const host = document.createElement('div'); host.id = 'x' + Math.random().toString(36).slice(2, 12);
-document.body.appendChild(host);
-host.attachShadow({ mode: 'open' }).innerHTML = '<div class="pg"><button id="pg-accept-btn" onclick="document.documentElement.setAttribute(\\'${ACCEPTED_ATTR}\\', \\'dpg-accept\\')">Akkoord</button>'
+document.body.appendChild(host); document.body.setAttribute('style', 'height: 100vh; overflow: hidden;');
+const root = host.attachShadow({ mode: 'open' });
+root.addEventListener('click', e => { if ( !e.isTrusted ) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);   // as DPG's consent.js
+root.innerHTML = '<div class="pg"><button id="pg-accept-btn" onclick="document.documentElement.setAttribute(\\'${ACCEPTED_ATTR}\\', \\'dpg-accept\\')">Akkoord</button>'
     + '<button id="pg-configure-btn" onclick="document.documentElement.setAttribute(\\'${ACCEPTED_ATTR}\\', \\'dpg-configure\\')">Instellen</button></div>';
 </script></body></html>`;
 const PAGES = Object.freeze({ [HOSTS.DPG]: DPG_PAGE, [HOSTS.BBC]: BBC_PAGE, [HOSTS.SP]: SP_FRAME, [HOSTS.CNN]: CNN_PAGE, [HOSTS.SD]: SD_PAGE,
@@ -314,12 +316,17 @@ try {
     const fNone = await fidesRun('/noreject');
     check('decline fallback: no "no" in the banner — nothing pressed (not settings, not accept), banner hidden', fNone.mark === null && fNone.hidden, JSON.stringify(fNone));
 
-    // 1h. (11.3.4) DPG Media's in-page gate (random shadow-host id), decline mode: "Akkoord" pressed (pay or accept —
-    // the owner's 11.2.0 decision for DPG), never "Instellen".
+    // 1h. (11.3.4) DPG Media's in-page gate (random shadow-host id, drops untrusted clicks like the real one),
+    // decline mode: hidden with the body scroll lock released; never "Instellen".
     await page.goto(`https://${HOSTS.AD}/`, { waitUntil: 'load' });
     await sleep(PAGE_SETTLE_MS);
-    const dpgMark = await page.evaluate(attr => document.documentElement.getAttribute(attr), ACCEPTED_ATTR);
-    check('DPG in-page gate (ad.nl / nu.nl, random shadow host): "Akkoord" pressed', dpgMark === 'dpg-accept', String(dpgMark));
+    const dpg = await page.evaluate(attr => {
+        const host = [ ...document.body.children ].find(h => h.shadowRoot);
+        return { mark: document.documentElement.getAttribute(attr), hidden: getComputedStyle(host).display === 'none',
+            scroll: getComputedStyle(document.body).overflow !== 'hidden' };
+    }, ACCEPTED_ATTR);
+    check('DPG in-page gate (ad.nl / nu.nl, random shadow host, untrusted clicks dropped): hidden, scrolling released, "Instellen" never pressed',
+        dpg.hidden && dpg.scroll && dpg.mark !== 'dpg-configure', JSON.stringify(dpg));
 
     // 2. bbc.com — Seamless surfing OFF (advanced user), so only the cleaner can act
     await send({ what: 'setSecurityConfig', key: 'advancedUser', value: true });

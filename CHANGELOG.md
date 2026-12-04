@@ -4,11 +4,15 @@ Short, per-release summary of what changed — no implementation detail.
 Lives in the project's docs (since 10.1.4 it is no longer shipped inside the
 extension). The full technical account is CHANGELOG_HISTORY.md.
 
+## 11.3.5
+- **nu.nl, ad.nl and other DPG sites are readable again.** DPG's new privacy window ignores clicks that don't come
+  from a real mouse, so uBD now hides it and unlocks scrolling instead (no answer is given).
+
 ## 11.3.4
 - **Filter lists updated** (4 December 2026).
-- **Cookie consent works again on nu.nl, ad.nl and other DPG Media sites.** DPG moved its privacy gate into the
-  news sites themselves; Seamless surfing now presses "Akkoord" there, and a rule you saved for such a site keeps
-  working on later visits.
+- **nu.nl, ad.nl and other DPG Media sites are readable again.** DPG moved its privacy gate into the news sites
+  themselves and made it ignore automatic clicks. uBD now hides that gate and unlocks scrolling (no answer is given).
+  A rule you saved for such a site also keeps finding its button on later visits.
 
 ## 11.3.3
 - **Saved cookie rules work again on sites whose banner reloads the page** (e.g. MalwareTips). 11.3.2 stopped the

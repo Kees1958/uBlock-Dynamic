@@ -258,14 +258,23 @@ const FNS = {
     },
     // (11.3.4, owner's report 2026-12-04: nu.nl) DPG Media's privacy gate is now drawn IN the news site itself (nu.nl,
     // ad.nl …) inside an OPEN shadow root whose host <div> gets a RANDOM id on every load (read live 2026-12-04:
-    // body > div#dqnfvpdyddxvkdsy → #pg-accept-btn "Akkoord", #pg-configure-btn "Instellen"; ad.nl the same). The gate
-    // offers no "no" (pay or accept), so — like the built-in myprivacy.dpgmedia.nl rule (owner's decision 11.2.0) — its
-    // "Akkoord" is pressed in every mode. false while no gate is on the page (not ready, retry).
+    // body > div#<random> → #pg-accept-btn "Akkoord", #pg-configure-btn "Instellen"). Its script
+    // (myprivacy-static.dpgmedia.net/consent.js, read 2026-12-04) adds a CAPTURE listener on that shadow root that
+    // stops and cancels every click whose isTrusted is false — no extension click can answer it. So: "Akkoord" is still
+    // pressed (DPG's own myprivacy.dpgmedia.nl page accepts it; owner's 11.2.0 decision: pay or accept), and the gate is
+    // then hidden and the scroll lock it puts on <body> (inline overflow:hidden; height:100vh) is released — the page
+    // is readable with no answer given. false while no gate is on the page (not ready, retry).
     EVAL_DPG_PRIVACY_GATE: function() {
         try {
             for ( const host of (document.body ? document.body.children : []) ) {
                 const btn = host.shadowRoot ? host.shadowRoot.querySelector('#pg-accept-btn') : null;
-                if ( btn ) { btn.click(); return true; }
+                if ( !btn ) { continue; }
+                btn.click();
+                host.style.setProperty('display', 'none', 'important');
+                const body = document.body.style;
+                if ( body.overflow === 'hidden' ) { body.removeProperty('overflow'); }
+                if ( body.height === '100vh' ) { body.removeProperty('height'); }
+                return true;
             }
         } catch {}
         return false;
