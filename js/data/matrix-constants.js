@@ -71,7 +71,7 @@ export const MATRIX_RESOURCE_TYPES = [
 // independent modules and may need to diverge later).
 export const MATRIX_CAP = 100;
 
-// (11.1.0) Input limit (C49) for MSG_MATRIX_SET_OVERRIDES — the tracking filter's bulk Block/Allow buttons. One change
+// (11.1.0) Input limit (C50) for MSG_MATRIX_SET_OVERRIDES — the tracking filter's bulk Block/Allow buttons. One change
 // per visible row: at most MATRIX_CAP domain rows plus the subdomain rows of whitelisted domains under them. Generous
 // on purpose (a real session stays far below it); a larger message is refused whole, never half-applied.
 export const MATRIX_BULK_OVERRIDES_MAX = MATRIX_CAP * 5;

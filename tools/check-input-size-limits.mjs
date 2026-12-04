@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // ── check-input-size-limits.mjs ───────────────────────────────────────────────
-// Manual C49 / F-INPUT-1 (v15, 11.0.2 audit): outside input is size-checked BEFORE it is read.
+// Manual C50 / F-INPUT-1 (v15, 11.0.2 audit): outside input is size-checked BEFORE it is read.
 //
 // Part A — static scan. Every call that reads a whole blob or file into memory (.text(), .arrayBuffer(), .bytes(),
 //   FileReader readAs*) in shipped code must be either
