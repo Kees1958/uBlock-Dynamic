@@ -574,20 +574,6 @@
     }
   },
   {
-    "id": 1974516,
-    "priority": 10002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "leeapk.com"
-      ],
-      "urlFilter": "||googleads.g.doubleclick.net/pagead/id?r=",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
     "id": 310755,
     "priority": 10002,
     "action": {
@@ -16436,7 +16422,7 @@
     }
   },
   {
-    "id": 650568,
+    "id": 1533585,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -16448,7 +16434,7 @@
       "resourceTypes": [
         "script"
       ],
-      "regexFilter": "^https:\\/\\/intercelestial\\.com\\/[a-z0-9]{10,14}\\/[a-z0-9._-]+\\.js(\\?.*)?$",
+      "regexFilter": "^https:\\/\\/intercelestial\\.com\\/[a-z0-9]{10,14}\\/(?:[a-z0-9._-]+\\/)*[a-z0-9._-]+(\\?.*)?$",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -16541,17 +16527,6 @@
         "script"
       ],
       "urlFilter": "/assets/js/anti-adblock.js|",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 1216700,
-    "priority": 10000,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||leeapk.com/wp-content/plugins/leeapk-adblock-detector/",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -20030,13 +20005,14 @@
     }
   },
   {
-    "id": 1229319,
+    "id": 798985,
     "priority": 10000,
     "action": {
       "type": "block"
     },
     "condition": {
       "initiatorDomains": [
+        "kompas.com",
         "op.gg",
         "telecomtalk.info"
       ],

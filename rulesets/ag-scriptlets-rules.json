@@ -3050,6 +3050,17 @@
   },
   {
     "hostnames": [
+      "smartwool.com"
+    ],
+    "name": "set-cookie",
+    "args": [
+      "signup_modal_shown",
+      "true"
+    ],
+    "ruleset": "ruleset_annoyances"
+  },
+  {
+    "hostnames": [
       "snopes.com"
     ],
     "name": "set-cookie",
@@ -4462,7 +4473,6 @@
   {
     "hostnames": [
       "porntb.com",
-      "xsharings.com",
       "starwank.com",
       "pimpandhost.com",
       "my18pussy.com",
@@ -9171,7 +9181,6 @@
       "xxxxxx.hu",
       "daftsex.biz",
       "criollasx.com",
-      "xsharings.com",
       "worldsex.com",
       "pornoenspanish.es",
       "solopornoitaliani.xxx",
@@ -21500,7 +21509,7 @@
   },
   {
     "hostnames": [
-      "caseyseemavoid.com",
+      "loritrainingstate.com",
       "claireguessthousand.com",
       "rebeccasciencestreet.com",
       "nicholasbreakplan.com",
@@ -21591,7 +21600,7 @@
   },
   {
     "hostnames": [
-      "caseyseemavoid.com",
+      "loritrainingstate.com",
       "claireguessthousand.com",
       "rebeccasciencestreet.com",
       "nicholasbreakplan.com",
@@ -24748,6 +24757,20 @@
   },
   {
     "hostnames": [
+      "pinterest.*"
+    ],
+    "name": "trusted-json-set",
+    "args": [
+      "Object.defineProperty",
+      "$.value.*[?(@.type==\"pin\" && @.is_promoted==true)]",
+      "$remove$",
+      "",
+      "arg:2"
+    ],
+    "ruleset": "ruleset_adguard_base"
+  },
+  {
+    "hostnames": [
       "vumoo.life"
     ],
     "name": "set-constant",
@@ -25347,6 +25370,8 @@
   },
   {
     "hostnames": [
+      "toyhabits.com",
+      "breaddad.com",
       "babyledfeeding.com",
       "redhousespice.com",
       "thegirlinspired.com",
@@ -25764,6 +25789,8 @@
   },
   {
     "hostnames": [
+      "toyhabits.com",
+      "breaddad.com",
       "babyledfeeding.com",
       "redhousespice.com",
       "thegirlinspired.com",
@@ -26273,6 +26300,7 @@
   },
   {
     "hostnames": [
+      "express.co.uk",
       "thenation.com",
       "reverso.net",
       "keizai.biz",
@@ -26543,6 +26571,7 @@
   },
   {
     "hostnames": [
+      "infinitybuilds.gg",
       "wykop.pl",
       "chamsko.pl",
       "lifeintheuktestweb.co.uk",
@@ -29692,6 +29721,38 @@
   },
   {
     "hostnames": [
+      "infinitybuilds.gg"
+    ],
+    "name": "abort-current-inline-script",
+    "args": [
+      "String.fromCodePoint",
+      "=globalThis[String.fromCodePoint(..."
+    ],
+    "ruleset": "ruleset_adguard_base"
+  },
+  {
+    "hostnames": [
+      "imagetotext.info",
+      "economictimes.com",
+      "sourceforge.net",
+      "mynet.com",
+      "gazetaprawna.pl",
+      "infinityfree.com",
+      "indiatimes.com",
+      "heraldm.com",
+      "text-compare.com",
+      "onlinegdb.com",
+      "dziennik.pl"
+    ],
+    "name": "abort-on-stack-trace",
+    "args": [
+      "document.getElementById",
+      "onerror"
+    ],
+    "ruleset": "ruleset_adguard_base"
+  },
+  {
+    "hostnames": [
       "thefashionspot.com"
     ],
     "name": "abort-current-inline-script",
@@ -29736,6 +29797,16 @@
   },
   {
     "hostnames": [
+      "mavericktruckclub.com",
+      "f150gen14.com",
+      "4runner6g.com",
+      "f150lightningforum.com",
+      "slateforums.com",
+      "jeepgladiatorforum.com",
+      "broncosportforum.com",
+      "taycanforum.com",
+      "macanevowners.com",
+      "jlwranglerforums.com",
       "thenation.com",
       "echo24.de",
       "theverge.com",
@@ -29826,6 +29897,7 @@
   },
   {
     "hostnames": [
+      "express.co.uk",
       "thenation.com",
       "reverso.net",
       "wykop.pl",
@@ -30208,6 +30280,7 @@
   },
   {
     "hostnames": [
+      "breaddad.com",
       "ootrandomizer.com",
       "healthyrecipesblogs.com",
       "rogerebert.com",
@@ -30475,26 +30548,6 @@
     "args": [
       "userAdFree",
       "yes"
-    ],
-    "ruleset": "ruleset_adguard_base"
-  },
-  {
-    "hostnames": [
-      "economictimes.com",
-      "sourceforge.net",
-      "mynet.com",
-      "gazetaprawna.pl",
-      "infinityfree.com",
-      "indiatimes.com",
-      "heraldm.com",
-      "text-compare.com",
-      "onlinegdb.com",
-      "dziennik.pl"
-    ],
-    "name": "abort-on-stack-trace",
-    "args": [
-      "document.getElementById",
-      "onerror"
     ],
     "ruleset": "ruleset_adguard_base"
   },
@@ -30956,6 +31009,7 @@
   },
   {
     "hostnames": [
+      "fetchfile.me",
       "kurakura21.com",
       "everia.club",
       "daemonanime.net",
@@ -30970,6 +31024,7 @@
   },
   {
     "hostnames": [
+      "mangaraw4u.com",
       "asyaanimeleri.top",
       "luluvido.com",
       "javsnap.com",
@@ -31365,6 +31420,50 @@
     "name": "json-prune",
     "args": [
       "playerResponse.messages.[].youThereRenderer"
+    ],
+    "ruleset": "ruleset_adguard_base"
+  },
+  {
+    "hostnames": [
+      "dzapk.com"
+    ],
+    "name": "prevent-addEventListener",
+    "args": [
+      "click",
+      "Popup"
+    ],
+    "ruleset": "ruleset_adguard_base"
+  },
+  {
+    "hostnames": [
+      "weloma.*"
+    ],
+    "name": "set-constant",
+    "args": [
+      "_popAdInitialized",
+      "true"
+    ],
+    "ruleset": "ruleset_adguard_base"
+  },
+  {
+    "hostnames": [
+      "leeapk.com"
+    ],
+    "name": "abort-on-property-write",
+    "args": [
+      "__lxCfg"
+    ],
+    "ruleset": "ruleset_adguard_base"
+  },
+  {
+    "hostnames": [
+      "filecrypt.cc",
+      "filecrypt.co"
+    ],
+    "name": "prevent-addEventListener",
+    "args": [
+      "mousedown",
+      "sessionStorage"
     ],
     "ruleset": "ruleset_adguard_base"
   },
@@ -32450,16 +32549,6 @@
   },
   {
     "hostnames": [
-      "leeapk.com"
-    ],
-    "name": "abort-on-property-write",
-    "args": [
-      "AcrpConfig"
-    ],
-    "ruleset": "ruleset_adguard_base"
-  },
-  {
-    "hostnames": [
       "downloaderto.com"
     ],
     "name": "prevent-window-open",
@@ -32951,7 +33040,6 @@
   },
   {
     "hostnames": [
-      "leeapk.com",
       "web.nxsha.app"
     ],
     "name": "prevent-window-open",
@@ -40405,6 +40493,7 @@
   },
   {
     "hostnames": [
+      "fs3.site",
       "ondemand.*",
       "ondemand.st",
       "ondemand.to",
@@ -46692,6 +46781,16 @@
     ],
     "name": "google-ima3-dai",
     "args": [],
+    "ruleset": "ruleset_adguard_spanish"
+  },
+  {
+    "hostnames": [
+      "mmorpgbr.com.br"
+    ],
+    "name": "prevent-setTimeout",
+    "args": [
+      "$.magnificPopup"
+    ],
     "ruleset": "ruleset_adguard_spanish"
   },
   {
@@ -54091,6 +54190,16 @@
   },
   {
     "hostnames": [
+      "mmorpgbr.com.br"
+    ],
+    "name": "prevent-setTimeout",
+    "args": [
+      "$.magnificPopup"
+    ],
+    "ruleset": "ruleset_easylist_portuguese"
+  },
+  {
+    "hostnames": [
       "obutecodanet.ig.com.br"
     ],
     "name": "prevent-setTimeout",
@@ -59080,6 +59189,7 @@
   },
   {
     "hostnames": [
+      "camgirlfap.com",
       "boysxclusive.com",
       "thothub.vip",
       "yesporn.vip",
@@ -59116,6 +59226,7 @@
   },
   {
     "hostnames": [
+      "fullmatchshows.com",
       "telugusexkathalu.com",
       "daemon-hentai.com",
       "rozgarnews.com",
@@ -59609,7 +59720,6 @@
       "snowman-information.com",
       "javcock.com",
       "xerifetech.com",
-      "leeapk.com",
       "publicdomainq.net",
       "nocfsb.com",
       "animecenterbr.com",
@@ -60041,6 +60151,72 @@
     "args": [
       "script",
       "/window\\.[\\s\\S]*?_zone_[\\s\\S]*?{\"zone_id\":/"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "hoofoot.net"
+    ],
+    "name": "abort-current-inline-script",
+    "args": [
+      "document.createElement",
+      "/#abw|attachShadow/"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "hoofoot.net"
+    ],
+    "name": "trusted-suppress-native-method",
+    "args": [
+      "Document.prototype.querySelectorAll",
+      "/^video,audio$/",
+      "abort"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "dzapk.com"
+    ],
+    "name": "prevent-innerHTML",
+    "args": [
+      "",
+      "location.reload"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "suikora.com"
+    ],
+    "name": "prevent-fetch",
+    "args": [
+      "/\\.(ico|js)$/"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "suikora.com"
+    ],
+    "name": "prevent-element-src-loading",
+    "args": [
+      "script",
+      "abscloud.org"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "clksz.com"
+    ],
+    "name": "prevent-addEventListener",
+    "args": [
+      "DOMContentLoaded",
+      "/AdBlock/i"
     ],
     "ruleset": "ruleset_adguard_antiadblock"
   },
@@ -60728,21 +60904,10 @@
     "hostnames": [
       "leeapk.com"
     ],
-    "name": "remove-node-text",
+    "name": "abort-current-inline-script",
     "args": [
-      "script",
-      "baitCheck"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
-      "leeapk.com"
-    ],
-    "name": "prevent-element-src-loading",
-    "args": [
-      "script",
-      "adsbygoogle"
+      "document.documentElement.innerHTML",
+      "Access Restricted"
     ],
     "ruleset": "ruleset_adguard_antiadblock"
   },
@@ -74723,7 +74888,6 @@
       "freeshib.biz",
       "bithub.win",
       "stringreveals.com",
-      "phanmemmaytinh.net",
       "rucore.net",
       "infofuge.com",
       "dragonball-zxk.com",
@@ -84707,8 +84871,7 @@
       "vembed.net",
       "vid-guard.com",
       "v6embed.xyz",
-      "vgembed.com",
-      "vgfplay.com"
+      "vgembed.com"
     ],
     "name": "prevent-fetch",
     "args": [
@@ -84728,8 +84891,7 @@
       "vembed.net",
       "vid-guard.com",
       "v6embed.xyz",
-      "vgembed.com",
-      "vgfplay.com"
+      "vgembed.com"
     ],
     "name": "prevent-element-src-loading",
     "args": [
@@ -87024,7 +87186,7 @@
   },
   {
     "hostnames": [
-      "caseyseemavoid.com",
+      "loritrainingstate.com",
       "rebeccasciencestreet.com",
       "nicholasbreakplan.com",
       "benjaminreducecommunity.com",
@@ -87109,7 +87271,7 @@
   },
   {
     "hostnames": [
-      "caseyseemavoid.com",
+      "loritrainingstate.com",
       "rebeccasciencestreet.com",
       "nicholasbreakplan.com",
       "benjaminreducecommunity.com",
@@ -90670,6 +90832,33 @@
   },
   {
     "hostnames": [
+      "salmonfishingforum.com",
+      "saxontheweb.net",
+      "shipsnostalgia.com",
+      "shotgunworld.com",
+      "sigtalk.com",
+      "silveradosierra.com",
+      "skyscrapercity.com",
+      "slkworld.com",
+      "slotforum.com",
+      "speakev.com",
+      "speypages.com",
+      "subaruforester.org",
+      "subaruoutback.org",
+      "survivalistboards.com",
+      "suzuki-forums.com",
+      "swedespeed.com"
+    ],
+    "name": "remove-attr",
+    "args": [
+      "onerror",
+      "script[id][onerror]",
+      "asap stay"
+    ],
+    "ruleset": "ruleset_antiadmiral"
+  },
+  {
+    "hostnames": [
       "10tv.com",
       "11alive.com",
       "12news.com",
@@ -91737,6 +91926,23 @@
   {
     "hostnames": [
       "9gag.com",
+      "animalia.bio",
+      "daveockop.com",
+      "doviz.com",
+      "looopings.nl",
+      "pakkotoisto.com",
+      "worldjournal.com"
+    ],
+    "name": "ubo-rmnt",
+    "args": [
+      "script",
+      "void 0||window,"
+    ],
+    "ruleset": "ruleset_antiadmiral"
+  },
+  {
+    "hostnames": [
+      "9gag.com",
       "adrenaline.com.br",
       "animalia.bio",
       "astro-seek.com",
@@ -91819,6 +92025,7 @@
       "perezhilton.com",
       "picrew.me",
       "pinterpoin.com",
+      "reverso.net",
       "rotowire.com",
       "saita-puls.com",
       "satkurier.pl",
@@ -91897,23 +92104,6 @@
   {
     "hostnames": [
       "9gag.com",
-      "animalia.bio",
-      "daveockop.com",
-      "doviz.com",
-      "looopings.nl",
-      "pakkotoisto.com",
-      "worldjournal.com"
-    ],
-    "name": "ubo-rmnt",
-    "args": [
-      "script",
-      "void 0||window,"
-    ],
-    "ruleset": "ruleset_antiadmiral"
-  },
-  {
-    "hostnames": [
-      "9gag.com",
       "aternos.org",
       "automobile-catalog.com",
       "base64decode.org",
@@ -91931,6 +92121,7 @@
       "okuyami-information.com",
       "optionsprofitcalculator.com",
       "oxfordlearnersdictionaries.com",
+      "reverso.net",
       "satkurier.pl",
       "scribd.com",
       "sms24.me",
@@ -93162,6 +93353,7 @@
       "kezdo5.hu",
       "krepsinis.net",
       "sharemods.com",
+      "will-mixen.de",
       "wisevoter.com"
     ],
     "name": "ubo-rmnt",
@@ -93362,6 +93554,7 @@
       "babaganosh.org",
       "baby-chick.com",
       "babyfoode.com",
+      "babyledfeeding.com",
       "badbatchbaking.com",
       "bakeatmidnite.com",
       "bakedbree.com",
@@ -96755,38 +96948,10 @@
     "hostnames": [
       "reverso.net"
     ],
-    "name": "remove-attr",
+    "name": "ubo-rmnt",
     "args": [
-      "onerror|onload",
-      "script[id][onerror][onload]",
-      "asap stay"
-    ],
-    "ruleset": "ruleset_antiadmiral"
-  },
-  {
-    "hostnames": [
-      "salmonfishingforum.com",
-      "saxontheweb.net",
-      "shipsnostalgia.com",
-      "shotgunworld.com",
-      "sigtalk.com",
-      "silveradosierra.com",
-      "skyscrapercity.com",
-      "slkworld.com",
-      "slotforum.com",
-      "speakev.com",
-      "speypages.com",
-      "subaruforester.org",
-      "subaruoutback.org",
-      "survivalistboards.com",
-      "suzuki-forums.com",
-      "swedespeed.com"
-    ],
-    "name": "remove-attr",
-    "args": [
-      "onerror",
-      "script[id][onerror]",
-      "asap stay"
+      "script",
+      "[void 0,window,void 0]"
     ],
     "ruleset": "ruleset_antiadmiral"
   },

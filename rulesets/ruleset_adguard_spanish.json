@@ -6162,6 +6162,17 @@
     }
   },
   {
+    "id": 28831,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||estadao.com.br/pf/resources/js/prebid*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 1907480,
     "priority": 10000,
     "action": {
@@ -12125,7 +12136,7 @@
     }
   },
   {
-    "id": 1381457,
+    "id": 1248748,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -12141,7 +12152,6 @@
         "adzep.io",
         "adme2.click",
         "mathilde-ads.com",
-        "jogoforte.com",
         "publyads.jstag.space",
         "ceremonyjogglecling.com",
         "upeex.com.br",
@@ -12157,7 +12167,6 @@
         "banners.inforchannel.com.br",
         "zcp.zwame.pt",
         "ads.enrt.eu",
-        "eru5tdmbuwxm.com",
         "byfoongusor.com",
         "v2b.nucleo.online",
         "bserver.gp-guia.net",
@@ -12179,7 +12188,6 @@
         "adsroute.com",
         "navdmp.com",
         "publicidad.net",
-        "publipagos.com",
         "softclick.com.br",
         "solution911.com",
         "e-afiliacao.estadao.com.br",
@@ -12226,7 +12234,7 @@
     }
   },
   {
-    "id": 1483931,
+    "id": 1116313,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -12246,8 +12254,6 @@
         "juicebarads.com",
         "cameracaseira.com",
         "lyricslocusvaried.com",
-        "viamariller.com",
-        "roulediana.com",
         "adsrv.eacdn.com",
         "videoo.tv",
         "loboclick.com",
@@ -12260,7 +12266,6 @@
         "lzrikate.com",
         "tckn-code.com",
         "boudja.com",
-        "waycash.net",
         "200.72.40.46",
         "actualtrade.eu",
         "ad.pt.doubleclick.net",
@@ -12295,14 +12300,12 @@
         "linkeasy.org",
         "logs.eresmas.com",
         "lomadee.com",
-        "maispremium.com.br",
         "metaffiliation.com",
         "miarroba.info",
         "micodigo.com",
         "mipagerank.com",
         "newstogram.com",
         "nspmotion.com",
-        "nuevaq.net",
         "opromo.com",
         "planetup.com",
         "pmssrv.mercadolibre.com.mx",

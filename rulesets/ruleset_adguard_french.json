@@ -2116,6 +2116,17 @@
     }
   },
   {
+    "id": 967937,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||fs3.site/js/aeeb11a2.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 1488567,
     "priority": 10000,
     "action": {
@@ -2998,7 +3009,7 @@
     }
   },
   {
-    "id": 411606,
+    "id": 1401553,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -3015,7 +3026,7 @@
         "preisjaeger.at",
         "promodescuentos.com"
       ],
-      "urlFilter": "/assets/js/banner-ads_*.js",
+      "urlFilter": "/assets/js/banner-ads*.js",
       "isUrlFilterCaseSensitive": false
     }
   },

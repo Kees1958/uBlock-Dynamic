@@ -124,6 +124,7 @@ const BUILTIN_SITE_RULES = {
             selector: '#pg-accept-btn',
             // (11.2.0 fix, owner's report 2026-11-29) DPG Media moved the privacy gate into an OPEN shadow root
             // (verified live 2026-11-29: #pg-dom-shadow-host > #pg-accept-btn "Akkoord", #pg-configure-btn "Instellen").
+            // (11.3.4) A random host id is found too — resolveRuleScope()'s fallback over <body>'s children.
             shadowHostSelector: '#pg-dom-shadow-host',
             textFilter: resolveDpgMediaAcceptTextFilter(),
             enabled: true,
@@ -409,15 +410,27 @@ function resolveRuleScope(rule) {
     } catch {
         return null;
     }
+    let firstOpen = null;
     for ( const host of hosts ) {
         // .shadowRoot is null for a CLOSED root — a real browser security
         // boundary, not a bug: this rule was saved faithfully (see
         // buildSelector()'s own comment) but genuinely cannot be
         // automated from outside. Falls through to the next matching
         // host, if the selector matched more than one.
-        if ( host.shadowRoot ) { return host.shadowRoot; }
+        if ( !host.shadowRoot ) { continue; }
+        if ( rootHolds(host.shadowRoot, rule.selector) ) { return host.shadowRoot; }   // (11.3.4) the right host
+        firstOpen ??= host.shadowRoot;
     }
-    return null;
+    // (11.3.4, owner's report 2026-12-04: nu.nl) A shadow host whose id is RANDOM per load (DPG Media's in-page gate:
+    // body > div#<16 random letters>) makes a saved shadowHostSelector miss on every later visit. Fall back to the open
+    // shadow roots on <body>'s children that hold the rule's own selector — the button the person picked.
+    for ( const host of (document.body ? document.body.children : []) ) {
+        if ( host.shadowRoot && rootHolds(host.shadowRoot, rule.selector) ) { return host.shadowRoot; }
+    }
+    return firstOpen;
+}
+function rootHolds(root, selector) {
+    try { return root.querySelector(selector) !== null; } catch { return false; }
 }
 
 /******************************************************************************/

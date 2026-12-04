@@ -4,6 +4,12 @@ Short, per-release summary of what changed — no implementation detail.
 Lives in the project's docs (since 10.1.4 it is no longer shipped inside the
 extension). The full technical account is CHANGELOG_HISTORY.md.
 
+## 11.3.4
+- **Filter lists updated** (4 December 2026).
+- **Cookie consent works again on nu.nl, ad.nl and other DPG Media sites.** DPG moved its privacy gate into the
+  news sites themselves; Seamless surfing now presses "Akkoord" there, and a rule you saved for such a site keeps
+  working on later visits.
+
 ## 11.3.3
 - **Saved cookie rules work again on sites whose banner reloads the page** (e.g. MalwareTips). 11.3.2 stopped the
   flicker but left the banner on screen. Now a saved Cookie consent clicker rule there clicks once per browser

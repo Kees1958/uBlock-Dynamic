@@ -591,6 +591,10 @@
       "supported": true,
       "chrome": "Chrome/153.0.8010.12"
     },
+    "ci:^https:\\/\\/intercelestial\\.com\\/[a-z0-9]{10,14}\\/(?:[a-z0-9._-]+\\/)*[a-z0-9._-]+(\\?.*)?$": {
+      "supported": true,
+      "chrome": "Chrome/153.0.8010.12"
+    },
     "ci:^https:\\/\\/intercelestial\\.com\\/[a-z0-9]{10,14}\\/[a-z0-9._-]+\\.js(\\?.*)?$": {
       "supported": true,
       "chrome": "Chrome/153.0.8010.12"
@@ -1087,6 +1091,10 @@
     "ci:whisperingauroras\\.com\\/[a-z0-9]{20,32}\\.js": {
       "supported": false,
       "reason": "memoryLimitExceeded",
+      "chrome": "Chrome/153.0.8010.12"
+    },
+    "ci:will-mixen\\.de\\/wp-content\\/cache\\/min\\/1\\/[a-z0-9]{4,5}\\/[a-z0-9]{4,5}\\/[a-z0-9]{4,5}\\/.*\\.js\\?ver=": {
+      "supported": true,
       "chrome": "Chrome/153.0.8010.12"
     },
     "ci:wp-content\\/plugins\\/custom-banner-plugin": {

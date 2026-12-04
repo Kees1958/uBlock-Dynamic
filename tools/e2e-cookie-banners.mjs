@@ -29,7 +29,7 @@ import puppeteer from 'puppeteer-core';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const CHROME_CANDIDATES = Object.freeze([ '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser' ]);
 const HOSTS = Object.freeze({ DPG: 'myprivacy.dpgmedia.nl', BBC: 'www.bbc.com', SP: 'cdn.privacy-mgmt.com', CNN: 'edition.cnn.com', SD: 'www.station-drivers.com',
-    CCM: 'www.hm.edu', AM: 'www.jarbo.se', MT: 'malwaretips.com', NYT: 'www.nytimes.com' });
+    CCM: 'www.hm.edu', AM: 'www.jarbo.se', MT: 'malwaretips.com', NYT: 'www.nytimes.com', AD: 'www.ad.nl' });
 const CNN_BANNER_DELAY_MS = 3000;      // OneTrust builds its banner after its own config/geo lookups
 const DPG_RENDER_DELAY_MS = 1500;      // the gate renders after the clicker's first (document_idle) pass
 const APPCONSENT_RENDER_DELAY_MS = 2000;   // AppConsent draws its buttons inside its frame after its own bundle loads
@@ -157,8 +157,16 @@ const NYT_PAGES = Object.freeze({
     '/generic': fidesPage(`${FIDES_MANAGE}<button type="button" class="b2" onclick="${mark('generic-reject')}">Alle ablehnen</button>${FIDES_ACCEPT}`),
     '/noreject': fidesPage(`${FIDES_MANAGE}${FIDES_ACCEPT}`),
 });
+// (11.3.4) DPG Media's in-page privacy gate as read live on nu.nl / ad.nl 2026-12-04: an OPEN shadow root on a
+// body > div whose id is random per load; #pg-accept-btn "Akkoord", #pg-configure-btn "Instellen" (pay or accept).
+const DPG_INPAGE_PAGE = `<!doctype html><html><head><title>AD</title></head><body><p>nieuws</p><script>
+const host = document.createElement('div'); host.id = 'x' + Math.random().toString(36).slice(2, 12);
+document.body.appendChild(host);
+host.attachShadow({ mode: 'open' }).innerHTML = '<div class="pg"><button id="pg-accept-btn" onclick="document.documentElement.setAttribute(\\'${ACCEPTED_ATTR}\\', \\'dpg-accept\\')">Akkoord</button>'
+    + '<button id="pg-configure-btn" onclick="document.documentElement.setAttribute(\\'${ACCEPTED_ATTR}\\', \\'dpg-configure\\')">Instellen</button></div>';
+</script></body></html>`;
 const PAGES = Object.freeze({ [HOSTS.DPG]: DPG_PAGE, [HOSTS.BBC]: BBC_PAGE, [HOSTS.SP]: SP_FRAME, [HOSTS.CNN]: CNN_PAGE, [HOSTS.SD]: SD_PAGE,
-    [HOSTS.CCM]: CCM_PAGE, [HOSTS.AM]: AM_PAGE, [HOSTS.MT]: MT_PAGE });
+    [HOSTS.CCM]: CCM_PAGE, [HOSTS.AM]: AM_PAGE, [HOSTS.MT]: MT_PAGE, [HOSTS.AD]: DPG_INPAGE_PAGE });
 
 let server = null, browser = null;
 try {
@@ -305,6 +313,13 @@ try {
     check('decline fallback: a "no" without the CMP\'s own ids ("Alle ablehnen") found inside the banner and pressed', fGeneric.mark === 'generic-reject', JSON.stringify(fGeneric));
     const fNone = await fidesRun('/noreject');
     check('decline fallback: no "no" in the banner — nothing pressed (not settings, not accept), banner hidden', fNone.mark === null && fNone.hidden, JSON.stringify(fNone));
+
+    // 1h. (11.3.4) DPG Media's in-page gate (random shadow-host id), decline mode: "Akkoord" pressed (pay or accept —
+    // the owner's 11.2.0 decision for DPG), never "Instellen".
+    await page.goto(`https://${HOSTS.AD}/`, { waitUntil: 'load' });
+    await sleep(PAGE_SETTLE_MS);
+    const dpgMark = await page.evaluate(attr => document.documentElement.getAttribute(attr), ACCEPTED_ATTR);
+    check('DPG in-page gate (ad.nl / nu.nl, random shadow host): "Akkoord" pressed', dpgMark === 'dpg-accept', String(dpgMark));
 
     // 2. bbc.com — Seamless surfing OFF (advanced user), so only the cleaner can act
     await send({ what: 'setSecurityConfig', key: 'advancedUser', value: true });

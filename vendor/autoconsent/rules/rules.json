@@ -975,6 +975,15 @@
           "#acceptAll"
         ]
       }
+    },
+    {
+      "name": "DPG Media privacy gate",
+      "_comment": "(11.3.4, owner's report 2026-12-04) In-page DPG gate (nu.nl, ad.nl): open shadow root on a body > div with a random id; detect.shadowSelector is looked up in the open shadow roots of <body>'s children. Pay-or-accept, no 'no': EVAL_DPG_PRIVACY_GATE presses 'Akkoord' in every mode (acceptAction keeps it in the accept bundle).",
+      "detect": {
+        "shadowSelector": "#pg-accept-btn"
+      },
+      "action": "EVAL_DPG_PRIVACY_GATE",
+      "acceptAction": "EVAL_DPG_PRIVACY_GATE"
     }
   ],
   "_comment_accept": "(10.7.1) `accept` — data for EVAL_ACCEPT_ALL in eval-snippets.js, used only by the ACCEPT bundle (autoaccept-snippets.generated.js, registered while the person deletes cookies at every browser start): `api` (optional) names a documented accept-all call in that function's ACCEPT_APIS; `selectors` the CMP's own accept-all button(s), most specific first; `scope` 'document' only for a CMP whose banner is its own iframe. Empty selectors = exact-label text fallback inside the CMP's own root only. Every actionable rule has one (tools/check-autoconsent-cmp-consistency.mjs). (10.7.16) `hideOnly: true` (optional): never click this CMP, not even in the accept bundle — only hide its banner (owner's decision for XenForo: always declined).",

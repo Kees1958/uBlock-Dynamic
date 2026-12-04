@@ -51,7 +51,11 @@ if ( bundleFnCount === distinctActionCount && bundleRuleCount === actionableRule
 {
     const acceptBody = evalSrc.slice(evalSrc.indexOf('EVAL_ACCEPT_ALL:'));
     const apiKeys = new Set([ ...(acceptBody.match(/const ACCEPT_APIS = \{([\s\S]*?)\n\s*\};/)?.[1] ?? '').matchAll(/^\s*([A-Z]+):/gm) ].map(m => m[1]));
-    const noAccept = actionableRules.filter(r => !r.accept || !Array.isArray(r.accept.selectors)).map(r => r.name);
+    // (11.3.4) a rule with its own acceptAction (DPG's shadow-DOM gate) accepts through that function instead
+    const viaAcceptFn = actionableRules.filter(r => !r.acceptAction);
+    const ownAcceptActions = [ ...new Set(actionableRules.filter(r => r.acceptAction).map(r => r.acceptAction)) ];
+    const noAccept = viaAcceptFn.filter(r => !r.accept || !Array.isArray(r.accept.selectors)).map(r => r.name)
+        .concat(ownAcceptActions.filter(a => evalSrc.includes(`${a}:`) === false).map(a => `missing fn ${a}`));
     const badApi = actionableRules.filter(r => r.accept?.api && !apiKeys.has(r.accept.api)).map(r => `${r.name}:${r.accept.api}`);
     const badScope = actionableRules.filter(r => r.accept?.scope !== undefined && r.accept.scope !== 'document').map(r => r.name);
     if ( evalSrc.includes('EVAL_ACCEPT_ALL:') && apiKeys.size > 0 && noAccept.length === 0 && badApi.length === 0 && badScope.length === 0 ) {
@@ -63,11 +67,12 @@ if ( bundleFnCount === distinctActionCount && bundleRuleCount === actionableRule
     const acceptSrc = fs.readFileSync(path.join(ROOT, 'js/scripting/autoaccept-snippets.generated.js'), 'utf8');
     const acceptFnCount = [ ...acceptSrc.matchAll(/EVAL_[A-Z0-9_]+:\s*function/g) ].length;
     const acceptRuleCount = [ ...acceptSrc.matchAll(/"action": "EVAL_ACCEPT_ALL"/g) ].length;
-    if ( acceptFnCount === 1 && acceptRuleCount === actionableRules.length ) {
-        console.log(`PASS: accept bundle has 1 action function serving all ${acceptRuleCount} rules`);
+    const ownActionRuleCount = actionableRules.length - viaAcceptFn.length;
+    if ( acceptFnCount === 1 + ownAcceptActions.length && acceptRuleCount === viaAcceptFn.length ) {
+        console.log(`PASS: accept bundle: EVAL_ACCEPT_ALL serves ${acceptRuleCount} rules, ${ownActionRuleCount} keep their own accept function`);
     } else {
         failures++;
-        console.log(`FAIL: accept bundle — ${acceptFnCount} function(s), ${acceptRuleCount} rule(s); expected 1 and ${actionableRules.length}. Run node tools/build-autodeny-bundle.mjs`);
+        console.log(`FAIL: accept bundle — ${acceptFnCount} function(s), ${acceptRuleCount} rule(s); expected ${1 + ownAcceptActions.length} and ${viaAcceptFn.length}. Run node tools/build-autodeny-bundle.mjs`);
     }
     const { COOKIE_BANNER_BUNDLES } = await import(path.join(ROOT, 'js/data/cookie-banner-action.js'));
     const missingBundle = Object.values(COOKIE_BANNER_BUNDLES).filter(p => !fs.existsSync(path.join(ROOT, p.replace(/^\//, ''))));

@@ -256,6 +256,20 @@ const FNS = {
     EVAL_HIDE_ONLY: function() {
         // Intentionally empty: hiding is done by the bundle itself.
     },
+    // (11.3.4, owner's report 2026-12-04: nu.nl) DPG Media's privacy gate is now drawn IN the news site itself (nu.nl,
+    // ad.nl …) inside an OPEN shadow root whose host <div> gets a RANDOM id on every load (read live 2026-12-04:
+    // body > div#dqnfvpdyddxvkdsy → #pg-accept-btn "Akkoord", #pg-configure-btn "Instellen"; ad.nl the same). The gate
+    // offers no "no" (pay or accept), so — like the built-in myprivacy.dpgmedia.nl rule (owner's decision 11.2.0) — its
+    // "Akkoord" is pressed in every mode. false while no gate is on the page (not ready, retry).
+    EVAL_DPG_PRIVACY_GATE: function() {
+        try {
+            for ( const host of (document.body ? document.body.children : []) ) {
+                const btn = host.shadowRoot ? host.shadowRoot.querySelector('#pg-accept-btn') : null;
+                if ( btn ) { btn.click(); return true; }
+            }
+        } catch {}
+        return false;
+    },
     // (11.0.0, owner's report 2026-11-19: bbc.com) Google Funding Choices — Google's own consent dialog (an IAB TCF CMP),
     // shown by bbc.com to EU visitors and by thousands of AdSense / Ad Manager sites. Selectors from DuckDuckGo
     // autoconsent's fundingchoices.json. Its first-layer "Do not consent" button is clicked when the site offers it;

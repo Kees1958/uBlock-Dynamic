@@ -3628,6 +3628,17 @@
     }
   },
   {
+    "id": 1114125,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||myboerse.bz/images/ddultimate.webp",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 1583737,
     "priority": 10000,
     "action": {
@@ -31252,7 +31263,7 @@
     }
   },
   {
-    "id": 1210441,
+    "id": 980646,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -31280,7 +31291,6 @@
         "kunner.wiesentbote.de",
         "yieldlove-ad-serving.net",
         "orbidder.otto.de",
-        "ikjnbvf.de",
         "emmi-findet.de",
         "static.wlct-one.de",
         "commsvc.essen-und-trinken.de",
@@ -31362,7 +31372,7 @@
     }
   },
   {
-    "id": 396151,
+    "id": 901469,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -31374,7 +31384,6 @@
         "cockpit.symplr.de",
         "afl-static-cdn.newbiz-prod.stroeerws.de",
         "embed.contentverticals.de",
-        "tikibihu.com",
         "partners2.das-onlinespiel.de",
         "intextlinks.idg.zone",
         "megadeliveryn.com",

@@ -3637,6 +3637,17 @@
     }
   },
   {
+    "id": 28831,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||estadao.com.br/pf/resources/js/prebid*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 1536459,
     "priority": 10000,
     "action": {
@@ -4902,7 +4913,7 @@
     }
   },
   {
-    "id": 212740,
+    "id": 1794754,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4942,7 +4953,6 @@
         "box.zap.com.br",
         "foneclick.com.br",
         "hotwords.com.br",
-        "maispremium.com.br",
         "pmssrv.mercadolivre.com.br",
         "seomaster.com.br",
         "voitto.com.br"

@@ -51,7 +51,7 @@ const BUNDLES = Object.freeze([
 // RECORDED_HASH — the sha256 of eval-snippets.js at the last conscious,
 // reviewed re-vendor. Update ONLY via `--update-hash`, never by hand —
 // see this file's own header for why the trip-wire exists at all.
-const RECORDED_HASH = '46706eaaac72cbda24a73f06ce8d04bc4a1bda31654fc894d5cc1589a4d2ed9f'; // vendor/autoconsent/eval-snippets.js @ 11.3.2 (EVAL_FIDES_REJECT waits for the banner and presses #fides-reject-all-button; 11 whole-page fallback scopes → empty scope)
+const RECORDED_HASH = '37f9c60d9cb26b4de5e266c9c2841edbda0844b4a2226397ecee69cacf552e1f'; // vendor/autoconsent/eval-snippets.js @ 11.3.4 (+EVAL_DPG_PRIVACY_GATE: DPG's in-page gate in a random-id shadow host; 11.3.2: Fides waits for its banner, no whole-page scopes)
 
 // Must match js/scripting/cookie-clicker-click.js's own
 // PRECEDENCE_MARKER_ATTR constant exactly (D5) — the DOM attribute the
@@ -82,7 +82,8 @@ const RETRY_MAX_ATTEMPTS = 8;
 //      or text means reject (REJECT_WORDS) and that does not mean accept / settings (NOT_REJECT_WORDS); a settings
 //      screen is never opened;
 //   4. still nothing after REJECT_FALLBACK_WAIT_PASSES passes → the banner is only hidden (no answer = declined).
-const REJECT_SELF_MANAGED_ACTIONS = Object.freeze([ 'EVAL_DECLINE_BY_SELECTORS', 'EVAL_APPCONSENT_REJECT', 'EVAL_HIDE_ONLY' ]);
+const REJECT_SELF_MANAGED_ACTIONS = Object.freeze([ 'EVAL_DECLINE_BY_SELECTORS', 'EVAL_APPCONSENT_REJECT', 'EVAL_HIDE_ONLY',
+    'EVAL_DPG_PRIVACY_GATE' ]);   // (11.3.4) waits for its own gate; its banner lives in a shadow root (no detect.selector)
 const REJECT_FALLBACK_WAIT_PASSES = 3;
 // "No" in the languages the shipped CMP rules meet; negated consent ("do not accept") counts as reject.
 const REJECT_WORDS = String.raw`\b(reject|decline|deny|refuse|disagree|opt.?out)|do ?n[o']t (accept|agree|consent)|`
@@ -221,7 +222,9 @@ function main() {
 function writeBundle({ mode, outputPath, fileName, what }, fns, rulesDoc) {
     const actionable = rulesDoc.rules.filter(r => r.action !== null && fns[r.action] !== undefined);
     const rulesForBundle = actionable.map(r => ({ name: r.name, detect: r.detect, hideSelector: r.hideSelector ?? null,
-        action: mode === 'accept' ? ACCEPT_FN : r.action,
+        // (11.3.4) a rule may keep its own function in the accept bundle (acceptAction: a gate whose only answer is a
+        // shadow-DOM "accept", e.g. DPG Media) — otherwise every rule accepts through ACCEPT_FN with its accept data.
+        action: mode === 'accept' ? (r.acceptAction ?? ACCEPT_FN) : r.action,
         ...(mode === 'accept' ? { accept: r.accept ?? {} } : {}),
         // (11.3.1) EVAL_DECLINE_BY_SELECTORS reads its buttons from the rule — only rules that use it carry them.
         ...(mode !== 'accept' && r.decline ? { decline: r.decline } : {}) }));
@@ -448,6 +451,12 @@ ${fnsBody}
         try {
             if ( rule.detect.global && window[rule.detect.global] !== undefined ) { return true; }
             if ( rule.detect.selector && document.querySelector(rule.detect.selector) ) { return true; }
+            // (11.3.4) a banner inside an OPEN shadow root on one of <body>'s children (random host id, e.g. DPG Media)
+            if ( rule.detect.shadowSelector && document.body ) {
+                for ( const host of document.body.children ) {
+                    if ( host.shadowRoot && host.shadowRoot.querySelector(rule.detect.shadowSelector) ) { return true; }
+                }
+            }
         } catch {}
         return false;
     }

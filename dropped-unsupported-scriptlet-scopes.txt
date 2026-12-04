@@ -1,5 +1,5 @@
-Dropped scriptlet rule scopes that cannot be a hostname key — 2026-12-02
-42 total: 32 bracket-modifier lines (dropped whole), 5 negated hostnames (only the ~host entry dropped; the rule still applies to its other hostnames), 5 uBO rules whose extra arguments cannot be translated (dropped whole, 11.1.4).
+Dropped scriptlet rule scopes that cannot be a hostname key — 2026-12-04
+41 total: 32 bracket-modifier lines (dropped whole), 5 negated hostnames (only the ~host entry dropped; the rule still applies to its other hostnames), 4 uBO rules whose extra arguments cannot be translated (dropped whole, 11.1.4).
 
 [bracket-modifier] [$url=/^https:\/\/[0-9a-z]{5}[0-9a-z]?[0-9a-z]?[0-9a-z]?[0-9a-z]?[0-9a-z]?[0-9a-z]?[0-9a-z]?\.[a-z]{3}\/e\/[0-9A-Za-z]{10}[0-9a-z]?[0-9a-z]?[0-9a-z]?[0-9a-z]?[0-9a-z]?$/]#%#//scriptlet('prevent-addEventListener', 'click', '/^function\(\)\{const t=Date\.now.+window\.open\(e\.url/')
 [bracket-modifier] [$url=/^https:\/\/[0-9a-z]{5}[0-9a-z]?[0-9a-z]?[0-9a-z]?\.[a-z]{2}[a-z]?[a-z]?[a-z]?\/[0-9a-z-]+\/[0-9A-Za-z]{12}[0-9A-Za-z]*\?ref(erer)?=/]#%#//scriptlet('abort-current-inline-script', 'EventTarget.prototype.addEventListener', 'delete window')
@@ -40,6 +40,5 @@ Dropped scriptlet rule scopes that cannot be a hostname key — 2026-12-02
 [negated-hostname] rp5.ru,rp5.ua,rp5.by,rp5.kz,rp5.md,~m.rp5.ru,~m.rp5.by,~m.rp5.kz,~m.rp5.co.uk,~m.rp5.md#%#//scriptlet("set-constant", "Object.prototype.cABNoCheck", "undefined")
 [negated-hostname] rp5.ru,rp5.ua,rp5.by,rp5.kz,rp5.md,~m.rp5.ru,~m.rp5.by,~m.rp5.kz,~m.rp5.co.uk,~m.rp5.md#%#//scriptlet("set-constant", "Object.prototype.cABNoCheck", "undefined")
 [untranslatable-ubo-args] calgaryherald.com,calgarysun.com,canada.com,canoe.com,driving.ca,edmontonjournal.com,edmontonsun.com,financialpost.com,leaderpost.com,lfpress.com,montrealgazette.com,nationalpost.com,ontariofarmer.com,ottawacitizen.com,ottawasun.com,pembrokeobserver.com,recorder.ca,standard-freeholder.com,thegrowthop.com,theprovince.com,thestarphoenix.com,thewhig.com,timminspress.com,tj.news,torontosun.com,vancouversun.com,windsorstar.com,winnipegsun.com#%#//scriptlet('ubo-rmnt', 'script', '/admiral|adblockerDisabled/i', 'excludes', '/,\\"|self\.__next|pageProps/')  — uBO patterns with different regex flags cannot be combined into one
-[untranslatable-ubo-args] reverso.net#%#//scriptlet('ubo-rmnt', 'script', '[void 0', 'window', 'void 0]', 'quitAfter', '10')  — uBO argument this extension cannot translate: window
 [untranslatable-ubo-args] thenerdstash.com#%#//scriptlet('ubo-acs', 'String.prototype.match', '__adblocker', '/^data:/')  — uBO script-src context has no AdGuard equivalent (the rule would do nothing)
 [untranslatable-ubo-args] viralviralvideos.com#%#//scriptlet('ubo-acs', 'document.createElement', 'decodeURI(decodeURI', '/^data:/')  — uBO script-src context has no AdGuard equivalent (the rule would do nothing)

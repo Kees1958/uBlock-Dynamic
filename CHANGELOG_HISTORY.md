@@ -17,6 +17,21 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
+## 11.3.4 — (tools 3.0.29) DPG Media's in-page privacy gate (owner's report 2026-12-04: nu.nl)
+- Filter update 2026-12-04 (tools/build-rulesets.mjs, all lists refreshed; 8 routine attention items, none new).
+- Read live 2026-12-04 (owner's Chrome, read-only): nu.nl and ad.nl no longer redirect to myprivacy.dpgmedia.nl; the
+  gate is drawn in the page, in an OPEN shadow root on body > div#<random id per load> (#pg-accept-btn "Akkoord",
+  #pg-configure-btn "Instellen"). The owner's saved nu.nl rule kept its pick-time host id → missed every later load;
+  Seamless surfing had no rule for it.
+- cookie-clicker-click.js resolveRuleScope(): prefers the host whose root holds the rule's selector, then falls back to
+  the open shadow roots on <body>'s children that hold it (random host ids).
+- rules.json "DPG Media privacy gate": detect.shadowSelector '#pg-accept-btn' (bundle matchesRule() scans <body>'s
+  children's open shadow roots); EVAL_DPG_PRIVACY_GATE presses "Akkoord" (false until the gate exists) in every mode,
+  like the built-in myprivacy rule (owner 11.2.0: pay or accept, no "no"); acceptAction keeps it in the accept bundle
+  (builder + check-autoconsent-cmp-consistency taught acceptAction); added to REJECT_SELF_MANAGED_ACTIONS.
+  RECORDED_HASH 37f9c60d….
+- e2e 1h: stand-in with a random shadow-host id → "Akkoord" pressed, never "Instellen".
+
 ## 11.3.3 — (tools 3.0.28) saved rule on a remembered loop site: once per browser session, then Seamless hides (owner 2026-12-02)
 - Owner's test 2026-12-02 (malwaretips.com, saved accept rule + decline): flicker gone but the banner stayed — the saved
   rule held back and Seamless stayed away (saved rules prevail). Now: getCookieClickerRuleSites() leaves remembered loop

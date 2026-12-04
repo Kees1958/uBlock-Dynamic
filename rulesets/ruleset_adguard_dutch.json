@@ -5804,7 +5804,7 @@
     }
   },
   {
-    "id": 721978,
+    "id": 1303464,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -5842,7 +5842,6 @@
         "cdn.optoutadvertising.com",
         "zsp1.ah.be",
         "zsp1.ah.nl",
-        "x9t7g4m2qk2.azurewebsites.net",
         "kjdsfjisdfjr23.azurewebsites.net",
         "content2.nrc.nl",
         "aa.hwigroup.com",

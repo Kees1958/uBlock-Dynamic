@@ -2197,6 +2197,20 @@
     }
   },
   {
+    "id": 424323,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "agabangmall.com"
+      ],
+      "urlFilter": "||atm.acecounter.com/ac.js?tid=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 1355422,
     "priority": 8002,
     "action": {
