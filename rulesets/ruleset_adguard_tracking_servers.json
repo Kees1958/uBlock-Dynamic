@@ -1,6 +1,6 @@
 [
   {
-    "id": 1606859,
+    "id": 439922,
     "priority": 8000,
     "action": {
       "type": "block"
@@ -3083,6 +3083,7 @@
         "statok.net",
         "statowl.com",
         "stats-iobit-com.us-east-1.elasticbeanstalk.com",
+        "stats.bingr.one",
         "stats.coronalabs.com",
         "stats.curd.io",
         "stats.darkreader.app",
@@ -3770,6 +3771,7 @@
         "wsapi.master.live",
         "wsknow.net",
         "wstats.ageverif.com",
+        "wstats.cyou",
         "wt-eu02.net",
         "wt-safetag.com",
         "wtag.estlier.net",

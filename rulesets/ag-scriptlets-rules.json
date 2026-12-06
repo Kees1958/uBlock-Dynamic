@@ -60257,6 +60257,17 @@
     "hostnames": [
       "zeta-ai.io"
     ],
+    "name": "set-constant",
+    "args": [
+      "googletag._loaded_",
+      "true"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "zeta-ai.io"
+    ],
     "name": "prevent-fetch",
     "args": [
       "tpc.googlesyndication.com/sodar/sodar2.js"
@@ -91391,8 +91402,8 @@
   },
   {
     "hostnames": [
-      "373news.com",
       "50states.com",
+      "373news.com",
       "actugaming.net",
       "altarofgaming.com",
       "anagram-solver.io",
@@ -91403,8 +91414,8 @@
       "buchstaben.com",
       "cafedelites.com",
       "calculatorsoup.com",
-      "carscoops.com",
       "campsitephotos.com",
+      "carscoops.com",
       "celebritynetworth.com",
       "cesoirtv.com",
       "chanto.jp.net",
@@ -91443,6 +91454,7 @@
       "gutefrage.net",
       "hang.hu",
       "hb-nippon.com",
+      "hersfelder-zeitung.de",
       "heureka.cz",
       "hochi.news",
       "hotcopper.com.au",

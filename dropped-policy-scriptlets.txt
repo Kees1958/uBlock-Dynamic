@@ -1,4 +1,4 @@
-Scriptlet rules refused (or, rule A, replaced by a safe project scriptlet) by the scriptlet policy (js/data/scriptlet-policy.js) — 2026-12-04
+Scriptlet rules refused (or, rule A, replaced by a safe project scriptlet) by the scriptlet policy (js/data/scriptlet-policy.js) — 2026-12-06
 199 total: 130 trusted scriptlet from a non-AdGuard source; 37 trusted scriptlet replaced by a safe equivalent; 22 code as argument (creates a <script> element); 2 inserts an external URL into the page (remotely hosted resource); 8 blocked scriptlet family (json-edit changes the data a page receives).
 
 [trusted scriptlet from a non-AdGuard source] https://raw.githubusercontent.com/uBlockOrigin/uAssets/refs/heads/master/filters/filters.txt

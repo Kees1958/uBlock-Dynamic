@@ -17,6 +17,20 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
+## 11.3.6 — (tools 3.0.31) DPG gate out of Seamless surfing; clicker says it can't automate it (owner 2026-12-06)
+- Owner: with 11.3.5 the DPG site hung after two hides — more annoying than clicking. Decided: remove DPG from Seamless
+  surfing; warn in the Cookie consent clicker ("Website requires user click, can't automate" — owner's wording).
+- Removed: rules.json "DPG Media privacy gate", EVAL_DPG_PRIVACY_GATE, the builder's acceptAction and
+  detect.shadowSelector support and its consistency-check branch (no other user). RECORDED_HASH back to 46706eaa…
+  (same snippets as 11.3.2). Kept: the saved-rule clicker's random-shadow-host fallback (generic) and the built-in
+  myprivacy.dpgmedia.nl rule (that page accepts the click).
+- cookie-clicker-picker.js: NOT_AUTOMATABLE_BANNERS (DPG: #pg-accept-btn in an open shadow root on a <body> child) —
+  when present, maybeShowActionDialog() ends the session (endPickingSessionTabWide) and then shows
+  NOT_AUTOMATABLE_TEXT via start-notice.js (after stop(), whose RELEASE hides notices); console.info says why.
+- e2e 1h: the stand-in gate is left alone by Seamless (not pressed, not hidden, lock untouched); launching the picker
+  there logs once and shows the notice.
+- Filter update 2026-12-06 (all lists refreshed; 8 routine attention items, none new).
+
 ## 11.3.5 — (tools 3.0.30) DPG in-page gate drops untrusted clicks → hide + release scroll lock (owner 2026-12-04)
 - Owner: 11.3.4 still not working. Live (owner's Chrome, debug log): the bundle matched "DPG Media privacy gate" and
   pressed #pg-accept-btn; no request followed and the gate stayed. myprivacy-static.dpgmedia.net/consent.js (read

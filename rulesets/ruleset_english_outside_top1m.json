@@ -333,7 +333,7 @@
     }
   },
   {
-    "id": 1800490,
+    "id": 505280,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -353,6 +353,7 @@
         "awswaf.com",
         "azurewebsites.net",
         "b-cdn.net",
+        "bigbrain.gg",
         "blogger.com",
         "bootstrapcdn.com",
         "bunnycdn.ru",

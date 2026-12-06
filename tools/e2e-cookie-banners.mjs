@@ -316,17 +316,30 @@ try {
     const fNone = await fidesRun('/noreject');
     check('decline fallback: no "no" in the banner — nothing pressed (not settings, not accept), banner hidden', fNone.mark === null && fNone.hidden, JSON.stringify(fNone));
 
-    // 1h. (11.3.4) DPG Media's in-page gate (random shadow-host id, drops untrusted clicks like the real one),
-    // decline mode: hidden with the body scroll lock released; never "Instellen".
+    // 1h. (11.3.6, owner's decision 2026-12-06) DPG Media's in-page gate (random shadow-host id, drops untrusted clicks
+    // like the real one) is NOT handled by Seamless surfing any more (hiding it hung the site after a few visits): the
+    // gate stays as it is. Launching the Cookie consent clicker there does not start picking: it shows the owner's
+    // notice and logs why.
+    const pickerLogs = [];
+    function onConsole(msg) { if ( /only takes real mouse clicks/.test(msg.text()) ) { pickerLogs.push(msg.text()); } }
+    page.on('console', onConsole);
     await page.goto(`https://${HOSTS.AD}/`, { waitUntil: 'load' });
     await sleep(PAGE_SETTLE_MS);
     const dpg = await page.evaluate(attr => {
         const host = [ ...document.body.children ].find(h => h.shadowRoot);
         return { mark: document.documentElement.getAttribute(attr), hidden: getComputedStyle(host).display === 'none',
-            scroll: getComputedStyle(document.body).overflow !== 'hidden' };
+            locked: getComputedStyle(document.body).overflow === 'hidden' };
     }, ACCEPTED_ATTR);
-    check('DPG in-page gate (ad.nl / nu.nl, random shadow host, untrusted clicks dropped): hidden, scrolling released, "Instellen" never pressed',
-        dpg.hidden && dpg.scroll && dpg.mark !== 'dpg-configure', JSON.stringify(dpg));
+    check('DPG in-page gate: left alone by Seamless surfing (not pressed, not hidden, page lock untouched)',
+        dpg.mark === null && dpg.hidden === false && dpg.locked, JSON.stringify(dpg));
+    const adTabId = await ext.evaluate(async u => (await chrome.tabs.query({ url: `${u}*` }))[0]?.id, `https://${HOSTS.AD}/`);
+    const launched = await send({ what: 'cookieClickerLaunchPicker', tabId: adTabId });
+    await sleep(PAGE_SETTLE_MS);
+    page.off('console', onConsole);
+    // start-notice.js appends its (closed-shadow) popover host to <html>
+    const noticeShown = await page.evaluate(() => [ ...document.documentElement.children ].some(h => h.hasAttribute('popover')));
+    check('DPG in-page gate: the Cookie consent clicker does not start — it shows "Website requires user click, can\'t automate"',
+        launched?.ok !== false && pickerLogs.length === 1 && noticeShown, `logs ${pickerLogs.length} notice=${noticeShown} launch=${JSON.stringify(launched)}`);
 
     // 2. bbc.com — Seamless surfing OFF (advanced user), so only the cleaner can act
     await send({ what: 'setSecurityConfig', key: 'advancedUser', value: true });

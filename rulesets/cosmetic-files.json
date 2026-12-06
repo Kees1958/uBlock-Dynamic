@@ -9,7 +9,7 @@
     "id": "ruleset_annoyances",
     "specificDataFile": "rulesets/ruleset_annoyances-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_annoyances-cosmetic-loader.js",
-    "v": "181k6lf"
+    "v": "1pdscii"
   },
   {
     "id": "ruleset_adguard_base",
@@ -165,7 +165,7 @@
     "id": "ruleset_easylist_bulgarian",
     "specificDataFile": "rulesets/ruleset_easylist_bulgarian-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_easylist_bulgarian-cosmetic-loader.js",
-    "v": "1jn24kj"
+    "v": "1ichxdc"
   },
   {
     "id": "ruleset_adguard_antiadblock",

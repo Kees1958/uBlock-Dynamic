@@ -154,6 +154,46 @@
     }
   },
   {
+    "id": 1484026,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "zeta-ai.io"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||securepubads.g.doubleclick.net/pagead/managed/js/gpt/m*/pubads_impl.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 105670,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "zeta-ai.io"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest"
+      ],
+      "urlFilter": "||tpc.googlesyndication.com/sodar/sodar2.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 531616,
     "priority": 10001,
     "action": {

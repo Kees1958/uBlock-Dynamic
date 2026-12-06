@@ -243,6 +243,16 @@ const ACTION_HIDE_FLAG_KEY = 'cookieClickerPicker.introSeen';
 // wording shape as the Cosmetic element picker's own notice
 // (picker/picker.js START_NOTICE_TEXT) — keep the two in step (C22).
 const START_NOTICE_TEXT = 'Click the consent button to save it, Esc cancels.';
+// (11.3.6, owner's decision 2026-12-06) Banners that ignore every click not made by a real mouse (isTrusted check), so
+// a saved rule could never answer them. When one is on the page the picker does not start: it shows NOT_AUTOMATABLE_TEXT
+// (the owner's wording) and ends the session. DPG Media's in-page privacy gate (nu.nl, ad.nl …): an OPEN shadow root on
+// a <body> child with a random id per load, holding #pg-accept-btn; its consent.js cancels untrusted clicks on that
+// root (read 2026-12-04). Each entry: name (for the console) + shadowSelector (looked up in the open shadow roots of
+// <body>'s children).
+const NOT_AUTOMATABLE_BANNERS = Object.freeze([
+    Object.freeze({ name: 'DPG Media privacy gate', shadowSelector: '#pg-accept-btn' }),
+]);
+const NOT_AUTOMATABLE_TEXT = 'Website requires user click, can\u2019t automate';
 // Shown as the dialog's own standing explanation of what happens once
 // "Understood" is clicked — plain instructional text, matching
 // picker/picker.js's own INTRO_TEXT style (describes the workflow
@@ -744,8 +754,31 @@ function removeIntroDialog() {
 // detection this comment used to describe is gone; see this file's own
 // comment above, near where DETECTION_STORAGE_KEY used to live, for the
 // full account.)
+// (11.3.6) The banner on this page, if it is one that only takes real mouse clicks — else null.
+function notAutomatableBanner() {
+    for ( const banner of NOT_AUTOMATABLE_BANNERS ) {
+        for ( const host of (document.body ? document.body.children : []) ) {
+            try {
+                if ( host.shadowRoot && host.shadowRoot.querySelector(banner.shadowSelector) ) { return banner; }
+            } catch {
+            }
+        }
+    }
+    return null;
+}
+
 async function maybeShowActionDialog() {
     if ( window.top !== window.self ) { return; }
+    // (11.3.6) A banner that only takes real mouse clicks: say so and end the session — no rule could work here.
+    const unclickable = notAutomatableBanner();
+    if ( unclickable !== null ) {
+        console.info(`[uBlock-Dynamic] Cookie consent clicker: ${unclickable.name} only takes real mouse clicks — not started.`);
+        endPickingSessionTabWide();
+        // After the stop: stop() hides any start notice (its RELEASE), so this one is shown last and stays its
+        // NOTICE_DISPLAY_MS (start-notice.js owns and clears its own timer).
+        self.uBolStartNotice?.show(NOT_AUTOMATABLE_TEXT);
+        return;
+    }
     // Guard: same shape as picker.js's own hideFlag check before
     // showIntro() — if the person already opted out, arm directly
     // without showing the dialog at all, rather than showing it anyway.

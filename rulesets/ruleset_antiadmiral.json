@@ -11,6 +11,25 @@
     }
   },
   {
+    "id": 641444,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "domainType": "thirdParty",
+      "initiatorDomains": [
+        "hersfelder-zeitung.de",
+        "nexusmods.com"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "regexFilter": "^https:\\/\\/[a-z]{3,6}\\.[a-z]+\\.[a-z]{2,5}\\/[a-z0-9]{3,6}\\/[a-z0-9]{3,6}\\/[a-z0-9]{3,6}\\/.+\\.js$",
+      "isUrlFilterCaseSensitive": true
+    }
+  },
+  {
     "id": 1852617,
     "priority": 10000,
     "action": {
@@ -237,24 +256,6 @@
     }
   },
   {
-    "id": 1684751,
-    "priority": 10000,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "domainType": "firstParty",
-      "initiatorDomains": [
-        "will-mixen.de"
-      ],
-      "resourceTypes": [
-        "script"
-      ],
-      "regexFilter": "will-mixen\\.de\\/wp-content\\/cache\\/min\\/1\\/[a-z0-9]{4,5}\\/[a-z0-9]{4,5}\\/[a-z0-9]{4,5}\\/.*\\.js\\?ver=",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
     "id": 262390,
     "priority": 10000,
     "action": {
@@ -313,7 +314,7 @@
     }
   },
   {
-    "id": 1084060,
+    "id": 1842402,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -347,6 +348,7 @@
         "au",
         "awswaf.com",
         "be",
+        "bigbrain.gg",
         "bootstrapcdn.com",
         "br",
         "cdn-apple.com",
@@ -418,7 +420,7 @@
     }
   },
   {
-    "id": 105399,
+    "id": 1354849,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -455,6 +457,7 @@
         "au",
         "awswaf.com",
         "be",
+        "bigbrain.gg",
         "bootstrapcdn.com",
         "br",
         "cdn-apple.com",
@@ -526,7 +529,7 @@
     }
   },
   {
-    "id": 1197686,
+    "id": 36368,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -556,6 +559,7 @@
         "au",
         "awswaf.com",
         "be",
+        "bigbrain.gg",
         "bootstrapcdn.com",
         "br",
         "cdn-apple.com",
@@ -627,7 +631,7 @@
     }
   },
   {
-    "id": 854868,
+    "id": 1973998,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -665,6 +669,7 @@
         "au",
         "awswaf.com",
         "be",
+        "bigbrain.gg",
         "bootstrapcdn.com",
         "br",
         "cdn-apple.com",
@@ -736,7 +741,7 @@
     }
   },
   {
-    "id": 1830656,
+    "id": 1963578,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -779,6 +784,7 @@
         "au",
         "awswaf.com",
         "be",
+        "bigbrain.gg",
         "bootstrapcdn.com",
         "br",
         "cdn-apple.com",
@@ -850,7 +856,7 @@
     }
   },
   {
-    "id": 172457,
+    "id": 870139,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -906,6 +912,7 @@
         "au",
         "awswaf.com",
         "be",
+        "bigbrain.gg",
         "bootstrapcdn.com",
         "br",
         "cdn-apple.com",
@@ -2376,7 +2383,7 @@
     }
   },
   {
-    "id": 1561202,
+    "id": 1664934,
     "priority": 10003,
     "action": {
       "type": "block"
@@ -2454,6 +2461,7 @@
         "gutefrage.net",
         "hang.hu",
         "hb-nippon.com",
+        "hersfelder-zeitung.de",
         "heureka.cz",
         "higherorlowergame.com",
         "hk01.com",
@@ -3440,7 +3448,7 @@
     }
   },
   {
-    "id": 1512523,
+    "id": 818734,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3480,6 +3488,7 @@
         "abilitytoucan.com",
         "abilityworkout.com",
         "abjectattempt.com",
+        "ablebath.info",
         "ablechime.com",
         "aboardamusement.com",
         "aboardfork.com",
@@ -3675,6 +3684,7 @@
         "askdriver.com",
         "asloader.merkur.de",
         "asloader.tz.de",
+        "aspenstorm.pro",
         "aspenzenith.com",
         "aspiringapples.com",
         "aspiringattempt.com",
@@ -3858,6 +3868,7 @@
         "blitzcampaigns.com",
         "blockdial.com",
         "bloomsend.com",
+        "blossomrainbow.pro",
         "blossomstorm.com",
         "bluebellbooks.com",
         "bluebellwillow.com",
@@ -3868,6 +3879,7 @@
         "bluenest.net",
         "bluepontoons.com",
         "bluevinebooks.com",
+        "bluntscalpel.com",
         "blushingbeast.com",
         "blushingbread.com",
         "boardbumpers.com",
@@ -3924,6 +3936,8 @@
         "bravealto.com",
         "bravebone.com",
         "bravecalculator.com",
+        "bravechime.info",
+        "bravecoral.com",
         "bravefork.com",
         "breadbalance.com",
         "breakableinsurance.com",
@@ -3935,6 +3949,8 @@
         "breezyrabbit.com",
         "brewthing.com",
         "brianwould.com",
+        "brightcoral.biz",
+        "brightcoral.pro",
         "brightrock.pro",
         "brighttoe.com",
         "brilliantfaronly.com",
@@ -3958,6 +3974,9 @@
         "bubblygalaxy.com",
         "bubblygrain.biz",
         "bubblyharbor.com",
+        "bubblynest.biz",
+        "bubblynest.info",
+        "bubblynest.mobi",
         "bucketlistbob.com",
         "buddycanvas.com",
         "buffaloviolet.com",
@@ -4043,6 +4062,7 @@
         "caringfinch.com",
         "caringmango.pro",
         "caringmink.com",
+        "caringsnow.com",
         "caringyarn.pro",
         "carloforward.com",
         "carpoolmatch.com",
@@ -4078,11 +4098,13 @@
         "centresales.com",
         "centskeeper.com",
         "certainacorn.com",
+        "certainbagel.com",
         "certainband.com",
         "certaincactus.com",
         "certainchair.com",
         "certainlyyum.com",
         "certainmoss.com",
+        "certainpapaya.pro",
         "certainsugar.com",
         "certainwing.com",
         "chademocharge.com",
@@ -4257,6 +4279,7 @@
         "coolgarden.pro",
         "coolguesthouse.com",
         "coolkidsdistrict.com",
+        "coolsphere.biz",
         "coordinatedcoat.com",
         "copperstills.net",
         "copycarpenter.com",
@@ -4265,6 +4288,7 @@
         "copytweaks.com",
         "copyvibes.com",
         "coralcranes.com",
+        "coralrainbow.biz",
         "coralreverie.com",
         "coralwatches.com",
         "corgibeachday.com",
@@ -4278,6 +4302,7 @@
         "cosplaygalaxy.com",
         "costumeoffers.com",
         "costwinner.com",
+        "countercommon.com",
         "couponbright.com",
         "couponrail.com",
         "courageousbaby.com",
@@ -4363,6 +4388,7 @@
         "cutsmarter.net",
         "cyclinghere.com",
         "cyclonebamboo.com",
+        "cyclonesand.com",
         "cyclopsdial.com",
         "daddyobesity.com",
         "daffodilacorn.com",
@@ -4383,15 +4409,20 @@
         "dandyglow.com",
         "dapperdiscussion.com",
         "darkartsyoga.com",
+        "darklinear.net",
         "darngavel.com",
         "dashingdrop.com",
         "dataconsumed.com",
+        "datagrapes.com",
         "datapickles.com",
         "datastoried.com",
         "dawnsunset.me",
         "dawnsunset.org",
+        "dawnwaterfall.biz",
+        "dawnwaterfall.mobi",
         "daybreaklights.com",
         "dazzlescript.com",
+        "dazzlingalmond.biz",
         "dazzlingbass.com",
         "dazzlingbonnet.biz",
         "dazzlingbook.com",
@@ -4502,6 +4533,7 @@
         "doubtdrawer.com",
         "downknottily.com",
         "dq95d35.com",
+        "dragcal.com",
         "dragonbats.com",
         "dragonflyrock.com",
         "dragontamer.net",
@@ -4569,6 +4601,7 @@
         "eekknightsoon.com",
         "effervescentcoral.com",
         "effervescentvista.com",
+        "efficientbook.biz",
         "efficientdenim.com",
         "efficientfrog.com",
         "efficientlilac.com",
@@ -4651,6 +4684,7 @@
         "excellentwave.me",
         "exceptlone.com",
         "excitedazalea.com",
+        "excitedfarm.com",
         "excitedloaf.com",
         "excitingdates.com",
         "excitingtub.com",
@@ -4683,6 +4717,7 @@
         "fairbonnet.com",
         "fairfeeling.com",
         "fairiesbranch.com",
+        "fairpatch.com",
         "fairygaze.com",
         "faithrowold.com",
         "fakedisguise.com",
@@ -4755,6 +4790,7 @@
         "findpenny.com",
         "findyourdelight.com",
         "finebucket.info",
+        "finecomet.biz",
         "finelotus.com",
         "firecatfilms.com",
         "fireworkcamp.com",
@@ -4879,6 +4915,8 @@
         "functionalcrown.com",
         "functionalfeather.com",
         "funkpit.com",
+        "funnycocoa.biz",
+        "funnycocoa.info",
         "funoverbored.com",
         "funoverflow.com",
         "funtoyplanet.com",
@@ -4961,11 +4999,13 @@
         "globalorders.net",
         "gloomyseason.com",
         "gloriousacorn.com",
+        "gloriousalder.com",
         "gloriousbeef.com",
         "gloriousberry.info",
         "gloriousberry.pro",
         "glowinghoney.mobi",
         "glowingmeadow.com",
+        "glowingstream.com",
         "go.andwonderful.com",
         "goatbillions.com",
         "goblinindex.com",
@@ -5074,6 +5114,7 @@
         "hardsixhockey.net",
         "harmfulnow.com",
         "harmonywing.com",
+        "hawk.adorablebonnet.biz",
         "hayweb.net",
         "hazmatworkshop.com",
         "headbandeau.com",
@@ -5095,6 +5136,7 @@
         "helpflame.com",
         "helpfulavenue.com",
         "helpfulbrass.com",
+        "helpfulbrush.com",
         "helpfulgate.com",
         "helpfulmaple.com",
         "helpfulmusic.biz",
@@ -5464,6 +5506,7 @@
         "lovesbooks.com",
         "loveseashore.com",
         "lovingflag.com",
+        "lovingmelon.biz",
         "lovingmetal.com",
         "lovingwave.biz",
         "lowercases.com",
@@ -5499,6 +5542,7 @@
         "magicalblouse.com",
         "magicalcarrot.com",
         "magicalcocoa.com",
+        "magicalfern.info",
         "magicaljoin.com",
         "magicalpiano.com",
         "magicalrecord.info",
@@ -5972,10 +6016,12 @@
         "plainsunset.com",
         "planebasin.com",
         "plantcourse.com",
+        "plantdahlia.com",
         "plantscafe.net",
         "plantviolet.com",
         "playerhappy.com",
         "playerscache.com",
+        "playfulbuffet.com",
         "playfulglove.com",
         "playfulharbor.info",
         "playfulriver.com",
@@ -6024,6 +6070,7 @@
         "positivecello.com",
         "positivefarm.me",
         "positivepalm.com",
+        "positivepond.com",
         "possibleboats.com",
         "possiblepencil.com",
         "potatoinvention.com",
@@ -6128,6 +6175,7 @@
         "quietknowledge.com",
         "quietlythough.com",
         "quietnight.info",
+        "quietspoon.biz",
         "quillkick.com",
         "quiltruler.com",
         "quirkybliss.com",
@@ -6157,6 +6205,7 @@
         "rainsphere.pro",
         "rainstormbloom.com",
         "raintwig.com",
+        "rainviolet.com",
         "rainyhand.com",
         "rainyrule.com",
         "ramartworks.com",
@@ -6721,6 +6770,8 @@
         "springsister.com",
         "springsnails.com",
         "sproutingbag.com",
+        "spruceplant.biz",
+        "spruceplant.pro",
         "sprysummit.com",
         "spuriousair.com",
         "spurioussquirrel.com",
@@ -6952,6 +7003,8 @@
         "texturetrick.com",
         "thanabaft.com",
         "thankfulbelt.com",
+        "thankfulbucket.biz",
+        "thankfulbucket.mobi",
         "thankfulfalcon.com",
         "thankfulscarf.com",
         "thatopenly.com",
@@ -7053,6 +7106,7 @@
         "traderbyte.com",
         "tradetooth.com",
         "trafficviews.com",
+        "trailpark.biz",
         "trailwind.biz",
         "trailwind.info",
         "trailwind.me",
@@ -7158,6 +7212,7 @@
         "upbeatdualyahoo.com",
         "upbeatmeadow.com",
         "upbeatpearl.com",
+        "upbeatpuppy.com",
         "upbeatspring.com",
         "upgradeyoga.com",
         "uppitytime.com",
@@ -7253,6 +7308,7 @@
         "wanmatures.com",
         "wantingwindow.com",
         "warmafterthought.com",
+        "warmbird.mobi",
         "warmlyanti.com",
         "warmrobin.com",
         "warnwing.com",
@@ -7288,6 +7344,7 @@
         "wellgroomedapparel.com",
         "wellgroomedhydrant.com",
         "westsideglobe.com",
+        "whaledrizzle.com",
         "whatfastfen.com",
         "whatinstancedeck.com",
         "whatwetly.com",
@@ -7397,7 +7454,18 @@
         "wrongwound.com",
         "wtaccesscontrol.com",
         "xovq5nemr.com",
-        "yachtloft.com",
+        "yachtloft.com"
+      ]
+    }
+  },
+  {
+    "id": 1211179,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
         "yahoojagged.com",
         "yahoolock.com",
         "yakunitfall.com",
@@ -7446,18 +7514,7 @@
         "zonegroove.com",
         "zonewedgeshaft.com",
         "zowieamid.com",
-        "zowiedead.com"
-      ]
-    }
-  },
-  {
-    "id": 1078876,
-    "priority": 10000,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "requestDomains": [
+        "zowiedead.com",
         "zowiejump.com",
         "ad-shield.cc",
         "adsinteractive.com",

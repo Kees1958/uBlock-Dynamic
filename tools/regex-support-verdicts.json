@@ -1093,6 +1093,11 @@
       "reason": "memoryLimitExceeded",
       "chrome": "Chrome/153.0.8010.12"
     },
+    "ci:will-mixen\\.de\\/wp-content\\/cache\\/min\\/1\\/[a-z0-9]{3,6}\\/[a-z0-9]{3,6}\\/[a-z0-9]{3,6}\\/.+\\.js\\?ver=": {
+      "supported": false,
+      "reason": "memoryLimitExceeded",
+      "chrome": "Chrome/153.0.8010.12"
+    },
     "ci:will-mixen\\.de\\/wp-content\\/cache\\/min\\/1\\/[a-z0-9]{4,5}\\/[a-z0-9]{4,5}\\/[a-z0-9]{4,5}\\/.*\\.js\\?ver=": {
       "supported": true,
       "chrome": "Chrome/153.0.8010.12"
@@ -1301,6 +1306,10 @@
       "chrome": "Chrome/153.0.8010.12"
     },
     "cs:^https:\\/\\/[a-z]{3,5}\\.[a-z]{10,14}\\.top\\/[a-z]{10,16}\\/[a-z]{5,6}(?:\\?d=\\d)?$": {
+      "supported": true,
+      "chrome": "Chrome/153.0.8010.12"
+    },
+    "cs:^https:\\/\\/[a-z]{3,6}\\.[a-z]+\\.[a-z]{2,5}\\/[a-z0-9]{3,6}\\/[a-z0-9]{3,6}\\/[a-z0-9]{3,6}\\/.+\\.js$": {
       "supported": true,
       "chrome": "Chrome/153.0.8010.12"
     },

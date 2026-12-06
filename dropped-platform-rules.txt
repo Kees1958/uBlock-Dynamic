@@ -1,5 +1,5 @@
-Rules left out because their list marks them for another platform (tools/build/list-directives.mjs) — 2026-12-04
-5968 total: 3466 inside an !#if block for another platform; 2502 platform hint excludes AdGuard Chrome MV3.
+Rules left out because their list marks them for another platform (tools/build/list-directives.mjs) — 2026-12-06
+5969 total: 3467 inside an !#if block for another platform; 2502 platform hint excludes AdGuard Chrome MV3.
 
 [inside an !#if block for another platform] https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/AnnoyancesFilter/Cookies/sections/cookies_specific.txt
     ||consent.*.de^$other
@@ -477,6 +477,8 @@ Rules left out because their list marks them for another platform (tools/build/l
     @@||peeplayer.com/psz/ad$image
 [inside an !#if block for another platform] https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/BaseFilter/sections/antiadblock.txt
     @@$xmlhttprequest,domain=peeplayer.com
+[inside an !#if block for another platform] https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/BaseFilter/sections/antiadblock.txt
+    @@||securepubads.g.doubleclick.net/pagead/managed/js/gpt/m*/pubads_impl.js$script,domain=zeta-ai.io
 [inside an !#if block for another platform] https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/BaseFilter/sections/antiadblock.txt
     @@||tpc.googlesyndication.com/sodar/sodar2.js$xmlhttprequest,domain=zeta-ai.io
 [inside an !#if block for another platform] https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/BaseFilter/sections/antiadblock.txt
@@ -9139,6 +9141,14 @@ Rules left out because their list marks them for another platform (tools/build/l
     @@||googletagmanager.com/gtm.js$script,domain=muropaketti.com
 [inside an !#if block for another platform] https://raw.githubusercontent.com/finnish-easylist-addition/finnish-easylist-addition/master/Finland_adb.txt
     @@||pubads.g.doubleclick.net/gampad/ads?*sanavelho*$xmlhttprequest,domain=imasdk.googleapis.com
+[inside an !#if block for another platform] https://raw.githubusercontent.com/hufilter/hufilter/master/sections/adguard-specific/unbreak.txt
+    @@||adocean.pl^$script,domain=menetrendek.hu
+[inside an !#if block for another platform] https://raw.githubusercontent.com/hufilter/hufilter/master/sections/adguard-specific/ads.txt
+    prohardver.hu,mobilarena.hu,logout.hu,hardverapro.hu##div:has(> h4 + div[style*="calc"])
+[inside an !#if block for another platform] https://raw.githubusercontent.com/hufilter/hufilter/master/sections/adguard-specific/ads.txt
+    prohardver.hu,mobilarena.hu,logout.hu,hardverapro.hu##.slotHeader > :first-child:not(.search-bar)
+[inside an !#if block for another platform] https://raw.githubusercontent.com/hufilter/hufilter/master/sections/adguard-specific/ads.txt
+    444.hu##div[id^="444_nyito_"]
 [inside an !#if block for another platform] https://raw.githubusercontent.com/hufilter/hufilter/master/sections/adguard-specific/antiadblock.txt
     naphire.hu#@#.adunit
 [inside an !#if block for another platform] https://raw.githubusercontent.com/hufilter/hufilter/master/sections/adguard-specific/antiadblock.txt
@@ -9159,14 +9169,6 @@ Rules left out because their list marks them for another platform (tools/build/l
     tv2play.hu#@#.adBlock
 [inside an !#if block for another platform] https://raw.githubusercontent.com/hufilter/hufilter/master/sections/adguard-specific/antiadblock.txt
     tv2play.hu#@#.ad-text
-[inside an !#if block for another platform] https://raw.githubusercontent.com/hufilter/hufilter/master/sections/adguard-specific/ads.txt
-    prohardver.hu,mobilarena.hu,logout.hu,hardverapro.hu##div:has(> h4 + div[style*="calc"])
-[inside an !#if block for another platform] https://raw.githubusercontent.com/hufilter/hufilter/master/sections/adguard-specific/ads.txt
-    prohardver.hu,mobilarena.hu,logout.hu,hardverapro.hu##.slotHeader > :first-child:not(.search-bar)
-[inside an !#if block for another platform] https://raw.githubusercontent.com/hufilter/hufilter/master/sections/adguard-specific/ads.txt
-    444.hu##div[id^="444_nyito_"]
-[inside an !#if block for another platform] https://raw.githubusercontent.com/hufilter/hufilter/master/sections/adguard-specific/unbreak.txt
-    @@||adocean.pl^$script,domain=menetrendek.hu
 [inside an !#if block for another platform] https://raw.githubusercontent.com/DandelionSprout/adfilt/master/NorwegianList.txt
     @@||vgtv.no^$ghide
 [inside an !#if block for another platform] https://raw.githubusercontent.com/DandelionSprout/adfilt/master/NorwegianList.txt
@@ -10396,7 +10398,7 @@ Rules left out because their list marks them for another platform (tools/build/l
 [inside an !#if block for another platform] https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-general.txt
     /^https:\/\/[0-9a-z-][0-9a-z-][0-9a-z-][0-9a-z-][0-9a-z-]?[0-9a-z-]?[0-9a-z-]?\.[cins][cehlo][imotu][cp]?k?\/js\/responsive\.js$/$script,third-party,match-case,to=com|click|icu|net|shop
 [inside an !#if block for another platform] https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-general.txt
-    alpin.de,boersennews.de,chefkoch.de,chip.de,clever-tanken.de,desired.de,donnerwetter.de,fanfiktion.de,focus.de,formel1.de,frustfrei-lernen.de,gewinnspiele.tv,giga.de,gut-erklaert.de,kino.de,messen.de,nickles.de,nordbayern.de,spielfilm.de,teltarif.de,unsere-helden.com,weltfussball.at,watson.de,moviepilot.de,mactechnews.de,sport1.de,welt.de,sport.de,gmx.net,web.de##^script:has-text(DisplayAcceptableAdIfAdblocked)
+    alpin.de,boersennews.de,chefkoch.de,chip.de,clever-tanken.de,desired.de,donnerwetter.de,fanfiktion.de,faz.net,focus.de,formel1.de,frustfrei-lernen.de,gewinnspiele.tv,giga.de,gmx.net,gut-erklaert.de,kino.de,mactechnews.de,messen.de,moviepilot.de,nickles.de,nordbayern.de,spielfilm.de,sport.de,sport1.de,teltarif.de,unsere-helden.com,watson.de,web.de,welt.de,weltfussball.at##^script:has-text(DisplayAcceptableAdIfAdblocked)
 [inside an !#if block for another platform] https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-general.txt
     teltarif.de##^script:has-text(adslotFilledByCriteo)
 [inside an !#if block for another platform] https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-general.txt
@@ -10618,7 +10620,7 @@ Rules left out because their list marks them for another platform (tools/build/l
 [inside an !#if block for another platform] https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-general.txt
     neowin.net,newatlas.com,nextchessmove.com,razzball.com##^script:has-text(head.appendChild.bind)
 [inside an !#if block for another platform] https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-general.txt
-    9gag.com,1000rr.net,adrenaline.com.br,akinator.com,and-more.co,animalia.bio,astro-seek.com,aternos.org,augustacrime.com,automobile-catalog.com,az-online.de,bab.la,babla.*,base64decode.org,boardingarea.com,buchstaben.com,calculatorsoup.com,canuckaudiomart.com,carsized.com,collinsdictionary.com,crosswordsolver.com,culturequizz.com,daveockop.com,dict.cc,dictionary.cambridge.org,dictionnaire.lerobert.com,divinedaolibrary.com,doviz.com,egitim.net.tr,eponuda.com,euronews.com,exceljet.net,fandom.com,fossbytes.com,fr.de,freemcserver.net,game8.jp,gamewith.jp,gerbeaud.com,gezondnu.nl,girlschannel.net,happyinshape.com,hb-nippon.com,helpdeskgeek.com,higherorlowergame.com,hna.de,hochi.news,hollywoodlife.com,houseandgarden.co,index.hr,itavisen.no,izurvive.com,km77.com,kprofiles.com,kreuzwortraetsel.de,latlong.net,ldoceonline.com,lejdd.fr,livescience.com,looopings.nl,lootlemon.com,mamastar.jp,merinfo.se,merkur.de,minecraftskins.com,motorbikecatalog.com,motscroises.fr,mrexcel.com,murlok.io,myinstants.com,namemc.com,nemzetisport.hu,neopets.com,neoseeker.com,neowin.net,newatlas.com,nextchessmove.com,nikkansports.com,oeffnungszeitenbuch.de,onemileatatime.com,onlineradiobox.com,optionsprofitcalculator.com,oraridiapertura24.it,oxfordlearnersdictionaries.com,pakkotoisto.com,perezhilton.com,pinterpoin.com,pons.com,ppatour.com,razzball.com,relogioonline.com.br,reneweconomy.com.au,reverso.net,rotowire.com,saita-puls.com,satkurier.pl,scribd.com,sinemalar.com,skinmc.net,slideshare.net,sms24.me,songfacts.com,the-crossword-solver.com,thelayoff.com,thetorquereport.com,thingiverse.com,timeful.app,torontosun.com,toyokeizai.net,travelingformiles.com,trilltrill.jp,tunebat.com,tvtv.ca,tvtv.us,ukaudiomart.com,urbandictionary.com,urldecoder.org,usaudiomart.com,vclock.com,watchdocumentaries.com,welt.de,willyweather.*,word-grabber.com,wordshake.com,wort-suchen.de,wykop.pl##^script[data-cfasync="false"][nowprocket]
+    9gag.com,1000rr.net,adrenaline.com.br,akinator.com,and-more.co,animalia.bio,astro-seek.com,aternos.org,augustacrime.com,automobile-catalog.com,az-online.de,bab.la,babla.*,base64decode.org,boardingarea.com,buchstaben.com,calculatorsoup.com,canuckaudiomart.com,carsized.com,collinsdictionary.com,crosswordsolver.com,culturequizz.com,daveockop.com,dict.cc,dictionary.cambridge.org,dictionnaire.lerobert.com,divinedaolibrary.com,doviz.com,egitim.net.tr,eponuda.com,euronews.com,exceljet.net,fandom.com,fossbytes.com,fr.de,freemcserver.net,game8.jp,gamewith.jp,gerbeaud.com,gezondnu.nl,girlschannel.net,happyinshape.com,hb-nippon.com,helpdeskgeek.com,hersfelder-zeitung.de,higherorlowergame.com,hna.de,hochi.news,hollywoodlife.com,houseandgarden.co,index.hr,itavisen.no,izurvive.com,km77.com,kprofiles.com,kreuzwortraetsel.de,latlong.net,ldoceonline.com,lejdd.fr,livescience.com,looopings.nl,lootlemon.com,mamastar.jp,merinfo.se,merkur.de,minecraftskins.com,motorbikecatalog.com,motscroises.fr,mrexcel.com,murlok.io,myinstants.com,namemc.com,nemzetisport.hu,neopets.com,neoseeker.com,neowin.net,newatlas.com,nextchessmove.com,nikkansports.com,oeffnungszeitenbuch.de,onemileatatime.com,onlineradiobox.com,optionsprofitcalculator.com,oraridiapertura24.it,oxfordlearnersdictionaries.com,pakkotoisto.com,perezhilton.com,pinterpoin.com,pons.com,ppatour.com,razzball.com,relogioonline.com.br,reneweconomy.com.au,reverso.net,rotowire.com,saita-puls.com,satkurier.pl,scribd.com,sinemalar.com,skinmc.net,slideshare.net,sms24.me,songfacts.com,the-crossword-solver.com,thelayoff.com,thetorquereport.com,thingiverse.com,timeful.app,torontosun.com,toyokeizai.net,travelingformiles.com,trilltrill.jp,tunebat.com,tvtv.ca,tvtv.us,ukaudiomart.com,urbandictionary.com,urldecoder.org,usaudiomart.com,vclock.com,watchdocumentaries.com,welt.de,willyweather.*,word-grabber.com,wordshake.com,wort-suchen.de,wykop.pl##^script[data-cfasync="false"][nowprocket]
 [inside an !#if block for another platform] https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-general.txt
     bloxd.io##^template:content(script[data-cfasync="false"][nowprocket])
 [inside an !#if block for another platform] https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-general.txt

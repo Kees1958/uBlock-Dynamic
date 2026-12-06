@@ -1638,6 +1638,21 @@
     }
   },
   {
+    "id": 475627,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "domainType": "firstParty",
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||press.lv/banners/ads.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 100403,
     "priority": 10002,
     "action": {

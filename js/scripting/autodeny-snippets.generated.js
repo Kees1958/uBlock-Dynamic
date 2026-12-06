@@ -29,7 +29,7 @@
     const RETRY_MAX_ATTEMPTS = 8;
     // (11.3.2) Decline mode's shared reject fallback — see REJECT_FALLBACK_WAIT_PASSES in the builder for the rules.
     const USE_REJECT_FALLBACK = true;
-    const REJECT_SELF_MANAGED_ACTIONS = ["EVAL_DECLINE_BY_SELECTORS","EVAL_APPCONSENT_REJECT","EVAL_HIDE_ONLY","EVAL_DPG_PRIVACY_GATE"];
+    const REJECT_SELF_MANAGED_ACTIONS = ["EVAL_DECLINE_BY_SELECTORS","EVAL_APPCONSENT_REJECT","EVAL_HIDE_ONLY"];
     const REJECT_FALLBACK_WAIT_PASSES = 3;
     const REJECT_RE = new RegExp("\\b(reject|decline|deny|refuse|disagree|opt.?out)|do ?n[o']t (accept|agree|consent)|only (necessary|essential|required)|ablehnen|verweigern|nur (notwendige|essenzielle|erforderliche)|weigeren|afwijzen|alleen (noodzakelijke|functionele|essenti)|niet akkoord|refuser|rejeter|continu(e|er) (without|sans) accept|rechazar|rifiuta|rejeitar|recusar|odrzu|avvisa|afvis|hylk|odmítn|elutasít", 'i');
     const NOT_REJECT_RE = new RegExp("\\b(accept|agree|allow|ok|got it)\\b|akzept|zustimm|erlaub|accepte|aceptar|accett|accepteren|akkoord gaan|toestaan|setting|preferen|manage|customi|\\boptions\\b|einstellung|instelling|paramètr|parametr|configur|impostaz|personali|more|details|info|policy|richtlijn", 'i');
@@ -706,22 +706,6 @@
         return true;   // an unexpected failure must not keep the bundle retrying forever
     
     },
-    EVAL_DPG_PRIVACY_GATE: function() {
-        try {
-            for ( const host of (document.body ? document.body.children : []) ) {
-                const btn = host.shadowRoot ? host.shadowRoot.querySelector('#pg-accept-btn') : null;
-                if ( !btn ) { continue; }
-                btn.click();
-                host.style.setProperty('display', 'none', 'important');
-                const body = document.body.style;
-                if ( body.overflow === 'hidden' ) { body.removeProperty('overflow'); }
-                if ( body.height === '100vh' ) { body.removeProperty('height'); }
-                return true;
-            }
-        } catch {}
-        return false;
-    
-    },
     };
 
     const RULES = [
@@ -1345,14 +1329,6 @@
                 ".button.decline"
             ]
         }
-    },
-    {
-        "name": "DPG Media privacy gate",
-        "detect": {
-            "shadowSelector": "#pg-accept-btn"
-        },
-        "hideSelector": null,
-        "action": "EVAL_DPG_PRIVACY_GATE"
     }
 ];
 
@@ -1511,12 +1487,6 @@
         try {
             if ( rule.detect.global && window[rule.detect.global] !== undefined ) { return true; }
             if ( rule.detect.selector && document.querySelector(rule.detect.selector) ) { return true; }
-            // (11.3.4) a banner inside an OPEN shadow root on one of <body>'s children (random host id, e.g. DPG Media)
-            if ( rule.detect.shadowSelector && document.body ) {
-                for ( const host of document.body.children ) {
-                    if ( host.shadowRoot && host.shadowRoot.querySelector(rule.detect.shadowSelector) ) { return true; }
-                }
-            }
         } catch {}
         return false;
     }

@@ -1,6 +1,6 @@
-Regex (regexFilter) rules — 2026-12-04
+Regex (regexFilter) rules — 2026-12-06
 Shipped: 224 in 22 ruleset(s): ruleset_adguard_base 121, ruleset_adguard_base_unsafe 1, ruleset_agbase_overflow_german 2, ruleset_agbase_overflow_polish 1, ruleset_agbase_overflow_czech_slovak 1, ruleset_agbase_overflow_bulgarian 1, ruleset_agbase_overflow_nordic 3, ruleset_agbase_overflow_other 1, ruleset_adguard_german 8, ruleset_adguard_french 2, ruleset_adguard_spanish 7, ruleset_easylist_italian 2, ruleset_easylist_polish 21, ruleset_easylist_portuguese 3, ruleset_easylist_latvian 3, ruleset_hungarian 1, ruleset_easylist_nordic 7, ruleset_easylist_bulgarian 7, ruleset_adguard_antiadblock 19, ruleset_english_outside_top1m 7, ruleset_english_outside_top1m_unsafe 1, ruleset_antiadmiral 5.
-Dropped: 77.
+Dropped: 78.
 
 [ruleset_annoyances] Chrome: memoryLimitExceeded
     /^https?:\/\/.*\/[a-z0-9A-Z_]{2,15}\.(php|jx|jsx|1ph|jsf|jz|jsm|j$)/
@@ -156,3 +156,5 @@ Dropped: 77.
     /^(?!.*(mega.co.nz|mega.nz|libs.baidu.com|ilfcdn.li|bytecdntp.com|doodcdn.io|intensedebate.com|vixcloud.co|cdn.plyr.io|rsc.cdn77.org|linkvertise.com|fastly.net|statically.io|sharecast.ws|b-cdn.net|bunnycdn.ru|bootstrapcdn.com|cdn.ampproject.org|cloudflare.com|cdn.staticfile.org|disqus.com|disquscdn.com|dmca.com|ebacdn.com|facebook.net|fastlylb.net|fbcdn.net|fluidplayer.com|fontawesome.com|github.io|google.com|googleapis.com|googletagmanager.com|gstatic.com|jquery.com|jsdelivr.net|jwpcdn.com|jwplatform.com|recaptcha.net|shrink.pe|twitter.com|ulogin.ru|unpkg.com|userapi.com|vidazoo.com|(\/\/|\.)vk\.com|yandex.|yastatic.net|ytimg.com|zencdn.net|player|youtube.com|cackle.me|googleoptimize.com|vuukle.com|chatango.com|twimg.com|google-analytics.com|hcaptcha.com|media-imdb.com|blogger.com|hwcdn.net|instagram.com|wp.com|fastcomments.com|plyr.io|imgsmail.ru|cloudflare.net|rabbitstream.net|ko-fi.com|wsimg.com|sharethis.com|utteranc.es|cloudflareinsights.com|tailwindcss.com|capo6play.com|alicdn.com|(\/\/|\.)x\.com)).*$/
 [ruleset_english_outside_top1m] Chrome: memoryLimitExceeded
     /:\/\/studopedia\.(org|su|info)\/\w{32}.js/
+[ruleset_antiadmiral] Chrome: memoryLimitExceeded
+    /will-mixen\.de\/wp-content\/cache\/min\/1\/[a-z0-9]{3,6}\/[a-z0-9]{3,6}\/[a-z0-9]{3,6}\/.+\.js\?ver=/

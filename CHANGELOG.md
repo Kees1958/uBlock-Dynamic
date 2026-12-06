@@ -4,6 +4,13 @@ Short, per-release summary of what changed — no implementation detail.
 Lives in the project's docs (since 10.1.4 it is no longer shipped inside the
 extension). The full technical account is CHANGELOG_HISTORY.md.
 
+## 11.3.6
+- **DPG Media sites (nu.nl, ad.nl …) are no longer handled automatically.** Hiding their privacy window made the
+  site hang after a few visits, so uBD now leaves it to you: click it once yourself.
+- **The Cookie consent clicker explains when it can't help:** on such a window it shows "Website requires user
+  click, can't automate" instead of starting.
+- **Filter lists updated** (6 December 2026).
+
 ## 11.3.5
 - **nu.nl, ad.nl and other DPG sites are readable again.** DPG's new privacy window ignores clicks that don't come
   from a real mouse, so uBD now hides it and unlocks scrolling instead (no answer is given).
