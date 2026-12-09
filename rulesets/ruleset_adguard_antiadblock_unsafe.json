@@ -17,7 +17,7 @@
     }
   },
   {
-    "id": 1495505,
+    "id": 908815,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -30,18 +30,17 @@
         "apkdelisi.net",
         "apkmagic.com.ar",
         "audiobooks4soul.com",
-        "brasilsimulatormods.com",
         "cardiagn.com",
         "daotranslate.com",
         "desktophut.com",
         "downloadcursos.top",
         "ezaudiobookforsoul.com",
+        "fapdrop.com",
         "filecr.com",
         "freedidi.com",
         "freegogpcgames.com",
         "globalrph.com",
         "globfone.com",
-        "hentaiseason.com",
         "hulnews.top",
         "karanpc.com",
         "kisahdunia.com",
@@ -54,6 +53,7 @@
         "seriesperu.com",
         "taodung.com",
         "texture-packs.com",
+        "thecustomrom.com",
         "uiiumovie.com",
         "uiiumovie.fun",
         "vfxdownload.net",
@@ -436,6 +436,43 @@
       ],
       "resourceTypes": [
         "script"
+      ],
+      "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 317061,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "zippyshare.day"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest"
+      ],
+      "urlFilter": "||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1990274,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/google-ima.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "onefootball.com"
       ],
       "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3.js",
       "isUrlFilterCaseSensitive": false
@@ -1273,27 +1310,6 @@
     }
   },
   {
-    "id": 938397,
-    "priority": 10001,
-    "action": {
-      "type": "redirect",
-      "redirect": {
-        "extensionPath": "/web_accessible_resources/noop.js"
-      }
-    },
-    "condition": {
-      "initiatorDomains": [
-        "premierfantasytools.com"
-      ],
-      "resourceTypes": [
-        "script",
-        "xmlhttprequest"
-      ],
-      "urlFilter": "||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
     "id": 343205,
     "priority": 10003,
     "action": {
@@ -1314,7 +1330,7 @@
     }
   },
   {
-    "id": 1389687,
+    "id": 1808635,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -1324,7 +1340,6 @@
     },
     "condition": {
       "initiatorDomains": [
-        "claireguessthousand.com",
         "voe.sx"
       ],
       "resourceTypes": [

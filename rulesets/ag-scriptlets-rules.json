@@ -371,6 +371,17 @@
   },
   {
     "hostnames": [
+      "bliz.com"
+    ],
+    "name": "set-cookie",
+    "args": [
+      "popupVisited",
+      "true"
+    ],
+    "ruleset": "ruleset_annoyances"
+  },
+  {
+    "hostnames": [
       "blog.bytebytego.com"
     ],
     "name": "trusted-set-local-storage-item",
@@ -577,17 +588,6 @@
   },
   {
     "hostnames": [
-      "chocolatey.org"
-    ],
-    "name": "set-cookie",
-    "args": [
-      "chocolatey_hide_packages_disclaimer",
-      "true"
-    ],
-    "ruleset": "ruleset_annoyances"
-  },
-  {
-    "hostnames": [
       "chubbycable.com"
     ],
     "name": "trusted-set-local-storage-item",
@@ -627,17 +627,6 @@
     "args": [
       "ips4_bacalltoactionpopup",
       "$now$"
-    ],
-    "ruleset": "ruleset_annoyances"
-  },
-  {
-    "hostnames": [
-      "compo.de"
-    ],
-    "name": "set-cookie",
-    "args": [
-      "popup546372437",
-      "true"
     ],
     "ruleset": "ruleset_annoyances"
   },
@@ -1034,12 +1023,12 @@
   },
   {
     "hostnames": [
-      "fahrradmanufaktur.de"
+      "factually.co"
     ],
-    "name": "set-cookie",
+    "name": "set-local-storage-item",
     "args": [
-      "newsletterBox",
-      "1"
+      "newsletter-subscribed",
+      "true"
     ],
     "ruleset": "ruleset_annoyances"
   },
@@ -1051,6 +1040,17 @@
     "args": [
       "new_overlay_uchazeci_open",
       "1"
+    ],
+    "ruleset": "ruleset_annoyances"
+  },
+  {
+    "hostnames": [
+      "fallinginreverse.com"
+    ],
+    "name": "trusted-set-cookie",
+    "args": [
+      "newsletter-newsletter-popup",
+      "opened"
     ],
     "ruleset": "ruleset_annoyances"
   },
@@ -1138,6 +1138,17 @@
     "name": "set-cookie",
     "args": [
       "map_new_features_new_flightradar24_com_label_options",
+      "1"
+    ],
+    "ruleset": "ruleset_annoyances"
+  },
+  {
+    "hostnames": [
+      "flowwow.com"
+    ],
+    "name": "set-cookie",
+    "args": [
+      "closed-black-banner",
       "1"
     ],
     "ruleset": "ruleset_annoyances"
@@ -1394,17 +1405,6 @@
     "args": [
       "hd_newsletter_modal_seen",
       "1"
-    ],
-    "ruleset": "ruleset_annoyances"
-  },
-  {
-    "hostnames": [
-      "hdfilmdelisi.one"
-    ],
-    "name": "trusted-set-local-storage-item",
-    "args": [
-      "push-prompt-dismissed",
-      "$now$"
     ],
     "ruleset": "ruleset_annoyances"
   },
@@ -1727,6 +1727,17 @@
   },
   {
     "hostnames": [
+      "katfile.com"
+    ],
+    "name": "abort-current-inline-script",
+    "args": [
+      "$",
+      "kModal"
+    ],
+    "ruleset": "ruleset_annoyances"
+  },
+  {
+    "hostnames": [
       "kentonline.co.uk"
     ],
     "name": "prevent-setInterval",
@@ -1927,17 +1938,6 @@
     "args": [
       "DOMContentLoaded",
       "modal-discount-day"
-    ],
-    "ruleset": "ruleset_annoyances"
-  },
-  {
-    "hostnames": [
-      "lkslodz.pl"
-    ],
-    "name": "set-cookie",
-    "args": [
-      "modal_rss",
-      "true"
     ],
     "ruleset": "ruleset_annoyances"
   },
@@ -2897,17 +2897,6 @@
   },
   {
     "hostnames": [
-      "rvdynasty.com"
-    ],
-    "name": "set-cookie",
-    "args": [
-      "standard-popup",
-      "true"
-    ],
-    "ruleset": "ruleset_annoyances"
-  },
-  {
-    "hostnames": [
       "scientificamerican.com"
     ],
     "name": "remove-class",
@@ -3166,6 +3155,16 @@
     "args": [
       "iqitpopup_8234",
       "1"
+    ],
+    "ruleset": "ruleset_annoyances"
+  },
+  {
+    "hostnames": [
+      "sports.everygame.eu"
+    ],
+    "name": "prevent-setTimeout",
+    "args": [
+      "msgVisitorToSignup"
     ],
     "ruleset": "ruleset_annoyances"
   },
@@ -3907,18 +3906,6 @@
   },
   {
     "hostnames": [
-      "zhuanlan.zhihu.com"
-    ],
-    "name": "trusted-click-element",
-    "args": [
-      ".signFlowModal .Modal-closeButton",
-      "",
-      "500"
-    ],
-    "ruleset": "ruleset_annoyances"
-  },
-  {
-    "hostnames": [
       "zumub.com"
     ],
     "name": "prevent-setTimeout",
@@ -3926,6 +3913,14 @@
       "popup_create_subscribtion"
     ],
     "ruleset": "ruleset_annoyances"
+  },
+  {
+    "hostnames": [
+      "ichannela.com"
+    ],
+    "name": "google-ima3",
+    "args": [],
+    "ruleset": "ruleset_adguard_base"
   },
   {
     "hostnames": [
@@ -4927,7 +4922,6 @@
       "watchseries.*",
       "imgsto.com",
       "wowlive.info",
-      "1-2-3movies.com",
       "ustream.to",
       "jorpetz.com",
       "daddyhd.com",
@@ -5848,7 +5842,6 @@
       "watchseries.*",
       "imgsto.com",
       "wowlive.info",
-      "1-2-3movies.com",
       "ustream.to",
       "jorpetz.com",
       "daddyhd.com",
@@ -6572,7 +6565,7 @@
     "hostnames": [
       "milfcaps.com",
       "book18.fans",
-      "openload.movmomon-ga.com",
+      "openload.mov",
       "nyahentai.*",
       "javfan.one",
       "jav.direct",
@@ -6612,7 +6605,6 @@
       "hentaianimezone.com",
       "javsaga.ninja",
       "evojav.pro",
-      "momon-ga.com",
       "torrentkitty.one",
       "141ppv.com",
       "camcam.cc",
@@ -7200,7 +7192,6 @@
       "9putlocker.*",
       "egydead.com",
       "mcrypto.club",
-      "1-2-3movies.com",
       "dlpsgame.*",
       "vidbem.com",
       "vidshar.net",
@@ -7380,7 +7371,6 @@
       "romshub.com",
       "streamta.*",
       "watchdoctorwhoonline.com",
-      "allinonedownloadzz.site",
       "watchtheoffice.cc",
       "watchcharmedonline.com",
       "vidembed.*"
@@ -8287,7 +8277,6 @@
       "hdtoday.to",
       "filecrypt.co",
       "d000d.com",
-      "anitaku.to",
       "luluvdo.com",
       "mangasusuku.xyz",
       "animetak.top",
@@ -8329,7 +8318,6 @@
       "123chill.to",
       "lilymanga.net",
       "hexupload.net",
-      "ak.sv",
       "animeunity.cc",
       "9animetv.to",
       "ssyoutube.com",
@@ -8374,7 +8362,6 @@
       "govad.xyz",
       "vidshar.org",
       "vadbam.com",
-      "animefenix.tv",
       "comando.la",
       "viprow.nu",
       "exee.app",
@@ -10261,13 +10248,11 @@
       "fdewsdc.sbs",
       "recordplay.biz",
       "jodwish.com",
-      "anitaku.to",
       "alions.pro",
       "vidhidevip.com",
       "moviekhhd.online",
       "cdnwish.com",
       "anime4low.sbs",
-      "anime7u.com",
       "flaswish.com",
       "obeywish.com",
       "guccihide.store",
@@ -10363,13 +10348,11 @@
       "fdewsdc.sbs",
       "recordplay.biz",
       "jodwish.com",
-      "anitaku.to",
       "alions.pro",
       "vidhidevip.com",
       "moviekhhd.online",
       "cdnwish.com",
       "anime4low.sbs",
-      "anime7u.com",
       "flaswish.com",
       "obeywish.com",
       "guccihide.store",
@@ -10514,6 +10497,7 @@
       "hispasexy.org",
       "idolsblog.tv",
       "sexphimhd.net",
+      "freeporn.org.uk",
       "xvideos2020.me",
       "youporn.red",
       "animesanka.*",
@@ -10852,7 +10836,6 @@
     "hostnames": [
       "dlhd.*",
       "daddylivehd.*",
-      "ak.sv",
       "ak4ar.*",
       "akw.to",
       "ak4eg.*",
@@ -10913,7 +10896,6 @@
       "vipbox.*",
       "watchseries.*",
       "1stream.top",
-      "allinonedownloadzz.site",
       "game3rb.com",
       "uwatchfree.*",
       "yts.lt",
@@ -10968,7 +10950,6 @@
       "vipbox.*",
       "watchseries.*",
       "1stream.top",
-      "allinonedownloadzz.site",
       "game3rb.com",
       "uwatchfree.*",
       "yts.lt",
@@ -24741,7 +24722,7 @@
     ],
     "name": "json-prune",
     "args": [
-      "$..data.*[?.is_promoted==true]"
+      "resource_response.data.[-].ad_data"
     ],
     "ruleset": "ruleset_adguard_base"
   },
@@ -24751,7 +24732,21 @@
     ],
     "name": "json-prune",
     "args": [
-      "resource_response.data.[-].ad_data"
+      "$..data.*[?(@.is_promoted==true || @.story_pin_data.has_affiliate_products==true)]"
+    ],
+    "ruleset": "ruleset_adguard_base"
+  },
+  {
+    "hostnames": [
+      "pinterest.*"
+    ],
+    "name": "trusted-json-set",
+    "args": [
+      "Object.keys",
+      "$.data[?(@.type==\"pin\" && @.is_promoted==true)]",
+      "$remove$",
+      "",
+      "arg:0"
     ],
     "ruleset": "ruleset_adguard_base"
   },
@@ -24766,6 +24761,32 @@
       "$remove$",
       "",
       "arg:2"
+    ],
+    "ruleset": "ruleset_adguard_base"
+  },
+  {
+    "hostnames": [
+      "pinterest.*"
+    ],
+    "name": "trusted-json-set",
+    "args": [
+      "TextDecoder.prototype.decode",
+      "[?(@==$ && @.is_promoted==true && @.ad_data.creative_type && @.pin_promotion_id)]$",
+      "null"
+    ],
+    "ruleset": "ruleset_adguard_base"
+  },
+  {
+    "hostnames": [
+      "pinterest.*"
+    ],
+    "name": "trusted-json-set",
+    "args": [
+      "Object.getPrototypeOf",
+      "$.payload.response.resource_response.data[?(@.type==\"pin\" && @.is_promoted==true)]",
+      "$remove$",
+      "",
+      "arg:0"
     ],
     "ruleset": "ruleset_adguard_base"
   },
@@ -25370,6 +25391,9 @@
   },
   {
     "hostnames": [
+      "productivityspot.com",
+      "ratracerebellion.com",
+      "studyfinds.com",
       "toyhabits.com",
       "breaddad.com",
       "babyledfeeding.com",
@@ -25789,6 +25813,9 @@
   },
   {
     "hostnames": [
+      "productivityspot.com",
+      "ratracerebellion.com",
+      "studyfinds.com",
       "toyhabits.com",
       "breaddad.com",
       "babyledfeeding.com",
@@ -26711,6 +26738,17 @@
     "args": [
       "btoa",
       "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/="
+    ],
+    "ruleset": "ruleset_adguard_base"
+  },
+  {
+    "hostnames": [
+      "icy-veins.com"
+    ],
+    "name": "set-constant",
+    "args": [
+      "runAdScript",
+      "noopFunc"
     ],
     "ruleset": "ruleset_adguard_base"
   },
@@ -27769,7 +27807,6 @@
       "defensivecarry.com",
       "dendroboard.com",
       "desertxforum.com",
-      "detailingworld.co.uk",
       "dfwstangs.net",
       "diabetesforum.com",
       "diavel-forum.com",
@@ -29026,6 +29063,7 @@
       "fifetoday.co.uk",
       "glasgowworld.com",
       "halifaxcourier.co.uk",
+      "harboroughmail.co.uk",
       "harrogateadvertiser.co.uk",
       "hartlepoolmail.co.uk",
       "ireland-live.ie",
@@ -29065,6 +29103,7 @@
       "shropshirestar.com",
       "sunderlandecho.com",
       "sussexexpress.co.uk",
+      "themoorlander.co.uk",
       "thescarboroughnews.co.uk",
       "thestar.co.uk",
       "tipperarylive.ie",
@@ -29115,6 +29154,7 @@
       "fifetoday.co.uk",
       "glasgowworld.com",
       "halifaxcourier.co.uk",
+      "harboroughmail.co.uk",
       "harrogateadvertiser.co.uk",
       "hartlepoolmail.co.uk",
       "ireland-live.ie",
@@ -29154,6 +29194,7 @@
       "shropshirestar.com",
       "sunderlandecho.com",
       "sussexexpress.co.uk",
+      "themoorlander.co.uk",
       "thescarboroughnews.co.uk",
       "thestar.co.uk",
       "tipperarylive.ie",
@@ -29264,8 +29305,7 @@
       "shortlist.com",
       "realhomes.com",
       "nexttv.com",
-      "musicradar.com",
-      "gardeningknowhow.com",
+      "musigardeningknowhow.com",
       "countrylife.co.uk",
       "tomsguide.com",
       "fourfourtwo.com",
@@ -29295,7 +29335,6 @@
       "shortlist.com",
       "realhomes.com",
       "nexttv.com",
-      "musicradar.com",
       "gardeningknowhow.com",
       "countrylife.co.uk",
       "tomsguide.com",
@@ -29312,7 +29351,36 @@
     "name": "remove-node-text",
     "args": [
       "script",
-      "()=>eval"
+      "/\\(\\)=>eval|:window,/"
+    ],
+    "ruleset": "ruleset_adguard_base"
+  },
+  {
+    "hostnames": [
+      "toptenreviews.com",
+      "guitarplayer.com",
+      "goodto.com",
+      "techlearning.com",
+      "shortlist.com",
+      "realhomes.com",
+      "nexttv.com",
+      "gardeningknowhow.com",
+      "countrylife.co.uk",
+      "tomsguide.com",
+      "fourfourtwo.com",
+      "musicradar.com",
+      "gardeningknowhow.com",
+      "techradar.com",
+      "gamesradar.com",
+      "livescience.com",
+      "windowscentral.com",
+      "pcgamer.com",
+      "tomshardware.com"
+    ],
+    "name": "remove-attr",
+    "args": [
+      "onerror",
+      "script[id][onerror]"
     ],
     "ruleset": "ruleset_adguard_base"
   },
@@ -29466,7 +29534,6 @@
       "andoveradvertiser.co.uk",
       "ardrossanherald.com",
       "ayradvertiser.com",
-      "barkinganddagenhampost.co.uk",
       "barrheadnews.com",
       "barryanddistrictnews.co.uk",
       "basingstokegazette.co.uk",
@@ -29497,7 +29564,6 @@
       "cumnockchronicle.com",
       "dailyecho.co.uk",
       "darlingtonandstocktontimes.co.uk",
-      "derehamtimes.co.uk",
       "dorsetecho.co.uk",
       "dudleynews.co.uk",
       "dumbartonreporter.co.uk",
@@ -29507,12 +29573,13 @@
       "echo-news.co.uk",
       "edp24.co.uk",
       "elystandard.co.uk",
+      "essexcountynews.co.uk",
       "eveningnews24.co.uk",
       "eveshamjournal.co.uk",
       "exchangeandmart.co.uk",
       "exmouthjournal.co.uk",
-      "fakenhamtimes.co.uk",
       "falmouthpacket.co.uk",
+      "forestryjournal.co.uk",
       "gazette-news.co.uk",
       "gazetteandherald.co.uk",
       "gazetteherald.co.uk",
@@ -29532,6 +29599,7 @@
       "herefordtimes.com",
       "hertsad.co.uk",
       "hexham-courant.co.uk",
+      "hillingdontimes.co.uk",
       "huntspost.co.uk",
       "ilkleygazette.co.uk",
       "impartialreporter.com",
@@ -29541,6 +29609,7 @@
       "keighleynews.co.uk",
       "kidderminstershuttle.co.uk",
       "kilburntimes.co.uk",
+      "kilmarnocktoday.co.uk",
       "knutsfordguardian.co.uk",
       "lancashiretelegraph.co.uk",
       "largsandmillportnews.com",
@@ -29552,6 +29621,7 @@
       "malverngazette.co.uk",
       "messengernewspapers.co.uk",
       "midweekherald.co.uk",
+      "newhamrecorder.co.uk",
       "newsandstar.co.uk",
       "newsshopper.co.uk",
       "northnorfolknews.co.uk",
@@ -29563,6 +29633,7 @@
       "oxfordmail.co.uk",
       "peeblesshirenews.com",
       "penarthtimes.co.uk",
+      "peterboroughmatters.co.uk",
       "pinkun.com",
       "rangersreview.co.uk",
       "readingchronicle.co.uk",
@@ -29577,6 +29648,7 @@
       "somersetcountygazette.co.uk",
       "southwalesargus.co.uk",
       "southwalesguardian.co.uk",
+      "southwestfarmer.co.uk",
       "sthelensstar.co.uk",
       "stourbridgenews.co.uk",
       "stroudnewsandjournal.co.uk",
@@ -29594,7 +29666,6 @@
       "thewestmorlandgazette.co.uk",
       "thewestonmercury.co.uk",
       "thisisoxfordshire.co.uk",
-      "thisiswiltshire.co.uk",
       "thurrockgazette.co.uk",
       "timesandstar.co.uk",
       "tivysideadvertiser.co.uk",
@@ -29688,7 +29759,6 @@
       "gazetteandherald.co.uk",
       "radio-italiane.it",
       "basingstokegazette.co.uk",
-      "barkinganddagenhampost.co.uk",
       "gazette-news.co.uk",
       "hamhigh.co.uk",
       "whtimes.co.uk",
@@ -29699,6 +29769,7 @@
       "hampshirechronicle.co.uk",
       "impartialreporter.com",
       "maldonandburnhamstandard.co.uk",
+      "newhamrecorder.co.uk",
       "ratemyfishtank.com",
       "burytimes.co.uk",
       "clydebankpost.co.uk",
@@ -29779,8 +29850,8 @@
     ],
     "name": "abort-current-inline-script",
     "args": [
-      "String.prototype.slice",
-      "/\\.join\\(String\\.fromCharCode.*?\\(async\\(\\)=>\\{var/"
+      "String.fromCodePoint",
+      "/=String\\.fromCodePoint[\\s\\S]*?\\.replace\\(new RegExp\\([\\s\\S]*;try{const/"
     ],
     "ruleset": "ruleset_adguard_base"
   },
@@ -30280,6 +30351,7 @@
   },
   {
     "hostnames": [
+      "ratracerebellion.com",
       "breaddad.com",
       "ootrandomizer.com",
       "healthyrecipesblogs.com",
@@ -31637,6 +31709,7 @@
   },
   {
     "hostnames": [
+      "vidara.to",
       "net11.cc",
       "oisauh.com",
       "czzbgnw.com",
@@ -33129,12 +33202,22 @@
   },
   {
     "hostnames": [
+      "multiup.io"
+    ],
+    "name": "abort-current-inline-script",
+    "args": [
+      "window.atob",
+      ""
+    ],
+    "ruleset": "ruleset_adguard_base"
+  },
+  {
+    "hostnames": [
       "zpaste.net",
       "datavaults.co",
       "fuckingfast.net",
       "fuckingfast.co",
-      "uploadrar.com",
-      "multiup.io"
+      "uploadrar.com"
     ],
     "name": "abort-current-inline-script",
     "args": [
@@ -37447,6 +37530,7 @@
       "xn--allestrungen-9ib.ch",
       "xn--allestrungen-9ib.de",
       "downdetector.ca",
+      "downdetector.co.nz",
       "downdetector.co.uk",
       "downdetector.com.ar",
       "downdetector.com.au",
@@ -40906,7 +40990,7 @@
     ],
     "name": "json-prune",
     "args": [
-      "$.data..[\"entries\",\"items\"][?(@.*.content.*.ad_metadata_container)]"
+      "$.data..[\"entries\",\"items\"][?(@.*.content.*[\"ad_metadata_container\",\"adMetadataContainer\",\"advertiser_results\"])]"
     ],
     "ruleset": "ruleset_adguard_base"
   },
@@ -40916,7 +41000,7 @@
     ],
     "name": "json-prune",
     "args": [
-      "data.*.home_timeline_urt.instructions.*.entries.[-].content.content.*.ad_metadata_container data.threaded_conversation_with_injections_v2.instructions.*.entries.*.content.items.[-].item.content.*.ad_metadata_container data.search_by_raw_query.search_timeline.timeline.instructions.*.entries.[-].content.content.*.ad_metadata_container"
+      "data.*.home_timeline_urt.instructions.*.entries.[-].content.content.*.advertiser_results data.threaded_conversation_with_injections_v2.instructions.*.entries.*.content.items.[-].item.content.*.advertiser_results data.search_by_raw_query.search_timeline.timeline.instructions.*.entries.[-].content.content.*.advertiser_results"
     ],
     "ruleset": "ruleset_adguard_base"
   },
@@ -46991,6 +47075,17 @@
     ],
     "name": "abort-current-inline-script",
     "args": [
+      "Math.random",
+      "/_adbTrigger|_lockScreen|bloqueador/"
+    ],
+    "ruleset": "ruleset_adguard_spanish"
+  },
+  {
+    "hostnames": [
+      "3xyaoi.com"
+    ],
+    "name": "abort-current-inline-script",
+    "args": [
       "RegExp.prototype.test",
       "/detect/i"
     ],
@@ -51807,6 +51902,17 @@
   },
   {
     "hostnames": [
+      "redecanais.is"
+    ],
+    "name": "abort-current-inline-script",
+    "args": [
+      "document.createElement",
+      "w.open"
+    ],
+    "ruleset": "ruleset_adguard_spanish"
+  },
+  {
+    "hostnames": [
       "player.pelisserieshoy.com"
     ],
     "name": "abort-on-stack-trace",
@@ -52315,7 +52421,6 @@
   },
   {
     "hostnames": [
-      "animepelix.net",
       "monoschino2.com"
     ],
     "name": "prevent-addEventListener",
@@ -52327,7 +52432,6 @@
   },
   {
     "hostnames": [
-      "animepelix.net",
       "monoschino2.com"
     ],
     "name": "prevent-window-open",
@@ -58005,16 +58109,6 @@
   },
   {
     "hostnames": [
-      "competentedigitale.ro"
-    ],
-    "name": "abort-on-property-write",
-    "args": [
-      "adregain_wall"
-    ],
-    "ruleset": "ruleset_easylist_bulgarian"
-  },
-  {
-    "hostnames": [
       "e-sanatatea.ro"
     ],
     "name": "prevent-addEventListener",
@@ -58187,16 +58281,14 @@
     "hostnames": [
       "uiiumovie.*",
       "whats-on-netflix.com",
-      "brasilsimulatormods.com",
       "apkdelisi.net",
       "pornktubes.net",
       "freepornsex.net",
       "plc247.com",
-      "hentaiseason.com",
+      "thecustomrom.com",
       "nullphpscript.com",
       "australianfrequentflyer.com.au",
       "sachiepvien.net",
-      "latesthdmovies.*",
       "audiobooks4soul.com",
       "vfxdownload.net",
       "livenewsnow.com",
@@ -58302,9 +58394,9 @@
       "whats-on-netflix.com",
       "seriesperu.com",
       "daotranslate.com",
+      "fapdrop.com",
       "karanpc.com",
       "taodung.com",
-      "brasilsimulatormods.com",
       "magesy.blog",
       "jpopsingles.eu"
     ],
@@ -58326,7 +58418,8 @@
       "gamedrive.org",
       "daotranslate.com",
       "uiiumovie.*",
-      "plc247.com"
+      "plc247.com",
+      "thecustomrom.com"
     ],
     "name": "abort-on-stack-trace",
     "args": [
@@ -58406,7 +58499,6 @@
   {
     "hostnames": [
       "okpeliz.com",
-      "drama-online.tv",
       "cybermania.ws",
       "jpopsingles.eu",
       "superpsx.com"
@@ -58420,6 +58512,7 @@
   },
   {
     "hostnames": [
+      "4umods.com",
       "enmods.com",
       "3dzip.info"
     ],
@@ -58435,7 +58528,6 @@
       "niganpro.com",
       "nasdaqfutures.org",
       "freepatternsarea.com",
-      "hiraethtranslation.com",
       "sampledrive.org",
       "medicalstudyzone.com",
       "asia2tv.com",
@@ -58496,7 +58588,6 @@
       "xnalgas.com",
       "xpaja.net",
       "musicradar.com",
-      "klyker.com",
       "infotelematico.com",
       "compressnow.com",
       "turkcedersi.net",
@@ -58547,6 +58638,7 @@
       "mylivesignature.com",
       "myvidster.com",
       "ncaa.com",
+      "olympine.com",
       "onvasortir.com",
       "opensnow.com",
       "ouo.io",
@@ -58603,14 +58695,13 @@
     "hostnames": [
       "ourcoincash.xyz",
       "mobiletvshows.site",
-      "oddee.com",
       "diudemy.com",
       "zonegfx.com",
       "lecturel.com",
       "khelnow.com",
       "viefaucet.com",
+      "looptorrent.net",
       "teamos.xyz",
-      "rulesofcheaters.net",
       "coinpayz.xyz",
       "nevcoins.club",
       "shrink.*",
@@ -58633,6 +58724,7 @@
       "hdturk.club",
       "fzmovies.*",
       "fintel.io",
+      "nyaa.net",
       "freevstplugins.net",
       "cryptojunkie.net",
       "wouterplanet.com",
@@ -58653,8 +58745,8 @@
       "safetxt.net",
       "vviruslove.com",
       "senpa.io",
+      "larvelfaucet.com",
       "emoji.gg",
-      "stfly.me",
       "4download.net",
       "eduzabawy.com",
       "yourlifeupdated.net"
@@ -58671,6 +58763,7 @@
       "kantotero.net",
       "althub.club",
       "mariouniverse.com",
+      "mmo-population.com",
       "sarapbabe.com",
       "ovagames.com",
       "webtvhd.com",
@@ -58698,7 +58791,6 @@
       "livenewschat.eu",
       "txori.com",
       "tibiawiki.com.br",
-      "photoshop-kopona.com",
       "gamebrew.org",
       "faucet.gold",
       "claimfreecoins.io",
@@ -58706,7 +58798,7 @@
       "tempmail.ninja",
       "dzapk.com",
       "properhacks.weebly.com",
-      "g-status.com",
+      "dostats.info",
       "executivetraveller.com",
       "hdporncomics.com",
       "kimchi.tv",
@@ -58738,10 +58830,10 @@
       "faucetcrypto.com",
       "freemidi.org",
       "freephonenum.com",
-      "gay69.stream",
       "getfreesmsnumber.com",
       "globalrph.com",
       "gofobo.com",
+      "hackerbot.net",
       "ifate.com",
       "ilcorsaroblu.org",
       "itopmusic.com",
@@ -58749,7 +58841,6 @@
       "javstream.com",
       "l2network.eu",
       "linkjust.com",
-      "macappdownload.com",
       "milanworld.net",
       "minhaoperadora.com.br",
       "mixmods.com.br",
@@ -58759,6 +58850,7 @@
       "navigaweb.net",
       "nerdmaldito.com",
       "nmac.to",
+      "olympine.com",
       "pastpapers.papacambridge.com",
       "pornbimbo.com",
       "porndish.com",
@@ -58770,7 +58862,6 @@
       "sharejunction.com",
       "skycloud-exploit.weebly.com",
       "sofiotheque.info",
-      "sorcerers.net",
       "startseite.to",
       "steamid.uk",
       "sukkisukki.com",
@@ -58783,7 +58874,8 @@
       "uploadrar.com",
       "url.urlaubspartner.net",
       "vpnjantit.com",
-      "waccoe.com"
+      "waccoe.com",
+      "webcache.googleusercontent.com"
     ],
     "name": "prevent-bab",
     "args": [],
@@ -58814,24 +58906,12 @@
   },
   {
     "hostnames": [
-      "animex.club"
-    ],
-    "name": "abort-current-inline-script",
-    "args": [
-      "document.getElementById",
-      "babasbmsgx"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
       "pidlio.com",
       "mini.surveyenquete.net",
       "hartico.tv",
       "telecinetorrent.ucoz.com",
       "haafedk2.com",
       "nu6i-bg-net.com",
-      "traductionjeux.com",
       "lecturel.com",
       "gametter.com",
       "sultanovic.info",
@@ -58856,20 +58936,17 @@
       "larvelfaucet.com",
       "realitycheats.com",
       "exambd.net",
-      "anonymousceviri.com",
       "seireshd.com",
       "2kspecialist.net",
       "cheatglobal.com",
       "toppng.com",
       "descargaspcpro.net",
-      "linkvertise.com",
       "gdr-online.com",
       "pharmaguideline.com",
       "jagobd.com",
       "ebookdz.com",
       "omutulove.blog.fc2.com",
-      "hayamimi-gunpla.com",
-      "oyunceviri.net"
+      "hayamimi-gunpla.com"
     ],
     "name": "abort-current-inline-script",
     "args": [
@@ -58904,6 +58981,7 @@
       "kecapku.com",
       "fc-lc.xyz",
       "uploady.io",
+      "oii.io",
       "btvsports.lol",
       "4horlover.com",
       "streamz.*",
@@ -58970,11 +59048,10 @@
       "broadwayworld.com",
       "acidcow.com",
       "talkwithstranger.com",
-      "mathwarehouse.com",
       "vidmax.com",
       "popmatters.com",
+      "nowtheendbegins.com",
       "izzygames.com",
-      "meta-chart.com",
       "ginjfo.com",
       "dailygalaxy.com",
       "miniplay.com",
@@ -59032,7 +59109,6 @@
   {
     "hostnames": [
       "grandforksherald.com",
-      "agweek.com",
       "reviewjournal.com",
       "chicagotribune.com",
       "santacruzsentinel.com",
@@ -59050,7 +59126,6 @@
       "denverpost.com",
       "macombdaily.com",
       "newsday.com",
-      "trentonian.com",
       "twincities.com",
       "marinij.com",
       "dailybulletin.com",
@@ -59058,7 +59133,6 @@
       "tampabay.com",
       "adn.com",
       "times-standard.com",
-      "montereyherald.com",
       "spokesman.com",
       "ajc.com"
     ],
@@ -59074,6 +59148,7 @@
       "uiil.ink",
       "exeygo.com",
       "fc-lc.xyz",
+      "xpshort.com",
       "seulink.online",
       "ez4short.com",
       "upfiles.*",
@@ -59084,7 +59159,7 @@
       "smoner.com",
       "seulink.net",
       "droplink.co",
-      "stfly.me",
+      "aii.sh",
       "shrinkme.io",
       "exe.io"
     ],
@@ -59119,19 +59194,16 @@
     "hostnames": [
       "topnewsshow.com",
       "racefans.net",
-      "pkmods.com",
       "foxaholic.com",
       "xiaomitools.com",
       "freejavbt.com",
       "desirefx.me",
-      "robloxscripts.com",
       "plugintorrent.com",
       "desktophut.com",
       "gizchina.com",
       "msguides.com",
       "airlive.net",
       "arch2o.com",
-      "automobile-propre.com",
       "ovagames.com",
       "phonandroid.com",
       "scat.gold",
@@ -59190,6 +59262,7 @@
   {
     "hostnames": [
       "camgirlfap.com",
+      "camfoxes.tv",
       "boysxclusive.com",
       "thothub.vip",
       "yesporn.vip",
@@ -59199,6 +59272,7 @@
       "watchporn.to",
       "ebalovo.*",
       "camwhores.*",
+      "camlovers.tv",
       "sexcams-24.com",
       "camhub.tv",
       "pornissimo.org",
@@ -59254,7 +59328,9 @@
       "spytm.com",
       "freshersnow.com",
       "mobilanyheter.net",
+      "gamingdeputy.com",
       "magesy.blog",
+      "thecustomrom.com",
       "dafontfree.io",
       "freevstplugins.net",
       "gkpb.com.br",
@@ -59284,6 +59360,7 @@
       "fap-nation.com",
       "igay69.com",
       "superpsx.com",
+      "the-scorpions.com",
       "oyunindir.club",
       "gorecenter.com",
       "lilymanga.net",
@@ -59427,10 +59504,22 @@
   },
   {
     "hostnames": [
-      "shah4u.*",
+      "shii4u.media"
+    ],
+    "name": "prevent-element-src-loading",
+    "args": [
+      "script",
+      "adsbygoogle"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "shii4u.media",
       "neosatsu.com",
       "shahid4u.*",
       "indokontraktor.com",
+      "oii.io",
       "akwam.*",
       "arabseed.*"
     ],
@@ -59476,8 +59565,6 @@
   },
   {
     "hostnames": [
-      "clownandco.org",
-      "nirvanamanga.com",
       "donghuaworld.com",
       "hentaigasm.com",
       "kuyhaa.me",
@@ -59591,7 +59678,6 @@
       "pornosubtitula2.com",
       "cybermania.ws",
       "merlinshoujo.com",
-      "tempmaile.me",
       "pornincest.net",
       "nakiny.com",
       "javboys.tv",
@@ -59612,7 +59698,6 @@
       "eurekaddl.*",
       "pornktubes.net",
       "tutorialsduniya.com",
-      "hentaiseason.com",
       "paraanaliz.com",
       "plugintorrent.com",
       "ewybory.eu",
@@ -59633,18 +59718,18 @@
   },
   {
     "hostnames": [
+      "whentostream.com",
       "arabrunnersteam.org",
       "niganpro.com",
+      "mortgageln.com",
       "loanbixby.com",
       "fcportables.com",
       "financeguidz.com",
       "hdmove99.com",
       "subnoche.online",
-      "javgg.me",
       "skrresults.com",
+      "javx357.com",
       "sanblo.com",
-      "jobsheel.com",
-      "somcima.com",
       "mprogaming.com",
       "medeberiya1.com",
       "free-wargamer.com",
@@ -59656,7 +59741,6 @@
       "pornosubtitula2.com",
       "modapk.world",
       "transfap.to",
-      "janammusic.in.net",
       "lectortaurus.com",
       "tioeroge.com",
       "legionscans.com",
@@ -59664,12 +59748,10 @@
       "3xyaoi.com",
       "liddread.com",
       "srnovelas.com",
-      "uncut99.com",
       "cybermania.ws",
       "merlinshoujo.com",
       "dragontranslation.org",
       "vintagepornfun.com",
-      "tempmaile.me",
       "cwc.utah.gov",
       "ameede.com",
       "ameede.net",
@@ -59678,9 +59760,11 @@
       "babakfilm.com",
       "bellezashot.com",
       "thesextube.net",
+      "kireicosplay.com",
       "javboys.tv",
       "netfuck.net",
       "gaypornhot.com",
+      "realpornblogger.com",
       "appdoze.net",
       "opchapters.com",
       "naruldonghua.com",
@@ -59704,7 +59788,6 @@
       "tajpoints.com",
       "testious.com",
       "livenewsof.com",
-      "cinelatino.net",
       "skidrowreloaded.com",
       "itdmusics.com",
       "ikramlar.online",
@@ -59714,7 +59797,6 @@
       "mens1069.com",
       "kh-pokemon-mc.com",
       "207hd.com",
-      "voiceloves.com",
       "yazilidayim.net",
       "r18blog.com",
       "snowman-information.com",
@@ -59723,6 +59805,7 @@
       "publicdomainq.net",
       "nocfsb.com",
       "animecenterbr.com",
+      "edivaldobrito.com.br",
       "egybest.*",
       "kagohara.net",
       "newzjunky.com",
@@ -59740,6 +59823,7 @@
       "blurayufr.*",
       "donghuaworld.com",
       "kits4beats.com",
+      "7hd.club",
       "gamenv.net",
       "ewybory.eu",
       "nakiny.com",
@@ -59754,8 +59838,8 @@
       "azrom.net",
       "mhscans.com",
       "mitaku.net",
+      "diamondfansub.com",
       "flixhub.*",
-      "adultcomixxx.com",
       "magesy.blog",
       "insider-gaming.com",
       "bg-gledai.*",
@@ -59764,7 +59848,6 @@
       "freevstplugins.net",
       "4horlover.com",
       "studybullet.com",
-      "tenbaiquest.com",
       "mylivewallpapers.com",
       "telephone-soudan.com",
       "daemon-hentai.com",
@@ -59950,7 +60033,6 @@
     "hostnames": [
       "poapan.xyz",
       "javboys.com",
-      "idevicecentral.com",
       "fcportables.com"
     ],
     "name": "abort-on-property-read",
@@ -59992,13 +60074,13 @@
     "hostnames": [
       "animetoki.com",
       "mydverse.com",
-      "eteknix.com",
       "ginjfo.com",
       "nukteler.com",
       "kbizoom.com",
       "medjugorje-news.com",
       "bombaysamachar.com",
       "kayoanime.com",
+      "admissionnotice.com",
       "ringwitdatwixtor.com",
       "pkpics.fun",
       "winmeen.com",
@@ -60009,16 +60091,12 @@
       "bukja.net",
       "vakilsearch.com",
       "turkedebiyati.org",
-      "lereportersablais.com",
-      "lehait.net",
       "eduschool40.blog",
       "banglahunt.com",
       "putinho.net",
       "nullphpscript.com",
       "e3lam.com",
       "aulasdeinglesgratis.net",
-      "aof.tc",
-      "how2electronics.com",
       "sorumatik.co",
       "vga4a.com",
       "alghad.com",
@@ -60038,7 +60116,6 @@
   },
   {
     "hostnames": [
-      "eteknix.com",
       "ginjfo.com",
       "digitalt.tv"
     ],
@@ -60085,7 +60162,6 @@
   },
   {
     "hostnames": [
-      "hentaicovid.com",
       "javbee.*"
     ],
     "name": "prevent-fetch",
@@ -60096,7 +60172,6 @@
   },
   {
     "hostnames": [
-      "hentaicovid.com",
       "javbee.*"
     ],
     "name": "prevent-setTimeout",
@@ -60151,6 +60226,82 @@
     "args": [
       "script",
       "/window\\.[\\s\\S]*?_zone_[\\s\\S]*?{\"zone_id\":/"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "mega4upload.net"
+    ],
+    "name": "set-constant",
+    "args": [
+      "__mpv",
+      "1"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "mega4upload.net"
+    ],
+    "name": "prevent-setTimeout",
+    "args": [
+      "st.bait"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "mega4upload.net"
+    ],
+    "name": "abort-on-property-write",
+    "args": [
+      "__u4AbInit"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "mega4upload.net"
+    ],
+    "name": "set-constant",
+    "args": [
+      "__dlgState.net",
+      "false"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "mega4upload.net"
+    ],
+    "name": "set-constant",
+    "args": [
+      "__dlgState.bait",
+      "false"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "mega4upload.net"
+    ],
+    "name": "set-constant",
+    "args": [
+      "__dlgState.proof",
+      "false"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "mega4upload.net"
+    ],
+    "name": "prevent-fetch",
+    "args": [
+      "/abscloud\\.org|llvpn\\.com/",
+      "emptyStr",
+      "opaque"
     ],
     "ruleset": "ruleset_adguard_antiadblock"
   },
@@ -60232,6 +60383,28 @@
   },
   {
     "hostnames": [
+      "watchnow7.space"
+    ],
+    "name": "prevent-constructor",
+    "args": [
+      "Promise",
+      "0===e.offsetHeight"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "watchnow7.space"
+    ],
+    "name": "prevent-fetch",
+    "args": [
+      "pagead2.googlesyndication.com"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "themepluginblog.com",
       "themezon.net"
     ],
     "name": "trusted-suppress-native-method",
@@ -60250,6 +60423,28 @@
     "args": [
       "script",
       "abwall"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "peeplayer.com"
+    ],
+    "name": "abort-current-inline-script",
+    "args": [
+      "__psAb",
+      "__psAb"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "zeta-ai.io"
+    ],
+    "name": "set-constant",
+    "args": [
+      "googletag.pubadsReady",
+      "true"
     ],
     "ruleset": "ruleset_adguard_antiadblock"
   },
@@ -60282,18 +60477,6 @@
     "args": [
       "script",
       "securepubads.g.doubleclick.net/tag/js/gpt.js"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
-      "sextb.date",
-      "sextb.net"
-    ],
-    "name": "set-constant",
-    "args": [
-      "__sxNoAds",
-      "true"
     ],
     "ruleset": "ruleset_adguard_antiadblock"
   },
@@ -60347,17 +60530,6 @@
     "args": [
       "script",
       "detect"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
-      "cloudnet.one"
-    ],
-    "name": "abort-on-stack-trace",
-    "args": [
-      "document.createElement",
-      "runDetection"
     ],
     "ruleset": "ruleset_adguard_antiadblock"
   },
@@ -60565,6 +60737,17 @@
   },
   {
     "hostnames": [
+      "plataformamedia.com"
+    ],
+    "name": "set-constant",
+    "args": [
+      "advanced_ads_check_adblocker",
+      "noopFunc"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
       "lightningquest.net"
     ],
     "name": "prevent-setTimeout",
@@ -60587,6 +60770,7 @@
   {
     "hostnames": [
       "lnbzi.com",
+      "aii.sh",
       "srnky.com",
       "clksz.com",
       "fcportables.com",
@@ -60596,17 +60780,6 @@
     "args": [
       "navigator.webdriver",
       "true"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
-      "pitube.net"
-    ],
-    "name": "prevent-addEventListener",
-    "args": [
-      "DOMContentLoaded",
-      "detectAdBlock"
     ],
     "ruleset": "ruleset_adguard_antiadblock"
   },
@@ -60662,17 +60835,6 @@
     "args": [
       "script",
       "/reverse\\(\\)\\.join\\(/"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
-      "netmirror.center"
-    ],
-    "name": "set-constant",
-    "args": [
-      "llvpnLoaded",
-      "true"
     ],
     "ruleset": "ruleset_adguard_antiadblock"
   },
@@ -60785,33 +60947,12 @@
   },
   {
     "hostnames": [
-      "upload18.org"
-    ],
-    "name": "set-constant",
-    "args": [
-      "__u18ContentGuardStarted",
-      "true"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
       "olamovies.*"
     ],
     "name": "prevent-element-src-loading",
     "args": [
       "script",
       "ashrafidoria.com"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
-      "stirr.com"
-    ],
-    "name": "abort-on-property-write",
-    "args": [
-      "adBlockEnabled"
     ],
     "ruleset": "ruleset_adguard_antiadblock"
   },
@@ -60828,22 +60969,33 @@
   },
   {
     "hostnames": [
-      "playmate.to"
-    ],
-    "name": "abort-current-inline-script",
-    "args": [
-      "document.createElement",
-      "googima.js"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
       "aruble.net"
     ],
     "name": "prevent-fetch",
     "args": [
       "cdn.bmcdn6.com"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "net11.cc"
+    ],
+    "name": "prevent-setTimeout",
+    "args": [
+      "/\\.removeClass/",
+      "5000"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "net11.cc"
+    ],
+    "name": "prevent-element-src-loading",
+    "args": [
+      "script",
+      "adsbygoogle"
     ],
     "ruleset": "ruleset_adguard_antiadblock"
   },
@@ -60917,8 +61069,19 @@
     ],
     "name": "abort-current-inline-script",
     "args": [
-      "document.documentElement.innerHTML",
-      "Access Restricted"
+      "EventTarget.prototype.addEventListener",
+      "lxsa-wrap"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "leeapk.com"
+    ],
+    "name": "abort-current-inline-script",
+    "args": [
+      "document.cookie",
+      "lxsa-wrap"
     ],
     "ruleset": "ruleset_adguard_antiadblock"
   },
@@ -61042,6 +61205,92 @@
   },
   {
     "hostnames": [
+      "streamcash.to"
+    ],
+    "name": "set-constant",
+    "args": [
+      "__advExempt",
+      "true"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "streamcash.to"
+    ],
+    "name": "prevent-setInterval",
+    "args": [
+      "/pause|getComputedStyle|tampered/"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "streamcash.to"
+    ],
+    "name": "set-constant",
+    "args": [
+      "__abGate",
+      "noopFunc"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "streamcash.to"
+    ],
+    "name": "prevent-xhr",
+    "args": [
+      "pagead2.googlesyndication.com"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "streamcash.to"
+    ],
+    "name": "set-constant",
+    "args": [
+      "__shown",
+      "1"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "streamcash.to"
+    ],
+    "name": "abort-current-inline-script",
+    "args": [
+      "atob",
+      "height||"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "streamcash.to"
+    ],
+    "name": "abort-on-stack-trace",
+    "args": [
+      "document.getElementById",
+      "show"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "streamcash.to"
+    ],
+    "name": "abort-on-stack-trace",
+    "args": [
+      "document.createElement",
+      "/\\.style\\.setProperty|\\.contentWindow\\.document\\.createElement/"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
       "sonyliv.com"
     ],
     "name": "google-ima3",
@@ -61156,7 +61405,6 @@
   {
     "hostnames": [
       "stfly.biz",
-      "financefernly.com",
       "dailyjobposting.xyz",
       "tournguide.com",
       "technons.com",
@@ -61165,6 +61413,27 @@
     "name": "prevent-setTimeout",
     "args": [
       "detect"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "321movies.xyz"
+    ],
+    "name": "prevent-fetch",
+    "args": [
+      "securepubads.g.doubleclick.net"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "321movies.xyz"
+    ],
+    "name": "prevent-element-src-loading",
+    "args": [
+      "script",
+      "/securepubads\\.g\\.doubleclick\\.net|ss\\.tuffoonaskant\\.com|qq\\.baggerspaces\\.com|5gvci\\.com/"
     ],
     "ruleset": "ruleset_adguard_antiadblock"
   },
@@ -61267,17 +61536,6 @@
   },
   {
     "hostnames": [
-      "area.waffi.cloud"
-    ],
-    "name": "abort-current-inline-script",
-    "args": [
-      "EventTarget.prototype.addEventListener",
-      ".offsetHeight === 0"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
       "avnsgames.com"
     ],
     "name": "prevent-setTimeout",
@@ -61320,7 +61578,6 @@
   },
   {
     "hostnames": [
-      "vidbox.vc",
       "vidbox.*"
     ],
     "name": "prevent-fetch",
@@ -61331,7 +61588,6 @@
   },
   {
     "hostnames": [
-      "vidbox.vc",
       "vidbox.*"
     ],
     "name": "prevent-setTimeout",
@@ -61342,7 +61598,6 @@
   },
   {
     "hostnames": [
-      "vidbox.vc",
       "vidbox.*"
     ],
     "name": "prevent-element-src-loading",
@@ -61387,17 +61642,6 @@
   },
   {
     "hostnames": [
-      "file-me.top"
-    ],
-    "name": "abort-current-inline-script",
-    "args": [
-      "EventTarget.prototype.addEventListener",
-      "/AdBlock|adsbox/"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
       "fileditchfiles.me"
     ],
     "name": "prevent-setTimeout",
@@ -61436,7 +61680,6 @@
   },
   {
     "hostnames": [
-      "nathanmichaelphoto.com",
       "torupload.com"
     ],
     "name": "set-constant",
@@ -61576,6 +61819,17 @@
     "name": "prevent-fetch",
     "args": [
       "/doubleclick\\.net|adsbygoogle\\.js/"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "uploadg.com"
+    ],
+    "name": "abort-on-stack-trace",
+    "args": [
+      "Promise",
+      "detect"
     ],
     "ruleset": "ruleset_adguard_antiadblock"
   },
@@ -61778,10 +62032,9 @@
   },
   {
     "hostnames": [
-      "g8w90qhngo.com",
-      "sugbaioug.com",
-      "gasobni.com",
-      "gaqghe.com",
+      "fhjabs.com",
+      "gobsao8u.com",
+      "as9u7bgh9.com",
       "vidara.to",
       "vidara.so"
     ],
@@ -61793,10 +62046,9 @@
   },
   {
     "hostnames": [
-      "g8w90qhngo.com",
-      "sugbaioug.com",
-      "gasobni.com",
-      "gaqghe.com",
+      "fhjabs.com",
+      "gobsao8u.com",
+      "as9u7bgh9.com",
       "vidara.to",
       "vidara.so"
     ],
@@ -61809,10 +62061,9 @@
   },
   {
     "hostnames": [
-      "g8w90qhngo.com",
-      "sugbaioug.com",
-      "gasobni.com",
-      "gaqghe.com",
+      "fhjabs.com",
+      "gobsao8u.com",
+      "as9u7bgh9.com",
       "vidara.to",
       "vidara.so"
     ],
@@ -61900,10 +62151,8 @@
   },
   {
     "hostnames": [
-      "apkgep.com",
       "rlx32.com",
       "primepropertynow.com",
-      "ehinditimes.com",
       "hindisink.com",
       "movies4u.*"
     ],
@@ -62216,19 +62465,6 @@
   },
   {
     "hostnames": [
-      "authenticateme.xyz"
-    ],
-    "name": "trusted-replace-node-text",
-    "args": [
-      "script",
-      "displayVerificationResult",
-      "/var _0x[a-z0-9]{6}.*if\\(\\$.*\\['is'\\].*return displayVerification.*\\)\\,!!\\[\\]\\);/",
-      ""
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
       "edumailfree.com"
     ],
     "name": "prevent-fetch",
@@ -62395,36 +62631,6 @@
     "args": [
       "DOMContentLoaded",
       "src=atob(e.src??"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
-      "tempmaile.me"
-    ],
-    "name": "prevent-fetch",
-    "args": [
-      "pagead2.googlesyndication.com"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
-      "tempmaile.me"
-    ],
-    "name": "prevent-xhr",
-    "args": [
-      "pagead2.googlesyndication.com"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
-      "owlzo.com"
-    ],
-    "name": "prevent-setTimeout",
-    "args": [
-      "getComputedStyle("
     ],
     "ruleset": "ruleset_adguard_antiadblock"
   },
@@ -62618,16 +62824,6 @@
     "args": [
       "script",
       "$(\".adsbygoogle\").length"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
-      "panuvideo.com"
-    ],
-    "name": "prevent-setTimeout",
-    "args": [
-      ".clientHeight"
     ],
     "ruleset": "ruleset_adguard_antiadblock"
   },
@@ -62957,38 +63153,6 @@
   },
   {
     "hostnames": [
-      "gamesmain.xyz"
-    ],
-    "name": "set-constant",
-    "args": [
-      "adsbygoogle",
-      "emptyObj"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
-      "gamesmain.xyz"
-    ],
-    "name": "prevent-element-src-loading",
-    "args": [
-      "script",
-      "pagead2.googlesyndication.com"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
-      "gamesmain.xyz"
-    ],
-    "name": "prevent-xhr",
-    "args": [
-      "pagead2.googlesyndication.com"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
       "read.amazon.*"
     ],
     "name": "set-constant",
@@ -63071,17 +63235,6 @@
     "name": "prevent-setTimeout",
     "args": [
       "].innerHTML"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
-      "esportstales.com"
-    ],
-    "name": "prevent-addEventListener",
-    "args": [
-      "DOMContentLoaded",
-      "detect"
     ],
     "ruleset": "ruleset_adguard_antiadblock"
   },
@@ -63202,6 +63355,19 @@
     "name": "prevent-fetch",
     "args": [
       "/vast.js"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "in91vip.win"
+    ],
+    "name": "trusted-replace-node-text",
+    "args": [
+      "script",
+      "detectAdsenseBlock",
+      "/if \\(isAdsenseBlocked\\)/",
+      "if (!isAdsenseBlocked)"
     ],
     "ruleset": "ruleset_adguard_antiadblock"
   },
@@ -63433,8 +63599,6 @@
       "greenwichtime.com",
       "houstonchronicle.com",
       "lmtonline.com",
-      "manisteenews.com",
-      "michigansthumb.com",
       "mrt.com",
       "myjournalcourier.com",
       "mysanantonio.com",
@@ -63606,6 +63770,16 @@
     "name": "abort-current-inline-script",
     "args": [
       "adblockDetector"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "zippyshare.day"
+    ],
+    "name": "prevent-fetch",
+    "args": [
+      "pagead2.googlesyndication.com"
     ],
     "ruleset": "ruleset_adguard_antiadblock"
   },
@@ -63814,7 +63988,6 @@
       "luluvid.com",
       "luluvdoo.com",
       "savefiles.com",
-      "rubyvidhub.com",
       "streamruby.com",
       "lulustream.com"
     ],
@@ -63832,7 +64005,6 @@
       "luluvid.com",
       "luluvdoo.com",
       "savefiles.com",
-      "rubyvidhub.com",
       "streamruby.com",
       "lulustream.com"
     ],
@@ -64005,6 +64177,16 @@
   },
   {
     "hostnames": [
+      "yourimageshare.com"
+    ],
+    "name": "abort-on-property-write",
+    "args": [
+      "detectAdBlock"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
       "crazygames.com",
       "shellshock.io",
       "minijuegos.com"
@@ -64043,16 +64225,6 @@
     "name": "prevent-fetch",
     "args": [
       "cdn.snigelweb.com"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
-      "lnbz.la"
-    ],
-    "name": "prevent-xhr",
-    "args": [
-      "/inklinkor\\.com|\\/tag\\.min\\.js/"
     ],
     "ruleset": "ruleset_adguard_antiadblock"
   },
@@ -64141,16 +64313,6 @@
       "Storage.prototype.getItem",
       "/[0-9]/",
       "prevent"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
-      "cheatography.com"
-    ],
-    "name": "prevent-setTimeout",
-    "args": [
-      ".height() == 0"
     ],
     "ruleset": "ruleset_adguard_antiadblock"
   },
@@ -64245,8 +64407,7 @@
       "hunkypinoy.com",
       "ispazio.net",
       "meilleure-innovation.com",
-      "mobilanyheter.net",
-      "how2electronics.com"
+      "mobilanyheter.net"
     ],
     "name": "abort-on-stack-trace",
     "args": [
@@ -64611,38 +64772,6 @@
   },
   {
     "hostnames": [
-      "hiraethtranslation.com"
-    ],
-    "name": "prevent-addEventListener",
-    "args": [
-      "DOMContentLoaded",
-      "adsSrc"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
-      "hiraethtranslation.com"
-    ],
-    "name": "abort-on-stack-trace",
-    "args": [
-      "DOMTokenList.prototype.contains",
-      "manageBodyClasses"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
-      "hiraethtranslation.com"
-    ],
-    "name": "prevent-fetch",
-    "args": [
-      "pagead2.googlesyndication.com"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
       "pomofocus.io"
     ],
     "name": "prevent-xhr",
@@ -64872,7 +65001,7 @@
   {
     "hostnames": [
       "health.sarkarijobinformation.com",
-      "uploadhub.dad"
+      "hindi.sarkarijobinformation.com"
     ],
     "name": "set-constant",
     "args": [
@@ -64884,7 +65013,7 @@
   {
     "hostnames": [
       "health.sarkarijobinformation.com",
-      "uploadhub.dad"
+      "hindi.sarkarijobinformation.com"
     ],
     "name": "set-constant",
     "args": [
@@ -64896,7 +65025,7 @@
   {
     "hostnames": [
       "health.sarkarijobinformation.com",
-      "uploadhub.dad"
+      "hindi.sarkarijobinformation.com"
     ],
     "name": "prevent-fetch",
     "args": [
@@ -64975,6 +65104,27 @@
     "name": "prevent-fetch",
     "args": [
       "mode:no-cors"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "cuttty.com"
+    ],
+    "name": "prevent-fetch",
+    "args": [
+      "mode:no-cors"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "cuttty.com"
+    ],
+    "name": "prevent-element-src-loading",
+    "args": [
+      "script",
+      "/cleverwebserver\\.com|vaudona\\.com|adsboosters\\.xyz/"
     ],
     "ruleset": "ruleset_adguard_antiadblock"
   },
@@ -65338,16 +65488,6 @@
   },
   {
     "hostnames": [
-      "olarila.com"
-    ],
-    "name": "prevent-fetch",
-    "args": [
-      "adsbygoogle"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
       "aconvert.com"
     ],
     "name": "set-constant",
@@ -65528,14 +65668,12 @@
       "batcave.biz",
       "camslib.com",
       "traingon.top",
-      "momon-ga.com",
       "nyahentai.*",
       "hentai-moon.com",
       "animefire.*",
       "pxp.farm",
       "pxp.guru",
       "pxp.*",
-      "upload18.org",
       "netfapx.com",
       "twitchnosub.com",
       "livecamrips.to",
@@ -65551,6 +65689,7 @@
       "paipancon.com",
       "muchohentai.com",
       "mangago.me",
+      "javx357.com",
       "javlab.net",
       "vipserije.com",
       "javideo.net",
@@ -65595,18 +65734,15 @@
       "missavtv.com",
       "poapan.xyz",
       "nudogram.com",
-      "watchadsontape.com",
       "streamtape.com",
       "18comic.vip",
       "mitaku.net",
       "hitomi.la",
-      "klmanga.app",
       "mangarawjp.tv",
       "javmix.tv",
       "hentai2read.com",
       "sxyprn.com",
       "xmoviesforyou.com",
-      "fapfappy.com",
       "jav.direct",
       "syosetu.*",
       "kissjav.li",
@@ -65749,33 +65885,11 @@
   },
   {
     "hostnames": [
-      "avpgalaxy.net"
-    ],
-    "name": "set-constant",
-    "args": [
-      "passthetest",
-      "false"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
       "loudwire.com"
     ],
     "name": "prevent-fetch",
     "args": [
       "pagead2.googlesyndication.com"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
-      "goo.st"
-    ],
-    "name": "set-constant",
-    "args": [
-      "adblockstatus",
-      "false"
     ],
     "ruleset": "ruleset_adguard_antiadblock"
   },
@@ -65803,7 +65917,7 @@
   },
   {
     "hostnames": [
-      "lnbz.la"
+      "aii.sh"
     ],
     "name": "remove-node-text",
     "args": [
@@ -65820,6 +65934,16 @@
     "args": [
       "app_vars.force_disable_adblock",
       "undefined"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "aii.sh"
+    ],
+    "name": "prevent-xhr",
+    "args": [
+      "/pagead2\\.googlesyndication\\.com|inklinkor\\.com/"
     ],
     "ruleset": "ruleset_adguard_antiadblock"
   },
@@ -65900,6 +66024,16 @@
   {
     "hostnames": [
       "incredibox.com"
+    ],
+    "name": "prevent-fetch",
+    "args": [
+      "pagead2.googlesyndication.com"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "maxcheaters.com"
     ],
     "name": "prevent-fetch",
     "args": [
@@ -66150,8 +66284,6 @@
   },
   {
     "hostnames": [
-      "rubystm.com",
-      "embedwish.com",
       "streamwish.to"
     ],
     "name": "set-constant",
@@ -66401,17 +66533,6 @@
   },
   {
     "hostnames": [
-      "tool-box.xyz"
-    ],
-    "name": "set-constant",
-    "args": [
-      "adBlock",
-      "noopFunc"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
       "pussyspace.com",
       "pussyspace.net"
     ],
@@ -66574,16 +66695,6 @@
     "args": [
       "maniblok",
       "false"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
-      "scamdoc.com"
-    ],
-    "name": "prevent-fetch",
-    "args": [
-      "pagead2.googlesyndication.com"
     ],
     "ruleset": "ruleset_adguard_antiadblock"
   },
@@ -66822,16 +66933,6 @@
   },
   {
     "hostnames": [
-      "opentunnel.net"
-    ],
-    "name": "prevent-xhr",
-    "args": [
-      "ad.plus"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
       "zeroupload.com"
     ],
     "name": "prevent-element-src-loading",
@@ -66901,16 +67002,6 @@
     "args": [
       "Date",
       "uabp"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
-      "avpgalaxy.net"
-    ],
-    "name": "prevent-xhr",
-    "args": [
-      "/advert.js"
     ],
     "ruleset": "ruleset_adguard_antiadblock"
   },
@@ -67288,17 +67379,6 @@
   },
   {
     "hostnames": [
-      "beermoneyforum.com"
-    ],
-    "name": "abort-current-inline-script",
-    "args": [
-      "$",
-      "initDetection"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
       "familyporner.com"
     ],
     "name": "set-constant",
@@ -67472,17 +67552,6 @@
     "name": "prevent-fetch",
     "args": [
       "/pagead2\\.googlesyndication\\.com|cdn\\.snigelweb\\.com/"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
-      "kendam.com"
-    ],
-    "name": "set-constant",
-    "args": [
-      "canRunAds",
-      "1"
     ],
     "ruleset": "ruleset_adguard_antiadblock"
   },
@@ -67798,7 +67867,6 @@
     "hostnames": [
       "ebookdz.com",
       "lewdcorner.com",
-      "iptvapps.net",
       "blackhatworld.com",
       "vuinsider.com",
       "vsro.org",
@@ -68026,17 +68094,6 @@
   },
   {
     "hostnames": [
-      "premierfantasytools.com"
-    ],
-    "name": "abort-on-property-read",
-    "args": [
-      "checkForAdBlocker"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
-      "claireguessthousand.com",
       "voe.sx"
     ],
     "name": "google-ima3",
@@ -68045,7 +68102,6 @@
   },
   {
     "hostnames": [
-      "claireguessthousand.com",
       "voe.sx"
     ],
     "name": "abort-current-inline-script",
@@ -68401,17 +68457,6 @@
   },
   {
     "hostnames": [
-      "check-plagiarism.com"
-    ],
-    "name": "set-constant",
-    "args": [
-      "google_jobrunner",
-      "noopFunc"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
       "prepostseo.com"
     ],
     "name": "prevent-fetch",
@@ -68561,7 +68606,6 @@
   },
   {
     "hostnames": [
-      "live-cycling-tiz.stream",
       "cyclingtiz.live",
       "tiz-cycling.tv"
     ],
@@ -68964,6 +69008,17 @@
   },
   {
     "hostnames": [
+      "lookcam.com"
+    ],
+    "name": "set-constant",
+    "args": [
+      "canRunAds",
+      "true"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
       "fshost.me"
     ],
     "name": "set-constant",
@@ -69114,7 +69169,6 @@
   {
     "hostnames": [
       "tpead.net",
-      "watchadsontape.com",
       "shavetape.*",
       "streamtape.*",
       "streamtape.com"
@@ -69129,7 +69183,6 @@
   {
     "hostnames": [
       "tpead.net",
-      "watchadsontape.com",
       "shavetape.*",
       "streamtape.*",
       "streamtape.com"
@@ -69144,7 +69197,6 @@
   {
     "hostnames": [
       "tpead.net",
-      "watchadsontape.com",
       "shavetape.*",
       "streamtape.*",
       "streamtape.com"
@@ -69338,17 +69390,6 @@
     "args": [
       "showDabay",
       "noopFunc"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
-      "shrib.com"
-    ],
-    "name": "prevent-setTimeout",
-    "args": [
-      "adblock",
-      "6000"
     ],
     "ruleset": "ruleset_adguard_antiadblock"
   },
@@ -69643,7 +69684,8 @@
       "gayvidsclub.com",
       "player.igay69.com",
       "player.streaming-integrale.com",
-      "cuevana3.*"
+      "cuevana3.*",
+      "koreanbj.club"
     ],
     "name": "set-constant",
     "args": [
@@ -70109,17 +70151,6 @@
   },
   {
     "hostnames": [
-      "sms-receive.net"
-    ],
-    "name": "abort-current-inline-script",
-    "args": [
-      "$",
-      "AdBlock"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
       "cwtv.com"
     ],
     "name": "set-constant",
@@ -70488,7 +70519,6 @@
   },
   {
     "hostnames": [
-      "studentscircles.com",
       "re-library.com"
     ],
     "name": "abort-on-property-write",
@@ -72235,17 +72265,6 @@
   },
   {
     "hostnames": [
-      "chaynikam.info"
-    ],
-    "name": "abort-current-inline-script",
-    "args": [
-      "onload",
-      "adsbygoogle"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
       "slazag.pl",
       "bytomski.pl"
     ],
@@ -72479,7 +72498,6 @@
       "radsport-news.com",
       "enduro-mtb.com",
       "granfondo-cycling.com",
-      "fachwerk.de",
       "der-postillon.com"
     ],
     "name": "prevent-xhr",
@@ -72497,17 +72515,6 @@
     "args": [
       "document.write",
       "ag_adBlockerDetected"
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
-      "digilibraries.com"
-    ],
-    "name": "set-constant",
-    "args": [
-      "detect",
-      "undefined"
     ],
     "ruleset": "ruleset_adguard_antiadblock"
   },
@@ -73205,6 +73212,28 @@
   },
   {
     "hostnames": [
+      "savevideo.me"
+    ],
+    "name": "prevent-setTimeout",
+    "args": [
+      "function() { if ((($('.y_banner #b0').length < 1",
+      "2000"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "savevideo.me"
+    ],
+    "name": "abort-current-inline-script",
+    "args": [
+      "$",
+      "Please disable \"ad blocker\""
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
       "seomagnifier.com"
     ],
     "name": "prevent-setTimeout",
@@ -73295,7 +73324,6 @@
   },
   {
     "hostnames": [
-      "starsandstripesfc.com",
       "polygon.com"
     ],
     "name": "set-constant",
@@ -73468,16 +73496,6 @@
     "args": [
       "/load|error/",
       ".head.removeChild("
-    ],
-    "ruleset": "ruleset_adguard_antiadblock"
-  },
-  {
-    "hostnames": [
-      "toolskitpro.net"
-    ],
-    "name": "prevent-setTimeout",
-    "args": [
-      "ad_blocker"
     ],
     "ruleset": "ruleset_adguard_antiadblock"
   },
@@ -73997,8 +74015,7 @@
   },
   {
     "hostnames": [
-      "sexdiaryz.us",
-      "freeporn.org.uk"
+      "sexdiaryz.us"
     ],
     "name": "set-constant",
     "args": [
@@ -74415,6 +74432,7 @@
       "corsa-c.co.uk",
       "corsaeforums.co.uk",
       "daciaforum.co.uk",
+      "detailingworld.co.uk",
       "digitalhome.ca",
       "discosportforums.co.uk",
       "ds4ownersclub.co.uk",
@@ -74522,7 +74540,6 @@
       "derbyworld.co.uk",
       "eirebheo.ie",
       "exetertoday.co.uk",
-      "harboroughmail.co.uk",
       "hemeltoday.co.uk",
       "hucknalldispatch.co.uk",
       "inishlive.ie",
@@ -74537,7 +74554,6 @@
       "stornowaygazette.co.uk",
       "strabaneweekly.co.uk",
       "surreyworld.co.uk",
-      "themoorlander.co.uk",
       "thesouthernreporter.co.uk",
       "tyronecon.co.uk",
       "tyronecourier.co.uk",
@@ -74569,7 +74585,6 @@
       "derbyworld.co.uk",
       "eirebheo.ie",
       "exetertoday.co.uk",
-      "harboroughmail.co.uk",
       "hemeltoday.co.uk",
       "hucknalldispatch.co.uk",
       "inishlive.ie",
@@ -74584,7 +74599,6 @@
       "stornowaygazette.co.uk",
       "strabaneweekly.co.uk",
       "surreyworld.co.uk",
-      "themoorlander.co.uk",
       "thesouthernreporter.co.uk",
       "tyronecon.co.uk",
       "tyronecourier.co.uk",
@@ -74601,6 +74615,7 @@
     "hostnames": [
       "asianimage.co.uk",
       "ayrshire-today.co.uk",
+      "barkinganddagenhampost.co.uk",
       "borehamwoodtimes.co.uk",
       "brentwoodlive.co.uk",
       "burnhamandhighbridgeweeklynews.co.uk",
@@ -74613,6 +74628,7 @@
       "cumbrialife.co.uk",
       "denbighshirefreepress.co.uk",
       "derbyshirelife.co.uk",
+      "derehamtimes.co.uk",
       "devonlife.co.uk",
       "dissmercury.co.uk",
       "dorsetmagazine.co.uk",
@@ -74623,9 +74639,8 @@
       "eastrennews.co.uk",
       "enfieldindependent.co.uk",
       "eppingforestguardian.co.uk",
-      "essexcountynews.co.uk",
       "essexlifemag.co.uk",
-      "forestryjournal.co.uk",
+      "fakenhamtimes.co.uk",
       "freepressseries.co.uk",
       "guardian-series.co.uk",
       "hackneygazette.co.uk",
@@ -74633,27 +74648,22 @@
       "hampshire-life.co.uk",
       "harrowtimes.co.uk",
       "hibsobserver.co.uk",
-      "hillingdontimes.co.uk",
       "ilfordrecorder.co.uk",
       "islingtongazette.co.uk",
       "kent-life.co.uk",
-      "kilmarnocktoday.co.uk",
       "lancashirelife.co.uk",
       "ledburyreporter.co.uk",
       "living-magazines.co.uk",
       "ludlowadvertiser.co.uk",
       "milfordmercury.co.uk",
-      "newhamrecorder.co.uk",
       "norfolkmag.co.uk",
       "northernfarmer.co.uk",
-      "peterboroughmatters.co.uk",
       "redhillandreigatelife.co.uk",
       "richmondandtwickenhamtimes.co.uk",
       "royston-crow.co.uk",
       "saffronwaldenreporter.co.uk",
       "somerset-life.co.uk",
       "southendstandard.co.uk",
-      "southwestfarmer.co.uk",
       "stirlingnews.co.uk",
       "stowmarketmercury.co.uk",
       "sudburymercury.co.uk",
@@ -74663,6 +74673,7 @@
       "theresident.co.uk",
       "thetfordandbrandontimes.co.uk",
       "thetottenhamindependent.co.uk",
+      "thisiswiltshire.co.uk",
       "times-series.co.uk",
       "walesfarmer.co.uk",
       "wandsworthguardian.co.uk",
@@ -74689,8 +74700,8 @@
       "guardian-series.co.uk",
       "richmondandtwickenhamtimes.co.uk",
       "harrowtimes.co.uk",
+      "barkinganddagenhampost.co.uk",
       "enfieldindependent.co.uk",
-      "newhamrecorder.co.uk",
       "ledburyreporter.co.uk",
       "burnhamandhighbridgeweeklynews.co.uk",
       "ealingtimes.co.uk"
@@ -74755,17 +74766,6 @@
     "args": [
       "click",
       "clicksCount"
-    ],
-    "ruleset": "ruleset_english_outside_top1m"
-  },
-  {
-    "hostnames": [
-      "downdetector.co.nz"
-    ],
-    "name": "set-constant",
-    "args": [
-      "pbjs.onEvent",
-      "noopFunc"
     ],
     "ruleset": "ruleset_english_outside_top1m"
   },
@@ -74884,6 +74884,7 @@
       "gplastra.com",
       "justpaste.top",
       "alttyab.net",
+      "brasilsimulatormods.com",
       "techhelpbd.com",
       "simulatormods.com",
       "7xm.xyz",
@@ -74892,8 +74893,8 @@
       "allotech-dz.com",
       "atikrost.com",
       "gbfile.com",
-      "thecustomrom.com",
       "blog.miuiflash.com",
+      "hentaiseason.com",
       "gigacourse.com",
       "gocmod.com",
       "freeshib.biz",
@@ -75072,9 +75073,9 @@
       "nulleb.com",
       "androjungle.com",
       "azoranov.com",
-      "fapdrop.com",
       "ipamod.com",
       "voircartoon.com",
+      "brasilsimulatormods.com",
       "adslink.pw",
       "pinsystem.co.uk"
     ],
@@ -75109,7 +75110,6 @@
       "magicgameworld.com",
       "apkdrill.com",
       "techacode.com",
-      "azmath.info",
       "sonixgvn.net",
       "pinsystem.co.uk",
       "blessedhornbill.com",
@@ -75119,7 +75119,6 @@
       "jadukit.com",
       "porninblack.com",
       "teksnologi.com",
-      "thecustomrom.com",
       "nulleb.com",
       "kuponigo.com",
       "gplastra.com",
@@ -75186,6 +75185,7 @@
       "gamer18.net",
       "vercanalesdominicanos.com",
       "filmyzones.com",
+      "drama-online.tv",
       "hunterscomics.com",
       "tuktukcinma.com",
       "freewebcart.com",
@@ -75212,7 +75212,6 @@
   },
   {
     "hostnames": [
-      "4umods.com",
       "scriptsrbx.com"
     ],
     "name": "abort-on-stack-trace",
@@ -75229,12 +75228,12 @@
       "mtgphil.org",
       "trafficexwire.com",
       "sezium.com",
+      "hiraethtranslation.com",
       "arigl.com",
       "magicgameworld.com",
       "bluedollar.net",
       "taurus.topmanhuas.org",
       "mangacrab.org",
-      "arigl.online",
       "s0ft4pc.com",
       "freereadnovel.online",
       "idlixvip.asia",
@@ -75354,6 +75353,7 @@
       "pspstation.org",
       "thaiphysicsteacher.com",
       "leechpremium.link",
+      "klyker.com",
       "playhydrax.com",
       "hydrax.net",
       "radiotunes.com",
@@ -75456,7 +75456,6 @@
       "myshorturls.blogspot.com",
       "nadaguides.com",
       "odkrywamyzakryte.com",
-      "olympine.com",
       "orgasmnaut.com",
       "professionaltutorial.com",
       "rapidrar.com",
@@ -75497,6 +75496,7 @@
   },
   {
     "hostnames": [
+      "oddee.com",
       "dash.hyzen-cloud.com",
       "coin-profits.xyz",
       "guiasaude.info",
@@ -75507,7 +75507,6 @@
       "card.llsif.moe",
       "robloxaltgen.com",
       "freevipservers.net",
-      "allfaucet.xyz",
       "shadowmangas.com",
       "cryptowidgets.net",
       "hatauzmani.com",
@@ -75515,10 +75514,10 @@
       "dajya-ranger.com",
       "sequencecard.xyz",
       "hengame.club",
-      "looptorrent.net",
       "aradramtv.com",
       "gawbne.com",
       "skincarie.com",
+      "rulesofcheaters.net",
       "claimlite.club",
       "bitcomarket.net",
       "aeroxplorer.com",
@@ -75610,7 +75609,6 @@
       "promo-visits.site",
       "dogestar.website",
       "blog.krcesdev.com",
-      "nyaa.net",
       "omgexploits.com",
       "tekfiz.com",
       "nekomeowmeow.com",
@@ -75684,7 +75682,7 @@
       "davidgalaxia.com",
       "relmz.io",
       "wikitechy.com",
-      "larvelfaucet.comgraphicdesignresources.net",
+      "graphicdesignresources.net",
       "apptoko.com",
       "lookimg.com",
       "text2voice.org",
@@ -75724,7 +75722,6 @@
       "credits-loan.pw",
       "business-credits.cc",
       "business-mortgage.info",
-      "mmo-population.com",
       "memoriadatv.com",
       "kollhong.com",
       "techdracula.com",
@@ -75782,6 +75779,7 @@
       "wowclassicbis.com",
       "shirainime.com",
       "tionghoa.info",
+      "photoshop-kopona.com",
       "shorterall.com",
       "jaiefra.com",
       "techrrival.com",
@@ -75806,8 +75804,8 @@
       "juba-get.com",
       "todotech20.com",
       "her-sey.net",
-      "dostats.info",
       "correotemporal.org",
+      "g-status.com",
       "adnet.cash",
       "getpcapps.com",
       "massivetechinterview.blogspot.com",
@@ -75889,13 +75887,13 @@
       "frendx.com",
       "galaxy.gala100.net",
       "gamecode.win",
+      "gay69.stream",
       "gceguide.com",
       "geekdrop.com",
       "geomedia.gala100.net",
       "globalcryptopress.com",
       "gobits.io",
       "grafixfather.com",
-      "hackerbot.net",
       "htnovo.net",
       "imaginetricks.com",
       "intoupload.com",
@@ -75917,6 +75915,7 @@
       "liodonwloads.blogspot.com",
       "lowframe.com",
       "luckybits.io",
+      "macappdownload.com",
       "macbed.com",
       "mackungfu.org",
       "macplanete.com",
@@ -75940,7 +75939,6 @@
       "oemdtc.com",
       "ogznet.com",
       "oldskool.vip",
-      "olympine.com",
       "omglyrics.com",
       "onlinevideoconverter.com",
       "openelec.tv",
@@ -75969,6 +75967,7 @@
       "smsnumbersonline.com",
       "snowfiles.com",
       "sobootlogo.blogspot.com",
+      "sorcerers.net",
       "sportsvideo.net",
       "stfly.io",
       "stream4free.live",
@@ -76009,7 +76008,6 @@
       "watchparksandrecreation.net",
       "watchpsychonline.net",
       "watchtwoandahalfmenonline.com",
-      "webcache.googleusercontent.com",
       "webforefront.com",
       "wizblogger.com",
       "wowebook.org",
@@ -76030,6 +76028,17 @@
     "name": "prevent-setInterval",
     "args": [
       "/.\\.display=='hidden'[\\s\\S]*?.\\.visibility=='none'/"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
+      "animex.club"
+    ],
+    "name": "abort-current-inline-script",
+    "args": [
+      "document.getElementById",
+      "babasbmsgx"
     ],
     "ruleset": "ruleset_english_outside_top1m"
   },
@@ -76065,13 +76074,15 @@
       "kiddyshort.com",
       "chartstream.net",
       "tucinehd.com",
-      "db-creation.netdaemonanime.net",
+      "db-creation.net",
+      "daemonanime.net",
       "hes-goal.net",
       "irasutoya.blogspot.com",
       "youwatch-serie.com",
       "k-ba.net",
       "linkvertise.download",
       "akw.to",
+      "traductionjeux.com",
       "kooora4lives.net",
       "ibmmainframes.com",
       "king-shoot.tv",
@@ -76140,6 +76151,7 @@
       "freshstuff4u.info",
       "thuglink.com",
       "magesy.pro",
+      "anonymousceviri.com",
       "globalssh.net",
       "pghk.blogspot.com",
       "tainhanhvn.com",
@@ -76159,6 +76171,7 @@
       "squidssh.com",
       "erpsoftwarelink.blogspot.com",
       "viralogic.xyz",
+      "linkvertise.com",
       "cirokun.blogspot.com",
       "lnindo.org",
       "flsaudio.com",
@@ -76201,6 +76214,7 @@
       "wakudan.seesaa.net",
       "kamikiyuki.hatenablog.com",
       "omutulove.seesaa.net",
+      "oyunceviri.net",
       "dreamfancy.org",
       "m.pes24.com",
       "softmaroc.org",
@@ -76278,7 +76292,6 @@
       "encurtandourl.com",
       "codesnse.com",
       "hdrez.com",
-      "oii.io",
       "shortx.net",
       "bclikeqt.com",
       "telefullenvivo.com",
@@ -76326,12 +76339,13 @@
       "tworeddots.com",
       "datpiff.com",
       "yepi.com",
+      "mathwarehouse.com",
       "toptenz.net",
       "activistpost.com",
       "tamilo.com",
-      "nowtheendbegins.com",
       "blacklistednews.com",
       "textsfromlastnight.com",
+      "meta-chart.com",
       "meta-calculator.com",
       "hiphopearly.com",
       "healthyfocus.org",
@@ -76384,10 +76398,13 @@
   },
   {
     "hostnames": [
+      "agweek.com",
       "record-bee.com",
       "saratogian.com",
       "pe.com",
-      "dailydemocrat.com"
+      "trentonian.com",
+      "dailydemocrat.com",
+      "montereyherald.com"
     ],
     "name": "abort-on-property-read",
     "args": [
@@ -76404,7 +76421,6 @@
       "atglinks.com",
       "tii.la",
       "ckk.ai",
-      "xpshort.com",
       "rajsayt.xyz",
       "insurglobal.xyz",
       "try2link.com",
@@ -76415,7 +76431,6 @@
       "swzz.xyz",
       "baominh.tech",
       "upshrink.com",
-      "beingtek.com",
       "link.rota.cc",
       "insuranceblog.xyz",
       "webo.one",
@@ -76466,7 +76481,6 @@
       "mondainai.moe",
       "popimed.com",
       "tipsforce.com",
-      "aii.sh",
       "7r6.com",
       "iir.ai",
       "tii.ai",
@@ -76548,6 +76562,7 @@
       "alltutorialsworld.com",
       "csitalia.org",
       "aulianza.com",
+      "pkmods.com",
       "projetoscanlator.com",
       "game-2u.com",
       "easytutoriel.com",
@@ -76587,6 +76602,7 @@
       "kindleku.com",
       "onurcici.com",
       "lauxanh.org",
+      "robloxscripts.com",
       "satcesc.com",
       "gidabilinci.com",
       "ipeenk.com",
@@ -76607,6 +76623,7 @@
       "mediasobytiya.com",
       "csonline2.net",
       "asianhobbyist.com",
+      "automobile-propre.com",
       "barboflacmusic.com",
       "civetta.tv",
       "culture-informatique.net",
@@ -76665,7 +76682,6 @@
   },
   {
     "hostnames": [
-      "camfoxes.tv",
       "85xo.com",
       "85xo.com",
       "wxx.wtf",
@@ -76673,7 +76689,6 @@
       "watchmdh.to",
       "viralpornhub.com",
       "camwhoresbay.porn",
-      "camlovers.tv",
       "homegrownfreaks.net"
     ],
     "name": "set-constant",
@@ -76727,12 +76742,10 @@
       "flinsetyadi.com",
       "populistpress.com",
       "victor-mochere.com",
-      "gamingdeputy.com",
       "fabiofood.com",
       "ccthesims.com",
       "almanilan.com",
       "magesypro.com",
-      "thecustomrom.com",
       "keralatelecom.info",
       "courseunity.com",
       "webdeyazilim.com",
@@ -76796,7 +76809,6 @@
       "myfilmyzilla.com",
       "questloops.com",
       "imwmi.com",
-      "the-scorpions.com",
       "ftuapps.io",
       "wikibuff.com",
       "ftuapps.dev",
@@ -76958,7 +76970,6 @@
   },
   {
     "hostnames": [
-      "shii4u.media",
       "sahid4u.com",
       "shahieeid4u.net"
     ],
@@ -76971,7 +76982,6 @@
   },
   {
     "hostnames": [
-      "shii4u.media",
       "shahheid4u.net",
       "shiid4u.day",
       "shaid4u.day",
@@ -76984,7 +76994,6 @@
       "exotictgirl.blogspot.com",
       "traffic1s.com",
       "ipacrack.com",
-      "oii.io",
       "note1s.com",
       "fc.lc",
       "fc-lc.com",
@@ -77077,6 +77086,8 @@
   },
   {
     "hostnames": [
+      "clownandco.org",
+      "nirvanamanga.com",
       "topmanhuas.org",
       "kinotehnik.net",
       "modapk48.com",
@@ -77299,6 +77310,7 @@
       "lenlino.com",
       "mcspigot.com",
       "it-money-life.com",
+      "hentaiseason.com",
       "monoqlo.tokyo",
       "anime-torrent.com",
       "officialpanda.com",
@@ -77348,7 +77360,6 @@
   },
   {
     "hostnames": [
-      "mortgageln.com",
       "ent.f-frontier.com",
       "filecatchers.com",
       "pokegonews.net",
@@ -77367,9 +77378,10 @@
       "fitpractise.com",
       "osteusfilmestuga.online",
       "famasocial.site",
-      "javx357.com",
       "zpserver.com",
+      "jobsheel.com",
       "devsoftwr.com",
+      "somcima.com",
       "dredyson.com",
       "hostzteam.com",
       "hostviro.com",
@@ -77381,6 +77393,7 @@
       "softdevelopp.com",
       "teamkong.rf.gd",
       "ensuretips.com",
+      "janammusic.in.net",
       "stock-rom.com",
       "manhuakko.com",
       "doramasonline.org",
@@ -77397,6 +77410,7 @@
       "mangacrab.org",
       "aogen-net.com",
       "tatakaescan.com",
+      "uncut99.com",
       "vbnmx.online",
       "neo.usachannel.info",
       "newseco.site",
@@ -77428,12 +77442,10 @@
       "pasatiemposparaimprimir.com",
       "buzzpit.net",
       "tamilultratv.com",
-      "kireicosplay.com",
       "games-manuals.com",
       "mewingzone.com",
       "the-mystery.org",
       "javgay.com",
-      "realpornblogger.com",
       "airportwebcams.net",
       "animalwebcams.net",
       "crystalcomics.com",
@@ -77575,6 +77587,7 @@
       "viewmyknowledge.com",
       "builtbybuilder.com",
       "girlydrop.com",
+      "cinelatino.net",
       "tiny-sparklies.com",
       "infinityskull.com",
       "luisgdato.com",
@@ -77628,6 +77641,7 @@
       "makotoichikawa.net",
       "riwyat.com",
       "rahim-soft.com",
+      "voiceloves.com",
       "awpd24.com",
       "ster-blog.xyz",
       "linkoops.com",
@@ -77759,7 +77773,6 @@
       "cheatermad.com",
       "keroseed.net",
       "casperhd.com",
-      "7hd.club",
       "autodime.com",
       "yakisurume.com",
       "3dyasan.com",
@@ -77781,7 +77794,6 @@
       "nartag.com",
       "quatvn.club",
       "siirtolayhaber.com",
-      "diamondfansub.com",
       "iggtech.com",
       "zegtrends.com",
       "atlantisscan.com",
@@ -77790,6 +77802,7 @@
       "intelligence-console.com",
       "nemumemo.com",
       "scrap-blog.com",
+      "adultcomixxx.com",
       "magesypro.com",
       "blogk.com",
       "motofan-r.com",
@@ -77828,6 +77841,7 @@
       "crackthemes.com",
       "rinconpsicologia.com",
       "rocdacier.com",
+      "tenbaiquest.com",
       "uur-tech.net",
       "ladypopularblog.com",
       "game-2u.com",
@@ -78036,6 +78050,7 @@
     "hostnames": [
       "wuyong.fun",
       "myqqjd.com",
+      "idevicecentral.com",
       "codehelppro.com"
     ],
     "name": "abort-on-property-read",
@@ -78122,6 +78137,7 @@
       "zopplus.com",
       "khabchi.com",
       "donextop.com",
+      "eteknix.com",
       "destekapple.com",
       "soapspoiler.net",
       "how-ar.com",
@@ -78141,7 +78157,6 @@
       "tryhardsports.com",
       "lesite24.com",
       "cad-elearning.com",
-      "admissionnotice.com",
       "turkry-rasd.com",
       "slogoanime.com",
       "keylerbenden.com",
@@ -78160,6 +78175,8 @@
       "worldmak.com",
       "computory.com",
       "wkconquer.com",
+      "lereportersablais.com",
+      "lehait.net",
       "kriptoup.com",
       "sosyalbook.com",
       "lojiciels.com",
@@ -78187,6 +78204,7 @@
       "computercoach.co.nz",
       "teechbeats.com",
       "prantalks.com",
+      "aof.tc",
       "frenchpdf.com",
       "kamuisilanlari.net",
       "anidl.org",
@@ -78205,6 +78223,7 @@
       "intozoom.com",
       "nepaleseteacher.org",
       "yossr.com",
+      "how2electronics.com",
       "poradniki.net",
       "expatguideturkey.com",
       "dnaofsports.com",
@@ -78244,6 +78263,7 @@
   {
     "hostnames": [
       "donextop.com",
+      "eteknix.com",
       "faces4watch.com",
       "baudasdicas.com",
       "deejayplaza.com",
@@ -78313,6 +78333,7 @@
       "fc2ppv.stream",
       "blackwidof.org",
       "sweetie-fox.com",
+      "hentaicovid.com",
       "pig69.vip",
       "pig69.com",
       "fikfok.net",
@@ -78364,6 +78385,7 @@
       "fc2ppv.stream",
       "blackwidof.org",
       "sweetie-fox.com",
+      "hentaicovid.com",
       "pig69.vip",
       "pig69.com",
       "fikfok.net",
@@ -78415,22 +78437,12 @@
   },
   {
     "hostnames": [
-      "watchnow7.space"
+      "filecatchers.com"
     ],
-    "name": "prevent-constructor",
+    "name": "abort-current-inline-script",
     "args": [
-      "Promise",
-      "0===e.offsetHeight"
-    ],
-    "ruleset": "ruleset_english_outside_top1m"
-  },
-  {
-    "hostnames": [
-      "watchnow7.space"
-    ],
-    "name": "prevent-fetch",
-    "args": [
-      "pagead2.googlesyndication.com"
+      "document.getElementById",
+      ">>>"
     ],
     "ruleset": "ruleset_english_outside_top1m"
   },
@@ -78463,29 +78475,6 @@
     "args": [
       "document.getElementById",
       "adsbygoogle"
-    ],
-    "ruleset": "ruleset_english_outside_top1m"
-  },
-  {
-    "hostnames": [
-      "themepluginblog.com"
-    ],
-    "name": "trusted-suppress-native-method",
-    "args": [
-      "Element.prototype.getAttribute",
-      "\"data-adblock\"",
-      "prevent"
-    ],
-    "ruleset": "ruleset_english_outside_top1m"
-  },
-  {
-    "hostnames": [
-      "peeplayer.com"
-    ],
-    "name": "abort-current-inline-script",
-    "args": [
-      "__psAb",
-      "__psAb"
     ],
     "ruleset": "ruleset_english_outside_top1m"
   },
@@ -78662,6 +78651,17 @@
   },
   {
     "hostnames": [
+      "cloudnet.one"
+    ],
+    "name": "abort-on-stack-trace",
+    "args": [
+      "document.createElement",
+      "runDetection"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
       "f4splay.vip",
       "f4scdn.com"
     ],
@@ -78784,17 +78784,6 @@
   },
   {
     "hostnames": [
-      "plataformamedia.com"
-    ],
-    "name": "set-constant",
-    "args": [
-      "advanced_ads_check_adblocker",
-      "noopFunc"
-    ],
-    "ruleset": "ruleset_english_outside_top1m"
-  },
-  {
-    "hostnames": [
       "unicorn.gt.tc"
     ],
     "name": "prevent-element-src-loading",
@@ -78817,13 +78806,23 @@
   {
     "hostnames": [
       "fast-down.com",
-      "linegee.net",
-      "aii.sh"
+      "linegee.net"
     ],
     "name": "set-constant",
     "args": [
       "navigator.webdriver",
       "true"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
+      "pitube.net"
+    ],
+    "name": "prevent-addEventListener",
+    "args": [
+      "DOMContentLoaded",
+      "detectAdBlock"
     ],
     "ruleset": "ruleset_english_outside_top1m"
   },
@@ -78857,6 +78856,17 @@
     "args": [
       "img",
       "googlesyndication"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
+      "netmirror.center"
+    ],
+    "name": "set-constant",
+    "args": [
+      "llvpnLoaded",
+      "true"
     ],
     "ruleset": "ruleset_english_outside_top1m"
   },
@@ -78933,6 +78943,27 @@
     "args": [
       "script",
       "a.pemsrv.com"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
+      "upload18.org"
+    ],
+    "name": "set-constant",
+    "args": [
+      "__u18ContentGuardStarted",
+      "true"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
+      "stirr.com"
+    ],
+    "name": "abort-on-property-write",
+    "args": [
+      "adBlockEnabled"
     ],
     "ruleset": "ruleset_english_outside_top1m"
   },
@@ -79045,32 +79076,21 @@
   },
   {
     "hostnames": [
+      "playmate.to"
+    ],
+    "name": "abort-current-inline-script",
+    "args": [
+      "document.createElement",
+      "googima.js"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
       "flyfile.app"
     ],
     "name": "prevent-fetch",
     "args": [
-      "adsbygoogle"
-    ],
-    "ruleset": "ruleset_english_outside_top1m"
-  },
-  {
-    "hostnames": [
-      "net11.cc"
-    ],
-    "name": "prevent-setTimeout",
-    "args": [
-      "/\\.removeClass/",
-      "5000"
-    ],
-    "ruleset": "ruleset_english_outside_top1m"
-  },
-  {
-    "hostnames": [
-      "net11.cc"
-    ],
-    "name": "prevent-element-src-loading",
-    "args": [
-      "script",
       "adsbygoogle"
     ],
     "ruleset": "ruleset_english_outside_top1m"
@@ -79256,8 +79276,7 @@
   },
   {
     "hostnames": [
-      "strcsh.xyz",
-      "streamcash.to"
+      "strcsh.xyz"
     ],
     "name": "set-constant",
     "args": [
@@ -79268,8 +79287,7 @@
   },
   {
     "hostnames": [
-      "strcsh.xyz",
-      "streamcash.to"
+      "strcsh.xyz"
     ],
     "name": "prevent-setInterval",
     "args": [
@@ -79279,67 +79297,12 @@
   },
   {
     "hostnames": [
-      "strcsh.xyz",
-      "streamcash.to"
+      "strcsh.xyz"
     ],
     "name": "set-constant",
     "args": [
       "__abGate",
       "noopFunc"
-    ],
-    "ruleset": "ruleset_english_outside_top1m"
-  },
-  {
-    "hostnames": [
-      "streamcash.to"
-    ],
-    "name": "prevent-xhr",
-    "args": [
-      "pagead2.googlesyndication.com"
-    ],
-    "ruleset": "ruleset_english_outside_top1m"
-  },
-  {
-    "hostnames": [
-      "streamcash.to"
-    ],
-    "name": "set-constant",
-    "args": [
-      "__shown",
-      "1"
-    ],
-    "ruleset": "ruleset_english_outside_top1m"
-  },
-  {
-    "hostnames": [
-      "streamcash.to"
-    ],
-    "name": "abort-current-inline-script",
-    "args": [
-      "atob",
-      "height||"
-    ],
-    "ruleset": "ruleset_english_outside_top1m"
-  },
-  {
-    "hostnames": [
-      "streamcash.to"
-    ],
-    "name": "abort-on-stack-trace",
-    "args": [
-      "document.getElementById",
-      "show"
-    ],
-    "ruleset": "ruleset_english_outside_top1m"
-  },
-  {
-    "hostnames": [
-      "streamcash.to"
-    ],
-    "name": "abort-on-stack-trace",
-    "args": [
-      "document.createElement",
-      "/\\.style\\.setProperty|\\.contentWindow\\.document\\.createElement/"
     ],
     "ruleset": "ruleset_english_outside_top1m"
   },
@@ -79387,22 +79350,11 @@
   },
   {
     "hostnames": [
-      "321movies.xyz"
+      "financefernly.com"
     ],
-    "name": "prevent-fetch",
+    "name": "prevent-setTimeout",
     "args": [
-      "securepubads.g.doubleclick.net"
-    ],
-    "ruleset": "ruleset_english_outside_top1m"
-  },
-  {
-    "hostnames": [
-      "321movies.xyz"
-    ],
-    "name": "prevent-element-src-loading",
-    "args": [
-      "script",
-      "/securepubads\\.g\\.doubleclick\\.net|ss\\.tuffoonaskant\\.com|qq\\.baggerspaces\\.com|5gvci\\.com/"
+      "detect"
     ],
     "ruleset": "ruleset_english_outside_top1m"
   },
@@ -79516,6 +79468,17 @@
   },
   {
     "hostnames": [
+      "area.waffi.cloud"
+    ],
+    "name": "abort-current-inline-script",
+    "args": [
+      "EventTarget.prototype.addEventListener",
+      ".offsetHeight === 0"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
       "skym3u.top"
     ],
     "name": "prevent-setTimeout",
@@ -79576,6 +79539,37 @@
   },
   {
     "hostnames": [
+      "vidbox.vc"
+    ],
+    "name": "prevent-fetch",
+    "args": [
+      "method:HEAD"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
+      "vidbox.vc"
+    ],
+    "name": "prevent-setTimeout",
+    "args": [
+      "getComputedStyle"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
+      "vidbox.vc"
+    ],
+    "name": "prevent-element-src-loading",
+    "args": [
+      "script",
+      "bait"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
       "healthy4pepole.com"
     ],
     "name": "remove-node-text",
@@ -79619,6 +79613,17 @@
   },
   {
     "hostnames": [
+      "file-me.top"
+    ],
+    "name": "abort-current-inline-script",
+    "args": [
+      "EventTarget.prototype.addEventListener",
+      "/AdBlock|adsbox/"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
       "elamigosgamez.net"
     ],
     "name": "remove-node-text",
@@ -79652,6 +79657,17 @@
   },
   {
     "hostnames": [
+      "nathanmichaelphoto.com"
+    ],
+    "name": "set-constant",
+    "args": [
+      "loadads",
+      "noopFunc"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
       "dismz4n3wp6xnr3.org",
       "nzn3.org",
       "arbitrarydecisions.com"
@@ -79680,17 +79696,6 @@
     "name": "prevent-setTimeout",
     "args": [
       "magnificPopup"
-    ],
-    "ruleset": "ruleset_english_outside_top1m"
-  },
-  {
-    "hostnames": [
-      "uploadg.com"
-    ],
-    "name": "abort-on-stack-trace",
-    "args": [
-      "Promise",
-      "detect"
     ],
     "ruleset": "ruleset_english_outside_top1m"
   },
@@ -79856,9 +79861,10 @@
   {
     "hostnames": [
       "vvaassjjav.xyz",
-      "fhjabs.com",
-      "gobsao8u.com",
-      "as9u7bgh9.com",
+      "g8w90qhngo.com",
+      "sugbaioug.com",
+      "gasobni.com",
+      "gaqghe.com",
       "viderea.site",
       "vidwara.fit",
       "vidwara.cc",
@@ -79879,9 +79885,10 @@
   {
     "hostnames": [
       "vvaassjjav.xyz",
-      "fhjabs.com",
-      "gobsao8u.com",
-      "as9u7bgh9.com",
+      "g8w90qhngo.com",
+      "sugbaioug.com",
+      "gasobni.com",
+      "gaqghe.com",
       "viderea.site",
       "vidwara.fit",
       "vidwara.cc",
@@ -79903,9 +79910,10 @@
   {
     "hostnames": [
       "vvaassjjav.xyz",
-      "fhjabs.com",
-      "gobsao8u.com",
-      "as9u7bgh9.com",
+      "g8w90qhngo.com",
+      "sugbaioug.com",
+      "gasobni.com",
+      "gaqghe.com",
       "viderea.site",
       "vidwara.fit",
       "vidwara.cc",
@@ -80014,11 +80022,13 @@
   },
   {
     "hostnames": [
+      "apkgep.com",
       "djbasskingg.com",
       "gcamupdater.com",
       "dailycaptchawork.com",
       "famasocial.site",
       "kdvqi.xyz",
+      "ehinditimes.com",
       "rlx7.com",
       "almafhm.online",
       "androidonepro.com",
@@ -80221,6 +80231,19 @@
     "name": "prevent-setTimeout",
     "args": [
       "localStorage"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
+      "authenticateme.xyz"
+    ],
+    "name": "trusted-replace-node-text",
+    "args": [
+      "script",
+      "displayVerificationResult",
+      "/var _0x[a-z0-9]{6}.*if\\(\\$.*\\['is'\\].*return displayVerification.*\\)\\,!!\\[\\]\\);/",
+      ""
     ],
     "ruleset": "ruleset_english_outside_top1m"
   },
@@ -80459,6 +80482,16 @@
     "name": "prevent-xhr",
     "args": [
       "pagead2.googlesyndication.com"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
+      "owlzo.com"
+    ],
+    "name": "prevent-setTimeout",
+    "args": [
+      "getComputedStyle("
     ],
     "ruleset": "ruleset_english_outside_top1m"
   },
@@ -80927,6 +80960,16 @@
   },
   {
     "hostnames": [
+      "panuvideo.com"
+    ],
+    "name": "prevent-setTimeout",
+    "args": [
+      ".clientHeight"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
       "cookinggames.com"
     ],
     "name": "google-ima3",
@@ -81238,6 +81281,38 @@
   },
   {
     "hostnames": [
+      "gamesmain.xyz"
+    ],
+    "name": "set-constant",
+    "args": [
+      "adsbygoogle",
+      "emptyObj"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
+      "gamesmain.xyz"
+    ],
+    "name": "prevent-element-src-loading",
+    "args": [
+      "script",
+      "pagead2.googlesyndication.com"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
+      "gamesmain.xyz"
+    ],
+    "name": "prevent-xhr",
+    "args": [
+      "pagead2.googlesyndication.com"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
       "poophd.video-src.com"
     ],
     "name": "prevent-fetch",
@@ -81279,7 +81354,8 @@
   },
   {
     "hostnames": [
-      "games-manuals.com"
+      "games-manuals.com",
+      "esportstales.com"
     ],
     "name": "prevent-addEventListener",
     "args": [
@@ -81485,19 +81561,6 @@
     "name": "prevent-fetch",
     "args": [
       "pagead2.googlesyndication.com"
-    ],
-    "ruleset": "ruleset_english_outside_top1m"
-  },
-  {
-    "hostnames": [
-      "in91vip.win"
-    ],
-    "name": "trusted-replace-node-text",
-    "args": [
-      "script",
-      "detectAdsenseBlock",
-      "/if \\(isAdsenseBlocked\\)/",
-      "if (!isAdsenseBlocked)"
     ],
     "ruleset": "ruleset_english_outside_top1m"
   },
@@ -81753,6 +81816,8 @@
       "darientimes.com",
       "fuelfix.com",
       "lakecountystar.com",
+      "manisteenews.com",
+      "michigansthumb.com",
       "middletownpress.com",
       "milfordmirror.com",
       "myplainview.com",
@@ -82092,16 +82157,6 @@
   },
   {
     "hostnames": [
-      "zippyshare.day"
-    ],
-    "name": "prevent-fetch",
-    "args": [
-      "pagead2.googlesyndication.com"
-    ],
-    "ruleset": "ruleset_english_outside_top1m"
-  },
-  {
-    "hostnames": [
       "mendationforc.info"
     ],
     "name": "abort-current-inline-script",
@@ -82192,6 +82247,7 @@
   {
     "hostnames": [
       "up4fun.top",
+      "rubyvidhub.com",
       "luluvdo.com"
     ],
     "name": "abort-on-property-read",
@@ -82203,6 +82259,7 @@
   {
     "hostnames": [
       "up4fun.top",
+      "rubyvidhub.com",
       "luluvdo.com"
     ],
     "name": "abort-on-stack-trace",
@@ -82485,23 +82542,11 @@
   {
     "hostnames": [
       "magicpsd.com",
-      "yourimageshare.com",
       "ovabee.com"
     ],
     "name": "abort-on-property-write",
     "args": [
       "detectAdBlock"
-    ],
-    "ruleset": "ruleset_english_outside_top1m"
-  },
-  {
-    "hostnames": [
-      "azmath.info"
-    ],
-    "name": "abort-on-stack-trace",
-    "args": [
-      "DOMTokenList.prototype.contains",
-      "manageBodyClasses"
     ],
     "ruleset": "ruleset_english_outside_top1m"
   },
@@ -82528,6 +82573,7 @@
   {
     "hostnames": [
       "iir.la",
+      "lnbz.la",
       "oei.la"
     ],
     "name": "prevent-xhr",
@@ -82936,6 +82982,16 @@
   },
   {
     "hostnames": [
+      "cheatography.com"
+    ],
+    "name": "prevent-setTimeout",
+    "args": [
+      ".height() == 0"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
       "qrmenus.io",
       "picros.com"
     ],
@@ -82950,6 +83006,7 @@
       "frankiepeach.com",
       "refifa.com",
       "codingstella.com",
+      "how2electronics.com",
       "webassistanceita.com",
       "geekermag.com"
     ],
@@ -83515,6 +83572,38 @@
   },
   {
     "hostnames": [
+      "hiraethtranslation.com"
+    ],
+    "name": "prevent-addEventListener",
+    "args": [
+      "DOMContentLoaded",
+      "adsSrc"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
+      "hiraethtranslation.com"
+    ],
+    "name": "abort-on-stack-trace",
+    "args": [
+      "DOMTokenList.prototype.contains",
+      "manageBodyClasses"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
+      "hiraethtranslation.com"
+    ],
+    "name": "prevent-fetch",
+    "args": [
+      "pagead2.googlesyndication.com"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
       "billingsmix.com"
     ],
     "name": "prevent-fetch",
@@ -83723,9 +83812,9 @@
       "health.bgmiproconfig.com",
       "web.wblaxmibhandar.com",
       "india.livegaminghub.com",
+      "uploadhub.dad",
       "india.bgmiproconfig.com",
       "health.wikizinsider.online",
-      "hindi.sarkarijobinformation.com",
       "india.ctfest.org",
       "web.quizrent.com",
       "india.bgmiproconfig.com",
@@ -83755,9 +83844,9 @@
       "health.bgmiproconfig.com",
       "web.wblaxmibhandar.com",
       "india.livegaminghub.com",
+      "uploadhub.dad",
       "india.bgmiproconfig.com",
       "health.wikizinsider.online",
-      "hindi.sarkarijobinformation.com",
       "india.ctfest.org",
       "web.quizrent.com",
       "india.bgmiproconfig.com",
@@ -83787,9 +83876,9 @@
       "health.bgmiproconfig.com",
       "web.wblaxmibhandar.com",
       "india.livegaminghub.com",
+      "uploadhub.dad",
       "india.bgmiproconfig.com",
       "health.wikizinsider.online",
-      "hindi.sarkarijobinformation.com",
       "india.ctfest.org",
       "web.quizrent.com",
       "india.bgmiproconfig.com",
@@ -84290,6 +84379,16 @@
   },
   {
     "hostnames": [
+      "olarila.com"
+    ],
+    "name": "prevent-fetch",
+    "args": [
+      "adsbygoogle"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
       "ittoolspack.com",
       "woxreview.com",
       "aimtuto.com"
@@ -84530,13 +84629,14 @@
   },
   {
     "hostnames": [
+      "momon-ga.la",
       "animefire.io",
+      "upload18.org",
       "25img.com",
       "fc2ppv.stream",
       "upload18.com",
       "luluvids.top",
       "verhentai.top",
-      "javx357.com",
       "animebr.org",
       "celebritydeeplink.com",
       "japaneseholes.com",
@@ -84545,7 +84645,7 @@
       "vevocloud.com",
       "myvidplay.com",
       "arigl.com",
-      "jmanga.gripe",
+      "jmanga.global",
       "hentai2w.com",
       "javpas.com",
       "porntin.com",
@@ -84553,7 +84653,10 @@
       "nsfwyoutube.com",
       "xmalay1.net",
       "play.playkrx18.site",
+      "watchadsontape.com",
       "18comic-gquu.vip",
+      "klmanga.app",
+      "fapfappy.com",
       "mesex.pro"
     ],
     "name": "abort-current-inline-script",
@@ -84638,6 +84741,17 @@
   },
   {
     "hostnames": [
+      "avpgalaxy.net"
+    ],
+    "name": "set-constant",
+    "args": [
+      "passthetest",
+      "false"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
       "techedubyte.com"
     ],
     "name": "abort-current-inline-script",
@@ -84650,7 +84764,8 @@
   {
     "hostnames": [
       "travelironguide.com",
-      "kreditexperte.online"
+      "kreditexperte.online",
+      "goo.st"
     ],
     "name": "set-constant",
     "args": [
@@ -84692,7 +84807,7 @@
   },
   {
     "hostnames": [
-      "aii.sh",
+      "lnbz.la",
       "oii.la"
     ],
     "name": "remove-node-text",
@@ -84766,8 +84881,7 @@
   {
     "hostnames": [
       "oii.la",
-      "tvi.la",
-      "aii.sh"
+      "tvi.la"
     ],
     "name": "prevent-xhr",
     "args": [
@@ -84836,16 +84950,6 @@
     "name": "prevent-fetch",
     "args": [
       "imasdk.googleapis.com"
-    ],
-    "ruleset": "ruleset_english_outside_top1m"
-  },
-  {
-    "hostnames": [
-      "maxcheaters.com"
-    ],
-    "name": "prevent-fetch",
-    "args": [
-      "pagead2.googlesyndication.com"
     ],
     "ruleset": "ruleset_english_outside_top1m"
   },
@@ -85170,11 +85274,13 @@
   },
   {
     "hostnames": [
+      "rubystm.com",
       "vidhidevip.com",
       "stmruby.com",
       "sfastwish.com",
       "wishfast.top",
       "awish.pro",
+      "embedwish.com",
       "mwish.pro",
       "streamxxx.online"
     ],
@@ -85451,6 +85557,17 @@
   },
   {
     "hostnames": [
+      "tool-box.xyz"
+    ],
+    "name": "set-constant",
+    "args": [
+      "adBlock",
+      "noopFunc"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
       "blog.nationapk.com"
     ],
     "name": "prevent-fetch",
@@ -85483,6 +85600,16 @@
     "name": "prevent-xhr",
     "args": [
       "googletagmanager.com/gtag/js"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
+      "scamdoc.com"
+    ],
+    "name": "prevent-fetch",
+    "args": [
+      "pagead2.googlesyndication.com"
     ],
     "ruleset": "ruleset_english_outside_top1m"
   },
@@ -85867,6 +85994,16 @@
   },
   {
     "hostnames": [
+      "opentunnel.net"
+    ],
+    "name": "prevent-xhr",
+    "args": [
+      "ad.plus"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
       "kpopjams.com"
     ],
     "name": "abort-current-inline-script",
@@ -85903,6 +86040,16 @@
     "name": "prevent-fetch",
     "args": [
       "pagead2.googlesyndication.com"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
+      "avpgalaxy.net"
+    ],
+    "name": "prevent-xhr",
+    "args": [
+      "/advert.js"
     ],
     "ruleset": "ruleset_english_outside_top1m"
   },
@@ -86324,6 +86471,17 @@
   },
   {
     "hostnames": [
+      "beermoneyforum.com"
+    ],
+    "name": "abort-current-inline-script",
+    "args": [
+      "$",
+      "initDetection"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
       "soccerstreams-100.tv"
     ],
     "name": "prevent-fetch",
@@ -86571,6 +86729,17 @@
     "name": "prevent-fetch",
     "args": [
       "pagead2.googlesyndication.com"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
+      "kendam.com"
+    ],
+    "name": "set-constant",
+    "args": [
+      "canRunAds",
+      "1"
     ],
     "ruleset": "ruleset_english_outside_top1m"
   },
@@ -86977,6 +87146,7 @@
       "nullsto.com",
       "gamcka.com",
       "scriptzhub.com",
+      "iptvapps.net",
       "nabzclan.vip",
       "galaxyos.net",
       "secuhex.com",
@@ -87176,6 +87346,16 @@
   },
   {
     "hostnames": [
+      "premierfantasytools.com"
+    ],
+    "name": "abort-on-property-read",
+    "args": [
+      "checkForAdBlocker"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
       "megainteresting.com"
     ],
     "name": "abort-on-property-read",
@@ -87198,6 +87378,7 @@
   {
     "hostnames": [
       "loritrainingstate.com",
+      "claireguessthousand.com",
       "rebeccasciencestreet.com",
       "nicholasbreakplan.com",
       "benjaminreducecommunity.com",
@@ -87283,6 +87464,7 @@
   {
     "hostnames": [
       "loritrainingstate.com",
+      "claireguessthousand.com",
       "rebeccasciencestreet.com",
       "nicholasbreakplan.com",
       "benjaminreducecommunity.com",
@@ -87663,6 +87845,17 @@
   },
   {
     "hostnames": [
+      "check-plagiarism.com"
+    ],
+    "name": "set-constant",
+    "args": [
+      "google_jobrunner",
+      "noopFunc"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
       "articlerewritertool.com",
       "free-article-spinner.com"
     ],
@@ -87692,6 +87885,16 @@
     "args": [
       "gadb",
       "false"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
+      "live-cycling-tiz.stream"
+    ],
+    "name": "prevent-setTimeout",
+    "args": [
+      "ins.adsbygoogle"
     ],
     "ruleset": "ruleset_english_outside_top1m"
   },
@@ -88069,17 +88272,6 @@
   },
   {
     "hostnames": [
-      "lookcam.com"
-    ],
-    "name": "set-constant",
-    "args": [
-      "canRunAds",
-      "true"
-    ],
-    "ruleset": "ruleset_english_outside_top1m"
-  },
-  {
-    "hostnames": [
       "eddiekidiw.com"
     ],
     "name": "set-constant",
@@ -88255,6 +88447,7 @@
     "hostnames": [
       "advertape.net",
       "tapepops.com",
+      "watchadsontape.com",
       "advertisertape.com",
       "tapeadvertisement.com",
       "adblockplustape.xyz",
@@ -88282,6 +88475,7 @@
     "hostnames": [
       "advertape.net",
       "tapepops.com",
+      "watchadsontape.com",
       "advertisertape.com",
       "tapeadvertisement.com",
       "adblockplustape.xyz",
@@ -88309,6 +88503,7 @@
     "hostnames": [
       "advertape.net",
       "tapepops.com",
+      "watchadsontape.com",
       "advertisertape.com",
       "tapeadvertisement.com",
       "adblockplustape.xyz",
@@ -88468,6 +88663,17 @@
     "name": "prevent-setTimeout",
     "args": [
       "adblock"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
+      "shrib.com"
+    ],
+    "name": "prevent-setTimeout",
+    "args": [
+      "adblock",
+      "6000"
     ],
     "ruleset": "ruleset_english_outside_top1m"
   },
@@ -88929,7 +89135,6 @@
       "1069jp.com",
       "gledajvideo.top",
       "peliculas8k.com",
-      "koreanbj.club",
       "vaav.top",
       "hqq.tv"
     ],
@@ -89337,6 +89542,17 @@
   },
   {
     "hostnames": [
+      "sms-receive.net"
+    ],
+    "name": "abort-current-inline-script",
+    "args": [
+      "$",
+      "AdBlock"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
       "cwseed.com"
     ],
     "name": "set-constant",
@@ -89539,6 +89755,7 @@
   },
   {
     "hostnames": [
+      "studentscircles.com",
       "cgcosplay.org",
       "ptisidiastima.com",
       "medebooks.xyz"
@@ -90251,6 +90468,17 @@
   },
   {
     "hostnames": [
+      "chaynikam.info"
+    ],
+    "name": "abort-current-inline-script",
+    "args": [
+      "onload",
+      "adsbygoogle"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
       "piekary.info",
       "tarnowskiegory.info"
     ],
@@ -90311,6 +90539,17 @@
     "args": [
       "pagead2.googlesyndication.com",
       "true"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
+      "digilibraries.com"
+    ],
+    "name": "set-constant",
+    "args": [
+      "detect",
+      "undefined"
     ],
     "ruleset": "ruleset_english_outside_top1m"
   },
@@ -90571,6 +90810,17 @@
   },
   {
     "hostnames": [
+      "starsandstripesfc.com"
+    ],
+    "name": "set-constant",
+    "args": [
+      "ConcertAds",
+      "true"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
       "studopedia.info",
       "studopedia.net",
       "studopedia.org",
@@ -90720,6 +90970,16 @@
   },
   {
     "hostnames": [
+      "toolskitpro.net"
+    ],
+    "name": "prevent-setTimeout",
+    "args": [
+      "ad_blocker"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
       "mdislander.com",
       "statesville.com"
     ],
@@ -90818,7 +91078,7 @@
       "365daysofcrockpot.com",
       "411mania.com",
       "4pics1-word.com",
-      "50isnotold.com",
+      "5boysbaker.com",
       "604now.com"
     ],
     "name": "ubo-rmnt",
@@ -90852,12 +91112,13 @@
       "skyscrapercity.com",
       "slkworld.com",
       "slotforum.com",
+      "snowblowerforum.com",
       "speakev.com",
       "speypages.com",
+      "stevesnovasite.com",
       "subaruforester.org",
       "subaruoutback.org",
       "survivalistboards.com",
-      "suzuki-forums.com",
       "swedespeed.com"
     ],
     "name": "remove-attr",
@@ -90890,6 +91151,7 @@
       "cbs8.com",
       "conchovalleyhomepage.com",
       "counton2.com",
+      "cw39.com",
       "dcnewsnow.com",
       "everythinglubbock.com",
       "firstcoastnews.com",
@@ -90946,6 +91208,7 @@
       "nwahomepage.com",
       "ourquadcities.com",
       "ozarksfirst.com",
+      "phl17.com",
       "pix11.com",
       "qcnews.com",
       "rochesterfirst.com",
@@ -90965,6 +91228,7 @@
       "wdhn.com",
       "wdtn.com",
       "wearegreenbay.com",
+      "weareiowa.com",
       "westernslopenow.com",
       "wfaa.com",
       "wfmynews2.com",
@@ -91116,6 +91380,7 @@
       "worldstar.com",
       "worldstarhiphop.com",
       "worldsurfleague.com",
+      "wyborkierowcow.pl",
       "yourcountdown.to"
     ],
     "name": "ubo-rmnt",
@@ -91131,6 +91396,7 @@
       "allucanheat.com",
       "aroundthefoghorn.com",
       "arrowheadaddict.com",
+      "badgerofhonor.com",
       "bamahammer.com",
       "beargoggleson.com",
       "beyondtheflag.com",
@@ -91169,6 +91435,7 @@
       "justblogbaby.com",
       "kckingdom.com",
       "kingjamesgospel.com",
+      "kingsofkauffman.com",
       "lakeshowlife.com",
       "lombardiave.com",
       "mentalfloss.com",
@@ -91197,7 +91464,6 @@
       "stormininnorman.com",
       "stripehype.com",
       "thatballsouttahere.com",
-      "thecelticbhoys.com",
       "thejetpress.com",
       "thelandryhat.com",
       "thepewterplank.com",
@@ -91223,6 +91489,7 @@
       "allucanheat.com",
       "aroundthefoghorn.com",
       "arrowheadaddict.com",
+      "badgerofhonor.com",
       "bamahammer.com",
       "beargoggleson.com",
       "beyondtheflag.com",
@@ -91261,6 +91528,7 @@
       "justblogbaby.com",
       "kckingdom.com",
       "kingjamesgospel.com",
+      "kingsofkauffman.com",
       "lakeshowlife.com",
       "lombardiave.com",
       "mentalfloss.com",
@@ -91289,7 +91557,6 @@
       "stormininnorman.com",
       "stripehype.com",
       "thatballsouttahere.com",
-      "thecelticbhoys.com",
       "thejetpress.com",
       "thelandryhat.com",
       "thepewterplank.com",
@@ -91315,6 +91582,7 @@
       "allucanheat.com",
       "aroundthefoghorn.com",
       "arrowheadaddict.com",
+      "badgerofhonor.com",
       "bamahammer.com",
       "beargoggleson.com",
       "beyondtheflag.com",
@@ -91353,6 +91621,7 @@
       "justblogbaby.com",
       "kckingdom.com",
       "kingjamesgospel.com",
+      "kingsofkauffman.com",
       "lakeshowlife.com",
       "lombardiave.com",
       "mentalfloss.com",
@@ -91381,7 +91650,6 @@
       "stormininnorman.com",
       "stripehype.com",
       "thatballsouttahere.com",
-      "thecelticbhoys.com",
       "thejetpress.com",
       "thelandryhat.com",
       "thepewterplank.com",
@@ -91440,6 +91708,7 @@
       "flagle.io",
       "freeconvert.com",
       "freemcserver.net",
+      "freeride.com",
       "futabasha-change.com",
       "fxstreet-id.com",
       "fxstreet.*",
@@ -91467,6 +91736,7 @@
       "iphoneincanada.ca",
       "j-cast.com",
       "j-town.net",
+      "jablickar.cz",
       "jigsawexplorer.com",
       "jiji.com",
       "judgehype.com",
@@ -91479,7 +91749,6 @@
       "lacuarta.com",
       "lacuarta.com",
       "laleggepertutti.it",
-      "langenscheidt.com",
       "laposte.net",
       "laughingsquid.com",
       "lawyersgunsmoneyblog.com",
@@ -91537,6 +91806,7 @@
       "raetsel-hilfe.de",
       "raider.io",
       "ranking.net",
+      "rarethief.com",
       "roleplayer.me",
       "rostercon.com",
       "russianmachineneverbreaks.com",
@@ -91635,7 +91905,6 @@
       "fesoku.net",
       "fiveslot777.com",
       "gamejksokuhou.com",
-      "girlsreport.net",
       "girlsvip-matome.com",
       "grasoku.com",
       "gundamlog.com",
@@ -91648,14 +91917,13 @@
       "jumpsokuhou.com",
       "keyakizaka46matomemory.net",
       "kidan-m.com",
+      "kijyomatome.com",
       "kijyomita.com",
-      "kitimama-matome.net",
       "kitizawa.com",
       "kyousoku.net",
       "majikichi.com",
       "matomelotte.com",
       "matometemitatta.com",
-      "morikinoko.com",
       "nandemo-uketori.com",
       "nmb48-mtm.com",
       "onecall2ch.com",
@@ -91700,6 +91968,7 @@
       "fifetoday.co.uk",
       "glasgowworld.com",
       "halifaxcourier.co.uk",
+      "harboroughmail.co.uk",
       "harrogateadvertiser.co.uk",
       "hartlepoolmail.co.uk",
       "lancasterguardian.co.uk",
@@ -91763,6 +92032,7 @@
       "fifetoday.co.uk",
       "glasgowworld.com",
       "halifaxcourier.co.uk",
+      "harboroughmail.co.uk",
       "harrogateadvertiser.co.uk",
       "hartlepoolmail.co.uk",
       "lancasterguardian.co.uk",
@@ -91956,6 +92226,7 @@
     "hostnames": [
       "9gag.com",
       "adrenaline.com.br",
+      "and-more.co",
       "animalia.bio",
       "astro-seek.com",
       "augustacrime.com",
@@ -92206,13 +92477,12 @@
     "hostnames": [
       "abakingjourney.com",
       "abeautifulmess.com",
+      "aboutamom.com",
       "acedarspoon.com",
-      "aconsciousrethink.com",
       "acouplecooks.com",
       "acozykitchen.com",
       "acrochetedsimplicity.com",
       "activewild.com",
-      "adamantkitchen.com",
       "adayinourshoes.com",
       "addapinch.com",
       "addictedtodates.com",
@@ -92223,11 +92493,11 @@
       "aflavorfulbite.com",
       "aflavorjournal.com",
       "aheadofthyme.com",
+      "ahoramismo.com",
       "airforums.com",
       "aisleofshame.com",
       "alattefood.com",
       "aldireviewer.com",
-      "alekasgettogether.com",
       "alexandracooks.com",
       "alicedias.com",
       "aline-made.com",
@@ -92246,6 +92516,7 @@
       "alphafoodie.com",
       "alphahistory.com",
       "alphr.com",
+      "alsothecrumbsplease.com",
       "altarofgaming.com",
       "alxnow.com",
       "amandacooksandstyles.com",
@@ -92263,6 +92534,7 @@
       "amybakesbread.com",
       "ana-white.com",
       "anagrammer.com",
+      "andrewzimmern.com",
       "androidheadlines.com",
       "animalcrossingworld.com",
       "animalspot.net",
@@ -92271,12 +92543,13 @@
       "anoregoncottage.com",
       "antiqueradios.com",
       "anythingtranslate.com",
+      "apaigeofpositivity.com",
       "apeachyplate.com",
       "apetogentleman.com",
+      "apieceofrainbow.com",
       "applegreencottage.com",
       "appunwrapper.com",
       "aprettylifeinthesuburbs.com",
-      "aquiltinglife.com",
       "arboristsite.com",
       "arizonasportsfans.com",
       "arlnow.com",
@@ -92284,7 +92557,7 @@
       "artandthekitchen.com",
       "artprojectsforkids.org",
       "artycraftykids.com",
-      "arzyelbuilds.com",
+      "aseasyasapplepie.com",
       "ashbaber.com",
       "asimplepalate.com",
       "asouthernsoul.com",
@@ -92293,6 +92566,7 @@
       "astrostyle.com",
       "astyleset.com",
       "asvabpracticetests.com",
+      "atablefullofjoy.com",
       "atlantablackstar.com",
       "attainable-sustainable.net",
       "attractionsmagazine.com",
@@ -92336,7 +92610,6 @@
       "argusleader.com",
       "augustachronicle.com",
       "azcentral.com",
-      "battlecreekenquirer.com",
       "beaconjournal.com",
       "burlingtonfreepress.com",
       "caller.com",
@@ -92366,7 +92639,6 @@
       "elpasotimes.com",
       "enterprisenews.com",
       "eveningsun.com",
-      "eveningtribune.com",
       "fayobserver.com",
       "fdlreporter.com",
       "floridatoday.com",
@@ -92387,7 +92659,6 @@
       "hollandsentinel.com",
       "houmatoday.com",
       "htrnews.com",
-      "indeonline.com",
       "indystar.com",
       "ithacajournal.com",
       "jacksonville.com",
@@ -92412,12 +92683,10 @@
       "news-journalonline.com",
       "news-leader.com",
       "news-press.com",
-      "newsherald.com",
       "newsleader.com",
       "njherald.com",
       "northjersey.com",
       "norwichbulletin.com",
-      "nwfdailynews.com",
       "ocala.com",
       "oklahoman.com",
       "onlineathens.com",
@@ -92441,7 +92710,6 @@
       "recordonline.com",
       "redding.com",
       "registerguard.com",
-      "reporternews.com",
       "rgj.com",
       "rrstar.com",
       "salina.com",
@@ -92469,7 +92737,6 @@
       "the-review.com",
       "theadvertiser.com",
       "thedailyjournal.com",
-      "thegardnernews.com",
       "theledger.com",
       "thenews-messenger.com",
       "thenorthwestern.com",
@@ -92551,7 +92818,6 @@
       "moneyweek.com",
       "musicradar.com",
       "pcgamer.com",
-      "realhomes.com",
       "space.com",
       "t3.com",
       "techradar.com",
@@ -92605,7 +92871,6 @@
       "moneyweek.com",
       "musicradar.com",
       "pcgamer.com",
-      "realhomes.com",
       "space.com",
       "t3.com",
       "techradar.com",
@@ -92658,7 +92923,6 @@
       "moneyweek.com",
       "musicradar.com",
       "pcgamer.com",
-      "realhomes.com",
       "space.com",
       "t3.com",
       "techradar.com",
@@ -92724,11 +92988,11 @@
   },
   {
     "hostnames": [
+      "and-more.co",
       "astro-seek.com",
       "babla.*",
       "boardingarea.com",
       "collinsdictionary.com",
-      "conselhosetruques.com",
       "dictionary.cambridge.org",
       "dictionnaire.lerobert.com",
       "dnevnik.hr",
@@ -92759,6 +93023,20 @@
   },
   {
     "hostnames": [
+      "km77.com",
+      "onlineradiobox.com",
+      "timeful.app",
+      "willyweather.*"
+    ],
+    "name": "ubo-rmnt",
+    "args": [
+      "script",
+      "&&window,"
+    ],
+    "ruleset": "ruleset_antiadmiral"
+  },
+  {
+    "hostnames": [
       "al.com",
       "cleveland.com",
       "lehighvalleylive.com",
@@ -92783,7 +93061,6 @@
       "andoveradvertiser.co.uk",
       "ardrossanherald.com",
       "ayradvertiser.com",
-      "barkinganddagenhampost.co.uk",
       "barryanddistrictnews.co.uk",
       "basingstokegazette.co.uk",
       "becclesandbungayjournal.co.uk",
@@ -92812,7 +93089,6 @@
       "cumnockchronicle.com",
       "dailyecho.co.uk",
       "darlingtonandstocktontimes.co.uk",
-      "derehamtimes.co.uk",
       "dorsetecho.co.uk",
       "dudleynews.co.uk",
       "dumbartonreporter.co.uk",
@@ -92822,12 +93098,13 @@
       "echo-news.co.uk",
       "edp24.co.uk",
       "elystandard.co.uk",
+      "essexcountynews.co.uk",
       "eveningnews24.co.uk",
       "eveshamjournal.co.uk",
       "exchangeandmart.co.uk",
       "exmouthjournal.co.uk",
-      "fakenhamtimes.co.uk",
       "falmouthpacket.co.uk",
+      "forestryjournal.co.uk",
       "gazette-news.co.uk",
       "gazetteandherald.co.uk",
       "gazetteherald.co.uk",
@@ -92847,6 +93124,7 @@
       "herefordtimes.com",
       "hertsad.co.uk",
       "hexham-courant.co.uk",
+      "hillingdontimes.co.uk",
       "huntspost.co.uk",
       "ilkleygazette.co.uk",
       "impartialreporter.com",
@@ -92866,6 +93144,7 @@
       "malverngazette.co.uk",
       "messengernewspapers.co.uk",
       "midweekherald.co.uk",
+      "newhamrecorder.co.uk",
       "newsandstar.co.uk",
       "newsshopper.co.uk",
       "northnorfolknews.co.uk",
@@ -92877,6 +93156,7 @@
       "oxfordmail.co.uk",
       "peeblesshirenews.com",
       "penarthtimes.co.uk",
+      "peterboroughmatters.co.uk",
       "pinkun.com",
       "rangersreview.co.uk",
       "readingchronicle.co.uk",
@@ -92890,6 +93170,7 @@
       "somersetcountygazette.co.uk",
       "southwalesargus.co.uk",
       "southwalesguardian.co.uk",
+      "southwestfarmer.co.uk",
       "sthelensstar.co.uk",
       "stourbridgenews.co.uk",
       "stroudnewsandjournal.co.uk",
@@ -92906,7 +93187,6 @@
       "thewestmorlandgazette.co.uk",
       "thewestonmercury.co.uk",
       "thisisoxfordshire.co.uk",
-      "thisiswiltshire.co.uk",
       "thurrockgazette.co.uk",
       "timesandstar.co.uk",
       "tivysideadvertiser.co.uk",
@@ -93010,6 +93290,7 @@
       "gardeninthekitchen.com",
       "heygrillhey.com",
       "modernhoney.com",
+      "mrmakeithappen.com",
       "plainchicken.com",
       "practicalselfreliance.com",
       "sipandfeast.com",
@@ -93566,7 +93847,6 @@
       "babaganosh.org",
       "baby-chick.com",
       "babyfoode.com",
-      "babyledfeeding.com",
       "badbatchbaking.com",
       "bakeatmidnite.com",
       "bakedbree.com",
@@ -93576,6 +93856,7 @@
       "bakeplaysmile.com",
       "bakerbynature.com",
       "bakerita.com",
+      "bakesbybrownsugar.com",
       "bakingamoment.com",
       "bakingbeauty.net",
       "bakingwithgranny.co.uk",
@@ -93583,7 +93864,6 @@
       "barchart.com",
       "barefeetinthekitchen.com",
       "barleyandsage.com",
-      "basicswithbails.com",
       "beatofhawaii.com",
       "beatsperminuteonline.com",
       "beatthebudget.com",
@@ -93591,7 +93871,6 @@
       "behindthevoiceactors.com",
       "believeintherun.com",
       "bellyfull.net",
-      "bemorewithless.com",
       "benzinga.com",
       "berlyskitchen.com",
       "best-minecraft-servers.co",
@@ -93612,6 +93891,7 @@
       "bikeexif.com",
       "billyparisi.com",
       "birdforum.net",
+      "bitesbybianca.com",
       "bizapedia.com",
       "bjpenn.com",
       "blackberrybabe.com",
@@ -93670,6 +93950,7 @@
       "butterbeready.com",
       "buttermilkbysam.com",
       "butternutbakeryblog.com",
+      "bykelseysmith.com",
       "bytheforkful.com"
     ],
     "name": "remove-node-text",
@@ -93714,8 +93995,7 @@
       "playstationlifestyle.net",
       "realitytea.com",
       "sherdog.com",
-      "superherohype.com",
-      "thefashionspot.com"
+      "superherohype.com"
     ],
     "name": "remove-node-text",
     "args": [
@@ -93785,7 +94065,6 @@
       "crosswalk.com",
       "godtube.com",
       "ibelieve.com",
-      "lifeaudio.com",
       "oneplace.com",
       "praywithme.com",
       "sermonsearch.com",
@@ -93911,6 +94190,7 @@
       "leeds-live.co.uk",
       "leicestermercury.co.uk",
       "liverpoolecho.co.uk",
+      "manchestereveningnews.co.uk",
       "mirror.co.uk",
       "mylondon.news",
       "ok.co.uk",
@@ -94021,8 +94301,7 @@
       "meteox.com",
       "niederschlagsradar.de",
       "sat24.com",
-      "weerplaza.nl",
-      "weerslag.nl"
+      "weerplaza.nl"
     ],
     "name": "blank-setattribute-value",
     "args": [
@@ -94037,8 +94316,7 @@
       "meteoradar.co.uk",
       "meteox.com",
       "niederschlagsradar.de",
-      "sat24.com",
-      "weerslag.nl"
+      "sat24.com"
     ],
     "name": "ubo-rmnt",
     "args": [
@@ -94070,8 +94348,9 @@
   {
     "hostnames": [
       "cafedelites.com",
-      "cake-babe.com",
+      "cafehailee.com",
       "cakebycourtney.com",
+      "cakemehometonight.com",
       "cakesbymk.com",
       "cakewhiz.com",
       "calculateme.com",
@@ -94083,11 +94362,13 @@
       "canonrumors.com",
       "capitalizemytitle.com",
       "carolinescooking.com",
+      "casualfoodist.com",
       "cats.com",
       "catster.com",
       "cattletoday.com",
       "celebritynetworth.com",
       "centreofexcellence.com",
+      "centslessdeals.com",
       "cfb.fan",
       "chamberofcommerce.com",
       "champsorchumps.us",
@@ -94109,26 +94390,24 @@
       "chemistrylearner.com",
       "cheneetoday.com",
       "chewoutloud.com",
-      "childhoodmagic.com",
       "chinasichuanfood.com",
       "chiselandfork.com",
       "chocolatecoveredkatie.com",
       "chocolatewithgrace.com",
       "choosingchia.com",
-      "chopstickchronicles.com",
       "chordsworld.com",
       "chrislovesjulia.com",
       "christinascucina.com",
       "chunkbase.com",
       "ciaoflorentina.com",
       "cincyshopper.com",
-      "cindyhattersleydesign.com",
       "citefast.com",
       "cjeatsrecipes.com",
       "cjponyparts.com",
       "ck5.com",
       "clashguideswithdusk.net",
       "classic-armory.org",
+      "classicrockhistory.com",
       "classpop.com",
       "cleananddelicious.com",
       "cleanfoodcrush.com",
@@ -94140,6 +94419,7 @@
       "clutchpoints.com",
       "cnevpost.com",
       "cocinadominicana.com",
+      "cocoandash.com",
       "codeshack.io",
       "codewordsolver.com",
       "coleycooks.com",
@@ -94147,7 +94427,6 @@
       "collectorfreaks.com",
       "collegefootball.gg",
       "collegefootballnetwork.com",
-      "collegetransitions.com",
       "color-meanings.com",
       "colorkit.co",
       "colorxs.com",
@@ -94156,8 +94435,8 @@
       "competitionplus.com",
       "completelydelicious.com",
       "concertarchives.org",
+      "confessionsofabakingqueen.com",
       "connoisseurusveg.com",
-      "construct101.com",
       "cookathomemom.com",
       "cookedandloved.com",
       "cookedbyjulie.com",
@@ -94170,6 +94449,7 @@
       "cookingclassy.com",
       "cookingforkeeps.com",
       "cookingforpeanuts.com",
+      "cookinginthekeys.com",
       "cookingwithayeh.com",
       "cookingwithcarlee.com",
       "cookingwithcocktailrings.com",
@@ -94177,14 +94457,11 @@
       "cookingwithkatiecross.com",
       "cookingwithmammac.com",
       "cookingwithria.com",
-      "cookitrealgood.com",
       "cookthestory.com",
       "cooktoria.com",
       "cookwithmanali.com",
       "coopcancook.com",
       "copykat.com",
-      "corvsport.com",
-      "cottercrunch.com",
       "counterstats.net",
       "countryrebel.com",
       "countryroadssourdough.com",
@@ -94194,22 +94471,19 @@
       "cozinhalegal.com.br",
       "cozymeal.com",
       "cozypeachkitchen.com",
-      "craftingagreenworld.com",
       "craftsonsea.co.uk",
-      "craftsyhacks.com",
       "craftymorning.com",
       "cravinghomecooked.com",
       "cravingtasty.com",
       "crayonsandcravings.com",
       "crazyforcrust.com",
-      "crazylittleprojects.com",
-      "crazymonkeygames.com",
       "createprintables.com",
       "creativecanning.com",
       "creepycatalog.com",
       "crochet-patterns-free.com",
       "crochet365knittoo.com",
       "crochetconcupiscence.com",
+      "crochetwithcarrie.com",
       "crockpotsandflipflops.com",
       "crosswordanswers911.net",
       "crosswordbuzz.com",
@@ -94223,12 +94497,12 @@
       "cucinabyelena.com",
       "culinaryginger.com",
       "culinaryhill.com",
+      "culturedvultures.com",
       "cupcakesandkalechips.com",
       "cupofjo.com",
       "curbsideclassic.com",
       "curlygirlkitchen.com",
       "curlynikki.com",
-      "cushyspa.com",
       "cwbchicago.com",
       "czn.gg"
     ],
@@ -94260,7 +94534,6 @@
       "theprovince.com",
       "thestarphoenix.com",
       "thewhig.com",
-      "timminspress.com",
       "tj.news",
       "torontosun.com",
       "vancouversun.com",
@@ -94294,7 +94567,6 @@
       "theprovince.com",
       "thestarphoenix.com",
       "thewhig.com",
-      "timminspress.com",
       "tj.news",
       "torontosun.com",
       "vancouversun.com",
@@ -94329,7 +94601,6 @@
       "theprovince.com",
       "thestarphoenix.com",
       "thewhig.com",
-      "timminspress.com",
       "tj.news",
       "torontosun.com",
       "vancouversun.com",
@@ -94364,7 +94635,6 @@
       "theprovince.com",
       "thestarphoenix.com",
       "thewhig.com",
-      "timminspress.com",
       "tj.news",
       "torontosun.com",
       "vancouversun.com",
@@ -94390,7 +94660,6 @@
       "gamesider.com",
       "geo.fr",
       "harpersbazaar.fr",
-      "hbrfrance.fr",
       "meteocity.com",
       "passeportsante.net",
       "programme.tv",
@@ -94419,7 +94688,6 @@
       "gamesider.com",
       "geo.fr",
       "harpersbazaar.fr",
-      "hbrfrance.fr",
       "meteocity.com",
       "passeportsante.net",
       "programme.tv",
@@ -94447,7 +94715,6 @@
       "gamesider.com",
       "geo.fr",
       "harpersbazaar.fr",
-      "hbrfrance.fr",
       "meteocity.com",
       "passeportsante.net",
       "programme.tv",
@@ -94492,8 +94759,6 @@
       "radio-ua.com",
       "radio-uk.co.uk",
       "radioindonesia.org",
-      "radiojapan.org",
-      "radiomalaysia.org",
       "radios-argentinas.org",
       "radios-bolivia.com",
       "radios-chilenas.com",
@@ -94540,8 +94805,6 @@
       "radio-ua.com",
       "radio-uk.co.uk",
       "radioindonesia.org",
-      "radiojapan.org",
-      "radiomalaysia.org",
       "radios-argentinas.org",
       "radios-bolivia.com",
       "radios-chilenas.com",
@@ -94607,13 +94870,11 @@
   {
     "hostnames": [
       "consejosytrucos.co",
-      "conselhosetruques.com",
       "consiglietrucchi.com",
       "poradyiwskazowki.pl",
       "tippsundtricks.co",
       "tips-and-tricks.co",
       "tipsandtricksjapan.com",
-      "tipsandtrickskorea.com",
       "tipsenweetjes.nl",
       "trucs-et-astuces.co"
     ],
@@ -94627,13 +94888,11 @@
   {
     "hostnames": [
       "consejosytrucos.co",
-      "conselhosetruques.com",
       "consiglietrucchi.com",
       "poradyiwskazowki.pl",
       "tippsundtricks.co",
       "tips-and-tricks.co",
       "tipsandtricksjapan.com",
-      "tipsandtrickskorea.com",
       "tipsenweetjes.nl",
       "trucs-et-astuces.co"
     ],
@@ -94696,10 +94955,8 @@
   },
   {
     "hostnames": [
-      "detailingworld.co.uk",
       "diychatroom.com",
       "diymobileaudio.com",
-      "dodgedurango.net",
       "dootalk.com",
       "driveaccord.net",
       "ducati.ms",
@@ -94720,19 +94977,21 @@
       "dailynous.com",
       "damndelicious.net",
       "dancearoundthekitchen.com",
-      "danishealthyeats.com",
       "daringgourmet.com",
       "dashofjazz.com",
       "dashofsanity.com",
+      "dateyourspouse.com",
       "daysofjay.com",
       "dcurbanmom.com",
       "dearcrissy.com",
       "deliciouslyseasoned.com",
       "deliciouslysprinkled.com",
+      "deliciousmeetshealthy.com",
       "delishdlites.com",
       "delishknowledge.com",
       "delscookingtwist.com",
       "deltiasgaming.com",
+      "desertblossomcrafts.com",
       "desertislanddishes.co",
       "designeatrepeat.com",
       "dessertfortwo.com",
@@ -94750,25 +95009,26 @@
       "dinneratthezoo.com",
       "dinnerin321.com",
       "dinnersdishesanddesserts.com",
-      "dinnersdonequick.com",
       "dinnerthendessert.com",
       "discordtemplates.me",
+      "discussingfilm.net",
       "dishbydish.net",
       "dishedbykate.com",
       "dishnthekitchen.com",
       "disneyfanatic.com",
       "disneyfoodblog.com",
       "disneytouristblog.com",
-      "displacedhousewife.com",
       "distiller.com",
       "divascancook.com",
-      "diygarden.co.uk",
+      "diycandy.com",
+      "djsaviation.net",
       "doctorsofrunning.com",
       "dogster.com",
       "dollartimes.com",
       "domesticsuperhero.com",
       "dominicancooking.com",
       "dontgobaconmyheart.co.uk",
+      "dontsweattherecipe.com",
       "dotafire.com",
       "dotgg.gg",
       "downshiftology.com",
@@ -94876,7 +95136,6 @@
   {
     "hostnames": [
       "dotesports.com",
-      "epicstream.com",
       "gamesgames.com",
       "gamerevolution.com",
       "gazettenet.com",
@@ -94926,7 +95185,6 @@
       "easydrawingguides.com",
       "easyfamilyrecipes.com",
       "easyweeknightrecipes.com",
-      "eatatmaudes.com",
       "eatingbirdfood.com",
       "eatingbyelaine.com",
       "eatingeuropean.com",
@@ -94936,7 +95194,6 @@
       "eatwithcarmen.com",
       "eatwithclarity.com",
       "eatyourselfskinny.com",
-      "eazypeazymealz.com",
       "economicshelp.org",
       "effortlessfoodie.com",
       "eightforestlane.com",
@@ -94944,14 +95201,17 @@
       "eletric-vehicles.com",
       "eliteprospects.com",
       "elizabethrider.com",
+      "ellaclaireinspired.com",
       "elliott.org",
       "elmundoeats.com",
+      "elmundoeats.es",
       "emilybites.com",
       "emiraforum.com",
       "emojiflashcards.com",
       "encyclopedia-titanica.org",
       "encyclopedia.com",
       "englishlinx.com",
+      "entertainingwithbeth.com",
       "entertainmentnow.com",
       "entirelyelizabeth.com",
       "epicgardening.com",
@@ -94960,19 +95220,17 @@
       "erinliveswhole.com",
       "erinscozykitchen.com",
       "errenskitchen.com",
-      "escapeforum.org",
-      "esportstales.com",
       "essenparadies.com",
       "eurasiareview.com",
       "evergreenkitchen.ca",
       "everyday-reading.com",
       "everydaycheapskate.com",
+      "everydayeileen.com",
       "everydayfamilycooking.com",
       "everylastbite.com",
       "everylittlecrumb.com",
       "evolvingtable.com",
       "exceldemy.com",
-      "expeditionforum.com",
       "exrx.net",
       "extremeweatherwatch.com"
     ],
@@ -95000,8 +95258,6 @@
       "fadeawayworld.net",
       "familystylefood.com",
       "famivita.com.br",
-      "fanbuzz.com",
-      "fansfocus.com",
       "fantabulosity.com",
       "fantasycalc.com",
       "fantasydata.com",
@@ -95023,14 +95279,14 @@
       "feelslikehomeblog.com",
       "ffxnow.com",
       "fiatforum.com",
-      "fiberglassrv.com",
       "fictionhorizon.com",
       "fifteenspatulas.com",
       "filmcolossus.com",
       "financebuzz.com",
-      "financestrategists.com",
       "financialsamurai.com",
+      "findingtimetofly.com",
       "findmyguitar.com",
+      "findtherun.com",
       "firstdown.studio",
       "firsthomelovelife.com",
       "fivehearthome.com",
@@ -95045,12 +95301,11 @@
       "foodal.com",
       "foodbanjo.com",
       "foodbymaria.com",
-      "fooddoodles.com",
       "foodess.com",
       "foodfaithfitness.com",
       "foodfolksandfun.net",
-      "foodforfitness.co.uk",
       "foodie.com",
+      "foodieandwine.com",
       "foodiecrush.com",
       "foodiewithfamily.com",
       "foodmetamorphosis.com",
@@ -95074,8 +95329,8 @@
       "fpl.team",
       "framedcooks.com",
       "frameratetest.com",
+      "freeride.com",
       "freeslp.com",
-      "freezermeals101.com",
       "freshaprilflours.com",
       "freshoffthegrid.com",
       "fromachefskitchen.com",
@@ -95087,6 +95342,7 @@
       "frugalyabundante.com",
       "frvr.com",
       "fuelly.com",
+      "fufuskitchen.com",
       "fullofplants.com",
       "funlearningforkids.com",
       "funmoneymom.com",
@@ -95269,6 +95525,7 @@
       "giuliaforums.com",
       "gl1800riders.com",
       "glocktalk.com",
+      "go2gbo.com",
       "greentractortalk.com",
       "guitars101.com",
       "guitarscanada.com",
@@ -95286,20 +95543,16 @@
       "gadgetreview.com",
       "gadgetsandwearables.com",
       "gameanswer.net",
-      "gameslikefinder.com",
       "gamespew.com",
       "gamestouse.com",
       "gamezebo.com",
       "gamingsmart.com",
-      "gardenbetty.com",
       "gardenerspath.com",
       "gardeninthekitchen.com",
       "garlicandzest.com",
       "garminrumors.com",
       "gcaptain.com",
       "gearpatrol.com",
-      "gedpracticetest.net",
-      "geekspin.co",
       "genealogyexplained.com",
       "genevieveogleman.ca",
       "gentlemansgazette.com",
@@ -95312,7 +95565,6 @@
       "gimmesomeoven.com",
       "gina-michele.com",
       "girlversusdough.com",
-      "giverecipe.com",
       "glam.com",
       "glorioustreats.com",
       "glow-diaries.com",
@@ -95324,28 +95576,27 @@
       "gmt400.com",
       "gocomics.com",
       "godairyfree.org",
-      "goldengracekitchen.com",
       "gonnawantseconds.com",
-      "good.is",
       "gopherhole.com",
       "grabcraft.com",
       "gracelikerainblog.com",
       "gradecalculator.com",
       "grammarist.com",
       "grandbaby-cakes.com",
+      "grannysinthekitchen.com",
       "grannysquare.me",
       "greatergood.com",
       "greaterlongisland.com",
       "greatgrubdelicioustreats.com",
       "greatschools.org",
       "greedygourmet.com",
+      "greensnchocolate.com",
       "greenweddingshoes.com",
       "grilledcheesesocial.com",
       "grillonadime.com",
       "gritsandgouda.com",
       "gritsandpinecones.com",
       "groupdiy.com",
-      "growagoodlife.com",
       "growforagecookferment.com",
       "grownandflown.com",
       "grumpyrecipes.com",
@@ -95353,9 +95604,7 @@
       "gtaboom.com",
       "guided.news",
       "guidingtech.com",
-      "guitarnick.com",
-      "gymnastics-now.com",
-      "gymnaverse.com"
+      "guitarnick.com"
     ],
     "name": "remove-node-text",
     "args": [
@@ -95484,17 +95733,15 @@
       "halfbakedharvest.com",
       "handylittleme.com",
       "hanjancrochet.com",
-      "hannahmageerd.com",
       "happity.co.uk",
       "happyhealthymama.com",
+      "happyhooligans.ca",
       "happymoneysaver.com",
       "happyveggiekitchen.com",
-      "hauntedplaces.org",
       "hauteandhealthyliving.com",
       "hawaii.com",
       "hdontap.com",
       "headfonia.com",
-      "healthdigest.com",
       "healthecooks.com",
       "healthfulblondie.com",
       "healthyfitnessmeals.com",
@@ -95515,7 +95762,6 @@
       "hermanathome.com",
       "heygrillhey.com",
       "heyitsfree.net",
-      "hifiplus.com",
       "highschooltestprep.com",
       "hildaskitchenblog.com",
       "histordle.com",
@@ -95531,11 +95777,9 @@
       "homemadeheather.com",
       "homemadehooplah.com",
       "homemadeinterest.com",
-      "homeschoolof1.com",
-      "homeschoolpreschool.net",
       "homesicktexan.com",
       "homesteadandchill.com",
-      "homeworthy.com",
+      "homesteadingfamily.com",
       "honestcooking.com",
       "hostthetoast.com",
       "hot-thai-kitchen.com",
@@ -95550,7 +95794,6 @@
       "hummusapien.com",
       "hungryhappens.net",
       "hungryhealthyhappy.com",
-      "hungryinthailand.com",
       "hungrypaprikas.com",
       "hunker.com",
       "huskermax.com"
@@ -95564,10 +95807,8 @@
   },
   {
     "hostnames": [
-      "halloweenforum.com",
       "hardcoresledder.com",
       "hkpro.com",
-      "hondashadow.net",
       "huntingpa.com",
       "hyundai-forums.com"
     ],
@@ -95745,7 +95986,6 @@
       "jigsawexplorer.com",
       "jobsinfootball.com",
       "jocooks.com",
-      "jolynneshane.com",
       "josephwriteranderson.com",
       "joshuaweissman.com",
       "jototheworld.com",
@@ -95754,10 +95994,8 @@
       "joyfoodsunshine.com",
       "joyfulhealthyeats.com",
       "joyfullymad.com",
-      "joyofmotioncrochet.com",
       "joyousapron.com",
       "joythebaker.com",
-      "joyusgarden.com",
       "juliapacheco.com",
       "juliasalbum.com",
       "juliemarieeats.com",
@@ -95765,11 +96003,9 @@
       "justamumnz.com",
       "justapinch.com",
       "justataste.com",
-      "justfreshkicks.com",
       "justinesnacks.com",
       "justonecookbook.com",
       "justsotasty.com",
-      "justweather.org",
       "jz-eats.com"
     ],
     "name": "ubo-rmnt",
@@ -95807,8 +96043,6 @@
   {
     "hostnames": [
       "kaaltv.com",
-      "katheats.com",
-      "kathleenscravings.com",
       "kathrynskitchenblog.com",
       "katiescucina.com",
       "kawalingpinoy.com",
@@ -95816,13 +96050,11 @@
       "keepingitsimpleblog.com",
       "keepthescore.com",
       "keeptradecut.com",
-      "ketocookingchristian.com",
       "keviniscooking.com",
-      "keystoneforums.com",
       "keytomylime.com",
-      "kiddingaroundgreenville.com",
       "kidfriendlythingstodo.com",
       "kidsactivitiesblog.com",
+      "killingthyme.net",
       "kimchimari.com",
       "kimscravings.com",
       "kindlyunspoken.com",
@@ -95839,6 +96071,7 @@
       "kitchensanctuary.com",
       "kitchenseer.com",
       "kitchentreaty.com",
+      "knifeinformer.com",
       "knowing-jesus.com",
       "kob.com",
       "kpople.net",
@@ -95891,23 +96124,8 @@
   },
   {
     "hostnames": [
-      "km77.com",
-      "onlineradiobox.com",
-      "timeful.app",
-      "willyweather.*"
-    ],
-    "name": "ubo-rmnt",
-    "args": [
-      "script",
-      "&&window,"
-    ],
-    "ruleset": "ruleset_antiadmiral"
-  },
-  {
-    "hostnames": [
       "ladysavings.com",
       "lakemchenryscanner.com",
-      "lakersdaily.com",
       "lambertslately.com",
       "lanascooking.com",
       "landcruiserforum.com",
@@ -95919,13 +96137,13 @@
       "laurenslatest.com",
       "lawandcrime.com",
       "laylita.com",
-      "lazyadmin.nl",
       "lazycatkitchen.com",
       "leagueofgraphs.com",
       "leasehackr.com",
       "lecremedelacrumb.com",
       "leelalicious.com",
       "legacy-wow.com",
+      "legacy.hockey",
       "legendsofamerica.com",
       "leitesculinaria.com",
       "lemonblossoms.com",
@@ -95950,6 +96168,7 @@
       "linuxize.com",
       "listverse.com",
       "littlebinsforlittlehands.com",
+      "littlechefwithin.com",
       "littlehousebigalaska.com",
       "littlespicejar.com",
       "littlespoonfarm.com",
@@ -95989,24 +96208,12 @@
   {
     "hostnames": [
       "lawnsite.com",
-      "lotustalk.com",
-      "lumberjocks.com"
+      "lotustalk.com"
     ],
     "name": "ubo-rmnt",
     "args": [
       "script",
       "html-load.com"
-    ],
-    "ruleset": "ruleset_antiadmiral"
-  },
-  {
-    "hostnames": [
-      "lazyadmin.nl"
-    ],
-    "name": "ubo-set",
-    "args": [
-      "admiral",
-      "noopFunc"
     ],
     "ruleset": "ruleset_antiadmiral"
   },
@@ -96091,11 +96298,9 @@
       "madaboutfood.co",
       "madaboutmacarons.com",
       "madden-school.com",
-      "maddysavenue.com",
       "madewithlau.com",
       "maebells.com",
       "makeanddocrew.com",
-      "makeit-loveit.com",
       "makeitdairyfree.com",
       "maketecheasier.com",
       "makingthymeforhealth.com",
@@ -96106,7 +96311,6 @@
       "mamalovesfood.com",
       "mamanatural.com",
       "manforhimself.com",
-      "mangiawithmichele.com",
       "mapcrunch.com",
       "maplejubilee.com",
       "mapleleafshotstove.com",
@@ -96114,6 +96318,7 @@
       "marathonhandbook.com",
       "marcandangel.com",
       "marcellinaincucina.com",
+      "mariasbluecrayon.com",
       "mariashriversundaypaper.com",
       "maricruzavalos.com",
       "marijuanamoment.net",
@@ -96131,10 +96336,7 @@
       "mathcracker.com",
       "mathler.com",
       "mathmonks.com",
-      "mathwarehouse.com",
       "mattadlard.com",
-      "mattsfitchef.com",
-      "mealprepify.com",
       "mealprepmanual.com",
       "meaningfuleats.com",
       "meatloafandmelodrama.com",
@@ -96149,13 +96351,14 @@
       "mellysews.com",
       "melskitchencafe.com",
       "merriam-webster.com",
-      "meta-chart.com",
+      "metemgee.com",
       "mexicoenmicocina.com",
       "mgevs.com",
       "miakouppa.com",
       "michaelfairmantv.com",
       "mickeyvisit.com",
       "midgetmomma.com",
+      "midwesternhomelife.com",
       "midwestfoodieblog.com",
       "mindfulmocktail.com",
       "minecraftforum.net",
@@ -96174,9 +96377,10 @@
       "mocoshow.com",
       "modernfarmhouseeats.com",
       "modernhoney.com",
-      "modpodgerocksblog.com",
+      "modernmrsdarcy.com",
       "momcrieff.com",
       "momfoodie.com",
+      "momlovesbaking.com",
       "mommyhatescooking.com",
       "mommyonpurpose.com",
       "mommyshomecooking.com",
@@ -96189,17 +96393,17 @@
       "moneywise.com",
       "monologueblogger.com",
       "mooglyblog.com",
-      "moonandspoonandyum.com",
       "motorbiscuit.com",
       "motorious.com",
       "motormatchup.com",
       "mp1st.com",
+      "mrmakeithappen.com",
+      "mrshappyhomemaker.com",
       "msfsaddons.com",
       "mtgazone.com",
       "mtgdecks.net",
       "mtgsalvation.com",
       "munchiesbymallory.com",
-      "munchinwithmaddie.blog",
       "munchygoddess.com",
       "murphysmultiverse.com",
       "musiccoder.com",
@@ -96226,10 +96430,13 @@
       "mykoreankitchen.com",
       "mylatinatable.com",
       "mylifeelsewhere.com",
+      "mymessykitchenn.com",
       "mymodernmet.com",
+      "myorganizedchaos.net",
       "myquietkitchen.com",
       "myriadrecipes.com",
-      "mysavings.com"
+      "mysavings.com",
+      "mywordgames.com"
     ],
     "name": "remove-node-text",
     "args": [
@@ -96355,17 +96562,6 @@
   },
   {
     "hostnames": [
-      "mandiner.hu"
-    ],
-    "name": "ubo-set",
-    "args": [
-      "Object.prototype.htmlLoadScriptService.loadScript",
-      "noopFunc"
-    ],
-    "ruleset": "ruleset_antiadmiral"
-  },
-  {
-    "hostnames": [
       "melaterevancha.com",
       "resultadostris.com"
     ],
@@ -96432,10 +96628,11 @@
       "nanascraftyhome.com",
       "natashalh.com",
       "natashaskitchen.com",
-      "naturallieplantbased.com",
       "navylookout.com",
       "nbadraftroom.com",
+      "nedandmimi.com",
       "neighborfoodblog.com",
+      "nerdtechy.com",
       "newengland.com",
       "newser.com",
       "nflperry.com",
@@ -96465,7 +96662,6 @@
       "nowgeorgia.com",
       "number-2-pencil.com",
       "numstheword.com",
-      "nutritiontofit.com",
       "nycforfree.co",
       "nytbee.com",
       "nytcrossword.org",
@@ -96544,9 +96740,9 @@
   {
     "hostnames": [
       "ohsheglows.com",
+      "ohsodelicioso.com",
       "ohsweetbasil.com",
       "okonomikitchen.com",
-      "oldest.org",
       "oldhousesunder100k.com",
       "oldhousesunder50k.com",
       "oldhousesusa.com",
@@ -96554,6 +96750,7 @@
       "oliveandmango.com",
       "olivesnthyme.com",
       "olivetomato.com",
+      "oliviaadriance.com",
       "omegaforums.net",
       "omgchocolatedesserts.com",
       "omnivorescookbook.com",
@@ -96562,6 +96759,7 @@
       "onedishkitchen.com",
       "onegoodthingbyjillee.com",
       "onehappybite.com",
+      "onehotoven.com",
       "onelittleproject.com",
       "onelovelylife.com",
       "onepiece.gg",
@@ -96570,7 +96768,7 @@
       "onlinemictest.com",
       "onlyinyourstate.com",
       "onmykidsplate.com",
-      "onolicioushawaii.com",
+      "onsuttonplace.com",
       "oombawkadesigncrochet.com",
       "orangebloods.com",
       "organizedisland.com",
@@ -96580,6 +96778,7 @@
       "ournourishingtable.com",
       "oursaltykitchen.com",
       "outagescope.com",
+      "outdoors.com",
       "overframe.gg",
       "overthefirecooking.com"
     ],
@@ -96633,21 +96832,25 @@
     "hostnames": [
       "packinsider.com",
       "paleorunningmomma.com",
+      "pamelasalzman.com",
       "panlasangpinoy.com",
       "pantrymama.com",
       "papertraildesign.com",
       "parametric-architecture.com",
+      "parentingpatch.com",
       "passionatecrafter.com",
+      "pastrychefonline.com",
       "patsfans.com",
       "pcguide.com",
       "pd2.tools",
       "peakbagger.com",
+      "peanutblossom.com",
+      "peartreekitchen.com",
       "peasandcrayons.com",
       "peelwithzeal.com",
       "pennantchase.com",
       "percolately.com",
       "persnicketyplates.com",
-      "personalitymax.com",
       "pewterreport.com",
       "phillyvoice.com",
       "physicianassistantforum.com",
@@ -96659,6 +96862,7 @@
       "piloncilloyvainilla.com",
       "pinchandswirl.com",
       "pinchofyum.com",
+      "pinstripesnation.com",
       "pipandebby.com",
       "pipingpotcurry.com",
       "pistolsfiringblog.com",
@@ -96671,6 +96875,7 @@
       "plantyou.com",
       "platedcravings.com",
       "platingsandpairings.com",
+      "plattertalk.com",
       "playpartyplan.com",
       "playswellwithbutter.com",
       "plowingthroughlife.com",
@@ -96692,7 +96897,6 @@
       "powerhungry.com",
       "practicallyhomemade.com",
       "practicalselfreliance.com",
-      "preciouscore.com",
       "preppykitchen.com",
       "preschoolplayandlearn.com",
       "pressurecookrecipes.com",
@@ -96700,9 +96904,7 @@
       "prettysimplesweet.com",
       "pricescope.com",
       "primaverakitchen.com",
-      "primermagazine.com",
       "princesspinkygirl.com",
-      "printablesforlife.com",
       "printabulls.com",
       "profootballnetwork.com",
       "protoolreviews.com",
@@ -96712,7 +96914,6 @@
       "pumpkinnspice.com",
       "punchbowl.com",
       "pupswithchopsticks.com",
-      "purelykaylie.com",
       "purseblog.com",
       "puzzlepagecheats.com",
       "puzzles-to-print.com",
@@ -96808,6 +97009,7 @@
       "renaultforums.co.uk",
       "ridgelineownersclub.com",
       "rimfirecentral.com",
+      "roadglide.org",
       "rugerforum.net",
       "rzrforums.net"
     ],
@@ -96830,6 +97032,7 @@
       "rainbownourishments.com",
       "rainbowplantlife.com",
       "rakskitchen.net",
+      "rallyjournal.com",
       "ram-rho.com",
       "ram-trx.com",
       "ramforum.com",
@@ -96837,6 +97040,7 @@
       "randomgenerators.com",
       "randymajors.org",
       "ranker.com",
+      "rarethief.com",
       "ratracerebellion.com",
       "rctalk.com",
       "rdr2.org",
@@ -96847,6 +97051,8 @@
       "realmenrealstyle.com",
       "realoem.com",
       "realsimplegood.com",
+      "realwaystoearnmoneyonline.com",
+      "recipe-diaries.com",
       "recipegirl.com",
       "recipesthatcrock.com",
       "recipeteacher.com",
@@ -96865,20 +97071,16 @@
       "riftbound.gg",
       "riftdecks.com",
       "riftmana.com",
-      "rivertenkitchen.com",
       "rocketryforum.com",
-      "rockyourhomeschool.net",
       "rogallylife.com",
       "rogerebert.com",
       "rosebakes.com",
       "rotoballer.com",
       "rulergame.net",
       "runbundle.com",
-      "runeterrafire.com",
       "runningshoesguru.com",
       "runningtothekitchen.com",
       "runtothefinish.com",
-      "russellstreetreport.com",
       "russianmachineneverbreaks.com",
       "rvforum.net",
       "rvlife.com",
@@ -96978,12 +97180,13 @@
       "skyscrapercity.com",
       "slkworld.com",
       "slotforum.com",
+      "snowblowerforum.com",
       "speakev.com",
       "speypages.com",
+      "stevesnovasite.com",
       "subaruforester.org",
       "subaruoutback.org",
       "survivalistboards.com",
-      "suzuki-forums.com",
       "swedespeed.com"
     ],
     "name": "ubo-rmnt",
@@ -97002,7 +97205,6 @@
       "samoaobserver.ws",
       "sarahsvegankitchen.com",
       "sarahtitus.com",
-      "savingadvice.com",
       "savingdessert.com",
       "savoringitaly.com",
       "savoringthegood.com",
@@ -97016,6 +97218,7 @@
       "scienceofpeople.com",
       "scientificallysweet.com",
       "seahawks.net",
+      "seasonedskilletblog.com",
       "seasonsandsuppers.ca",
       "sedecordle.com",
       "seededatthetable.com",
@@ -97023,6 +97226,7 @@
       "seekinggoodeats.com",
       "selfdecode.com",
       "selfproclaimedfoodie.com",
+      "semihomemadekitchen.com",
       "senseandedibility.com",
       "septle.com",
       "seriesgraph.com",
@@ -97044,7 +97248,6 @@
       "simplejoy.com",
       "simplicityandastarter.com",
       "simply-delicious-food.com",
-      "simplycanning.com",
       "simplyhappenings.com",
       "simplyhappyfoodie.com",
       "simplyhomecooked.com",
@@ -97071,6 +97274,7 @@
       "slowcookerclub.com",
       "slowcookermeals.com",
       "smalltownwoman.com",
+      "smartcanucks.ca",
       "smartschoolhouse.com",
       "smitefire.com",
       "smokedbbqsource.com",
@@ -97103,16 +97307,15 @@
       "sporked.com",
       "sportscardforum.com",
       "spotifystats.com",
-      "spreadsheetpoint.com",
       "sprinklebakes.com",
       "sprinklesandsprouts.com",
+      "stacylynharris.com",
       "stageagent.com",
       "starterstory.com",
       "stateofdinner.com",
       "statsalt.com",
       "statscrew.com",
-      "stayfitmom.com",
-      "steampoweredfamily.com",
+      "statz.gg",
       "steelersdepot.com",
       "stellanspice.com",
       "stephaniessweets.com",
@@ -97122,11 +97325,13 @@
       "stitchbyfay.com",
       "stitching-together.com",
       "stockcharts.com",
+      "stockpilingmoms.com",
       "stocktitan.net",
       "storyberries.com",
       "strandsgame.me",
       "streetstylis.com",
       "stripedspatula.com",
+      "stuckonsweet.com",
       "studyfinds.com",
       "stylebyemilyhenderson.com",
       "suebeehomemaker.com",
@@ -97151,6 +97356,7 @@
       "supergoldenbakes.com",
       "superhealthykids.com",
       "superherojacked.com",
+      "supermanhomepage.com",
       "svg.com",
       "sweetandsavorybyshinee.com",
       "sweetandsavorymeals.com",
@@ -97242,16 +97448,15 @@
   },
   {
     "hostnames": [
-      "talkaboutmarriage.com",
       "talkclassical.com",
       "tennisforum.com",
       "theakforum.net",
       "thecombineforum.com",
+      "thefirearmsforum.com",
       "theflyfishingforum.com",
       "thewatchforum.co.uk",
       "tivocommunity.com",
       "toyotanation.com",
-      "tradtalk.com",
       "trapshooters.com",
       "trifive.com",
       "triumphrat.net",
@@ -97270,6 +97475,7 @@
       "talesfromthekitchenshed.com",
       "talkandroid.com",
       "talkbass.com",
+      "tammileetips.com",
       "tanga.com",
       "tarateaspoon.com",
       "tarotgoddess.com",
@@ -97284,13 +97490,13 @@
       "tatyanaseverydayfood.com",
       "tcdb.com",
       "tdalabamamag.com",
-      "teachbesideme.com",
       "teaforturmeric.com",
       "teakandthyme.com",
       "techwiser.com",
       "temeculablogs.com",
       "temptalia.com",
       "tennisworldusa.org",
+      "teslanorth.com",
       "texanerin.com",
       "textfixer.com",
       "thatgirlcookshealthy.com",
@@ -97308,9 +97514,7 @@
       "thebatavian.com",
       "thebaynet.com",
       "thebeachhousekitchen.com",
-      "thebensonstreet.com",
       "thebestideasforkids.com",
-      "thebestketorecipes.com",
       "thebigmansworld.com",
       "theblondcook.com",
       "theburntbuttertable.com",
@@ -97337,10 +97541,9 @@
       "thecookingjar.com",
       "thecountrycook.net",
       "thecozyapron.com",
+      "thecozyplum.com",
       "thecraftpatchblog.com",
-      "thecrafttrain.com",
       "thecrazycraftlady.com",
-      "thedebrief.org",
       "thedefineddish.com",
       "thediaryofarealhousewife.com",
       "thediggings.com",
@@ -97376,10 +97579,10 @@
       "thegunnysack.com",
       "thehappierhomemaker.com",
       "thehiddenveggies.com",
+      "thehomebrewforum.co.uk",
       "thehonoursystem.com",
       "thehoopsgeek.com",
       "theimpulsivebuy.com",
-      "theirishmanswife.com",
       "thejudge13.com",
       "thekitchengirl.com",
       "thekitchenmagpie.com",
@@ -97393,11 +97596,12 @@
       "themagicalslowcooker.com",
       "themediterraneandish.com",
       "themeparkinsider.com",
+      "themerrythought.com",
       "themodernnonna.com",
       "themodernproper.com",
-      "themodestman.com",
       "themom100.com",
       "themuse.com",
+      "themusicman.uk",
       "thenaturalnurturer.com",
       "thenerdstash.com",
       "thenewcamera.com",
@@ -97410,6 +97614,7 @@
       "theperfectfrench.com",
       "theperfectloaf.com",
       "theplantbasedschool.com",
+      "theppk.com",
       "therealfooddietitians.com",
       "therecipecritic.com",
       "thereciperebel.com",
@@ -97419,7 +97624,7 @@
       "theriagames.com",
       "theroastedroot.net",
       "theroyalforums.com",
-      "theroyalobserver.com",
+      "therugbyforum.com",
       "theruntesters.com",
       "thesaltedsweets.com",
       "thesaltycooker.com",
@@ -97428,7 +97633,6 @@
       "theseasonedmom.com",
       "theseoldcookbooks.com",
       "theshaderoom.com",
-      "theshadowleague.com",
       "thesimpleparent.com",
       "theskinnyishdish.com",
       "thesoccermomblog.com",
@@ -97437,6 +97641,7 @@
       "thesqueakymixer.com",
       "thestayathomechef.com",
       "thesugarfreediva.com",
+      "thetabletopfamily.com",
       "thetakeout.com",
       "thetarotguide.com",
       "thevegspace.co.uk",
@@ -97455,7 +97660,6 @@
       "thisitaliankitchen.com",
       "thisjess.com",
       "thisoldbaker.com",
-      "thisreadingmama.com",
       "thissavoryvegan.com",
       "thissillygirlskitchen.com",
       "thistlewoodfarms.com",
@@ -97465,7 +97669,6 @@
       "thriftyfrugalmom.com",
       "thriftytraveler.com",
       "thrivinghomeblog.com",
-      "thrivinginparenting.com",
       "throughthefibrofog.com",
       "thurrott.com",
       "tiaclara.com",
@@ -97473,6 +97676,7 @@
       "tidefans.com",
       "tideking.com",
       "tideschart.com",
+      "tidymom.net",
       "tiffycooks.com",
       "tipranks.com",
       "tjrwrestling.net",
@@ -97482,7 +97686,6 @@
       "topsecretrecipes.com",
       "tornadopath.com",
       "tortoiseforum.org",
-      "totallythebomb.com",
       "toucharcade.com",
       "touringplans.com",
       "toyhabits.com",
@@ -97493,6 +97696,7 @@
       "trawlerforum.com",
       "treasurenet.com",
       "triedandtruerecipe.com",
+      "trippy.com",
       "troprockin.com",
       "true-north-kitchen.com",
       "truity.com",
@@ -97509,7 +97713,6 @@
       "twoofwands.com",
       "twopeasandtheirpod.com",
       "twoplaidaprons.com",
-      "twopurplefigs.com",
       "twosisterscrafting.com",
       "typerush.com",
       "typinggames.zone"
@@ -97612,12 +97815,10 @@
     "hostnames": [
       "umamigirl.com",
       "unboundwellness.com",
-      "uncovercolorado.com",
       "unicode-explorer.com",
       "unicornsinthekitchen.com",
       "unofficialnetworks.com",
       "unscramble.me",
-      "unscramble.org",
       "unscramblerer.com",
       "unscramblex.com",
       "upstateramblings.com",
@@ -97626,8 +97827,7 @@
       "urbancowgirllife.com",
       "urbanfarmandkitchen.com",
       "urbanfarmie.com",
-      "usethinkscript.com",
-      "utahsadventurefamily.com"
+      "usethinkscript.com"
     ],
     "name": "ubo-rmnt",
     "args": [
@@ -97692,7 +97892,6 @@
       "virtualdrumming.com",
       "visualcapitalist.com",
       "vivcrochets.com",
-      "voronoiapp.com",
       "voyagela.com"
     ],
     "name": "ubo-rmnt",
@@ -97730,6 +97929,7 @@
       "webisjericho.com",
       "weddingpioneer.com",
       "weddlegame.com",
+      "weelicious.com",
       "wellnessbykay.com",
       "wellplated.com",
       "wellseasonedstudio.com",
@@ -97752,9 +97952,7 @@
       "whitneybond.com",
       "wholefully.com",
       "wholelottayum.com",
-      "wholesomelicious.com",
       "wholesomeyum.com",
-      "whollytasteful.com",
       "wideopencountry.com",
       "wildriftfire.com",
       "wilmade.com",
@@ -97769,6 +97967,7 @@
       "womangettingmarried.com",
       "womansworld.com",
       "women.com",
+      "wondercrochet.blog",
       "wonderfuldiy.com",
       "wonkywonderful.com",
       "woodshopdiaries.com",
@@ -97785,6 +97984,7 @@
       "wordscapeshelp.com",
       "wordtrip.net",
       "worksheetplace.com",
+      "worldclock.com",
       "worldhistory.org",
       "worldofcardgames.com",
       "worldofprintables.com",
@@ -97792,6 +97992,7 @@
       "wrestlecrap.com",
       "wrestleview.com",
       "wrestlinginc.com",
+      "wristenthusiast.com",
       "writingexercises.co.uk",
       "wyseguide.com"
     ],
@@ -97951,15 +98152,13 @@
       "yellowblissroad.com",
       "younghouselove.com",
       "yourastrologyreading.com",
-      "yourfreecareertest.com",
       "yourhomebasedmom.com",
       "yourteenmag.com",
       "yourtherapysource.com",
       "yummyaddiction.com",
       "yummyhealthyeasy.com",
       "yummytoddlerfood.com",
-      "yummytummyaarthi.com",
-      "yupitsvegan.com"
+      "yummytummyaarthi.com"
     ],
     "name": "ubo-rmnt",
     "args": [
@@ -97971,8 +98170,7 @@
   {
     "hostnames": [
       "zestfulkitchen.com",
-      "zhangcatherine.com",
-      "zipgameonline.com"
+      "zhangcatherine.com"
     ],
     "name": "ubo-rmnt",
     "args": [

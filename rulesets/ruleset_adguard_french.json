@@ -89,190 +89,6 @@
     }
   },
   {
-    "id": 1519572,
-    "priority": 10000,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "resourceTypes": [
-        "sub_frame",
-        "stylesheet",
-        "script",
-        "image",
-        "font",
-        "object",
-        "ping",
-        "media",
-        "websocket",
-        "other"
-      ],
-      "urlFilter": "/aff_*/banners/",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 1516120,
-    "priority": 10000,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "resourceTypes": [
-        "sub_frame",
-        "stylesheet",
-        "script",
-        "image",
-        "font",
-        "object",
-        "ping",
-        "media",
-        "websocket",
-        "other"
-      ],
-      "urlFilter": "_adagency_",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 453000,
-    "priority": 10000,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "resourceTypes": [
-        "sub_frame",
-        "stylesheet",
-        "script",
-        "image",
-        "font",
-        "object",
-        "ping",
-        "media",
-        "websocket",
-        "other"
-      ],
-      "urlFilter": "/image/ad.",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 814367,
-    "priority": 10000,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "resourceTypes": [
-        "sub_frame",
-        "stylesheet",
-        "script",
-        "image",
-        "font",
-        "object",
-        "ping",
-        "media",
-        "websocket",
-        "other"
-      ],
-      "urlFilter": "/adscontroller.",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 1645520,
-    "priority": 10000,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "resourceTypes": [
-        "sub_frame",
-        "stylesheet",
-        "script",
-        "image",
-        "font",
-        "object",
-        "ping",
-        "media",
-        "websocket",
-        "other"
-      ],
-      "urlFilter": "/affiliate/*/banners/",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 160198,
-    "priority": 10000,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "resourceTypes": [
-        "sub_frame",
-        "stylesheet",
-        "script",
-        "image",
-        "font",
-        "object",
-        "ping",
-        "media",
-        "websocket",
-        "other"
-      ],
-      "urlFilter": "/banner-ads",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 1023758,
-    "priority": 10000,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "resourceTypes": [
-        "sub_frame",
-        "stylesheet",
-        "script",
-        "image",
-        "font",
-        "object",
-        "ping",
-        "media",
-        "websocket",
-        "other"
-      ],
-      "urlFilter": "/ad/*/728/",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 1763853,
-    "priority": 10000,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "resourceTypes": [
-        "sub_frame",
-        "stylesheet",
-        "script",
-        "image",
-        "font",
-        "object",
-        "ping",
-        "media",
-        "websocket",
-        "other"
-      ],
-      "urlFilter": "/ad/ads.",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
     "id": 1364034,
     "priority": 10000,
     "action": {
@@ -2018,7 +1834,7 @@
     }
   },
   {
-    "id": 924306,
+    "id": 1010260,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2033,10 +1849,10 @@
         "fsmirror93.lol",
         "sushiscan.st",
         "zone-telechargement.al",
-        "zone-telechargement.fitness",
-        "zone-telechargement.gold",
+        "zone-telechargement.cheap",
+        "zone-telechargement.latino",
         "zone-telechargement.org",
-        "zone-telechargement.skin",
+        "zone-telechargement.rentals",
         "zone-telechargement.wine"
       ],
       "excludedRequestDomains": [
@@ -2379,7 +2195,7 @@
     }
   },
   {
-    "id": 1497443,
+    "id": 1777836,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2388,9 +2204,10 @@
       "domainType": "firstParty",
       "initiatorDomains": [
         "wawacity.al",
-        "wawacity.fitness",
-        "wawacity.gold",
-        "wawacity.skin",
+        "wawacity.cheap",
+        "wawacity.latino",
+        "wawacity.rentals",
+        "wawacity.si",
         "wawacity.wine"
       ],
       "urlFilter": "/main.js",
@@ -3962,7 +3779,7 @@
     }
   },
   {
-    "id": 717178,
+    "id": 783535,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -3973,18 +3790,24 @@
         "allestoringen.nl",
         "downdetector.ca",
         "downdetector.cl",
+        "downdetector.co.nz",
         "downdetector.co.uk",
         "downdetector.com",
         "downdetector.com.ar",
         "downdetector.com.au",
         "downdetector.com.br",
         "downdetector.com.co",
+        "downdetector.cz",
+        "downdetector.dk",
         "downdetector.es",
         "downdetector.fi",
         "downdetector.fr",
+        "downdetector.gr",
+        "downdetector.hu",
         "downdetector.ie",
         "downdetector.it",
         "downdetector.mx",
+        "downdetector.no",
         "downdetector.pe",
         "downdetector.pl",
         "downdetector.pt",
@@ -4421,18 +4244,16 @@
     }
   },
   {
-    "id": 5346,
+    "id": 1239708,
     "priority": 10002,
     "action": {
       "type": "allow"
     },
     "condition": {
       "initiatorDomains": [
-        "fmovies.cab",
         "fmovies.com",
         "fmovies.do",
         "fmovies.fi",
-        "fmovies.life",
         "fmovies.style",
         "fmovies.today"
       ],

@@ -436,6 +436,10 @@
       "reason": "memoryLimitExceeded",
       "chrome": "Chrome/153.0.8010.12"
     },
+    "ci:^https:\\/\\/[a-z0-9][a-z0-9][a-z0-9][a-z0-9][a-z0-9]\\.[a-z]+\\.[a-z]+\\/.+\\.js": {
+      "supported": true,
+      "chrome": "Chrome/158.0.8127.107"
+    },
     "ci:^https:\\/\\/[a-z0-9]{4,10}\\.tech\\/c\\/(?:[-a-z0-9]+\\.){1,3}js$": {
       "supported": true,
       "chrome": "Chrome/153.0.8010.12"

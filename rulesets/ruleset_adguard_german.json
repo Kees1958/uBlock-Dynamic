@@ -1296,6 +1296,17 @@
     }
   },
   {
+    "id": 656708,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||paketda.de/detect-ab.js^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 1166031,
     "priority": 10002,
     "action": {
@@ -27911,20 +27922,6 @@
     }
   },
   {
-    "id": 1507417,
-    "priority": 10000,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "autobild.de"
-      ],
-      "urlFilter": "||adrolays.de^",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
     "id": 1401574,
     "priority": 10000,
     "action": {
@@ -31372,7 +31369,7 @@
     }
   },
   {
-    "id": 901469,
+    "id": 489672,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -31407,7 +31404,6 @@
         "a3h.de",
         "ablida-rotation.com",
         "active-tracking.de",
-        "ad-mix.de",
         "ad-pay.de",
         "ad-serving.de",
         "ad-sun.de",
@@ -31429,7 +31425,6 @@
         "admanagement.ch",
         "adperform.de",
         "adreport.de",
-        "adrolays.de",
         "ads4allweb.de",
         "adscads.de",
         "adspirit.net",

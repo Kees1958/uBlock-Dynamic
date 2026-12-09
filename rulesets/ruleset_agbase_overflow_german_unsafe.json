@@ -20,7 +20,7 @@
     }
   },
   {
-    "id": 49,
+    "id": 48,
     "priority": 10000,
     "action": {
       "type": "redirect",

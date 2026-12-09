@@ -1,5 +1,5 @@
-Dropped $badfilter lines — 2026-12-06
-177 total. Each was found in a regular filter list (NOT the
+Dropped $badfilter lines — 2026-12-09
+169 total. Each was found in a regular filter list (NOT the
 badfilter-quick-fixes list, which converts these to allow rules instead of
 dropping them) and intentionally NOT auto-applied — review and, if you agree
 with the upstream list's intent, add the equivalent line yourself to your own
@@ -97,14 +97,6 @@ badfilter-quick-fixes source.
 [German filter (AdGuard & EasyList)] @@||asadcdn.com/adlib/$domain=autobild.de,badfilter
 [German filter (AdGuard & EasyList)] @@||g.doubleclick.net/gampad/adx?*/sparta/*&t=ad_type%3Dtoolbar%26$document,subdocument,domain=wetter.com,badfilter
 [German filter (AdGuard & EasyList)] ||glomex.com^$popup,badfilter
-[French filter (AdGuard & EasyList)] /aff_*/banners/*$badfilter
-[French filter (AdGuard & EasyList)] _adagency_$badfilter
-[French filter (AdGuard & EasyList)] /image/ad.$badfilter
-[French filter (AdGuard & EasyList)] /adscontroller.$badfilter
-[French filter (AdGuard & EasyList)] /affiliate/*/banners/*$badfilter
-[French filter (AdGuard & EasyList)] /banner-ads$badfilter
-[French filter (AdGuard & EasyList)] /ad/*/728/*$badfilter
-[French filter (AdGuard & EasyList)] /ad/ads.$badfilter
 [French filter (AdGuard & EasyList)] ||f7hyg4q.org^$badfilter
 [French filter (AdGuard & EasyList)] ||semena.cz^$badfilter
 [French filter (AdGuard & EasyList)] /mads/*$badfilter

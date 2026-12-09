@@ -461,16 +461,30 @@
     }
   },
   {
-    "id": 84532,
+    "id": 99780,
     "priority": 10002,
     "action": {
       "type": "allow"
     },
     "condition": {
       "initiatorDomains": [
-        "waiting.info"
+        "mega4upload.net"
       ],
-      "urlFilter": "||waiting.info/rad_singlepageapp.js^",
+      "urlFilter": "||mega4upload.net/*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1051743,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "mega4upload.net"
+      ],
+      "urlFilter": "||mega4upload.net/*.php",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -556,20 +570,6 @@
         "vectaria.io"
       ],
       "urlFilter": "||v.poki-cdn.com^",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 1495160,
-    "priority": 10002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "kickbd.org"
-      ],
-      "urlFilter": "||kickbd.org/ads/ad.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -723,7 +723,6 @@
     },
     "condition": {
       "initiatorDomains": [
-        "nathanmichaelphoto.com",
         "torupload.com"
       ],
       "urlFilter": "||torupload.com/token/gettoken.php",
@@ -828,20 +827,6 @@
     }
   },
   {
-    "id": 1522486,
-    "priority": 10002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "resourceTypes": [
-        "script"
-      ],
-      "urlFilter": "||ashesofcreation.com/show-ad.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
     "id": 1305223,
     "priority": 10002,
     "action": {
@@ -878,20 +863,6 @@
         "mylifetime.com"
       ],
       "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3_dai.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 1526716,
-    "priority": 10002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "owlzo.com"
-      ],
-      "urlFilter": "||owlzo.com/gpt_ads-public.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -2487,8 +2458,6 @@
     "condition": {
       "domainType": "firstParty",
       "initiatorDomains": [
-        "embedwish.com",
-        "rubystm.com",
         "streamwish.to"
       ],
       "resourceTypes": [
@@ -2507,8 +2476,6 @@
     "condition": {
       "domainType": "firstParty",
       "initiatorDomains": [
-        "embedwish.com",
-        "rubystm.com",
         "streamwish.to"
       ],
       "resourceTypes": [
@@ -4264,14 +4231,17 @@
     }
   },
   {
-    "id": 1421895,
+    "id": 186932,
     "priority": 10002,
     "action": {
       "type": "allow"
     },
     "condition": {
       "initiatorDomains": [
-        "ibomma.ca"
+        "ibomma.ca",
+        "ibomma.tattoo",
+        "ibomma.wine",
+        "ibomma.ws"
       ],
       "urlFilter": "/ads/wp-banners.js",
       "isUrlFilterCaseSensitive": false
@@ -6267,8 +6237,7 @@
         "streamtape.com",
         "streamtape.net",
         "streamtape.to",
-        "tpead.net",
-        "watchadsontape.com"
+        "tpead.net"
       ],
       "urlFilter": "/prebid.min.js",
       "isUrlFilterCaseSensitive": false
@@ -8534,20 +8503,6 @@
     },
     "condition": {
       "urlFilter": "||thememypc.net/wp-content/plugins/nervous-pleasure/assets/js/advertisement.min.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 224136,
-    "priority": 10002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "anonymousemail.me"
-      ],
-      "urlFilter": "||benkhouya.com/ads.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -11392,20 +11347,6 @@
         "outlook.live.com"
       ],
       "urlFilter": "||acdn.adnxs.com/ast/static/*/ast.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 471217,
-    "priority": 10002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "dtm.com"
-      ],
-      "urlFilter": "||ad.71i.de/somtag/loader/loader.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -15930,7 +15871,7 @@
     }
   },
   {
-    "id": 652935,
+    "id": 983082,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -15940,7 +15881,6 @@
         "airlive.net",
         "desktophut.com",
         "plugintorrent.com",
-        "robloxscripts.com",
         "scat.gold",
         "xiaomitools.com"
       ],
@@ -16290,6 +16230,17 @@
     }
   },
   {
+    "id": 594954,
+    "priority": 10003,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||mega4upload.net/js/dlcheck.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 1085315,
     "priority": 10000,
     "action": {
@@ -16549,6 +16500,34 @@
     },
     "condition": {
       "urlFilter": "||wispbyte.com/client/scripts/wisp-cmp-bridge.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 396319,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "streamcash.to"
+      ],
+      "urlFilter": "/js/pk-*.js?",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 777419,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "streamcash.to"
+      ],
+      "urlFilter": "/js/detect.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -17578,20 +17557,6 @@
     },
     "condition": {
       "urlFilter": "||cdn.jsdelivr.net/gh/itspro-dev/project_files@",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 629027,
-    "priority": 10000,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "solution-hub.com"
-      ],
-      "urlFilter": "/adblocker.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -18938,20 +18903,6 @@
     }
   },
   {
-    "id": 1272015,
-    "priority": 10003,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "anonymousemail.me"
-      ],
-      "regexFilter": "^https?:\\/\\/anonymousemail\\.me\\/[\\S]{3,10}\\.js$",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
     "id": 1329037,
     "priority": 10003,
     "action": {
@@ -20005,7 +19956,7 @@
     }
   },
   {
-    "id": 798985,
+    "id": 1590671,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -20013,6 +19964,7 @@
     "condition": {
       "initiatorDomains": [
         "kompas.com",
+        "ldplayer.net",
         "op.gg",
         "telecomtalk.info"
       ],

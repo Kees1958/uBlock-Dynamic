@@ -42,8 +42,6 @@
 ^script#admiral-script,
 ^script[id^="pmd-ads-"]`,'thewhig.com':`.pmd-ad-content-placeholder,
 ^script#admiral-script,
-^script[id^="pmd-ads-"]`,'timminspress.com':`.pmd-ad-content-placeholder,
-^script#admiral-script,
 ^script[id^="pmd-ads-"]`,'tj.news':`.pmd-ad-content-placeholder,
 ^script#admiral-script,
 ^script[id^="pmd-ads-"]`,'torontosun.com':`.pmd-ad-content-placeholder,

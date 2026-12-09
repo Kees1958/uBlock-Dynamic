@@ -1373,13 +1373,14 @@
     }
   },
   {
-    "id": 803077,
+    "id": 1173634,
     "priority": 10000,
     "action": {
       "type": "block"
     },
     "condition": {
       "initiatorDomains": [
+        "eurosport.com.ar",
         "eurosport.com.mt",
         "eurosport.de",
         "eurosport.dk",
@@ -1465,7 +1466,7 @@
     }
   },
   {
-    "id": 1955756,
+    "id": 439030,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1474,7 +1475,6 @@
       "initiatorDomains": [
         "eniro.se",
         "proff.dk",
-        "proff.fi",
         "proff.no"
       ],
       "resourceTypes": [
@@ -3338,13 +3338,14 @@
     }
   },
   {
-    "id": 232870,
+    "id": 15919,
     "priority": 10003,
     "action": {
       "type": "block"
     },
     "condition": {
       "initiatorDomains": [
+        "eurosport.com.ar",
         "eurosport.com.mt",
         "eurosport.de",
         "eurosport.dk",
@@ -3364,13 +3365,14 @@
     }
   },
   {
-    "id": 1817109,
+    "id": 1462532,
     "priority": 10003,
     "action": {
       "type": "block"
     },
     "condition": {
       "initiatorDomains": [
+        "eurosport.com.ar",
         "eurosport.com.mt",
         "eurosport.de",
         "eurosport.dk",
@@ -3381,6 +3383,7 @@
         "eurosport.nl",
         "eurosport.no",
         "eurosport.ro",
+        "gamereactor.eu",
         "gamereactor.fr",
         "gamereactor.se"
       ],
@@ -4600,13 +4603,14 @@
     }
   },
   {
-    "id": 1735481,
+    "id": 1634918,
     "priority": 10003,
     "action": {
       "type": "block"
     },
     "condition": {
       "initiatorDomains": [
+        "eurosport.com.ar",
         "eurosport.com.mt",
         "eurosport.de",
         "eurosport.dk",
@@ -4617,6 +4621,7 @@
         "eurosport.nl",
         "eurosport.no",
         "eurosport.ro",
+        "gamereactor.eu",
         "gamereactor.fr",
         "gamereactor.se",
         "vg.no"
@@ -4629,13 +4634,14 @@
     }
   },
   {
-    "id": 1514061,
+    "id": 1227458,
     "priority": 10003,
     "action": {
       "type": "block"
     },
     "condition": {
       "initiatorDomains": [
+        "eurosport.com.ar",
         "eurosport.com.mt",
         "eurosport.de",
         "eurosport.dk",
@@ -4646,6 +4652,7 @@
         "eurosport.nl",
         "eurosport.no",
         "eurosport.ro",
+        "gamereactor.eu",
         "gamereactor.fr",
         "gamereactor.se",
         "vg.no"

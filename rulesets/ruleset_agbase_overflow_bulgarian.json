@@ -528,7 +528,6 @@
       "domainType": "thirdParty",
       "initiatorDomains": [
         "hianime.ba",
-        "hianime.gr",
         "hianime.ro"
       ],
       "resourceTypes": [
@@ -550,8 +549,9 @@
       "initiatorDomains": [
         "bunkr.si",
         "cineb.rs",
+        "faselhd.si",
         "kissasian.com.gr",
-        "kissasian.gr"
+        "shahid4u.si"
       ],
       "excludedRequestDomains": [
         "addtoany.com",
@@ -867,6 +867,7 @@
     "condition": {
       "initiatorDomains": [
         "filma24.com.de",
+        "filma24.onl",
         "filma24.stream"
       ],
       "urlFilter": "||youtube.com/embed/*?*&origin=*.filma24.*&widgetid",
@@ -893,6 +894,7 @@
     "condition": {
       "initiatorDomains": [
         "filma24.com.de",
+        "filma24.onl",
         "filma24.stream"
       ],
       "urlFilter": "||i.imgur.com^",
@@ -1551,12 +1553,23 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||assets.dimitriu.xyz/prebid-hotnews.js",
+      "urlFilter": "||competentedigitale.ro/adblock/access-check.js",
       "isUrlFilterCaseSensitive": false
     }
   },
   {
     "id": 103,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||assets.dimitriu.xyz/prebid-hotnews.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 104,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1570,7 +1583,7 @@
     }
   },
   {
-    "id": 104,
+    "id": 105,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1581,7 +1594,7 @@
     }
   },
   {
-    "id": 105,
+    "id": 106,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1592,7 +1605,7 @@
     }
   },
   {
-    "id": 106,
+    "id": 107,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1603,7 +1616,7 @@
     }
   },
   {
-    "id": 107,
+    "id": 108,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1614,7 +1627,7 @@
     }
   },
   {
-    "id": 108,
+    "id": 109,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1628,7 +1641,7 @@
     }
   },
   {
-    "id": 109,
+    "id": 110,
     "priority": 10003,
     "action": {
       "type": "block"
@@ -1642,7 +1655,7 @@
     }
   },
   {
-    "id": 110,
+    "id": 111,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1656,7 +1669,7 @@
     }
   },
   {
-    "id": 111,
+    "id": 112,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1670,7 +1683,7 @@
     }
   },
   {
-    "id": 113,
+    "id": 114,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1684,7 +1697,7 @@
     }
   },
   {
-    "id": 114,
+    "id": 115,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1698,7 +1711,7 @@
     }
   },
   {
-    "id": 115,
+    "id": 116,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1712,7 +1725,7 @@
     }
   },
   {
-    "id": 116,
+    "id": 117,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1724,7 +1737,7 @@
     }
   },
   {
-    "id": 117,
+    "id": 118,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1738,7 +1751,7 @@
     }
   },
   {
-    "id": 118,
+    "id": 119,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1748,20 +1761,6 @@
         "antena3.ro"
       ],
       "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 119,
-    "priority": 10000,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "antena3.ro"
-      ],
-      "urlFilter": "||ivm.antenaplay.ro/fadead_check.php",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -1775,7 +1774,7 @@
       "initiatorDomains": [
         "antena3.ro"
       ],
-      "urlFilter": "||videoassets.antenaplay.ro/temp/antenaplay-small.mp4",
+      "urlFilter": "||ivm.antenaplay.ro/fadead_check.php",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -1786,7 +1785,10 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||media.stiripesurse.ro/assets/img/ads_img^",
+      "initiatorDomains": [
+        "antena3.ro"
+      ],
+      "urlFilter": "||videoassets.antenaplay.ro/temp/antenaplay-small.mp4",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -1797,7 +1799,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||media.stiripesurse.ro/assets/img/agerpres",
+      "urlFilter": "||media.stiripesurse.ro/assets/img/ads_img^",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -1808,12 +1810,23 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||media.stiripesurse.ro/assets/img/sati_logo.png",
+      "urlFilter": "||media.stiripesurse.ro/assets/img/agerpres",
       "isUrlFilterCaseSensitive": false
     }
   },
   {
     "id": 124,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||media.stiripesurse.ro/assets/img/sati_logo.png",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 125,
     "priority": 10003,
     "action": {
       "type": "block"
@@ -1827,7 +1840,7 @@
     }
   },
   {
-    "id": 125,
+    "id": 126,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1841,7 +1854,7 @@
     }
   },
   {
-    "id": 126,
+    "id": 127,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1855,7 +1868,7 @@
     }
   },
   {
-    "id": 127,
+    "id": 128,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1866,7 +1879,7 @@
     }
   },
   {
-    "id": 128,
+    "id": 129,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1877,7 +1890,7 @@
     }
   },
   {
-    "id": 129,
+    "id": 130,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1891,7 +1904,7 @@
     }
   },
   {
-    "id": 130,
+    "id": 131,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1902,7 +1915,7 @@
     }
   },
   {
-    "id": 131,
+    "id": 132,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1913,7 +1926,7 @@
     }
   },
   {
-    "id": 132,
+    "id": 133,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1927,7 +1940,7 @@
     }
   },
   {
-    "id": 133,
+    "id": 134,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1938,7 +1951,7 @@
     }
   },
   {
-    "id": 134,
+    "id": 135,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1949,7 +1962,7 @@
     }
   },
   {
-    "id": 135,
+    "id": 136,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1960,7 +1973,7 @@
     }
   },
   {
-    "id": 136,
+    "id": 137,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1974,7 +1987,7 @@
     }
   },
   {
-    "id": 137,
+    "id": 138,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1985,7 +1998,7 @@
     }
   },
   {
-    "id": 138,
+    "id": 139,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1999,7 +2012,7 @@
     }
   },
   {
-    "id": 139,
+    "id": 140,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -2013,7 +2026,7 @@
     }
   },
   {
-    "id": 140,
+    "id": 141,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2038,7 +2051,7 @@
     }
   },
   {
-    "id": 141,
+    "id": 142,
     "priority": 10000,
     "action": {
       "type": "block"

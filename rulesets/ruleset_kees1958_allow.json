@@ -3839,20 +3839,6 @@
     }
   },
   {
-    "id": 915094,
-    "priority": 8002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "canva.com"
-      ],
-      "urlFilter": "||cdn.segment.com/*/analytics.min.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
     "id": 929292,
     "priority": 8002,
     "action": {
@@ -4216,6 +4202,20 @@
         "web-cache.chocomaru.com"
       ],
       "urlFilter": "||google-analytics.com/urchin.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 408469,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "store.diesel.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -4801,6 +4801,7 @@
         "umbro.com",
         "wonka.com",
         "xda-developers.com",
+        "yellow.co.nz",
         "youtube.com",
         "zoo.org.au"
       ],
@@ -5045,7 +5046,6 @@
       "initiatorDomains": [
         "cbs.com",
         "centurylink.net",
-        "eurweb.com",
         "fox5vegas.com",
         "foxcarolina.com",
         "kctv5.com",

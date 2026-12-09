@@ -1272,7 +1272,7 @@
     }
   },
   {
-    "id": 80800,
+    "id": 600868,
     "priority": 8002,
     "action": {
       "type": "allow"
@@ -1292,6 +1292,7 @@
         "pizzahut.com.pe",
         "pizzahut.es",
         "pizzahut.fr",
+        "pizzahut.hn",
         "pizzahut.hu",
         "pizzahut.pl",
         "pizzahut.pt",
@@ -1466,20 +1467,6 @@
         "analytics.google.com"
       ],
       "urlFilter": "://analytics.google.com/analytics/",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 1037929,
-    "priority": 8002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "almamedia.fi"
-      ],
-      "urlFilter": "||googletagmanager.com/gtm.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -4423,20 +4410,6 @@
     }
   },
   {
-    "id": 1384229,
-    "priority": 8002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "ask.com"
-      ],
-      "urlFilter": "||googletagmanager.com/gtm.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
     "id": 1820514,
     "priority": 8002,
     "action": {
@@ -4543,6 +4516,20 @@
     "condition": {
       "initiatorDomains": [
         "jn.pt"
+      ],
+      "urlFilter": "||googletagmanager.com/gtm.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1872080,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "mangaseek.net"
       ],
       "urlFilter": "||googletagmanager.com/gtm.js",
       "isUrlFilterCaseSensitive": false
@@ -4854,6 +4841,23 @@
     "condition": {
       "initiatorDomains": [
         "cwtv.com"
+      ],
+      "urlFilter": "||googletagmanager.com/gtm.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 863685,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "girlsnews.tv"
+      ],
+      "resourceTypes": [
+        "script"
       ],
       "urlFilter": "||googletagmanager.com/gtm.js",
       "isUrlFilterCaseSensitive": false
@@ -5755,6 +5759,20 @@
         "shop.fender.com"
       ],
       "urlFilter": "||cdn.segment.com/analytics.js/v1/*/analytics.min.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 972292,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "radiorur.de"
+      ],
+      "urlFilter": "||googletagmanager.com/gtm.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -7828,20 +7846,6 @@
     }
   },
   {
-    "id": 1329252,
-    "priority": 8002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "la7.it"
-      ],
-      "urlFilter": "||googletagmanager.com/gtm.js^",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
     "id": 377733,
     "priority": 8002,
     "action": {
@@ -8188,20 +8192,6 @@
         "shopsmarter.com"
       ],
       "urlFilter": "||cdn.optimizely.com/js/3148790251.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 915094,
-    "priority": 8002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "canva.com"
-      ],
-      "urlFilter": "||cdn.segment.com/*/analytics.min.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -8787,6 +8777,20 @@
         "qt.io"
       ],
       "urlFilter": "||googletagmanager.com/gtm.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 408469,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "store.diesel.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -9629,6 +9633,7 @@
         "umbro.com",
         "wonka.com",
         "xda-developers.com",
+        "yellow.co.nz",
         "youtube.com",
         "zoo.org.au"
       ],
@@ -10027,7 +10032,6 @@
       "initiatorDomains": [
         "cbs.com",
         "centurylink.net",
-        "eurweb.com",
         "fox5vegas.com",
         "foxcarolina.com",
         "kctv5.com",

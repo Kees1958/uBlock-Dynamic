@@ -393,7 +393,8 @@
       "domainType": "thirdParty",
       "initiatorDomains": [
         "swatchseries.is",
-        "y2mate.com.se"
+        "y2mate.com.se",
+        "y2mate.is"
       ],
       "resourceTypes": [
         "xmlhttprequest"
@@ -412,7 +413,8 @@
       "domainType": "thirdParty",
       "initiatorDomains": [
         "swatchseries.is",
-        "y2mate.com.se"
+        "y2mate.com.se",
+        "y2mate.is"
       ],
       "resourceTypes": [
         "xmlhttprequest"
@@ -431,7 +433,8 @@
       "domainType": "thirdParty",
       "initiatorDomains": [
         "swatchseries.is",
-        "y2mate.com.se"
+        "y2mate.com.se",
+        "y2mate.is"
       ],
       "resourceTypes": [
         "xmlhttprequest"
@@ -450,7 +453,8 @@
       "domainType": "thirdParty",
       "initiatorDomains": [
         "swatchseries.is",
-        "y2mate.com.se"
+        "y2mate.com.se",
+        "y2mate.is"
       ],
       "resourceTypes": [
         "xmlhttprequest"

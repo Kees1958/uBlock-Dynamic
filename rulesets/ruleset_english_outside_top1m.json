@@ -36,7 +36,7 @@
     }
   },
   {
-    "id": 19400,
+    "id": 1822871,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -67,6 +67,7 @@
         "corsa-c.co.uk",
         "corsaeforums.co.uk",
         "daciaforum.co.uk",
+        "detailingworld.co.uk",
         "digitalhome.ca",
         "discosportforums.co.uk",
         "ds4ownersclub.co.uk",
@@ -163,7 +164,7 @@
     }
   },
   {
-    "id": 1921353,
+    "id": 872795,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -185,7 +186,6 @@
         "derbyworld.co.uk",
         "eirebheo.ie",
         "exetertoday.co.uk",
-        "harboroughmail.co.uk",
         "hemeltoday.co.uk",
         "hucknalldispatch.co.uk",
         "inishlive.ie",
@@ -201,7 +201,6 @@
         "stornowaygazette.co.uk",
         "strabaneweekly.co.uk",
         "surreyworld.co.uk",
-        "themoorlander.co.uk",
         "thesouthernreporter.co.uk",
         "tyronecon.co.uk",
         "tyronecourier.co.uk",
@@ -333,7 +332,7 @@
     }
   },
   {
-    "id": 505280,
+    "id": 1141482,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -341,7 +340,6 @@
     "condition": {
       "domainType": "thirdParty",
       "initiatorDomains": [
-        "mangaraw.ai",
         "prmovies.im"
       ],
       "excludedRequestDomains": [
@@ -782,7 +780,7 @@
     }
   },
   {
-    "id": 556159,
+    "id": 1528040,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -817,6 +815,7 @@
         "onurcici.com",
         "otobelgesel.com",
         "pinsystem.co.uk",
+        "robloxscripts.com",
         "satcesc.com",
         "sciotocountydailynews.com",
         "smarteranalyst.com",
@@ -881,30 +880,46 @@
     }
   },
   {
-    "id": 760551,
+    "id": 1190858,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "domainType": "firstParty",
+      "initiatorDomains": [
+        "filecatchers.com"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "regexFilter": "^https:\\/\\/[a-z0-9][a-z0-9][a-z0-9][a-z0-9][a-z0-9]\\.[a-z]+\\.[a-z]+\\/.+\\.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 335997,
     "priority": 10000,
     "action": {
       "type": "block"
     },
     "condition": {
       "initiatorDomains": [
-        "strcsh.xyz",
-        "streamcash.to"
+        "strcsh.xyz"
       ],
       "urlFilter": "/js/pk-*.js?",
       "isUrlFilterCaseSensitive": false
     }
   },
   {
-    "id": 1020483,
+    "id": 140133,
     "priority": 10000,
     "action": {
       "type": "block"
     },
     "condition": {
       "initiatorDomains": [
-        "strcsh.xyz",
-        "streamcash.to"
+        "strcsh.xyz"
       ],
       "urlFilter": "/js/detect.js",
       "isUrlFilterCaseSensitive": false
@@ -1049,14 +1064,15 @@
     }
   },
   {
-    "id": 1382751,
+    "id": 1509811,
     "priority": 10000,
     "action": {
       "type": "block"
     },
     "condition": {
       "initiatorDomains": [
-        "hindimearticles.net"
+        "hindimearticles.net",
+        "solution-hub.com"
       ],
       "urlFilter": "/adblocker.js",
       "isUrlFilterCaseSensitive": false

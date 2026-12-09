@@ -40,6 +40,7 @@
       "initiatorDomains": [
         "athlonsports.com",
         "bringmethenews.com",
+        "mmaweekly.com",
         "paulickreport.com"
       ],
       "urlFilter": "||cdn.petametrics.com/*-nbc.js?ts=",
@@ -1144,7 +1145,7 @@
     }
   },
   {
-    "id": 80800,
+    "id": 600868,
     "priority": 8002,
     "action": {
       "type": "allow"
@@ -1164,6 +1165,7 @@
         "pizzahut.com.pe",
         "pizzahut.es",
         "pizzahut.fr",
+        "pizzahut.hn",
         "pizzahut.hu",
         "pizzahut.pl",
         "pizzahut.pt",
@@ -3273,20 +3275,6 @@
         "m.n11.com"
       ],
       "urlFilter": "||google-analytics.com/plugins/ua/ec.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 321799,
-    "priority": 8002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "dollargeneral.com"
-      ],
-      "urlFilter": "||brm-core-0.brsrvr.com/api/*/core",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -6279,20 +6267,6 @@
     }
   },
   {
-    "id": 915094,
-    "priority": 8002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "canva.com"
-      ],
-      "urlFilter": "||cdn.segment.com/*/analytics.min.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
     "id": 978757,
     "priority": 8002,
     "action": {
@@ -6804,6 +6778,20 @@
         "web-cache.chocomaru.com"
       ],
       "urlFilter": "||google-analytics.com/urchin.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 408469,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "store.diesel.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -7696,6 +7684,7 @@
         "umbro.com",
         "wonka.com",
         "xda-developers.com",
+        "yellow.co.nz",
         "youtube.com",
         "zoo.org.au"
       ],

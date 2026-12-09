@@ -31,7 +31,7 @@
     }
   },
   {
-    "id": 1693422,
+    "id": 1437004,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -52,6 +52,7 @@
         "bithub.win",
         "blog.miuiflash.com",
         "blogging-techies.com",
+        "brasilsimulatormods.com",
         "bullfrag.com",
         "captionsgram.com",
         "cctvwiki.com",
@@ -67,7 +68,6 @@
         "dvdporngay.com",
         "eductin.com",
         "eoydo.com",
-        "fapdrop.com",
         "filegajah.com",
         "filmefarsi.com",
         "freecoursesites.com",
@@ -78,6 +78,7 @@
         "godmods.com",
         "gplastra.com",
         "grafixfather.com",
+        "hentaiseason.com",
         "hiseku.com",
         "htstreaming.com",
         "ipamod.com",
@@ -116,7 +117,6 @@
         "techsmoon.com",
         "teknotaci.com",
         "teksnologi.com",
-        "thecustomrom.com",
         "tinyppt.com",
         "tokuvn.com",
         "trgamestudio.com",
@@ -372,43 +372,6 @@
     }
   },
   {
-    "id": 317061,
-    "priority": 10001,
-    "action": {
-      "type": "redirect",
-      "redirect": {
-        "extensionPath": "/web_accessible_resources/noop.js"
-      }
-    },
-    "condition": {
-      "initiatorDomains": [
-        "zippyshare.day"
-      ],
-      "resourceTypes": [
-        "xmlhttprequest"
-      ],
-      "urlFilter": "||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 1990274,
-    "priority": 10001,
-    "action": {
-      "type": "redirect",
-      "redirect": {
-        "extensionPath": "/web_accessible_resources/google-ima.js"
-      }
-    },
-    "condition": {
-      "initiatorDomains": [
-        "onefootball.com"
-      ],
-      "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
     "id": 453769,
     "priority": 10001,
     "action": {
@@ -506,40 +469,6 @@
         "script"
       ],
       "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3_dai.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 1152320,
-    "priority": 10003,
-    "action": {
-      "type": "redirect",
-      "redirect": {
-        "extensionPath": "/web_accessible_resources/noop.js"
-      }
-    },
-    "condition": {
-      "initiatorDomains": [
-        "allfaucet.xyz"
-      ],
-      "urlFilter": "||static.surfe.pro/js/net.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 1344060,
-    "priority": 10003,
-    "action": {
-      "type": "redirect",
-      "redirect": {
-        "extensionPath": "/web_accessible_resources/noop.js"
-      }
-    },
-    "condition": {
-      "initiatorDomains": [
-        "allfaucet.xyz"
-      ],
-      "urlFilter": "||googletagmanager.com/gtm.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -1166,7 +1095,28 @@
     }
   },
   {
-    "id": 1832499,
+    "id": 938397,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "premierfantasytools.com"
+      ],
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest"
+      ],
+      "urlFilter": "||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 529815,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -1188,6 +1138,7 @@
         "charlessheimprove.com",
         "charlestoughrace.com",
         "christopheruntilpoint.com",
+        "claireguessthousand.com",
         "crystaltreatmenteast.com",
         "cyamidpulverulence530.com",
         "dianaavoidthey.com",

@@ -1,4 +1,6 @@
 (()=>{"use strict";const m=Object.assign(Object.create(null),{'omni.se':`.banner,
+div[data-advertory-sticky-side],
+.advertory-omni-wide-slot-wrapper,
 div[class^="Ad_placement__"],
 .group--sponsored,
 .pre-banner,

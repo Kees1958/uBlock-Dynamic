@@ -6162,6 +6162,17 @@
     }
   },
   {
+    "id": 1845598,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||nintenderos.com/wp-content/themes/nintenderos-v3/assets/banners/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 28831,
     "priority": 10000,
     "action": {
@@ -7804,27 +7815,22 @@
     }
   },
   {
-    "id": 1725603,
+    "id": 973477,
     "priority": 10000,
     "action": {
       "type": "block"
     },
     "condition": {
       "initiatorDomains": [
-        "cuevana3.beer",
-        "cuevana3.boo",
+        "cuevana3.autos",
         "cuevana3.eu",
         "cuevana3.fi",
-        "cuevana3.gs",
         "cuevana3.is",
         "cuevana3.now",
-        "cuevana3.rentals",
-        "cuevana3.town",
-        "cuevana3.yachts",
-        "gnula.beer",
         "gnula.cc",
         "gnula.life",
         "gnula.one",
+        "gnula.study",
         "pelispedia.life",
         "poseidonhd2.co"
       ],
@@ -8433,23 +8439,18 @@
     }
   },
   {
-    "id": 920707,
+    "id": 982060,
     "priority": 10000,
     "action": {
       "type": "block"
     },
     "condition": {
       "initiatorDomains": [
-        "cuevana3.beer",
-        "cuevana3.boo",
+        "cuevana3.autos",
         "cuevana3.eu",
         "cuevana3.fi",
-        "cuevana3.gs",
         "cuevana3.is",
         "cuevana3.now",
-        "cuevana3.rentals",
-        "cuevana3.town",
-        "cuevana3.yachts",
         "pelisplushd.net"
       ],
       "urlFilter": "||cloudfront.net^",
@@ -8457,23 +8458,18 @@
     }
   },
   {
-    "id": 1047884,
+    "id": 601373,
     "priority": 10000,
     "action": {
       "type": "block"
     },
     "condition": {
       "initiatorDomains": [
-        "cuevana3.beer",
-        "cuevana3.boo",
+        "cuevana3.autos",
         "cuevana3.eu",
         "cuevana3.fi",
-        "cuevana3.gs",
         "cuevana3.is",
         "cuevana3.now",
-        "cuevana3.rentals",
-        "cuevana3.town",
-        "cuevana3.yachts",
         "pelisplushd.net"
       ],
       "urlFilter": "||amazonaws.com^",

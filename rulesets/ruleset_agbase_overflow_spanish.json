@@ -7,9 +7,9 @@
     },
     "condition": {
       "initiatorDomains": [
-        "amazon.es"
+        "9anime.es"
       ],
-      "urlFilter": "||images-*.ssl-images-amazon.com/images/*/advertising^",
+      "urlFilter": "||cdnjs.cloudflare.com/ajax/libs/swiper/*/js/swiper.min.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -21,9 +21,9 @@
     },
     "condition": {
       "initiatorDomains": [
-        "downdetector.es"
+        "amazon.es"
       ],
-      "urlFilter": "||static.ziffdavis.com/sitenotice/*/settings.js",
+      "urlFilter": "||images-*.ssl-images-amazon.com/images/*/advertising^",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -37,12 +37,26 @@
       "initiatorDomains": [
         "downdetector.es"
       ],
-      "urlFilter": "||static.ziffdavis.com/sitenotice/evidon-sitenotice-bundle.js",
+      "urlFilter": "||static.ziffdavis.com/sitenotice/*/settings.js",
       "isUrlFilterCaseSensitive": false
     }
   },
   {
     "id": 4,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "downdetector.es"
+      ],
+      "urlFilter": "||static.ziffdavis.com/sitenotice/evidon-sitenotice-bundle.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 5,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -59,7 +73,7 @@
     }
   },
   {
-    "id": 5,
+    "id": 6,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -76,7 +90,7 @@
     }
   },
   {
-    "id": 6,
+    "id": 7,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -93,7 +107,7 @@
     }
   },
   {
-    "id": 7,
+    "id": 8,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -110,7 +124,7 @@
     }
   },
   {
-    "id": 8,
+    "id": 9,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -127,7 +141,7 @@
     }
   },
   {
-    "id": 9,
+    "id": 10,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -144,7 +158,7 @@
     }
   },
   {
-    "id": 10,
+    "id": 11,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -161,7 +175,7 @@
     }
   },
   {
-    "id": 11,
+    "id": 12,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -178,7 +192,7 @@
     }
   },
   {
-    "id": 12,
+    "id": 13,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -195,7 +209,7 @@
     }
   },
   {
-    "id": 13,
+    "id": 14,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -212,7 +226,7 @@
     }
   },
   {
-    "id": 14,
+    "id": 15,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -229,7 +243,7 @@
     }
   },
   {
-    "id": 15,
+    "id": 16,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -243,7 +257,7 @@
     }
   },
   {
-    "id": 16,
+    "id": 17,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -260,7 +274,7 @@
     }
   },
   {
-    "id": 17,
+    "id": 18,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -406,7 +420,7 @@
     }
   },
   {
-    "id": 18,
+    "id": 19,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -420,7 +434,7 @@
     }
   },
   {
-    "id": 19,
+    "id": 20,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -434,7 +448,7 @@
     }
   },
   {
-    "id": 20,
+    "id": 21,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -451,7 +465,7 @@
     }
   },
   {
-    "id": 21,
+    "id": 22,
     "priority": 10003,
     "action": {
       "type": "block"
@@ -465,7 +479,7 @@
     }
   },
   {
-    "id": 22,
+    "id": 23,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -482,25 +496,21 @@
     }
   },
   {
-    "id": 23,
+    "id": 24,
     "priority": 10000,
     "action": {
       "type": "block"
     },
     "condition": {
-      "domainType": "firstParty",
       "initiatorDomains": [
-        "animeflv.com.es"
+        "9anime.es"
       ],
-      "resourceTypes": [
-        "xmlhttprequest"
-      ],
-      "urlFilter": "/api/popv2.php",
+      "urlFilter": "/aircraftmighty.com/*.js",
       "isUrlFilterCaseSensitive": false
     }
   },
   {
-    "id": 24,
+    "id": 25,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -514,7 +524,7 @@
     }
   },
   {
-    "id": 25,
+    "id": 26,
     "priority": 10000,
     "action": {
       "type": "block"

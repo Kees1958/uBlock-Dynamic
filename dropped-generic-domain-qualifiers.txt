@@ -1,4 +1,4 @@
-Dropped [$domain=...] generic cosmetic/scriptlet lines — 2026-12-06
+Dropped [$domain=...] generic cosmetic/scriptlet lines — 2026-12-09
 7 total. Every one dropped regardless of TLD — this
 codebase's cosmetic/scriptlet dispatch is a static hostname lookup table with
 no path for a regex-scoped rule to attach to. "wouldKeep" reflects the TLD

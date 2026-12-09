@@ -786,6 +786,17 @@
     }
   },
   {
+    "id": 1409685,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||s.fin.cz/l/adv_async_consent*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 1817507,
     "priority": 10000,
     "action": {

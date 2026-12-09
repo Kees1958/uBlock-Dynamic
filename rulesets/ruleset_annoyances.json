@@ -2438,6 +2438,17 @@
     }
   },
   {
+    "id": 444228,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||fcjav.com/jav-popup.",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 161062,
     "priority": 10000,
     "action": {
@@ -3821,6 +3832,17 @@
     }
   },
   {
+    "id": 1397198,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||javhdz.today/fire/selectab_limit_",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 1524049,
     "priority": 10000,
     "action": {
@@ -3883,6 +3905,17 @@
     },
     "condition": {
       "urlFilter": "||javmost.com/src/jpm.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1154469,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||javplayer.org/jav-popup.",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -5835,6 +5868,17 @@
     },
     "condition": {
       "urlFilter": "||psyche.co/_next/static/chunks/popupmanager.*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1953530,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||pubjav.com/jav-popup.",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -8582,7 +8626,7 @@
     }
   },
   {
-    "id": 219147,
+    "id": 1068837,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -8804,21 +8848,14 @@
         "orderana1634.spankbang.com",
         "orderana2505.spankbang.com",
         "orderana2933.spankbang.com",
-        "orderana3746.spankbang.com",
         "orderana3804.spankbang.com",
-        "orderana4055.spankbang.com",
         "orderana4113.spankbang.com",
         "orderana4774.spankbang.com",
         "orderana5083.spankbang.com",
-        "orderana5354.spankbang.com",
         "orderana5645.spankbang.com",
-        "orderana5916.spankbang.com",
-        "orderana6886.spankbang.com",
         "orderana6944.spankbang.com",
         "orderana7195.spankbang.com",
         "orderana7815.spankbang.com",
-        "orderana8066.spankbang.com",
-        "orderana8785.spankbang.com",
         "orderana9927.spankbang.com",
         "rtb-3.xgroovy.com",
         "rtb-4.xgroovy.com",

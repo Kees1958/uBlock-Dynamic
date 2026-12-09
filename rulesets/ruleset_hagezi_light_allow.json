@@ -1,19 +1,5 @@
 [
   {
-    "id": 443807,
-    "priority": 8002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "visitorlando.com"
-      ],
-      "urlFilter": "||tourism.visitorlando.com^",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
     "id": 1533793,
     "priority": 8002,
     "action": {
@@ -1252,6 +1238,7 @@
     "condition": {
       "initiatorDomains": [
         "gigasport.at",
+        "gigasport.ch",
         "gigasport.de"
       ],
       "urlFilter": "||st-eu.dynamicyield.com/st?sec=",
@@ -1485,20 +1472,6 @@
         "m.n11.com"
       ],
       "urlFilter": "||google-analytics.com/plugins/ua/ec.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 321799,
-    "priority": 8002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "dollargeneral.com"
-      ],
-      "urlFilter": "||brm-core-0.brsrvr.com/api/*/core",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -2165,24 +2138,6 @@
     }
   },
   {
-    "id": 1983357,
-    "priority": 8002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "rt.com"
-      ],
-      "resourceTypes": [
-        "other",
-        "xmlhttprequest"
-      ],
-      "urlFilter": "||events-collector.spot.im/api/",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
     "id": 376351,
     "priority": 8002,
     "action": {
@@ -2281,6 +2236,20 @@
         "citethisforme.com"
       ],
       "urlFilter": "||google-analytics.com/gtm/js?id=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1301111,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "ranker.com"
+      ],
+      "urlFilter": "||query1.petametrics.com/*&sdk=bc-jsonp",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -2488,6 +2457,20 @@
         "joblo.com"
       ],
       "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 655440,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "lanacion.com.ar"
+      ],
+      "urlFilter": "||query1.petametrics.com/*&sdk=bc-jsonp",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -3590,6 +3573,28 @@
     }
   },
   {
+    "id": 3754,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "||adblockanalytics.com/wp-banners.js|",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1019723,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "||adblockanalytics.com/ads.js|",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 749021,
     "priority": 8002,
     "action": {
@@ -3745,6 +3750,20 @@
         "web-cache.chocomaru.com"
       ],
       "urlFilter": "||google-analytics.com/urchin.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 408469,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "store.diesel.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -4246,6 +4265,7 @@
         "umbro.com",
         "wonka.com",
         "xda-developers.com",
+        "yellow.co.nz",
         "youtube.com",
         "zoo.org.au"
       ],
@@ -4581,7 +4601,6 @@
       "initiatorDomains": [
         "cbs.com",
         "centurylink.net",
-        "eurweb.com",
         "fox5vegas.com",
         "foxcarolina.com",
         "kctv5.com",
