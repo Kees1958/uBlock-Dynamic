@@ -298,6 +298,22 @@ const STATE_FILE_REL = path.join('tools', 'package-release-state.json');
 // the release instead of being uploaded by mistake. The marker is consumed (deleted) by a successful run.
 const SAFE_MARKER_FILE = path.join(DIST_DIR, '.safe-update-baseline.json');
 
+// Next version (review M1, owner 2026-12-09): the page scripts in the EXTENSION zip carry no comments. Comments are
+// ~42 % of js/scripting/ (388 → 225 KB), and these scripts load in every page and frame. The repo and the tools/docs
+// zips keep the commented source. terser with comment removal ONLY (no renaming, no compression — the code is the same
+// code and stays readable for the Chrome Web Store review); terser is pinned exactly in package.json, so the same
+// source always gives the same output (a later SAFE filter update stays byte-identical). Same tool and options as
+// 3P Matrix's tools/package-release.mjs --stage.
+const STRIP_DIRS = Object.freeze([ 'js/scripting/' ]);   // folders whose .js files are stripped (path relative to ROOT)
+const STRIP_EXT = '.js';
+const TERSER_STRIP_OPTIONS = Object.freeze({
+    compress: false,
+    mangle: false,
+    module: false,                                         // js/scripting/ files are classic scripts
+    format: { comments: false, beautify: true, indent_level: 2, quote_style: 3 },   // 3 = keep each string's quotes
+});
+const SYNTAX_CHECK_TIMEOUT_MS = 30000;                     // node --check per stripped file
+
 /*==============================================================================
     GUARDS — init / clear / release, per this project's own standing
     convention (guards for resource init, clear, and release).
@@ -544,14 +560,40 @@ async function saveState(state) {
     project's own manual releases have always used, no new dependency)
 ==============================================================================*/
 
+// M1: true when the extension zip carries a comment-stripped copy of this file (rel = path relative to ROOT).
+function isStripped(rel) {
+    const p = rel.split(path.sep).join('/');
+    return p.endsWith(STRIP_EXT) && STRIP_DIRS.some(d => p.startsWith(d));
+}
+
+// M1: comment removal only (TERSER_STRIP_OPTIONS); the result must pass node --check, or the release stops.
+async function writeStripped(src, dest, rel) {
+    const { minify } = await import('terser');   // developer-only dependency, loaded on use
+    const out = await minify({ [rel]: await fs.readFile(src, 'utf8') }, TERSER_STRIP_OPTIONS);
+    if ( typeof out.code !== 'string' ) { throw new Error(`terser gave no output for ${rel}`); }
+    await fs.writeFile(dest, `${out.code}\n`, 'utf8');
+    try {
+        execFileSync(process.execPath, [ '--check', dest ], { stdio: 'pipe', timeout: SYNTAX_CHECK_TIMEOUT_MS });
+    } catch ( err ) {
+        throw new Error(`stripped ${rel} fails node --check: ${String(err.stderr || err.message).trim()}`);
+    }
+}
+
 async function stageAndZip(name, relFiles, version) {
     const stageSubdir = path.join(STAGE_DIR, name, PROJECT_FOLDER_NAME);
     await fs.mkdir(stageSubdir, { recursive: true });
+    let stripped = 0;
     for ( const rel of relFiles ) {
         const dest = path.join(stageSubdir, rel);
         await fs.mkdir(path.dirname(dest), { recursive: true });
-        await fs.copyFile(path.join(ROOT, rel), dest);
+        if ( name === 'extension' && isStripped(rel) ) {
+            await writeStripped(path.join(ROOT, rel), dest, rel);   // M1 (next version)
+            stripped++;
+        } else {
+            await fs.copyFile(path.join(ROOT, rel), dest);
+        }
     }
+    if ( stripped > 0 ) { console.log(`${name}: ${stripped} page script(s) stripped of comments (M1)`); }
     return stageSubdir;
 }
 

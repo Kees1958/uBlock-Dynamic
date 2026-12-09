@@ -8,6 +8,8 @@ extension). The full technical account is CHANGELOG_HISTORY.md.
 - **Chrome's Safe Browsing warning is no longer covered by uBD's block page.** Chrome blocks a dangerous site with the
   same signal uBD uses, so uBD showed its own page instead of Google's warning. uBD's block page is gone: a page uBD
   blocks now shows the browser's own "blocked" page, and a dangerous site keeps Chrome's red warning.
+- **Lighter pages:** the scripts uBD puts into pages ship without comments (388 → about 230 KB). Same code, loads faster.
+- **The Matrix panel only watches the tab it records**, instead of every tab.
 
 ## 11.3.6
 - **DPG Media sites (nu.nl, ad.nl …) are no longer handled automatically.** Hiding their privacy window made the

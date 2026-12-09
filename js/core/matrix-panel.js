@@ -592,7 +592,11 @@ export async function reconcileMatrixCaches() {
 // <all_urls>, so Chrome woke the service worker for every request of every tab even with the Matrix closed
 // (measured: 535 calls in 47 s with 10 idle tabs) and the worker never went idle. A running session keeps the
 // worker awake anyway (the panel polls every 15 s), and hydration re-attaches it after a worker restart.
-const REQUEST_FILTER = Object.freeze({ urls: [ '<all_urls>' ], types: MATRIX_RESOURCE_TYPES });
+// Next version (review L1, owner 2026-12-09): the filter also names the recorded tab, so Chrome no longer calls the
+// listener for every request of every other tab while a session runs (the handler's own tabId check stays as a guard).
+const REQUEST_FILTER_BASE = Object.freeze({ urls: [ '<all_urls>' ], types: MATRIX_RESOURCE_TYPES });
+function requestFilterFor(tabId) { return { ...REQUEST_FILTER_BASE, tabId }; }
+let listenerTabId = null;   // the tab the attached listener's filter names; null = not attached
 
 function onMatrixRequest(details) {
     if ( !session || session.phase !== 'running' ) { return; }
@@ -621,11 +625,18 @@ function onMatrixRequest(details) {
 
 // Attach the request listener while a session runs, detach it otherwise (init / release guard — idempotent,
 // so every phase change can simply call it).
+// Next version (L1): a session on another tab re-attaches with that tab's filter.
 function syncRequestListener() {
-    const wanted = session !== null && session.phase === 'running';
+    const wantedTabId = session !== null && session.phase === 'running' ? session.tabId : null;
     const attached = browser.webRequest.onBeforeRequest.hasListener(onMatrixRequest);
-    if ( wanted && !attached ) { browser.webRequest.onBeforeRequest.addListener(onMatrixRequest, REQUEST_FILTER); }
-    else if ( !wanted && attached ) { browser.webRequest.onBeforeRequest.removeListener(onMatrixRequest); }
+    if ( attached && listenerTabId !== wantedTabId ) {
+        browser.webRequest.onBeforeRequest.removeListener(onMatrixRequest);   // release: wrong tab or no session
+        listenerTabId = null;
+    }
+    if ( wantedTabId !== null && !browser.webRequest.onBeforeRequest.hasListener(onMatrixRequest) ) {
+        browser.webRequest.onBeforeRequest.addListener(onMatrixRequest, requestFilterFor(wantedTabId));
+        listenerTabId = wantedTabId;
+    }
 }
 
 /******************************************************************************/

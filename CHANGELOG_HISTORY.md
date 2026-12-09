@@ -31,6 +31,20 @@ solution is worse than the problem".
   address; popup closer and send-back unchanged; `blocked/` stays gone); complete-check step 71 renamed.
 Known limit: a blocked popup tab a page opened is still closed — also when Safe Browsing blocked it.
 
+Security & performance review (claude/security-performance-review-2026-12-09-ubd.md), all suggestions in this release
+(owner 2026-12-09):
+- M1: `tools/package-release.mjs` strips comments from `js/scripting/*.js` in the EXTENSION zip only (terser 5.51.4,
+  pinned exactly; comment removal only — no renaming, no compression; `node --check` per file, the release stops on a
+  failure). Owner chose comment stripping over full minification (readable code for review and error reports).
+  Checked: the real-Chrome suites (live smoke, cookie banners, picker cover, scriptlets, ad placeholders, fake signals,
+  scriptlet patches) pass on the stripped scripts.
+- L1: `js/core/matrix-panel.js` — the webRequest filter names the recorded tab (`tabId`); a session on another tab
+  re-attaches (`listenerTabId`). test-matrix-request-listener checks the filter.
+- L2: dev tools — `npm audit fix`; puppeteer-core 26.1.0, knip 5.88.1 (exact), c8 12; terser 5.51.4 added. Audit:
+  26 → 5 moderate (glob/minimatch inside c8's test-exclude and depcheck; no fixed version upstream yet).
+- Programming principles: the 2 commits of the old remote `next-version` (principles moved to
+  Shared_Extension_Utilities) carried into the new `next-version`.
+
 ## 11.3.6 — (tools 3.0.31) DPG gate out of Seamless surfing; clicker says it can't automate it (owner 2026-12-06)
 - Owner: with 11.3.5 the DPG site hung after two hides — more annoying than clicking. Decided: remove DPG from Seamless
   surfing; warn in the Cookie consent clicker ("Website requires user click, can't automate" — owner's wording).

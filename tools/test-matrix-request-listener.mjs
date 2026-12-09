@@ -33,10 +33,12 @@ function didNotRun(msg) { console.log(`DID NOT RUN: ${msg}`); process.exit(EXIT_
 // ── Mocked chrome API: one webRequest event that records its listeners; storage in memory ─────────
 function makeEvent() {
     const listeners = new Set();
+    const filters = new Map();   // listener → the filter it was attached with (next version, L1)
     return {
         listeners,
-        addListener(fn) { listeners.add(fn); },
-        removeListener(fn) { listeners.delete(fn); },
+        filters,
+        addListener(fn, filter) { listeners.add(fn); filters.set(fn, filter); },
+        removeListener(fn) { listeners.delete(fn); filters.delete(fn); },
         hasListener(fn) { return listeners.has(fn); },
         fire(details) { for ( const fn of listeners ) { fn(details); } },
     };
@@ -95,6 +97,8 @@ async function main() {
     await mp.startMatrix(TAB_ID, HOST);
     check('startMatrix() attaches exactly one listener', event.listeners.size === 1, `${event.listeners.size}`);
     check('…before the tab reload, so the reloaded page\'s first requests are seen', reloads.at(-1)?.listenerAttached === true);
+    const filter = [ ...event.filters.values() ][0];
+    check('next version (L1): the filter names the recorded tab only (no calls for other tabs)', filter?.tabId === TAB_ID, JSON.stringify(filter));
 
     console.log('\n── Perform ──');
     const before = broadcasts.length;
