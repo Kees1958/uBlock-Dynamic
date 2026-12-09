@@ -17,7 +17,7 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
-## 11.3.9 — Ad leftover remover: joined ad words (owner 2026-12-09)
+## 11.3.9 — (tools 3.0.34) Ad leftover remover: joined ad words (owner 2026-12-09)
 
 - `AD_PLACEHOLDER_WORDS` (js/data/ad-cleaner.js and its page-script copy js/scripting/ad-cleaner.js, kept equal by
   tools/test-ad-cleaner.mjs) gains `adbanner`, `adbanners`, `adslots`, `adcontainers`. Names are split at every
