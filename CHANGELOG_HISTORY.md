@@ -51,6 +51,24 @@ Security & performance review (claude/security-performance-review-2026-12-09-ubd
 - Programming principles: the 2 commits of the old remote `next-version` (principles moved to
   Shared_Extension_Utilities) carried into the new `next-version`.
 
+## 11.3.7 — (tools 3.0.32) Extension zip cleanup; filter update (owner 2026-12-08)
+- Owner: the 11.3.6 extension zip looked big — asked whether it held unneeded files (e.g. a cache). It held no cache
+  (_metadata/generated_indexed_rulesets and coverage/ were already in NEVER_SHIP); rulesets/ is the bulk (16.9 MB of
+  23.4 MB unpacked, real filter data). Three files did not belong: rulesets/ag-scriptlets-rules.json (1.9 MB, the
+  build's own scriptlet record — no extension code reads it), Engineering_Manual_v15.pdf (root doc, not .md, so it
+  fell through to the extension by default) and .gitignore (same fall-through).
+- NEVER_SHIP moved VERBATIM from tools/package-release.mjs to the new tools/build/release-files.mjs (one list, two
+  consumers) and gained ag-scriptlets-rules.json. Consumers: package-release.mjs (listAllFiles skips them; the
+  extension leak guard now also checks NEVER_SHIP on the staged tree) and build-safe-filters.mjs, whose step 5 would
+  otherwise DELETE a never-shipped file from the working tree (the published baseline never contains it) — the next
+  build reads ag-scriptlets-rules.json back for carried-over lists.
+- Engineering_Manual_v15.pdf → DOCS_EXTRA_FILES (docs zip); .gitignore → TOOLS_ROOT_FILES (tools zip). Programming
+  principles' zip table updated to match.
+- Not a SAFE update: 11.3.6's package contains ag-scriptlets-rules.json, so this package differs outside the DNR
+  rulesets. The next SAFE update compares against this 11.3.7 package.
+- Filter update 2026-12-08 (all lists refreshed, none carried over; 8 routine attention items, none new). Browser
+  (e2e) tests not run (owner: not needed for this release).
+
 ## 11.3.6 — (tools 3.0.31) DPG gate out of Seamless surfing; clicker says it can't automate it (owner 2026-12-06)
 - Owner: with 11.3.5 the DPG site hung after two hides — more annoying than clicking. Decided: remove DPG from Seamless
   surfing; warn in the Cookie consent clicker ("Website requires user click, can't automate" — owner's wording).

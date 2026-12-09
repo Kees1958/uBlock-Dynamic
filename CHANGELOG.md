@@ -13,6 +13,11 @@ extension). The full technical account is CHANGELOG_HISTORY.md.
 - **Less background work:** the cookie-banner learner is only woken for the 10 cookie-banner scripts it knows, not for
   every blocked ad script.
 
+## 11.3.7
+- **Smaller download:** the extension package no longer carries a build record, the engineering manual and a
+  repository file it never used (about 0.6 MB less to download, 2.3 MB less installed).
+- **Filter lists updated** (8 December 2026).
+
 ## 11.3.6
 - **DPG Media sites (nu.nl, ad.nl …) are no longer handled automatically.** Hiding their privacy window made the
   site hang after a few visits, so uBD now leaves it to you: click it once yourself.
