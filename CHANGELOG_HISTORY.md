@@ -42,6 +42,12 @@ Security & performance review (claude/security-performance-review-2026-12-09-ubd
   re-attaches (`listenerTabId`). test-matrix-request-listener checks the filter.
 - L2: dev tools — `npm audit fix`; puppeteer-core 26.1.0, knip 5.88.1 (exact), c8 12; terser 5.51.4 added. Audit:
   26 → 5 moderate (glob/minimatch inside c8's test-exclude and depcheck; no fixed version upstream yet).
+- L3 (found during L1, owner 2026-12-09): `js/core/cmp-learned-blocks.js` — the webRequest.onErrorOccurred filter is
+  one match pattern per CMP_LOADER_BLOCKS entry (`watchUrls()`) instead of `<all_urls>`, so a blocked ad script no
+  longer wakes the worker. The learner only ever saves rules for those 10 loaders (`cmpLoaderBlockFor` returns early
+  for anything else), so nothing is lost. An entry no pattern can express falls back to `<all_urls>`. Checked in
+  Chromium: the 10 patterns are accepted; blocked loaders (host, path-anywhere, wildcard shapes) reach the listener,
+  a blocked ad script does not.
 - Programming principles: the 2 commits of the old remote `next-version` (principles moved to
   Shared_Extension_Utilities) carried into the new `next-version`.
 

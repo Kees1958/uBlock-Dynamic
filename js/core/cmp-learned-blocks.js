@@ -19,7 +19,9 @@
 //   handleBlockedScript(details) — the listener body (exported for the same test).
 //
 // GUARDS
-//   init    — the listener is attached once (hasListener check); the filter is scripts only;
+//   init    — the listener is attached once (hasListener check); the filter is scripts only, and (next version, owner
+//             2026-12-09) only the CMP_LOADER_BLOCKS addresses (watchUrlsOf): Chrome no longer wakes the worker for
+//             every blocked ad script in every tab — only for a blocked cookie-banner loader;
 //   clear   — learnedThisLife remembers pairs already handled this worker life, so a page reloading the same blocked
 //             script makes no storage read/write; bounded by LEARNED_PAIRS_MAX (cleared when full) and released with
 //             the service worker;
@@ -36,7 +38,13 @@ import { learnCookieBannerBlock } from './matrix-block-rules.js';
 // ── Declared constants ────────────────────────────────────────────────────────
 const LEARN_CONFIG = Object.freeze({
     BLOCKED_ERROR:   'net::ERR_BLOCKED_BY_CLIENT',            // Chrome's error for a request an extension blocked
-    REQUEST_FILTER:  Object.freeze({ urls: Object.freeze([ '<all_urls>' ]), types: Object.freeze([ 'script' ]) }),
+    REQUEST_FILTER:  Object.freeze({ types: Object.freeze([ 'script' ]) }),   // urls: watchUrls() (next version)
+    ALL_URLS:        '<all_urls>',                            // fallback for an entry no match pattern can express
+    MATCH_SCHEME:    '*://',                                  // http and https
+    MATCH_ANY_HOST:  '*',                                     // '/path^' entries: the loader may sit on any host
+    MATCH_SUBDOMAINS: '*.',                                   // '*.host' = host and every subdomain (like '||host')
+    MATCH_ANY_REST:  '*',                                     // anything after the matched part (path, query)
+    MATCH_HOST_RE:   /^[a-z0-9.-]+$/,                         // a host a match pattern can carry as is
     WEB_PROTOCOLS:   Object.freeze([ 'http:', 'https:' ]),
     HOST_PREFIX:     '||',                                    // urlFilter shape '||host^' (host and its subdomains)
     PATH_PREFIX:     '/',                                     // urlFilter shape '/path^'  (path anywhere in the URL)
@@ -71,6 +79,39 @@ function matchesUrlFilter(urlFilter, url) {
         return next === '' || C.SEPARATOR_CHARS.includes(next);
     }
     return false;   // an unknown shape — see the note in js/data/cmp-loader-blocks.js
+}
+
+// ── Next version (owner 2026-12-09): the webRequest filter — one match pattern per CMP_LOADER_BLOCKS entry ─────────
+// '||host^' → '*://*.host/*' · '||host/a*/b.js' → '*://*.host/a*/b.js*' · '/path^' → '*://*/*path*'. A match pattern is
+// coarser than the urlFilter (the '^' separator becomes '*'); handleBlockedScript() still matches exactly. An entry no
+// pattern can express falls back to <all_urls> for the whole filter, so no entry ever loses coverage.
+function watchUrlOf(urlFilter) {
+    const C = LEARN_CONFIG;
+    if ( typeof urlFilter !== 'string' ) { return null; }
+    const body = urlFilter.endsWith(C.SEPARATOR) ? urlFilter.slice(0, -C.SEPARATOR.length) : urlFilter;
+    if ( body.includes(C.SEPARATOR) ) { return null; }
+    if ( body.startsWith(C.HOST_PREFIX) ) {
+        const rest = body.slice(C.HOST_PREFIX.length);
+        const slash = rest.indexOf(C.PATH_PREFIX);
+        const host = slash === -1 ? rest : rest.slice(0, slash);
+        const path = slash === -1 ? C.PATH_PREFIX : rest.slice(slash);
+        if ( C.MATCH_HOST_RE.test(host) === false ) { return null; }
+        return `${C.MATCH_SCHEME}${C.MATCH_SUBDOMAINS}${host}${path}${C.MATCH_ANY_REST}`;
+    }
+    if ( body.startsWith(C.PATH_PREFIX) ) {
+        return `${C.MATCH_SCHEME}${C.MATCH_ANY_HOST}${C.PATH_PREFIX}${C.MATCH_ANY_REST}${body.slice(C.PATH_PREFIX.length)}${C.MATCH_ANY_REST}`;
+    }
+    return null;
+}
+
+// Exported for tools/test-cmp-learned-blocks.mjs: the URL list of the listener's filter.
+export function watchUrls() {
+    const urls = CMP_LOADER_BLOCKS.map(entry => watchUrlOf(entry.urlFilter));
+    if ( urls.includes(null) ) {
+        console.warn(`${LEARN_CONFIG.LOG_PREFIX}: an entry has no match pattern — watching every script instead`);
+        return [ LEARN_CONFIG.ALL_URLS ];
+    }
+    return [ ...new Set(urls) ];
 }
 
 // '||host/a*/b.js' → /^(?:[^/]*\.)?host\/a.*\/b\.js/ — compiled once per pattern (a handful, fixed at build time).
@@ -140,7 +181,7 @@ export function registerCmpLearnedBlocks() {
     }
     if ( event.hasListener(onErrorOccurred) ) { return; }
     event.addListener(onErrorOccurred, {
-        urls: [ ...LEARN_CONFIG.REQUEST_FILTER.urls ],
+        urls: watchUrls(),
         types: [ ...LEARN_CONFIG.REQUEST_FILTER.types ],
     });
 }

@@ -10,6 +10,8 @@ extension). The full technical account is CHANGELOG_HISTORY.md.
   blocks now shows the browser's own "blocked" page, and a dangerous site keeps Chrome's red warning.
 - **Lighter pages:** the scripts uBD puts into pages ship without comments (388 → about 230 KB). Same code, loads faster.
 - **The Matrix panel only watches the tab it records**, instead of every tab.
+- **Less background work:** the cookie-banner learner is only woken for the 10 cookie-banner scripts it knows, not for
+  every blocked ad script.
 
 ## 11.3.6
 - **DPG Media sites (nu.nl, ad.nl …) are no longer handled automatically.** Hiding their privacy window made the

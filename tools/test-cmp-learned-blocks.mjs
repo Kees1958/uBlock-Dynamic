@@ -95,6 +95,31 @@ learn.registerCmpLearnedBlocks();
 learn.registerCmpLearnedBlocks();
 check('initiate: one listener, also after a second register call', listeners.length === 1);
 check('initiate: the listener only sees scripts', JSON.stringify(listeners[0]?.filter.types) === JSON.stringify([ 'script' ]));
+// Next version (owner 2026-12-09): the filter names only the CMP loader addresses, not <all_urls> — Chrome then wakes the
+// worker only for a blocked cookie-banner loader, not for every blocked ad script. Chrome's match-pattern rules, here as
+// a small matcher: scheme '*' = http/https, host '*.h' = h and its subdomains, host '*' = any, path '*' = anything
+// (Chrome matches the path pattern against path + query).
+function matchPatternRe(pattern) {
+    const m = /^(\*|https?):\/\/([^/]+)(\/.*)$/.exec(pattern);
+    if ( m === null ) { return null; }
+    const esc = t => t.replace(/[.+?^${}()|[\]\\]/g, '\\$&');
+    const host = m[2] === '*' ? '[^/]+' : m[2].startsWith('*.') ? `(?:[^/]+\\.)?${esc(m[2].slice(2))}` : esc(m[2]);
+    const path = m[3].split('*').map(esc).join('.*');
+    return new RegExp(`^${m[1] === '*' ? 'https?' : m[1]}://${host}${path}$`);
+}
+const watched = listeners[0]?.filter.urls ?? [];
+const watches = url => { const u = new URL(url); return watched.some(p => matchPatternRe(p)?.test(`${u.protocol}//${u.hostname}${u.pathname}${u.search}`)); };
+check('initiate (next version): the filter is not <all_urls>, one pattern per loader block at most',
+    watched.includes('<all_urls>') === false && watched.length > 0 && JSON.stringify(watched) === JSON.stringify(learn.watchUrls()), JSON.stringify(watched));
+check('initiate (next version): every pattern is a valid match pattern', watched.every(p => matchPatternRe(p) !== null), JSON.stringify(watched));
+const LOADER_URLS = [ CASES.DIDOMI_URL, CASES.APPCONSENT_URL, CASES.SP_FIRST_PARTY,
+    'https://global.ketchcdn.com/web/v3/config/nyt/website/boot.js', 'https://transcend-cdn.com/cm/abc/ui.js',
+    'https://cdn.iubenda.com/cs/iubenda_cs.js', 'https://cs.iubenda.com/autoblocking/1.js', 'https://cmp.inmobi.com/choice/x/site.com/choice.js',
+    'https://cmp.quantcast.com/choice/x/choice.js', 'https://fundingchoicesmessages.google.com/i/pub-1?ers=1' ];
+check('initiate (next version): every loader address the matcher knows is in the filter (no coverage lost)',
+    LOADER_URLS.every(u => learn.cmpLoaderBlockFor(u) === null || watches(u)), LOADER_URLS.filter(u => !watches(u)));
+check('initiate (next version): an ordinary blocked ad script is not in the filter',
+    watches('https://securepubads.g.doubleclick.net/tag/js/gpt.js') === false && watches('https://ads.example/x.js') === false);
 
 // ── Matcher ───────────────────────────────────────────────────────────────────
 check('match: ||privacy-center.org^ covers sdk.privacy-center.org (Didomi)', learn.cmpLoaderBlockFor(CASES.DIDOMI_URL)?.entry.cmp === 'Didomi');
