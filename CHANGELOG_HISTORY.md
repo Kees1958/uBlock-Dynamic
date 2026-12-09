@@ -17,7 +17,7 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
-## 11.3.8 — uBD block page removed; review M1/L1/L2/L3; filter update (owner 2026-12-09)
+## 11.3.8 — (tools 3.0.33) uBD block page removed; review M1/L1/L2/L3; filter update (owner 2026-12-09)
 Owner's report: when Google Safe Browsing blocks a site, uBD showed its own $all / $document block page. Cause: Chrome's
 Safe Browsing navigation throttle cancels the page with net::ERR_BLOCKED_BY_CLIENT (Chromium
 components/safe_browsing/content/browser/safe_browsing_navigation_throttle.cc, WillFailRequest) — the same error a DNR
