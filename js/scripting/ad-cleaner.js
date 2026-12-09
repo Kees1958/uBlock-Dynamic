@@ -25,8 +25,8 @@
 */
 
 // ── ad-cleaner.js ────────────────────────────────────────────────────────────
-// (11.0.0) "Ad leftover cleaner" ((11.1.8) "Ad & cookie leftover cleaner": the launch accepts the cookie banner first and
-// this panel says so) — page script, injected ON DEMAND into a tab's top frame (ISOLATED world) by
+// (11.0.0) "Ad leftover cleaner" ((11.1.8) "Ad & cookie leftover cleaner"; (11.3.10) its cookie step is the site's deny
+// hide rules only — hidden here, saved by Apply, nothing clicked) — page script, injected ON DEMAND into a tab's top frame (ISOLATED world) by
 // js/workflow/ad-cleaner-routes.js, after css-api.js and after the launch set the data global (js/data/ad-cleaner.js).
 // Repurposed from uBOL's generic cosmetic filter (css-generic.js): the same id/class survey, hash lookup and
 // mutation-driven re-survey — now run once on request, verifying each candidate, reporting what it hid, and ending
@@ -69,6 +69,11 @@ const PROCESS_DELAY_MS = 64;        // page changes are batched this long before
 // panel said "Still looking for more…" for up to the old 60 s limit. Was 30 000 / 5 000 / 60 000.
 const IDLE_STOP_MS = 8000;          // stop watching after this long without page changes
 const IDLE_CHECK_MS = 2000;         // how often "has the page gone idle?" is checked
+// (11.3.10) The cookie step's inputs: most deny hide selectors taken from the launch, most page resource URLs sent on
+// Apply (the service worker caps and re-checks both: js/core/cleaner-cookie-deny.js).
+const COOKIE_SELECTORS_MAX = 200;
+const RESOURCE_URLS_MAX = 500;
+const RESOURCE_SCRIPT_TYPE = 'script';   // performance entries of loaded scripts: where a cookie-banner loader shows up
 const MAX_RUN_MS = 20000;           // GUARD — hard limit: a run never watches longer than this
 const MISS_STOP_MIN_SURVEYS = 64;   // only judge "nothing more to find" after this many surveys (uBOL value)
 const MISS_STOP_RATIO = 0.95;       // ...and when this share of them found nothing (uBOL value)
@@ -128,11 +133,12 @@ const PLACEHOLDER_CONTENT_TAGS = Object.freeze(new Set([
     'IMG', 'PICTURE', 'VIDEO', 'AUDIO', 'IFRAME', 'CANVAS', 'SVG', 'OBJECT', 'EMBED', 'INPUT', 'SELECT', 'TEXTAREA', 'BUTTON',
 ]));
 const PLACEHOLDER_PSEUDOS = Object.freeze([ '::before', '::after' ]);
-// (11.1.8) The panel's cookie line, by outcome. The launch accepted the banner(s) BEFORE this script ran
-// (js/workflow/ad-cleaner-routes.js → js/core/cookie-banner-apply.js) and sends the count as data.cookieBannersAccepted.
+// (11.1.8) The panel's cookie line, by outcome. (11.3.10, owner 2026-12-09) Deny rules only: the launch sends the site's
+// decline hide rules as data.cookieSelectors (js/core/cleaner-cookie-deny.js); this script hides them with its own CSS
+// (Undo shows them again). Nothing is clicked, so the site's consent never changes and the site does not reload.
 const COOKIE_TEXT = Object.freeze({
-    accepted: 'Cookie banner accepted.',
-    none:     '',   // no banner uBD knows how to accept: nothing to say (only show what happened)
+    hidden: 'Cookie banner hidden.',
+    none:   '',   // the site has no deny rule, or none matched: nothing to say (only show what happened)
 });
 
 // ── (11.0.2) GUARD: the extension was reloaded or updated under this page ─────────────────────────────────────────────
@@ -233,7 +239,8 @@ const run = {
     checkedPlaceholders: new Map(),    // (11.2.1) key -> { tag, cls, place }: boxes saved as a re-checked rule
     unsavedPlaceholderCount: 0,        // (11.2.1) hidden boxes with neither — for the Apply message
     placeholderCssInserted: false,
-    cookieBannersAccepted: 0,      // (11.1.8) from the launch; shown on the panel
+    cookieSelectors: [],           // (11.3.10) the site's deny hide rules from the launch — hidden now, saved by Apply
+    cookieHiddenCount: 0,          // (11.3.10) elements they hid — shown on the panel
     // resources (released by stopRun / closePanel)
     observer: null,
     processTimer: undefined,
@@ -325,6 +332,32 @@ function hide(selectors) {
     const css = `${selectors.join(',\n')}${HIDE_DECLARATION}`;
     run.insertedCss.push(css);
     self.cssAPI.insert(css);
+}
+
+// (11.3.10) The site's cookie deny hide rules: one CSS rule per selector (one bad selector cannot void the others),
+// through the same insert and Undo list as the ad leftovers.
+function countMatches(selector) {
+    try { return document.querySelectorAll(selector).length; } catch { return 0; }   // benign: an invalid selector hides nothing
+}
+function countCookieHidden() {
+    run.cookieHiddenCount = run.cookieSelectors.reduce((n, sel) => n + countMatches(sel), 0);
+}
+function hideCookieBanner() {
+    if ( run.cookieSelectors.length === 0 ) { return; }
+    const css = run.cookieSelectors.map(sel => `${sel}${HIDE_DECLARATION}`).join('\n');
+    run.insertedCss.push(css);
+    self.cssAPI.insert(css);
+    countCookieHidden();
+}
+// (11.3.10) The page's loaded scripts, for the known cookie-banner loaders Apply turns into blocks.
+function loadedScriptUrls() {
+    try {
+        return performance.getEntriesByType('resource')
+            .filter(e => e.initiatorType === RESOURCE_SCRIPT_TYPE && typeof e.name === 'string')
+            .map(e => e.name).slice(0, RESOURCE_URLS_MAX);
+    } catch {
+        return [];   // benign: no timeline, no blocks — the hide rules are still saved
+    }
 }
 
 function survey() {
@@ -587,6 +620,7 @@ function stopRun(reason) {
     run.pendingNodeSet.clear();
     console.info(`${LOG_PREFIX} stopped (${reason}) — ${run.matched.size} selectors matched, ` +
         `${run.hiddenCount} elements hidden, ${run.surveyCount} surveys, ${Date.now() - run.startedAt} ms`);
+    countCookieHidden();   // (11.3.10) a banner that arrived during the run is counted too
     renderPanel();
 }
 
@@ -608,6 +642,7 @@ function finish() {
     run.placeholderSelectors.clear();   // (11.2.0) the markers stay while the page keeps the hidden boxes (no Undo)
     run.checkedPlaceholders.clear();    // (11.2.1)
     run.placeholders.clear();
+    run.cookieSelectors = [];           // (11.3.10) RELEASE
     if ( self[RUN_GLOBAL] === instance ) { self[RUN_GLOBAL] = undefined; }
 }
 
@@ -694,11 +729,11 @@ function enableButton(action, enabled) {
     if ( el !== null ) { el.disabled = enabled === false; }
 }
 
-// (11.1.8) The cookie line is shown once the launch reported an accepted banner; it stays on every later render.
+// (11.1.8) The cookie line is shown once a deny hide rule matched (11.3.10); it stays on every later render.
 function renderCookieLine() {
     const el = run.panel.root.querySelector('.cookie');
     if ( el === null ) { return; }
-    const text = run.cookieBannersAccepted > 0 ? COOKIE_TEXT.accepted : COOKIE_TEXT.none;
+    const text = run.cookieHiddenCount > 0 ? COOKIE_TEXT.hidden : COOKIE_TEXT.none;
     el.textContent = text;
     el.hidden = text === '';
 }
@@ -710,7 +745,7 @@ function renderPanel() {
     setText('.message', n === 0 ? 'No ad leftovers found.' : `Found ${n} ad leftover${n === 1 ? '' : 's'}.`);
     const stopped = run.phase === PHASES.STOPPED;
     setText('.status', stopped ? (STATUS_TEXT[run.stopReason] ?? '') : STATUS_TEXT.watching);
-    enableButton('apply', n !== 0);
+    enableButton('apply', n !== 0 || run.cookieSelectors.length !== 0);   // (11.3.10) the cookie rules alone can be saved
     enableButton('undo', run.insertedCss.length !== 0);
     enableButton('close', true);
 }
@@ -739,8 +774,8 @@ function closePanel() {
 // an ad name of its own (the owner's report: "Found 8", no save button) cannot be found again on a later visit, so it
 // stays hidden for this visit only — and the panel says so instead of offering no way to save.
 const APPLY_TEXT = Object.freeze({
-    all:     'Applied: removed on this site from now on.',
-    partly:  n => `Applied: saved for this site. ${n} of them have no name to save them by and stay hidden for this visit only.`,
+    all:     'Applied: removed on this site from now on. The page reloads.',
+    partly:  n => `Applied: saved for this site. ${n} of them have no name to save them by and stay hidden for this visit only. The page reloads.`,
     none:    'These have no name to save them by: hidden for this visit only.',
     failed:  'Could not save this for this site.',
 });
@@ -749,11 +784,16 @@ async function applyForSite() {
     const placeholders = [ ...run.placeholderSelectors ];   // (11.2.0) checked by the background (isAdPlaceholderSelector)
     const checked = [ ...run.checkedPlaceholders.values() ];   // (11.2.1) the background builds the re-checked rules
     const unsaved = run.unsavedPlaceholderCount;
+    const cookieSelectors = [ ...run.cookieSelectors ];   // (11.3.10)
     stopRun(STOP_REASONS.KEPT);
-    if ( selectors.length === 0 && placeholders.length === 0 && checked.length === 0 ) { renderDone(APPLY_TEXT.none); return; }
+    if ( selectors.length === 0 && placeholders.length === 0 && checked.length === 0 && cookieSelectors.length === 0 ) {
+        renderDone(APPLY_TEXT.none);
+        return;
+    }
     let response;
     try {
-        response = await sendToExtension({ what: MSG_KEEP, selectors, placeholders, checked });
+        response = await sendToExtension({ what: MSG_KEEP, selectors, placeholders, checked, cookieSelectors,
+            resourceUrls: loadedScriptUrls() });
     } catch (reason) {
         console.warn(`${LOG_PREFIX} apply failed:`, reason);
     }
@@ -792,9 +832,11 @@ function isValidData(d) {
 
 function start() {
     self[RUN_GLOBAL] = instance;
-    // (11.1.8) Read before any early end, so even "not used on this website" still reports the accepted banner.
-    const accepted = data?.cookieBannersAccepted;
-    run.cookieBannersAccepted = Number.isInteger(accepted) && accepted > 0 ? accepted : 0;
+    // (11.1.8) Read before any early end, so even "not used on this website" still hides the cookie banner (11.3.10).
+    // (11.3.10) The cookie deny hide rules: only strings, capped (the service worker sent them; still checked here).
+    run.cookieSelectors = Array.isArray(data?.cookieSelectors)
+        ? data.cookieSelectors.filter(sel => typeof sel === 'string' && sel !== '').slice(0, COOKIE_SELECTORS_MAX)
+        : [];
     buildPanel();
     listen(self, 'pagehide', onPageHide);
     if ( isValidData(data) === false || self.cssAPI === undefined || document.documentElement === null ) {
@@ -802,6 +844,7 @@ function start() {
         renderDone('Could not run here.');
         return;
     }
+    hideCookieBanner();   // (11.3.10) also on a site where generic hiding is exempt: these are the site's own rules
     if ( data.exempt === true ) {
         stopRun(STOP_REASONS.EXEMPT);
         renderDone('Not used on this website: it is known to break it.');

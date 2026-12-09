@@ -4,6 +4,13 @@ Short, per-release summary of what changed — no implementation detail.
 Lives in the project's docs (since 10.1.4 it is no longer shipped inside the
 extension). The full technical account is CHANGELOG_HISTORY.md.
 
+## 11.3.10
+- **Ad & cookie leftover cleaner no longer accepts cookie banners.** It now hides the banner with the site's own
+  "deny" rules and clicks nothing, so your cookie choice is never changed. Sites such as CNN reloaded after the
+  accept and closed the cleaner before you could press Apply.
+- **Apply also saves the cookie part for the site** (the hide rules, plus a block for a known cookie-banner script the
+  page loaded), then reloads the page so everything applies at once.
+
 ## 11.3.9
 - **Ad leftover remover recognises more empty ad boxes:** names written as one word (adbanner, adslots, adcontainers)
   now count as ad names too. ad-slot, ad-banner and ad-container were already recognised.

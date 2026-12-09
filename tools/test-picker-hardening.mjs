@@ -149,8 +149,9 @@ async function sectionA() {
         .filter(f => f.endsWith('.js') && f.startsWith('generated') === false)
         .map(f => `js/${f.split(path.sep).join('/')}`)
         .filter(f => codeCalls(read(f)) > 0);
-    const expectedCallers = [ 'js/workflow/ad-cleaner-routes.js', 'js/workflow/filter-routes.js' ];
-    check('(11.0.0) the shared save path has only the two guarded callers',
+    // (11.3.10) + the cleaner's cookie step, which saves only selectors the lists hold for the site (re-checked there)
+    const expectedCallers = [ 'js/core/cleaner-cookie-deny.js', 'js/workflow/ad-cleaner-routes.js', 'js/workflow/filter-routes.js' ];
+    check('(11.0.0) the shared save path has only the three guarded callers',
         JSON.stringify(callerFiles.sort()) === JSON.stringify(expectedCallers) && codeCalls(routes) === 1 && codeCalls(cleaner) === 1,
         `callers: ${callerFiles.join(', ') || 'none'}`);
 }

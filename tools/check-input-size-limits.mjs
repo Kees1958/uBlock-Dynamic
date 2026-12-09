@@ -32,6 +32,9 @@ const CHECK_CONFIG = Object.freeze({
 
 // file → enclosing function names whose reads are not outside input, with the reason.
 const READ_SITE_ALLOWLIST = Object.freeze({
+    'js/core/cleaner-cookie-deny.js': {
+        readShard: '(11.3.10) fetches a cookie-notice hide shard bundled with the extension (rulesets/) — not outside input',
+    },
     'js/offscreen/compile-filters.js': {
         toMv3Data: 'fetches files bundled with the extension (css-api.js, isolated-api.js, …) — not outside input',
     },

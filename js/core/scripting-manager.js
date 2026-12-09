@@ -72,6 +72,8 @@
  *                                       js/core/cookie-clicker-autodeny-
  *                                       manager.js's startAutoDeny()/
  *                                       restoreNow() (init/release, D11)
+ *   getCookieClickerRuleSites()       — (11.3.10) the sites with a saved cookie-clicker rule (also read by
+ *                                       js/core/cleaner-cookie-deny.js: a saved rule wins there too)
  *   getRegisteredContentScripts()     — returns all registered script IDs
  *   pruneCSSCache()                   — trims the per-site CSS cache (storage.local since 10.7.6)
  *   getScriptingManagerLockState()    — debugging aid: snapshot of both
@@ -1102,7 +1104,7 @@ const MATCH_PATTERN_HOSTNAME_RE = PLAIN_HOSTNAME_RE;   // (11.0.2) shared shape,
 // (11.3.2, owner's report 2026-12-02: malwaretips.com banner left on screen) A saved rule prevails only while it works:
 // on a site remembered for a click loop (js/core/cookie-loop-sites.js) the saved rule holds back, so Seamless surfing
 // takes that site back (bundle, precedence, cookie-notice sets, CMP loader blocks) — e.g. XenForo's notice is hidden.
-async function getCookieClickerRuleSites() {
+export async function getCookieClickerRuleSites() {
     const loopSites = await getRememberedLoopHosts();
     const sites = new Set(BUILTIN_COOKIE_CLICKER_SITES);
     const stored = await localRead(COOKIE_CLICKER_STORAGE_KEY).catch(catchExpected('read cookie clicker rules', []));

@@ -28,6 +28,7 @@ const CONFIG = Object.freeze({
     MIN_SHIPPED_RULES: 5000,
     HASH_SAMPLES: [ 'ad', 'AD_160', 'ad-container', 'sponsored-links', 'x', 'a-very-long-class-name-for-sampling-123' ],
     TAB_URL: 'https://www.example.com/article',
+    COOKIE_DENY_SITE: 'edition.cnn.com',   // (11.3.10) listed as cnn.com in the decline hide rules
 });
 
 console.log('=== Ad leftover cleaner (11.0.0) ===');
@@ -189,8 +190,8 @@ function makePage(html) {
     w.console = { info() {}, warn() {}, log() {}, error() {} };
     return { dom, w, sent, inserted, roots, timers, clickHandlers };
 }
-function launch(page, exceptions = [], cookieBannersAccepted = 0) {
-    page.w[ac.AD_CLEANER_DATA_GLOBAL] = { hashes: shipped.hashes, unkeyed: shipped.unkeyed, exceptions, cookieBannersAccepted };
+function launch(page, exceptions = [], cookieSelectors = []) {
+    page.w[ac.AD_CLEANER_DATA_GLOBAL] = { hashes: shipped.hashes, unkeyed: shipped.unkeyed, exceptions, cookieSelectors };
     page.w.eval(pageSource);
 }
 function panelText(page) { return page.roots.at(-1)?.querySelector('.message')?.textContent ?? ''; }
@@ -218,7 +219,7 @@ try {
     check('hides a keyed match and an unkeyed match', css.includes(knownKeyed) && css.includes(knownUnkeyed), css.slice(0, 120));
     check('hides nothing that is not on the page', page.inserted.join('').split(',').length <= 4);
     check('panel reports the count', panelText(page) === 'Found 2 ad leftovers.', panelText(page));
-    check('(11.1.8) no banner accepted: no cookie line', cookieLine(page) === '', cookieLine(page));
+    check('(11.3.10) no cookie deny rule: no cookie line', cookieLine(page) === '', cookieLine(page));
     check('untrusted click is ignored', click(page, 'close', false) && page.timers.size > 0);
     // (11.2.1, owner's decision) exactly three buttons, always shown, in this order
     const labels = [ ...page.roots.at(-1).querySelectorAll('button') ].map(b => `${b.textContent}${b.hidden ? '(hidden)' : ''}`);
@@ -230,12 +231,28 @@ try {
     check('Undo removes exactly what was inserted', JSON.stringify(removed) === JSON.stringify(page.inserted));
     check('Undo releases every timer and the panel', page.timers.size === 0 && page.w.document.querySelector('[popover]') === null);
 
-    const ck = makePage('<p>no ads</p>');
-    launch(ck, [], 1);
-    check('(11.1.8) a banner accepted at launch: the panel says so', cookieLine(ck) === 'Cookie banner accepted.', cookieLine(ck));
-    function ckBtn(a) { return ck.roots.at(-1).querySelector(`button[data-action="${a}"]`); }
+    const noLeftovers = makePage('<p>no ads</p>');
+    launch(noLeftovers);
+    function noneBtn(a) { return noLeftovers.roots.at(-1).querySelector(`button[data-action="${a}"]`); }
     check('(11.2.1) nothing found: Apply and Undo shown but disabled, Close enabled',
-        ckBtn('apply').hidden === false && ckBtn('apply').disabled && ckBtn('undo').disabled && ckBtn('close').disabled === false);
+        noneBtn('apply').hidden === false && noneBtn('apply').disabled && noneBtn('undo').disabled && noneBtn('close').disabled === false);
+    click(noLeftovers, 'close');
+
+    // (11.3.10) Deny rules only: the site's cookie hide rules are hidden with the cleaner's own CSS, nothing is clicked.
+    const ck = makePage('<p>no ads</p><div id="cookie-wall">We use cookies</div>');
+    launch(ck, [], [ '#cookie-wall', '#not-on-page' ]);
+    function ckBtn(a) { return ck.roots.at(-1).querySelector(`button[data-action="${a}"]`); }
+    check('(11.3.10) the site\'s deny hide rules are hidden at launch, one CSS rule each',
+        ck.inserted.some(css => css.includes('#cookie-wall{display:none!important;}') && css.includes('#not-on-page{display:none!important;}')),
+        ck.inserted.join(' | ').slice(0, 160));
+    check('(11.3.10) a matched deny rule: the panel says "Cookie banner hidden."', cookieLine(ck) === 'Cookie banner hidden.', cookieLine(ck));
+    check('(11.3.10) cookie rules alone: Apply and Undo enabled', ckBtn('apply').disabled === false && ckBtn('undo').disabled === false);
+    click(ck, 'apply');
+    await tick(0);
+    const keepMsg = ck.sent.find(m => m.what === msgs.MSG_AD_CLEANER_KEEP);
+    check('(11.3.10) Apply sends the cookie rules and the loaded script URLs', JSON.stringify(keepMsg?.cookieSelectors) === '["#cookie-wall","#not-on-page"]'
+        && Array.isArray(keepMsg?.resourceUrls), JSON.stringify(keepMsg));
+    check('(11.3.10) Apply says the page reloads', panelText(ck).endsWith('The page reloads.'), panelText(ck));
     click(ck, 'close');
 
     const exc = makePage(`<div id="${keyedId}">ad</div>`);
@@ -253,7 +270,7 @@ try {
     await tick(10);
     const keep = re.sent.find(m => m.what === msgs.MSG_AD_CLEANER_KEEP);
     check('Apply sends only the matched selectors', JSON.stringify(keep?.selectors) === JSON.stringify([ knownKeyed ]));
-    check('Apply ends the run and says so', re.timers.size === 0 && panelText(re) === 'Applied: removed on this site from now on.', panelText(re));
+    check('Apply ends the run and says so', re.timers.size === 0 && panelText(re) === 'Applied: removed on this site from now on. The page reloads.', panelText(re));
     function reBtn(a) { return re.roots.at(-1).querySelector(`button[data-action="${a}"]`); }
     check('(11.2.1) after Apply: Apply and Undo disabled, Close enabled', reBtn('apply').disabled && reBtn('undo').disabled && reBtn('close').disabled === false);
 
@@ -300,6 +317,7 @@ function mkArea(store) { return {
 const injected = [];
 const registered = [];   // section 6: content scripts registered
 const insertedCss = [];  // section 6: CSS inserted into a page
+const reloaded = [];     // (11.3.10) tabs reloaded after Apply
 let tabUrl = CONFIG.TAB_URL;
 globalThis.self = globalThis;
 // (11.1.8) The cookie-banner injection (allFrames, the ACCEPT bundle) answers with this per-frame result; the cleaner's
@@ -321,7 +339,8 @@ globalThis.chrome = globalThis.browser = {
         unregisterContentScripts: async () => {}, executeScript: async d => { injected.push(d); return cookieResultFor(d); },
         insertCSS: async d => { insertedCss.push(d); },
     },
-    tabs: { query: async () => [], get: async () => ({ url: tabUrl }), sendMessage: async () => {} },
+    tabs: { query: async () => [], get: async () => ({ url: tabUrl }), sendMessage: async () => {}, update: async () => {},
+        reload: async (tabId, opts) => { reloaded.push({ tabId, opts }); } },
     permissions: { contains: async () => true, getAll: async () => ({ origins: [ '<all_urls>' ] }) },
     action: { setIcon() {}, setBadgeText() {}, setTitle() {}, setBadgeBackgroundColor() {} },
     alarms: { create() {}, clear: async () => true, get: async () => undefined, onAlarm: { addListener() {} } },
@@ -333,17 +352,19 @@ try {
     const exceptionSelector = shipped.exceptions[exceptionSite][0];
 
     tabUrl = `https://${exceptionSite}/`;
-    const action = await import(path.join(ROOT, 'js/data/cookie-banner-action.js'));
-    cookieFrameResults = [ { result: { matched: [ { name: 'cmp-a' } ] } }, { result: { matched: [ { name: 'cmp-a' }, { name: 'cmp-b' } ] } } ];
     const r = await routes.handleAdCleanerLaunch({ tabId: 7 });
-    const cookieCall = injected[0];
     const [ first, second ] = cleanerInjections();
-    check('launch (11.1.8): the cookie banner is accepted first — ACCEPT bundle, every frame, MAIN world (the bundle calls page APIs)',
-        isCookieInjection(cookieCall) && JSON.stringify(cookieCall.files) === JSON.stringify([ action.COOKIE_BANNER_BUNDLES[action.COOKIE_BANNER_ACTIONS.ACCEPT] ])
-        && cookieCall.world === 'MAIN', JSON.stringify({ world: cookieCall?.world }));
-    check('launch (11.1.8): the page is told how many banners were accepted (each CMP once)', first?.args?.[1]?.cookieBannersAccepted === 2,
-        JSON.stringify(first?.args?.[1]?.cookieBannersAccepted));
-    cookieFrameResults = [];
+    check('launch (11.3.10): nothing is clicked — no cookie bundle injected, only the cleaner\'s two injections',
+        injected.length === 2 && injected.some(isCookieInjection) === false, JSON.stringify(injected.map(d => d.files ?? 'func')));
+    check('launch (11.3.10): the page gets a cookieSelectors list', Array.isArray(first?.args?.[1]?.cookieSelectors));
+    injected.length = 0;
+    tabUrl = `https://${CONFIG.COOKIE_DENY_SITE}/`;
+    await routes.handleAdCleanerLaunch({ tabId: 7 });
+    const denySelectors = cleanerInjections()[0]?.args?.[1]?.cookieSelectors ?? [];
+    check(`launch (11.3.10): ${CONFIG.COOKIE_DENY_SITE} gets its decline hide rules (subdomain walk to the listed site)`,
+        denySelectors.length > 0, JSON.stringify(denySelectors));
+    injected.length = 0;
+    tabUrl = `https://${exceptionSite}/`;
     check('launch: ok, data first then scripts, both into frame 0 only', r.ok === true && first?.func !== undefined
         && JSON.stringify(second?.files) === JSON.stringify(ac.AD_CLEANER_SCRIPT_FILES)
         && first.target.frameIds?.[0] === 0 && second.target.frameIds?.[0] === 0);
@@ -386,6 +407,28 @@ try {
     check('keep: refuses a selector not in the list', (await routes.handleAdCleanerKeep({ selectors: [ 'body' ] }, sender)).ok === false);
     check('keep: refuses another extension', (await routes.handleAdCleanerKeep({ selectors: [ knownKeyed ] }, { ...sender, id: 'other' })).ok === false);
     check('keep: refuses a sub-frame', (await routes.handleAdCleanerKeep({ selectors: [ knownKeyed ] }, { ...sender, frameId: 3 })).ok === false);
+    // (11.3.10) Apply also saves the site's cookie deny hide rules — only the ones the lists hold for that site — and
+    // reloads the tab.
+    {
+        const denyUrl = `https://${CONFIG.COOKIE_DENY_SITE}/`;
+        const denySender = { id: 'test', frameId: 0, url: denyUrl, tab: { id: 9, url: denyUrl } };
+        reloaded.length = 0;
+        const res = await routes.handleAdCleanerKeep({ cookieSelectors: [ denySelectors[0], '#made-up-by-the-page' ], resourceUrls: [] }, denySender);
+        const stored = local.get(`site.${CONFIG.COOKIE_DENY_SITE}`) ?? [];
+        check('keep (11.3.10): a cookie deny rule of the site is saved, a selector not in its rules is not',
+            res.ok === true && res.cookieHide === 1 && stored.includes(denySelectors[0]) && stored.includes('#made-up-by-the-page') === false,
+            JSON.stringify({ res, stored }));
+        const loaderRes = await routes.handleAdCleanerKeep({ cookieSelectors: [ denySelectors[0] ],
+            resourceUrls: [ 'https://sdk.privacy-center.org/loader.js', 'https://cdn.example.net/app.js', 'javascript:alert(1)' ] }, denySender);
+        check('keep (11.3.10): a known cookie-banner loader the page loaded is saved as a block (Didomi), nothing else',
+            loaderRes.ok === true && loaderRes.cookieBlocks === 1, JSON.stringify(loaderRes));
+        const again = await routes.handleAdCleanerKeep({ cookieSelectors: [ denySelectors[0] ],
+            resourceUrls: [ 'https://sdk.privacy-center.org/loader.js' ] }, denySender);
+        check('keep (11.3.10): the same loader again is not saved twice', again.cookieBlocks === 0, JSON.stringify(again));
+        await tick(800);
+        check('keep (11.3.10): the tab is reloaded after each Apply, bypassing the cache', reloaded.length === 3 && reloaded[0].tabId === 9
+            && reloaded[0].opts?.bypassCache === true, JSON.stringify(reloaded));
+    }
     check('keep (11.2.0): an ad-word placeholder selector is saved beside the list ones',
         (await routes.handleAdCleanerKeep({ selectors: [], placeholders: [ 'div.ad-slot-header__wrapper' ] }, sender)).ok === true
         && local.get('site.www.example.com')?.includes('div.ad-slot-header__wrapper') === true);
@@ -411,7 +454,8 @@ try {
     const exemptData = cleanerInjections()[0];
     check('launch on an exempt site: no list is sent, the page is told why', exemptData?.args?.[1]?.exempt === true
         && Object.keys(exemptData.args[1].hashes).length === 0);
-    check('launch on an exempt site (11.1.8): the cookie banner is still accepted', isCookieInjection(injected[0]));
+    check('launch on an exempt site (11.3.10): the page still gets the cookie deny rules list (exemption is about generic hiding only)',
+        Array.isArray(exemptData?.args?.[1]?.cookieSelectors));
     const exemptSender = { ...sender, url: `https://${exemptSite}/`, tab: { url: `https://${exemptSite}/` } };
     check('keep: refused on an exempt site', (await routes.handleAdCleanerKeep({ selectors: [ knownKeyed ] }, exemptSender)).ok === false);
     const exSender = { ...sender, url: `https://${exceptionSite}/`, tab: { url: `https://${exceptionSite}/` } };

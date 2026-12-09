@@ -17,6 +17,39 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
+## 11.3.10 — Ad & cookie leftover cleaner: deny rules only, reload after Apply (owner 2026-12-09)
+
+**Why.** Owner's report (and two MalwareTips users): on CNN the cleaner's panel vanished before Apply in 11.3.7/11.3.8,
+not with fresh settings. Traced in the owner's Chrome: the tab's navigation type was `reload` about two seconds after the
+launch; CNN's consent script reloads on a consent change (its own log text "Page reload triggered", event
+`userConsentReload`). The 11.1.8 cookie step ran the ACCEPT bundle — on a site where Deny mode had stored "declined",
+that changed the consent and CNN reloaded, taking the panel along (pagehide → finish). uBD's own reload guard
+(`uBolCookieClickerReloaded`) was not involved. The owner's intent for the cookie step was always the Deny rules.
+
+**What.** New `js/core/cleaner-cookie-deny.js`:
+- `siteCookieHideSelectors(hostname)` — the site's decline hide rules, read from the same hide shards Deny mode
+  registers (`cookieNoticeHideFile(DECLINE, cookieNoticeHideShardOf(host))` for the hostname and each parent; the shard's
+  `const H=…,S=…,R=….split(";")` line parsed string-aware, then the shard script's own binary-search lookup). Capped
+  (SELECTORS_MAX 200), each through `isSafePickedSelector`. Parsed shards are cached per worker life (≤ 32).
+- `saveSiteCookieDeny(hostname, selectors, resourceUrls)` — Apply: only selectors the lists hold for the site are saved
+  (custom cosmetic rules, `saveCustomCosmeticSelectors`); every loaded script URL that is a known CMP loader
+  (`cmpLoaderBlockFor`) on a third-party domain becomes the learned per-site Matrix block Deny mode itself saves
+  (`learnCookieBannerBlock`), except the lists' known-breakage sites for that CMP. The generic cookie-notice block rules
+  (no site of their own, 667 of 812) are not saved per site: they would block a shared host as a whole.
+- Both gated: filtering OFF for the site, or a saved Cookie consent clicker rule (`getCookieClickerRuleSites`, now
+  exported from scripting-manager.js) → nothing.
+`js/workflow/ad-cleaner-routes.js`: the launch no longer injects the ACCEPT bundle; it sends `cookieSelectors` in the
+cleaner data. Keep accepts optional `cookieSelectors` / `resourceUrls`, and after a successful save reloads the tab
+(`reloadTab(tabId, '', true)`, not awaited — owner's request, so the blocks apply at once). `js/scripting/ad-cleaner.js`:
+hides the cookie selectors with its own CSS (one rule per selector; on the Undo list), panel line "Cookie banner hidden.",
+Apply enabled with cookie rules alone, sends the page's loaded script URLs (performance entries, ≤ 500), Apply texts end
+"The page reloads."; also hides them on a generic-hiding-exempt site (those are the site's own rules). Popup hover text and
+README updated. Verified: edition.cnn.com gets `#optanon`, `.terms-of-service`, `.TermsOfService__component`, `.user-msg`.
+
+**tools 3.0.35:** test-ad-cleaner — deny-only launch (no bundle injected), CNN's rules found via the subdomain walk,
+page hiding/line/Apply message, Apply saves only listed selectors, Didomi loader saved once as a block, reload after
+each Apply.
+
 ## 11.3.9 — (tools 3.0.34) Ad leftover remover: joined ad words (owner 2026-12-09)
 
 - `AD_PLACEHOLDER_WORDS` (js/data/ad-cleaner.js and its page-script copy js/scripting/ad-cleaner.js, kept equal by

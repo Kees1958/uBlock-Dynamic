@@ -12,7 +12,9 @@
 //   2. bbc.com: Sourcepoint's dialog in its own frame (cdn.privacy-mgmt.com) and BBC's own cookie bar (#bbccookies) —
 //      with Seamless surfing OFF, nothing is clicked until the cleaner runs; then both are accepted: "I agree"
 //      (sp_choice_type_11) inside the frame (failed before 11.1.8: the rule never matched inside the frame) and
-//      "Yes, I agree" on the bar (no rule before 11.1.8), and the bundle ran in the page's own world (MAIN)
+//      "Yes, I agree" on the bar (no rule before 11.1.8), and the bundle ran in the page's own world (MAIN).
+//      (11.3.10, owner 2026-12-09) The cleaner's cookie step is now deny hide rules only: it clicks NOTHING (an accept
+//      changed the consent and made CNN reload, closing the panel) — so the expectation is now "nothing pressed".
 // Sourcepoint's real frame only renders when its parent posts the message data, so the frame here is a static stand-in
 // with Sourcepoint's documented button classes; the live frame itself could not be read from outside.
 // Chrome: the first of CHROME_CANDIDATES that exists, and openssl for a throw-away certificate; without either the step
@@ -354,8 +356,8 @@ try {
     const launch = await send({ what: 'adCleanerLaunch', tabId });
     await sleep(PAGE_SETTLE_MS);
     check('cleaner launches', launch?.ok === true, JSON.stringify(launch));
-    check('cleaner: Sourcepoint "I agree" clicked inside its own frame', await accepted(spFrame) === 'sp-accept', String(await accepted(spFrame)));
-    check('cleaner: BBC cookie bar "Yes, I agree" clicked', await accepted(page) === 'bbc-bar', String(await accepted(page)));
+    check('cleaner (11.3.10): Sourcepoint "I agree" NOT clicked — deny rules only', await accepted(spFrame) === null, String(await accepted(spFrame)));
+    check('cleaner (11.3.10): BBC cookie bar NOT clicked — deny rules only', await accepted(page) === null, String(await accepted(page)));
     const panel = await page.evaluate(() => [ ...document.querySelectorAll('[popover]') ].map(h => h.shadowRoot === null).length);
     check('cleaner panel shown', panel >= 1);
 } catch ( err ) {

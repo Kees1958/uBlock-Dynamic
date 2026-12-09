@@ -26,18 +26,24 @@
 // cookie banner where uBD knows how (the same immediate apply Seamless surfing uses, js/core/cookie-banner-apply.js,
 // with the ACCEPT bundle; a Cookie consent clicker rule saved for the site still wins), then hides the ad leftovers —
 // so leftovers of the banner are gone before the survey starts. The page script reports the accepted banners.
+// (11.3.10, owner 2026-12-09) The cookie step is DENY RULES ONLY (js/core/cleaner-cookie-deny.js): the launch hands the
+// site's decline hide rules to the page script (nothing is clicked, so the site's consent never changes — CNN reloaded
+// on the accept and closed the panel); Apply also saves them and the site's known cookie-banner loaders as blocks, then
+// reloads the tab so the saved rules apply at once (owner's request).
 //
 // Public interface:
 //   handleAdCleanerLaunch({ tabId })             — MSG_AD_CLEANER_LAUNCH (popup) and the right-click item
-//   handleAdCleanerKeep({ selectors, placeholders, checked }, sender) — MSG_AD_CLEANER_KEEP (the page script's Apply)
+//   handleAdCleanerKeep({ selectors, placeholders, checked, cookieSelectors, resourceUrls }, sender)
+//                                                — MSG_AD_CLEANER_KEEP (the page script's Apply; 11.3.10: cookie fields)
 //
 // Guards:
 //   launch — a numeric tab id; an http(s) page; a data file of the expected shape; failures are console warnings
 //            only (same posture as the picker launch). User-started, so not site-mode-gated ('exempt' in
 //            tools/check-scripting-site-mode-gating.mjs, like the picker): it hides nothing until asked.
 //   both   — (11.0.0) a site on the lists' whole-site exception list: the cleaner does not run, nothing is kept
-//            (the cookie banner is still accepted: that exception is about generic hiding only).
-//   cookie — site-mode-gated inside js/core/cookie-banner-apply.js (a site with filtering OFF gets no click).
+//            (the cookie deny hide rules still apply on the page: that exception is about generic hiding only).
+//   cookie — (11.3.10) site-mode-gated and saved-clicker-rule-gated inside js/core/cleaner-cookie-deny.js; the cookie
+//            selectors of an Apply are re-checked there against the site's own hide rules, never taken as sent.
 //   keep   — this extension's own content script, top frame only; 1..AD_CLEANER_KEEP_MAX strings in all, each one of the
 //            shipped list's selectors, not exempted for this site by EasyList, and passing the stylesheet guard; the
 //            hostname comes from the sender (Chrome's record), never from the message. (11.2.0) `placeholders`: empty
@@ -49,22 +55,21 @@
 // State owned: none. The data file is read per call and dropped when the call ends — nothing to clear or release.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { browser } from '../data/ext.js';
+import { browser, reloadTab } from '../data/ext.js';
 import {
     AD_CLEANER_DATA_FILE, AD_CLEANER_DATA_GLOBAL, AD_CLEANER_KEEP_MAX, AD_CLEANER_SCRIPT_FILES,
     adCleanerExceptionsFor, buildCheckedPlaceholderRule, isAdCleanerData, isAdCleanerSiteExempt, isAdPlaceholderSelector,
     isCheckedPlaceholderRequest,
 } from '../data/ad-cleaner.js';
-import { COOKIE_BANNER_ACTIONS, COOKIE_BANNER_BUNDLES } from '../data/cookie-banner-action.js';
-import { applyCookieBannerBundle } from '../core/cookie-banner-apply.js';
+import { saveSiteCookieDeny, siteCookieHideSelectors } from '../core/cleaner-cookie-deny.js';
 import { isSafePickedSelector } from '../util/css-selector-guard.js';
 // (11.0.3, C15) Both helpers moved down out of filter-routes.js: a route file never imports another route file.
 import { saveCustomCosmeticSelectors } from '../core/cosmetic-rule-save.js';
 import { trustedHostnameFromSender } from '../util/trusted-sender.js';
 
 const LOG_PREFIX = '[uBlock-Dynamic] ad leftover cleaner:';
-// (11.1.8, owner) The cleaner always chooses Accept, whatever Seamless surfing's own mode is.
-const CLEANER_COOKIE_BUNDLE = COOKIE_BANNER_BUNDLES[COOKIE_BANNER_ACTIONS.ACCEPT];
+// (11.3.10) After a successful Apply the tab is reloaded (bypassing the cache: new DNR blocks must see every request).
+const RELOAD_AFTER_APPLY_BYPASS_CACHE = true;
 const PAGE_PROTOCOLS = Object.freeze([ 'http:', 'https:' ]);
 
 async function readAdCleanerData() {
@@ -98,15 +103,14 @@ export async function handleAdCleanerLaunch(request) {
         const tab = await browser.tabs.get(tabId);
         const hostname = hostnameOfPage(tab?.url ?? '');
         if ( hostname === '' ) { return { ok: false }; }
-        // (11.1.8) Cookie banner first (awaited: its outcome goes into the panel's report).
-        const cookie = await applyCookieBannerBundle(tabId, tab.url, CLEANER_COOKIE_BUNDLE);
-        const cookieBannersAccepted = Array.isArray(cookie.matchedEntries) ? cookie.matchedEntries.length : 0;
+        // (11.3.10) The site's cookie deny hide rules (no click; the page script hides them with its own CSS).
+        const cookieSelectors = await siteCookieHideSelectors(hostname);
         const data = await readAdCleanerData();
         // (11.0.0) A site where generic hiding is known to break it: the page script only says it does not run here.
         const payload = isAdCleanerSiteExempt(hostname, data.exemptSites)
-            ? { exempt: true, hashes: {}, unkeyed: [], exceptions: [], cookieBannersAccepted }
+            ? { exempt: true, hashes: {}, unkeyed: [], exceptions: [], cookieSelectors }
             : { hashes: data.hashes, unkeyed: data.unkeyed, exceptions: adCleanerExceptionsFor(hostname, data.exceptions),
-                cookieBannersAccepted };
+                cookieSelectors };
         const target = { tabId, frameIds: [ 0 ] };
         await browser.scripting.executeScript({ func: setPageData, args: [ AD_CLEANER_DATA_GLOBAL, payload ], target });
         await browser.scripting.executeScript({ files: [ ...AD_CLEANER_SCRIPT_FILES ], target });
@@ -123,9 +127,12 @@ export async function handleAdCleanerKeep(request, sender) {
     const selectors = request?.selectors ?? [];
     const placeholders = request?.placeholders ?? [];   // (11.2.0) optional; older page scripts send none
     const checked = request?.checked ?? [];             // (11.2.1) optional
+    const cookieSelectors = request?.cookieSelectors ?? [];   // (11.3.10) optional; re-checked in cleaner-cookie-deny.js
+    const resourceUrls = request?.resourceUrls ?? [];         // (11.3.10) optional; only known loaders are used
     const total = (Array.isArray(selectors) ? selectors.length : 0) + (Array.isArray(placeholders) ? placeholders.length : 0)
-        + (Array.isArray(checked) ? checked.length : 0);
+        + (Array.isArray(checked) ? checked.length : 0) + (Array.isArray(cookieSelectors) ? cookieSelectors.length : 0);
     if ( Array.isArray(selectors) === false || Array.isArray(placeholders) === false || Array.isArray(checked) === false
+        || Array.isArray(cookieSelectors) === false || Array.isArray(resourceUrls) === false
         || total === 0 || total > AD_CLEANER_KEEP_MAX ) {
         console.warn(`${LOG_PREFIX} keep refused: expected 1..${AD_CLEANER_KEEP_MAX} selectors`);
         return { ok: false };
@@ -164,8 +171,18 @@ export async function handleAdCleanerKeep(request, sender) {
         return { ok: false };
     }
     try {
-        await saveCustomCosmeticSelectors(hostname, [ ...new Set([ ...selectors, ...placeholders, ...checkedRules ]) ]);
-        return { ok: true };
+        const adRules = [ ...new Set([ ...selectors, ...placeholders, ...checkedRules ]) ];
+        if ( adRules.length !== 0 ) { await saveCustomCosmeticSelectors(hostname, adRules); }
+        const cookie = await saveSiteCookieDeny(hostname, cookieSelectors, resourceUrls);   // (11.3.10)
+        // (11.3.10, owner's request) Reload so the saved rules — the blocks above all — apply at once. Not awaited:
+        // the page gets its answer first (reloadTab() waits TAB_RELOAD_DELAY_MS before reloading).
+        const tabId = sender?.tab?.id;
+        if ( typeof tabId === 'number' ) {
+            reloadTab(tabId, '', RELOAD_AFTER_APPLY_BYPASS_CACHE).catch(reason => {
+                console.warn(`${LOG_PREFIX} reload after Apply failed, tabId=`, tabId, reason);
+            });
+        }
+        return { ok: true, cookieHide: cookie.hide, cookieBlocks: cookie.blocks };
     } catch (reason) {
         console.warn(`${LOG_PREFIX} keep failed for`, hostname, reason);
         return { ok: false };
