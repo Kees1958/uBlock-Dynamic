@@ -575,7 +575,7 @@ async function writeStripped(src, dest, rel) {
     try {
         execFileSync(process.execPath, [ '--check', dest ], { stdio: 'pipe', timeout: SYNTAX_CHECK_TIMEOUT_MS });
     } catch ( err ) {
-        throw new Error(`stripped ${rel} fails node --check: ${String(err.stderr || err.message).trim()}`);
+        throw new Error(`stripped ${rel} fails node --check: ${String(err.stderr || err.message).trim()}`, { cause: err });
     }
 }
 
