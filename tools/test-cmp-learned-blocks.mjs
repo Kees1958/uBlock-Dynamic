@@ -102,13 +102,16 @@ check('initiate: the listener only sees scripts', JSON.stringify(listeners[0]?.f
 function matchPatternRe(pattern) {
     const m = /^(\*|https?):\/\/([^/]+)(\/.*)$/.exec(pattern);
     if ( m === null ) { return null; }
-    const esc = t => t.replace(/[.+?^${}()|[\]\\]/g, '\\$&');
+    function esc(t) { return t.replace(/[.+?^${}()|[\]\\]/g, '\\$&'); }
     const host = m[2] === '*' ? '[^/]+' : m[2].startsWith('*.') ? `(?:[^/]+\\.)?${esc(m[2].slice(2))}` : esc(m[2]);
     const path = m[3].split('*').map(esc).join('.*');
     return new RegExp(`^${m[1] === '*' ? 'https?' : m[1]}://${host}${path}$`);
 }
 const watched = listeners[0]?.filter.urls ?? [];
-const watches = url => { const u = new URL(url); return watched.some(p => matchPatternRe(p)?.test(`${u.protocol}//${u.hostname}${u.pathname}${u.search}`)); };
+function watches(url) {
+    const u = new URL(url);
+    return watched.some(p => matchPatternRe(p)?.test(`${u.protocol}//${u.hostname}${u.pathname}${u.search}`));
+}
 check('initiate (next version): the filter is not <all_urls>, one pattern per loader block at most',
     watched.includes('<all_urls>') === false && watched.length > 0 && JSON.stringify(watched) === JSON.stringify(learn.watchUrls()), JSON.stringify(watched));
 check('initiate (next version): every pattern is a valid match pattern', watched.every(p => matchPatternRe(p) !== null), JSON.stringify(watched));
