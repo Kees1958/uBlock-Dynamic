@@ -692,7 +692,7 @@ await run('70. Seamless surfing cookie-banner choice — stored, followed by the
     execFileSync(process.execPath, [ 'tools/test-seamless-cookie-choice.mjs' ], { stdio: 'inherit', cwd: ROOT, timeout: 60000 });
 });
 
-await run('71. Pop-up / pop-under handling and block page — prevent-popunder, $popup refusal, send-back, block page (10.7.2 branch, merged 10.7.5)', () => {
+await run('71. Pop-up / pop-under handling and blocked top-level loads — prevent-popunder, $popup refusal, send-back, no uBD block page (Safe Browsing warning stays), popup closer', () => {
     execFileSync(process.execPath, [ 'tools/test-tab-under-guard.mjs' ], { stdio: 'inherit', cwd: ROOT });
 });
 

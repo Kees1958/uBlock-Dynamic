@@ -17,6 +17,20 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
+## Next version — uBD block page removed (owner 2026-12-09)
+Owner's report: when Google Safe Browsing blocks a site, uBD showed its own $all / $document block page. Cause: Chrome's
+Safe Browsing navigation throttle cancels the page with net::ERR_BLOCKED_BY_CLIENT (Chromium
+components/safe_browsing/content/browser/safe_browsing_navigation_throttle.cc, WillFailRequest) — the same error a DNR
+block gives — and Chrome does not say who blocked. Options weighed: a full matcher of uBD's own whole-page rules (480
+domain rules, 189 address patterns, 5 regex, plus allow-rule priorities), domain rules only, or network-event
+heuristics (unreliable: Safe Browsing can cancel before sending). Owner's decision: drop uBD's block page — "the
+solution is worse than the problem".
+- `js/core/block-page.js` → `js/core/blocked-top-load.js` (`handleBlockedTopLoad`): filtering-off guard, tab-under
+  guard, blocked-popup closer kept; no tab navigation any more. `blocked/` (html, css, js) deleted.
+- tools: test-tab-under-guard step 6 rewritten (no navigation for any blocked top load, incl. a Safe Browsing test
+  address; popup closer and send-back unchanged; `blocked/` stays gone); complete-check step 71 renamed.
+Known limit: a blocked popup tab a page opened is still closed — also when Safe Browsing blocked it.
+
 ## 11.3.6 — (tools 3.0.31) DPG gate out of Seamless surfing; clicker says it can't automate it (owner 2026-12-06)
 - Owner: with 11.3.5 the DPG site hung after two hides — more annoying than clicking. Decided: remove DPG from Seamless
   surfing; warn in the Cookie consent clicker ("Website requires user click, can't automate" — owner's wording).

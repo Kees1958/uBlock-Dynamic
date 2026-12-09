@@ -24,8 +24,8 @@
 //   5. LIGHT WAKE-UP PATH (10.7.2, owner's decision): the handlers do NOT wait for uBD's full startup. The configured
 //      entries are mirrored to storage.session, so a service worker woken by the tab-under itself only reads that
 //      small key before deciding — the shorter that path, the shorter any flash of a blocked page.
-//   6. BLOCK PAGE COORDINATION: js/core/block-page.js asks isTabBeingSentBack(tabId) before replacing a blocked tab
-//      with uBD's block page, so a tab this module is sending back is never covered by the block page.
+//   6. BLOCKED-LOAD COORDINATION: js/core/blocked-top-load.js asks isTabBeingSentBack(tabId) first, so a tab this
+//      module is sending back is never closed as a blocked popup. (Next version: uBD's own block page is gone.)
 //
 // Side effect, by design: a link to a configured network that the person clicks themselves on a configured site
 // is also sent back — such a link is the ad itself.
@@ -50,7 +50,7 @@
 //     close. In memory only: losing it on SW restart only resets the guard (safe).
 //   decisionByTab {Map<tabId, Promise<boolean>>} / sentBackAtByTab {Map<tabId, number>} — the latest send-back decision
 //     per tab and when the last send-back happened, for isTabBeingSentBack(). One entry per open tab, replaced on
-//     every top-frame navigation, released on tab close. In memory only: the block-page check that reads them runs
+//     every top-frame navigation, released on tab close. In memory only: the blocked-load check that reads them runs
 //     in the same service-worker life as the navigation that set them.
 // ─────────────────────────────────────────────────────────────────────────────
 import { browser, sessionRead, sessionWrite } from '../data/ext.js';
@@ -267,7 +267,7 @@ async function decideAndSendBack(details, isFilteringOff) {
     return true;
 }
 
-// For js/core/block-page.js: waits for this tab's pending decision, then answers whether a send-back is in progress
+// For js/core/blocked-top-load.js: waits for this tab's pending decision, then answers whether a send-back is in progress
 // (or happened within SEND_BACK_GRACE_MS — the send-back's own navigation replaces the decision before the blocked
 // load's error arrives).
 export async function isTabBeingSentBack(tabId) {

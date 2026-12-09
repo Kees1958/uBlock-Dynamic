@@ -1295,8 +1295,8 @@ A URL that came from a page, a file, a message or storage is used as a navigatio
 (`http:`/`https:`, or the extension's own page built with `runtime.getURL`). `javascript:`, `data:`, `blob:`, `file:`
 and anything else are refused.
 
-*Project status (11.0.2, by grep):* already followed — the block page navigates only to its own extension URL with an
-encoded hostname (`block-page.js`, `WEB_PROTOCOLS`), the tab-under guard returns early unless the stored site URL has a
+*Project status (11.0.2, by grep):* already followed — (the block page, `block-page.js`, was removed in the version after 11.3.6:
+uBD no longer navigates a tab to a page of its own), the tab-under guard returns early unless the stored site URL has a
 web hostname (`tab-under-guard.js`), and every `reloadTab()` caller passes no URL (a plain reload). **Check:** manual; a static scan is cheap
 to add if a fourth navigation site appears.
 
@@ -1379,7 +1379,7 @@ adds or removes a permission.
 | `alarms` | Deadlines longer than the worker's idle time (F-SW-1) | `data/alarms.js`, `session-deadline.js` |
 | `offscreen` | Compiling the Import ABP box in a page context | `compiled-filters.js` |
 | `contextMenus` | The right-click items | `background.js` |
-| `webNavigation` | Block page, closing blocked popups, the tab-under guard, per-navigation custom scriptlets | `block-page.js`, `blocked-popup-closer.js`, `tab-under-guard.js`, `custom-scriptlets.js` |
+| `webNavigation` | Closing blocked popups, the tab-under guard, per-navigation custom scriptlets | `blocked-top-load.js`, `blocked-popup-closer.js`, `tab-under-guard.js`, `custom-scriptlets.js` |
 | `webRequest` | Observing (never blocking) requests while the Matrix panel is open | `core/matrix-panel.js` |
 | `browsingData` | Clear browsing data at start; when a pause starts, the paused site's own HTTP cache and Cache Storage (11.1.6) | `history-cleaner.js`, `pause-refresh.js` |
 | host `<all_urls>` | A content blocker runs on every site | — |

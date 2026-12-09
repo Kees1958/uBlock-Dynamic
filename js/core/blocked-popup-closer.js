@@ -5,13 +5,14 @@
     Public interface:
       registerBlockedPopupCloser()  — watches tabs a page opens (call at SW top level)
       closeIfBlockedPopup(details)  — (10.7.5) onErrorOccurred decision, called by
-                                      js/core/block-page.js; true = this module closed the tab
+                                      js/core/blocked-top-load.js; true = this module closed the tab
 
     (10.7.5) ONE onErrorOccurred decision for a blocked top-level load, made in
-    js/core/block-page.js, in this order: a tab the tab-under guard is sending
-    back is left alone → a watched popup tab is closed HERE → any other tab gets
-    uBD's block page. Before, this module had its own onErrorOccurred listener;
-    with the block page added, two listeners would race on the same tab.
+    js/core/blocked-top-load.js, in this order: a tab the tab-under guard is
+    sending back is left alone → a watched popup tab is closed HERE. (Next
+    version: uBD's own block page is gone — any other tab keeps the browser's
+    page, e.g. Chrome's Safe Browsing warning.) Before 10.7.5 this module had its
+    own onErrorOccurred listener; two listeners would race on the same tab.
 
     WHAT: when a PAGE opens a new tab or window (window.open, a target=_blank
     link, a form) and Chrome then blocks that tab's page load because one of
@@ -97,7 +98,7 @@ function onCreatedNavigationTarget(details) {
 }
 
 // Perform: the watched tab's top-level page was blocked by a rule → close it.
-// (10.7.5) Exported and called by js/core/block-page.js (no listener of its own any more, see the header).
+// (10.7.5) Exported and called by js/core/blocked-top-load.js (no listener of its own any more, see the header).
 // Returns true when this module took the tab (closing it), false when the tab is not a watched popup.
 export function closeIfBlockedPopup(details) {
     if ( details.frameId !== TOP_LEVEL_FRAME_ID ) { return false; }

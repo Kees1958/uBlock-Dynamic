@@ -392,7 +392,7 @@ import {
     restoreTabUnderNavigation,
     releaseTabUnderTab,
 } from '../core/tab-under-guard.js';
-import { showBlockPageForFailedLoad } from '../core/block-page.js';
+import { handleBlockedTopLoad } from '../core/blocked-top-load.js';
 import { updateBuiltinFixExceptions } from '../core/builtin-fix-exceptions.js';
 
 import {
@@ -1180,14 +1180,14 @@ browser.webNavigation.onBeforeNavigate.addListener(details => {
     restoreTabUnderNavigation(details, isTabUnderSiteFilteringOff);   // logs its own errors, never rejects
 });
 
-// (10.7.2 branch, merged in 10.7.5) uBD's block page (js/core/block-page.js): the ONE listener for a blocked top-level
-// page load. In order: a tab the tab-under guard is sending back is left alone; a popup tab a page just opened is
-// closed (10.7.3, js/core/blocked-popup-closer.js, which has no onErrorOccurred listener of its own any more); any other
-// tab shows uBD's own page instead of the browser's bare error page.
+// The ONE listener for a blocked top-level page load (js/core/blocked-top-load.js): a tab the tab-under guard is sending
+// back is left alone; a popup tab a page just opened is closed (10.7.3, js/core/blocked-popup-closer.js, which has no
+// onErrorOccurred listener of its own). Next version (owner 2026-12-09): no uBD block page any more — Safe Browsing
+// blocks with the same error, so the browser's own page (its Safe Browsing warning) always shows.
 browser.webNavigation.onErrorOccurred.addListener(details => {
     if ( details.frameId !== 0 ) { return; }
-    showBlockPageForFailedLoad(details).catch(reason => {
-        console.error('[uBlock-Dynamic] showBlockPageForFailedLoad:', reason);
+    handleBlockedTopLoad(details).catch(reason => {
+        console.error('[uBlock-Dynamic] handleBlockedTopLoad:', reason);
     });
 });
 

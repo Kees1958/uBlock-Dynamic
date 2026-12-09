@@ -4,6 +4,11 @@ Short, per-release summary of what changed — no implementation detail.
 Lives in the project's docs (since 10.1.4 it is no longer shipped inside the
 extension). The full technical account is CHANGELOG_HISTORY.md.
 
+## Next version
+- **Chrome's Safe Browsing warning is no longer covered by uBD's block page.** Chrome blocks a dangerous site with the
+  same signal uBD uses, so uBD showed its own page instead of Google's warning. uBD's block page is gone: a page uBD
+  blocks now shows the browser's own "blocked" page, and a dangerous site keeps Chrome's red warning.
+
 ## 11.3.6
 - **DPG Media sites (nu.nl, ad.nl …) are no longer handled automatically.** Hiding their privacy window made the
   site hang after a few visits, so uBD now leaves it to you: click it once yourself.

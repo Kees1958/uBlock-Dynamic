@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// tools/test-tab-under-guard.mjs — (10.7.2) pop-up / pop-under handling and the block page, against the REAL modules
+// tools/test-tab-under-guard.mjs — (10.7.2) pop-up / pop-under handling and blocked top-level loads, against the REAL modules
 // (Part D step 15), with only the browser APIs mocked:
 //   1. parser (js/util/popunder-parser.js): prevent-popunder in AdGuard and uBO form (incl. the build's "ubo-" alias),
 //      every rejection reason, $popup/$popunder recognised as unsupported, extract/remaining text
@@ -12,9 +12,9 @@
 //   5. tab-under guard (js/core/tab-under-guard.js): send-back with both channels, subdomains, no action for another
 //      site / host / sub-frame, site-mode gate, loop guard, release, restart survival, LIGHT WAKE-UP PATH (entries read
 //      from storage.session without the startup loaders), isTabBeingSentBack()
-//   6. block page (js/core/block-page.js): a blocked top-frame load is sent to blocked/blocked.html?host=…; not for a
-//      sub-frame, another error, or a tab the guard is sending back; the page is NOT web-accessible; (11.1.6) not for
-//      a page whose filtering is OFF (site switched off, global pause) — but still for a site pinned ON during a pause
+//   6. blocked top-level load (js/core/blocked-top-load.js): next version — uBD NEVER replaces the tab (Safe Browsing
+//      blocks with the same error); a blocked popup tab is still closed; a tab being sent back is untouched; (11.1.6)
+//      nothing for a page whose filtering is OFF
 //
 // Outcomes (C38): PASS / FINDINGS (fails) / DID NOT RUN (fails).
 import fs from 'fs';
@@ -22,7 +22,7 @@ import path from 'path';
 import { pathToFileURL } from 'url';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-console.log('=== Pop-up / pop-under handling and block page (10.7.2 branch, merged 10.7.5) ===');
+console.log('=== Pop-up / pop-under handling and blocked top-level loads ===');
 
 function didNotRun(reason) {
     console.log(`DID NOT RUN: ${reason}`);
@@ -63,7 +63,7 @@ globalThis.chrome = globalThis.browser = {
         onRemoved: { addListener: () => {} },
         TAB_ID_NONE: -1,
     },
-    // (11.1.6) the block page reads the filtering mode (js/core/mode-manager.js), which writes the pause rules
+    // (11.1.6) the blocked-load decision reads the filtering mode (js/core/mode-manager.js), which writes the pause rules
     declarativeNetRequest: {
         getDynamicRules: async () => [], getSessionRules: async () => [],
         updateDynamicRules: async () => {}, updateSessionRules: async () => {},
@@ -210,72 +210,55 @@ updates.length = 0;
 await leave(guard, 6, 'https://a.magsrv.com/x');
 expect(updates.length === 0, 'an entry removed from the editor still applied');
 
-// ── 6. Block page ────────────────────────────────────────────────────────────────
-let blockPage;
+// ── 6. Blocked top-level load (next version: NO uBD block page — owner 2026-12-09) ─────────────────────────────
+// Safe Browsing cancels a page with the same ERR_BLOCKED_BY_CLIENT, so uBD must never replace the tab: the browser's
+// own page (the Safe Browsing warning) shows. Left: blocked popup tabs are closed; the guard's send-back is untouched.
+let blocked;
 try {
-    blockPage = await import(modUrl('js/core/block-page.js', '?run=1'));
+    blocked = await import(modUrl('js/core/blocked-top-load.js', '?run=1'));
 } catch ( err ) {
-    didNotRun(`cannot import js/core/block-page.js (${err.message})`);
+    didNotRun(`cannot import js/core/blocked-top-load.js (${err.message})`);
 }
 updates.length = 0;
 const BLOCKED = 'net::ERR_BLOCKED_BY_CLIENT';
-await blockPage.showBlockPageForFailedLoad({ tabId: 7, frameId: 0, url: 'https://s.pemsrv.com/v1/link.php', error: BLOCKED });
-expect(updates.length === 1 && updates[0].url === 'chrome-extension://test/blocked/blocked.html?host=s.pemsrv.com',
-    `blocked load not sent to the block page (${JSON.stringify(updates)})`);
-updates.length = 0;
-await blockPage.showBlockPageForFailedLoad({ tabId: 7, frameId: 2, url: 'https://ads.example/', error: BLOCKED });
-await blockPage.showBlockPageForFailedLoad({ tabId: 7, frameId: 0, url: 'https://down.example/', error: 'net::ERR_NAME_NOT_RESOLVED' });
-expect(updates.length === 0, 'block page shown for a sub-frame or a non-block error');
-// A tab the guard (same module instance the block page imports) is sending back is left alone.
+await blocked.handleBlockedTopLoad({ tabId: 7, frameId: 0, url: 'https://s.pemsrv.com/v1/link.php', error: BLOCKED });
+await blocked.handleBlockedTopLoad({ tabId: 7, frameId: 0, url: 'https://testsafebrowsing.appspot.com/s/phishing.html', error: BLOCKED });
+expect(updates.length === 0, `a blocked page load still navigates the tab (Safe Browsing's warning would be covered) (${JSON.stringify(updates)})`);
+// A tab the guard (same module instance) is sending back: only the guard's own navigation happens.
 const sharedGuard = await import(modUrl('js/core/tab-under-guard.js'));
 sharedGuard.refreshImportedTabUnderEntries("xgroovy.com#%#//scriptlet('prevent-popunder', 'pemsrv.com')");
 await sharedGuard.recordTabUnderCommit({ tabId: 8, frameId: 0, url: 'https://xgroovy.com/' });
 const pending = sharedGuard.restoreTabUnderNavigation({ tabId: 8, frameId: 0, url: AD }, isOff);   // not awaited: the error races it
-await blockPage.showBlockPageForFailedLoad({ tabId: 8, frameId: 0, url: AD, error: BLOCKED });
+await blocked.handleBlockedTopLoad({ tabId: 8, frameId: 0, url: AD, error: BLOCKED });
 await pending;
-expect(updates.length === 1 && updates[0].url === 'https://xgroovy.com/', `the block page covered a tab being sent back (${JSON.stringify(updates)})`);
-// (10.7.5) ONE decision per blocked load: a popup tab a page just opened is CLOSED by js/core/blocked-popup-closer.js
-// (10.7.3) instead of getting the block page; a tab nobody opened gets the block page; the closer has no
-// onErrorOccurred listener of its own (else two handlers would race on the same tab).
-const closer = await import(modUrl('js/core/blocked-popup-closer.js'));   // same instance block-page.js imports
+expect(updates.length === 1 && updates[0].url === 'https://xgroovy.com/' && removals.length === 0,
+    `a tab being sent back was changed or closed (${JSON.stringify({ updates, removals })})`);
+// (10.7.5) A popup tab a page just opened is CLOSED (js/core/blocked-popup-closer.js); a tab nobody opened is left
+// alone; the closer has no onErrorOccurred listener of its own (else two handlers would race on the same tab).
+const closer = await import(modUrl('js/core/blocked-popup-closer.js'));   // same instance blocked-top-load.js imports
 closer.registerBlockedPopupCloser();
 expect((navListeners.onErrorOccurred ?? []).length === 0, 'blocked-popup-closer registers its own onErrorOccurred listener again');
 updates.length = 0;
 navListeners.onCreatedNavigationTarget[0]({ tabId: 9, sourceTabId: 1 });
-await blockPage.showBlockPageForFailedLoad({ tabId: 9, frameId: 0, url: 'https://s.pemsrv.com/', error: BLOCKED });
-expect(removals.length === 1 && removals[0] === 9 && updates.length === 0,
-    `a blocked popup tab was not closed, or also got the block page (removed ${JSON.stringify(removals)}, updates ${JSON.stringify(updates)})`);
-await blockPage.showBlockPageForFailedLoad({ tabId: 10, frameId: 0, url: 'https://s.pemsrv.com/', error: BLOCKED });
-expect(removals.length === 1 && updates.length === 1 && updates[0].tabId === 10, 'a tab no page opened was closed instead of shown the block page');
-// (11.1.6) Filtering OFF for the blocked host: uBD's rules cannot have blocked it, so no block page — not for a site
-// switched off, not during the global pause; a site pinned ON during the global pause is still filtered, so it does.
-const modes = await import(modUrl('js/core/mode-manager.js'));   // same instance block-page.js imports
-function setModes(none, basic) { return modes.setFilteringModeDetails({ none: new Set(none), basic: new Set(basic) }); }
-updates.length = 0;
-await setModes([ 's.pemsrv.com' ], [ 'all-urls' ]);
-await blockPage.showBlockPageForFailedLoad({ tabId: 11, frameId: 0, url: 'https://s.pemsrv.com/', error: BLOCKED });
-expect(updates.length === 0, `block page shown for a site whose filtering is OFF (${JSON.stringify(updates)})`);
-await setModes([ 'all-urls' ], [ 'pinned.example' ]);
-await blockPage.showBlockPageForFailedLoad({ tabId: 11, frameId: 0, url: 'https://s.pemsrv.com/', error: BLOCKED });
-expect(updates.length === 0, `block page shown during the global pause (${JSON.stringify(updates)})`);
-await blockPage.showBlockPageForFailedLoad({ tabId: 12, frameId: 0, url: 'https://pinned.example/', error: BLOCKED });
-expect(updates.length === 1 && updates[0].tabId === 12, 'no block page for a site pinned ON during the global pause');
-await setModes([], [ 'all-urls' ]);   // release: back to the default (filtering on everywhere)
+await blocked.handleBlockedTopLoad({ tabId: 9, frameId: 0, url: 'https://s.pemsrv.com/', error: BLOCKED });
+expect(removals.length === 1 && removals[0] === 9 && updates.length === 0, `a blocked popup tab was not closed (${JSON.stringify(removals)})`);
+await blocked.handleBlockedTopLoad({ tabId: 10, frameId: 0, url: 'https://s.pemsrv.com/', error: BLOCKED });
+expect(removals.length === 1 && updates.length === 0, 'a tab no page opened was closed or navigated');
+// (11.1.6) Filtering OFF for the host: not uBD's block — even a popup tab is left alone.
+const modes = await import(modUrl('js/core/mode-manager.js'));   // same instance blocked-top-load.js imports
+await modes.setFilteringModeDetails({ none: new Set([ 's.pemsrv.com' ]), basic: new Set([ 'all-urls' ]) });
+navListeners.onCreatedNavigationTarget[0]({ tabId: 11, sourceTabId: 1 });
+await blocked.handleBlockedTopLoad({ tabId: 11, frameId: 0, url: 'https://s.pemsrv.com/', error: BLOCKED });
+expect(removals.length === 1, 'a popup tab of a site whose filtering is OFF was closed');
+await modes.setFilteringModeDetails({ none: new Set(), basic: new Set([ 'all-urls' ]) });   // release: the default
 const bgSource = read('js/workflow/background.js');
 expect((bgSource.match(/webNavigation\.onErrorOccurred\.addListener/g) ?? []).length === 1,
-    'background.js must have exactly ONE onErrorOccurred listener (the block page decision)');
-
-const manifest = JSON.parse(read('manifest.json'));
-const war = manifest.web_accessible_resources.flatMap(e => e.resources).join(' ');
-expect(war.includes('blocked/') === false, 'the block page is web-accessible (websites could open it)');
-const pageHtml = read('blocked/blocked.html');
-expect(/src="\.\.\/img\/icon_128\.png"/.test(pageHtml) && /This page was blocked/.test(pageHtml) && /id="blockCloseTab"/.test(pageHtml),
-    'block page lost its icon, heading or Close tab button');
-expect(/innerHTML/.test(read('blocked/blocked.js')) === false, 'blocked.js writes HTML (the host parameter must be text only)');
+    'background.js must have exactly ONE onErrorOccurred listener (the blocked-load decision)');
+expect(fs.existsSync(path.join(ROOT, 'blocked')) === false, 'the removed block page folder (blocked/) is back');
 
 if ( findings.length > 0 ) {
     console.log('FINDINGS:');
     for ( const f of findings ) { console.log(`  - ${f}`); }
     process.exit(1);
 }
-console.log('PASS: parser, name guard, editor annotation, carriers, send-back (both channels, gates, loop guard, light wake-up), block page (not when filtering is off, 11.1.6), popup closer coordination (10.7.5).');
+console.log('PASS: parser, name guard, editor annotation, carriers, send-back (both channels, gates, loop guard, light wake-up), blocked top-level loads (no uBD block page — the Safe Browsing warning stays; popup closer, 10.7.5; not when filtering is off, 11.1.6).');
