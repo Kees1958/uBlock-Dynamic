@@ -6162,6 +6162,17 @@
     }
   },
   {
+    "id": 1845598,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||nintenderos.com/wp-content/themes/nintenderos-v3/assets/banners/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 28831,
     "priority": 10000,
     "action": {

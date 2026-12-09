@@ -56,6 +56,7 @@ import { fileURLToPath } from 'url';
 import { isSafeRule } from './build/safe-update-rules.mjs';
 import { findLeftOutFiles, describeLeftOutFile, formatLeftOutReport } from './build/safe-update-report.mjs';
 import { ALL_UNSAFE_COMPANION_PAIRS } from '../js/data/ruleset-companions.js';
+import { NEVER_SHIP } from './build/release-files.mjs';
 
 // ── Configuration (the only place these live) ───────────────────────────────
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -124,6 +125,8 @@ function snapshotRulesetsDir(dir) {
 
 // Step 5: every baseline file back to its published bytes except `keep` (the chosen rulesets); build-only files
 // in the build output folders that the baseline lacks are removed (a SAFE update may not add a file).
+// (11.3.7) Files in NEVER_SHIP (tools/build/release-files.mjs) are never in the published package, so "the baseline lacks
+// it" says nothing about them: they stay (e.g. rulesets/ag-scriptlets-rules.json, the build's own scriptlet record).
 function restoreBaselineBytes(baseDir, baseFiles, keep) {
     let restored = 0, removed = 0;
     for ( const rel of baseFiles ) {
@@ -140,7 +143,9 @@ function restoreBaselineBytes(baseDir, baseFiles, keep) {
         const full = path.join(ROOT, dir);
         if ( !fs.existsSync(full) ) { continue; }
         for ( const rel of listFiles(full).map(f => dir + f) ) {
-            if ( !baseSet.has(rel) ) { fs.rmSync(path.join(ROOT, rel)); removed++; }
+            if ( baseSet.has(rel) || NEVER_SHIP.includes(path.posix.basename(rel)) ) { continue; }
+            fs.rmSync(path.join(ROOT, rel));
+            removed++;
         }
     }
     return { restored, removed };

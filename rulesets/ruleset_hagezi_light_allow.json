@@ -1,19 +1,5 @@
 [
   {
-    "id": 443807,
-    "priority": 8002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "visitorlando.com"
-      ],
-      "urlFilter": "||tourism.visitorlando.com^",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
     "id": 1533793,
     "priority": 8002,
     "action": {
@@ -2285,6 +2271,20 @@
     }
   },
   {
+    "id": 1301111,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "ranker.com"
+      ],
+      "urlFilter": "||query1.petametrics.com/*&sdk=bc-jsonp",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 1759209,
     "priority": 8002,
     "action": {
@@ -2488,6 +2488,20 @@
         "joblo.com"
       ],
       "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 655440,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "lanacion.com.ar"
+      ],
+      "urlFilter": "||query1.petametrics.com/*&sdk=bc-jsonp",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -3586,6 +3600,28 @@
         "mixcloud.com"
       ],
       "urlFilter": "||pixel.quantserve.com/pixel^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 3754,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "||adblockanalytics.com/wp-banners.js|",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1019723,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "||adblockanalytics.com/ads.js|",
       "isUrlFilterCaseSensitive": false
     }
   },

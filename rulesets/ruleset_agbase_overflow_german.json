@@ -428,21 +428,6 @@
     },
     "condition": {
       "initiatorDomains": [
-        "echo24.de",
-        "motor-talk.de"
-      ],
-      "urlFilter": "||html-load.com^",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 29,
-    "priority": 10003,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "initiatorDomains": [
         "autobild.de",
         "bz-berlin.de",
         "computerbild.de",
@@ -466,7 +451,7 @@
     }
   },
   {
-    "id": 30,
+    "id": 29,
     "priority": 10003,
     "action": {
       "type": "block"
@@ -480,7 +465,7 @@
     }
   },
   {
-    "id": 31,
+    "id": 30,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -499,7 +484,7 @@
     }
   },
   {
-    "id": 32,
+    "id": 31,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -518,7 +503,7 @@
     }
   },
   {
-    "id": 33,
+    "id": 32,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -542,7 +527,7 @@
     }
   },
   {
-    "id": 34,
+    "id": 33,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -556,7 +541,7 @@
     }
   },
   {
-    "id": 35,
+    "id": 34,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -574,7 +559,7 @@
     }
   },
   {
-    "id": 36,
+    "id": 35,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -593,7 +578,7 @@
     }
   },
   {
-    "id": 37,
+    "id": 36,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -613,7 +598,7 @@
     }
   },
   {
-    "id": 38,
+    "id": 37,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -632,7 +617,7 @@
     }
   },
   {
-    "id": 39,
+    "id": 38,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -778,7 +763,7 @@
     }
   },
   {
-    "id": 40,
+    "id": 39,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -792,7 +777,7 @@
     }
   },
   {
-    "id": 41,
+    "id": 40,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -809,7 +794,7 @@
     }
   },
   {
-    "id": 42,
+    "id": 41,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -826,7 +811,7 @@
     }
   },
   {
-    "id": 43,
+    "id": 42,
     "priority": 10003,
     "action": {
       "type": "block"
@@ -840,7 +825,7 @@
     }
   },
   {
-    "id": 44,
+    "id": 43,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -854,7 +839,7 @@
     }
   },
   {
-    "id": 45,
+    "id": 44,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -871,7 +856,7 @@
     }
   },
   {
-    "id": 46,
+    "id": 45,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -885,7 +870,7 @@
     }
   },
   {
-    "id": 47,
+    "id": 46,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -899,7 +884,7 @@
     }
   },
   {
-    "id": 48,
+    "id": 47,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -914,7 +899,7 @@
     }
   },
   {
-    "id": 50,
+    "id": 49,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -928,7 +913,7 @@
     }
   },
   {
-    "id": 51,
+    "id": 50,
     "priority": 10000,
     "action": {
       "type": "block"

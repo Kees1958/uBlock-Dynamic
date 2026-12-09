@@ -510,40 +510,6 @@
     }
   },
   {
-    "id": 1152320,
-    "priority": 10003,
-    "action": {
-      "type": "redirect",
-      "redirect": {
-        "extensionPath": "/web_accessible_resources/noop.js"
-      }
-    },
-    "condition": {
-      "initiatorDomains": [
-        "allfaucet.xyz"
-      ],
-      "urlFilter": "||static.surfe.pro/js/net.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 1344060,
-    "priority": 10003,
-    "action": {
-      "type": "redirect",
-      "redirect": {
-        "extensionPath": "/web_accessible_resources/noop.js"
-      }
-    },
-    "condition": {
-      "initiatorDomains": [
-        "allfaucet.xyz"
-      ],
-      "urlFilter": "||googletagmanager.com/gtm.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
     "id": 1029843,
     "priority": 10001,
     "action": {

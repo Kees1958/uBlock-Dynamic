@@ -4,6 +4,11 @@ Short, per-release summary of what changed — no implementation detail.
 Lives in the project's docs (since 10.1.4 it is no longer shipped inside the
 extension). The full technical account is CHANGELOG_HISTORY.md.
 
+## 11.3.7
+- **Smaller download:** the extension package no longer carries a build record, the engineering manual and a
+  repository file it never used (about 0.6 MB less to download, 2.3 MB less installed).
+- **Filter lists updated** (8 December 2026).
+
 ## 11.3.6
 - **DPG Media sites (nu.nl, ad.nl …) are no longer handled automatically.** Hiding their privacy window made the
   site hang after a few visits, so uBD now leaves it to you: click it once yourself.

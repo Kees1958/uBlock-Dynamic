@@ -2297,8 +2297,8 @@ because the check that would have caught it was absent, not just skipped.
 
 **Rules:**
 - When a source tree is split into several artifacts, keep one explicit, versioned manifest of what belongs in each and
-  why each exclusion is deliberate — one place a fresh session reads first (`tools/package-release.mjs` and
-  `tools/package-release-state.json`).
+  why each exclusion is deliberate — one place a fresh session reads first (`tools/package-release.mjs`, its
+  never-shipped list `tools/build/release-files.mjs` and `tools/package-release-state.json`).
 - Before working from an uploaded zip, check whether it declares itself partial. If its completeness is unknown, say so
   and ask.
 - A partial export is never a new primary copy: the next full release reconciles it against the last complete tree.
@@ -2307,9 +2307,9 @@ because the check that would have caught it was absent, not just skipped.
 
 | Zip | Contents | Goes to |
 |---|---|---|
-| `uBlock-Stripped-Dynamic-<version>-extension.zip` | Runtime code only — everything the manifest declares or the code imports, plus the files a user or licence needs, declared once in `tools/package-release.mjs`: `LICENSE.txt` and `THIRD_PARTY_LICENSES.md`. No project-history documentation (guarded, not checked by hand). | Chrome Web Store |
-| `uBlock-Stripped-Dynamic-tools-<version>.zip` | Build, verification, lint and test suite (`tools/*.mjs`, `package.json`, `package-lock.json`, `eslint.config.mjs`, tool configs). Needed to regenerate filter lists and run the suite. | Never uploaded |
-| `uBlock-Stripped-Dynamic-<version>-docs.zip` | `CHANGELOG.md`, `CHANGELOG_HISTORY.md`, `ARCHITECTURE.md`, `PRIVACY_POLICY.md`, the style guides, this manual, other project-history files. | Never uploaded |
+| `uBlock-Stripped-Dynamic-<version>-extension.zip` | Runtime code only — everything the manifest declares or the code imports, plus the files a user or licence needs, declared once in `tools/package-release.mjs`: `LICENSE.txt` and `THIRD_PARTY_LICENSES.md`. No project-history documentation and no build-time record or report (`NEVER_SHIP`, e.g. `rulesets/ag-scriptlets-rules.json`) — guarded, not checked by hand. | Chrome Web Store |
+| `uBlock-Stripped-Dynamic-tools-<version>.zip` | Build, verification, lint and test suite (`tools/*.mjs`, `package.json`, `package-lock.json`, `eslint.config.mjs`, tool configs, `.gitignore`). Needed to regenerate filter lists and run the suite. | Never uploaded |
+| `uBlock-Stripped-Dynamic-<version>-docs.zip` | `CHANGELOG.md`, `CHANGELOG_HISTORY.md`, `ARCHITECTURE.md`, `PRIVACY_POLICY.md`, the style guides, this manual, the engineering manual PDF, other project-history files. | Never uploaded |
 
 - **Neither changelog is inside the extension zip (since 10.1.4):** every release edits them, and an edited file inside
   the package disqualifies Chrome Web Store skip-review.

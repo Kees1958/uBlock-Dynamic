@@ -38,7 +38,7 @@ import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 import { execFileSync } from 'child_process';
 import { readFileSync } from 'fs';
-import { REGEX_SUPPORT_CONFIG } from './build/regex-support.mjs';
+import { NEVER_SHIP } from './build/release-files.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -174,10 +174,13 @@ const TOOLS_ROOT_FILES = [
     'knip.jsonc',
     '.depcheckrc.json',
     '.stylelintrc.mjs',
+    // (11.3.7) Git's ignore list — repository tooling, not part of the extension (it used to fall through to the
+    // extension zip by default).
+    '.gitignore',
 ];
 const TOOLS_DIR = 'tools'; // entire directory, every file in it
 
-// (10.5.0) Non-root doc files — live outside ROOT's top level, so they can't go in DOC_FILES above
+// (10.5.0) Doc files that are not root-level *.md (nested paths; 11.3.7: also a root non-md doc) — so they can't go in DOC_FILES above
 // (guardInit()'s drift check compares DOC_FILES against root-level *.md files only; a nested or
 // non-md path there would break that comparison). Declared separately, same "ships in docs.zip" intent,
 // and merged into docSet alongside DOC_FILES in resolveArtifactFiles() below.
@@ -195,6 +198,9 @@ const DOCS_EXTRA_FILES = [
     // (11.0.4) Notes on vendor/autoconsent's licence split — present in the GitHub repo; project
     // documentation, never part of the Chrome Web Store upload (the MPL LICENSE file itself still ships).
     path.join('vendor', 'autoconsent', 'README.md'),
+    // (11.3.7) The engineering manual — project documentation at the repo root, but not a .md file, so DOC_FILES (root
+    // *.md only, see guardInit()'s drift check) cannot hold it; it used to fall through to the extension zip.
+    'Engineering_Manual_v15.pdf',
 ];
 
 // LICENSE.txt deliberately ships in the EXTENSION zip, not docs — it's a
@@ -204,73 +210,8 @@ const DOCS_EXTRA_FILES = [
 // puts it in the extension by default. (A `LICENSE_FILE` constant that
 // nothing read used to sit here — removed in 9.7.3 as dead code.)
 
-// Directories/files that exist in the working tree but must never be
-// staged into ANY release zip (build output, installed deps, git
-// metadata, editor state). Checked by guardClearStaging() and by the
-// extension-stage leak guard.
-const NEVER_SHIP = [
-    'node_modules', '.git', 'dist', 'test-fixtures',
-    '.DS_Store',
-    // package-release-state.json REMOVED from this list (10.5.0) — it now ships in docs.zip, see
-    // DOCS_EXTRA_FILES above.
-    // Standard coverage-tool output directory (e.g. c8's default). Not
-    // wired into this project's own tooling as of this writing, but
-    // excluded defensively — a real incident during dev-sandbox
-    // exploration left a stray coverage/ dir on disk that would
-    // otherwise have silently swept into the extension zip (nothing in
-    // DOC_FILES/TOOLS_ROOT_FILES/TOOLS_DIR claimed it, so
-    // resolveArtifactFiles()'s extension catch-all took it).
-    'coverage',
-    // Chrome's OWN compiled cache of the DNR rulesets this extension
-    // declares — not source, not something the code loads. Chrome
-    // creates and persists it under the browser-reserved `_metadata`
-    // folder the moment it loads `rulesets/*.json` (unpacked or
-    // packed), and regenerates it identically on the next load if
-    // absent. Confirmed via Chromium's own source docs (declarative_net_
-    // request/README) and a live Chromium-extensions report that
-    // including it in a Web Store upload can itself trigger a warning/
-    // error. Matched by basename only, at any depth — this does NOT
-    // exclude the rest of `_metadata/`, since that folder name is
-    // Chrome-reserved and could hold something else in a future Chrome
-    // version; only this specific, confirmed-safe-to-drop subfolder is
-    // excluded.
-    'generated_indexed_rulesets',
-    // tools/build-rulesets.mjs's own build-time diagnostic report (every
-    // $badfilter line dropped from a regular filter list this run, for
-    // manual review — see that script's own comment). Regenerated fresh
-    // on every build run, meant to be read by whoever ran the build, not
-    // shipped anywhere — same "not source, not something the code loads"
-    // reasoning as generated_indexed_rulesets above. Real incident: this
-    // leaked into the extension zip (Chrome Web Store upload) the first
-    // time this report existed, caught by inspecting the zip contents
-    // before finalizing the release rather than by any automated guard —
-    // exactly the kind of stray-root-file gap the coverage/ incident
-    // above already warns this project is prone to.
-    'dropped-badfilters.txt',
-    // Same category, same reasoning, added alongside this session's new
-    // [$domain=...] generic-cosmetic-qualifier reporting (see CHANGELOG,
-    // AdGuard Base blacklist-model rearchitecture) — a second build-time
-    // diagnostic report that didn't exist when the incident above was
-    // fixed, and would otherwise repeat it identically.
-    'dropped-generic-domain-qualifiers.txt',
-    // Same category, same reasoning, added alongside this session's
-    // $domain=example.* wildcard-token handling (BUGREPORT-domain-
-    // wildcard-invalid-dnr-rules.md) — two more build-time-only diagnostic
-    // reports that would otherwise repeat the exact same leak incident.
-    'dropped-wildcard-domains.txt',
-    'expanded-wildcard-domains.txt',
-    // Same category (10.1.7): build-time report of scriptlet rule lines
-    // whose scope ([$path=..]/[$url=..] bracket scopes, ~negated hosts)
-    // cannot be a dispatch key. Must never reach the Chrome Web Store zip.
-    'dropped-unsupported-scriptlet-scopes.txt',
-    'dropped-unsupported-list-lines.txt',
-    // Same category (10.4.6): rules the scriptlet policy refused (js/data/scriptlet-policy.js). Never in the Store zip.
-    'dropped-policy-scriptlets.txt',
-    // Same category (11.1.4): rules a list marks as meant for another platform (tools/build/list-directives.mjs).
-    'dropped-platform-rules.txt',
-    // Same category (10.7.6): regexFilter rules Chrome refused or could not verify (tools/build/regex-support.mjs).
-    REGEX_SUPPORT_CONFIG.REPORT_FILE,
-];
+// NEVER_SHIP (files/folders never staged into ANY release zip) lives in ./build/release-files.mjs — shared with
+// tools/build-safe-filters.mjs, which must not delete those files from the working tree either.
 
 // Where dist output goes.
 const DIST_DIR = path.join(ROOT, 'dist');
@@ -692,8 +633,9 @@ async function main() {
             // (10.5.0) — TOOLS_DIR already covers package-release-state.json structurally (it lives
             // under tools/, and the whole directory is forbidden here), but listing the basename
             // explicitly keeps this guard legible on its own, not dependent on that other file's path.
+            // (11.3.7) NEVER_SHIP too: listAllFiles() already skips those, this proves it on the staged tree.
             const forbiddenInExtension = new Set(
-                [ ...DOC_FILES, ...TOOLS_ROOT_FILES, TOOLS_DIR, ...DOCS_EXTRA_FILES.map(f => path.basename(f)) ]
+                [ ...DOC_FILES, ...TOOLS_ROOT_FILES, TOOLS_DIR, ...DOCS_EXTRA_FILES.map(f => path.basename(f)), ...NEVER_SHIP ]
             );
             await guardNoLeakedFiles(stageSubdir, forbiddenInExtension, 'extension');
         }

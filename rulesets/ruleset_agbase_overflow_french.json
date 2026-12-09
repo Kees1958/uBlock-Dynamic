@@ -326,20 +326,6 @@
     },
     "condition": {
       "initiatorDomains": [
-        "meteo60.fr"
-      ],
-      "urlFilter": "||html-load.com^",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 23,
-    "priority": 10003,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "initiatorDomains": [
         "capital.fr",
         "cotemaison.fr",
         "geo.fr",
@@ -355,7 +341,7 @@
     }
   },
   {
-    "id": 24,
+    "id": 23,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -380,7 +366,7 @@
     }
   },
   {
-    "id": 25,
+    "id": 24,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -394,7 +380,7 @@
     }
   },
   {
-    "id": 26,
+    "id": 25,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -413,7 +399,7 @@
     }
   },
   {
-    "id": 27,
+    "id": 26,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -430,7 +416,7 @@
     }
   },
   {
-    "id": 28,
+    "id": 27,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -459,7 +445,7 @@
     }
   },
   {
-    "id": 29,
+    "id": 28,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -605,7 +591,7 @@
     }
   },
   {
-    "id": 30,
+    "id": 29,
     "priority": 10003,
     "action": {
       "type": "block"
@@ -619,7 +605,7 @@
     }
   },
   {
-    "id": 31,
+    "id": 30,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -636,7 +622,7 @@
     }
   },
   {
-    "id": 32,
+    "id": 31,
     "priority": 10000,
     "action": {
       "type": "block"

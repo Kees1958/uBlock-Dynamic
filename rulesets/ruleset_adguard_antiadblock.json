@@ -461,6 +461,34 @@
     }
   },
   {
+    "id": 99780,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "mega4upload.net"
+      ],
+      "urlFilter": "||mega4upload.net/*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1051743,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "mega4upload.net"
+      ],
+      "urlFilter": "||mega4upload.net/*.php",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 84532,
     "priority": 10002,
     "action": {
@@ -824,20 +852,6 @@
         "cloudfam.io"
       ],
       "urlFilter": "||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 1522486,
-    "priority": 10002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "resourceTypes": [
-        "script"
-      ],
-      "urlFilter": "||ashesofcreation.com/show-ad.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -16290,6 +16304,17 @@
     }
   },
   {
+    "id": 594954,
+    "priority": 10003,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||mega4upload.net/js/dlcheck.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 1085315,
     "priority": 10000,
     "action": {
@@ -20005,7 +20030,7 @@
     }
   },
   {
-    "id": 798985,
+    "id": 1590671,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -20013,6 +20038,7 @@
     "condition": {
       "initiatorDomains": [
         "kompas.com",
+        "ldplayer.net",
         "op.gg",
         "telecomtalk.info"
       ],

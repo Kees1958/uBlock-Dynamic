@@ -881,6 +881,24 @@
     }
   },
   {
+    "id": 1190858,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "domainType": "firstParty",
+      "initiatorDomains": [
+        "filecatchers.com"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "regexFilter": "^https:\\/\\/[a-z0-9][a-z0-9][a-z0-9][a-z0-9][a-z0-9]\\.[a-z]+\\.[a-z]+\\/.+\\.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 760551,
     "priority": 10000,
     "action": {
