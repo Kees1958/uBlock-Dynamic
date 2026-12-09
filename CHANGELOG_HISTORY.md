@@ -17,6 +17,15 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
+## 11.3.9 — Ad leftover remover: joined ad words (owner 2026-12-09)
+
+- `AD_PLACEHOLDER_WORDS` (js/data/ad-cleaner.js and its page-script copy js/scripting/ad-cleaner.js, kept equal by
+  tools/test-ad-cleaner.mjs) gains `adbanner`, `adbanners`, `adslots`, `adcontainers`. Names are split at every
+  non-letter-or-digit and at camelCase humps, so `ad-slot`, `ad-banner`, `ad-container`, `adSlot` already matched via
+  `ad`; only the joined lower-case spellings were missed. Placeholder check only — SPONSORED_BOX_WORDS (boxes with
+  content) unchanged, since "ad" words are too common there. EasyList general hide (`easylist_general_hide.txt`) was
+  already a source of the cleaner's selector data (tools/build/ad-cleaner-sources.mjs, ~13,300 selectors); no change.
+
 ## 11.3.8 — (tools 3.0.33) uBD block page removed; review M1/L1/L2/L3; filter update (owner 2026-12-09)
 Owner's report: when Google Safe Browsing blocks a site, uBD showed its own $all / $document block page. Cause: Chrome's
 Safe Browsing navigation throttle cancels the page with net::ERR_BLOCKED_BY_CLIENT (Chromium

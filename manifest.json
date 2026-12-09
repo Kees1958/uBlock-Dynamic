@@ -392,7 +392,7 @@
     "webRequest"
   ],
   "short_name": "uBlock Dynamic",
-  "version": "11.3.8",
+  "version": "11.3.9",
   "web_accessible_resources": [
     {
       "resources": [

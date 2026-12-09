@@ -4,6 +4,10 @@ Short, per-release summary of what changed — no implementation detail.
 Lives in the project's docs (since 10.1.4 it is no longer shipped inside the
 extension). The full technical account is CHANGELOG_HISTORY.md.
 
+## 11.3.9
+- **Ad leftover remover recognises more empty ad boxes:** names written as one word (adbanner, adslots, adcontainers)
+  now count as ad names too. ad-slot, ad-banner and ad-container were already recognised.
+
 ## 11.3.8
 - **Chrome's Safe Browsing warning is no longer covered by uBD's block page.** Chrome blocks a dangerous site with the
   same signal uBD uses, so uBD showed its own page instead of Google's warning. uBD's block page is gone: a page uBD

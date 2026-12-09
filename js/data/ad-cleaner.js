@@ -106,9 +106,11 @@ export function isAdCleanerSiteExempt(hostname, exemptSites) {
 // label is. Keeping one for the site saves a selector of one of the shapes below, built from that ad word, never from a
 // generated class name.
 // Whole tokens of id / class / data-* names and values (split at every non-letter-or-digit and at camelCase humps).
+// (11.3.9, owner 2026-12-09) + adbanner(s), adslots, adcontainers: joined spellings; ad-slot / ad-banner match via 'ad'.
 export const AD_PLACEHOLDER_WORDS = Object.freeze([
     'ad', 'ads', 'adv', 'advert', 'adverts', 'advertisement', 'advertising', 'advertentie', 'advertenties',
     'adslot', 'adunit', 'adcontainer', 'adwrapper', 'adbox', 'adspace', 'dfp', 'gpt', 'sponsor', 'sponsored',
+    'adbanner', 'adbanners', 'adslots', 'adcontainers',
     'anzeige', 'werbung', 'reklame', 'reklama', 'publicite', 'publicidad', 'pubblicita',
     'sponsorship', 'promoted', 'advertorial', 'gesponsord', 'gesponsert',
 ]);

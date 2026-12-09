@@ -81,9 +81,11 @@ const LOG_PREFIX = '[uBlock-Dynamic] ad leftover cleaner:';
 
 // ── (11.2.0) Empty ad placeholders — config ───────────────────────────────────────────────────────────────────────────
 // MIRROR of js/data/ad-cleaner.js AD_PLACEHOLDER_WORDS / AD_PLACEHOLDER_LABELS — proven equal by tools/test-ad-cleaner.mjs.
+// (11.3.9, owner 2026-12-09) + adbanner(s), adslots, adcontainers: joined spellings; ad-slot / ad-banner match via 'ad'.
 const AD_PLACEHOLDER_WORDS = Object.freeze([
     'ad', 'ads', 'adv', 'advert', 'adverts', 'advertisement', 'advertising', 'advertentie', 'advertenties',
     'adslot', 'adunit', 'adcontainer', 'adwrapper', 'adbox', 'adspace', 'dfp', 'gpt', 'sponsor', 'sponsored',
+    'adbanner', 'adbanners', 'adslots', 'adcontainers',
     'anzeige', 'werbung', 'reklame', 'reklama', 'publicite', 'publicidad', 'pubblicita',
     'sponsorship', 'promoted', 'advertorial', 'gesponsord', 'gesponsert',
 ]);
