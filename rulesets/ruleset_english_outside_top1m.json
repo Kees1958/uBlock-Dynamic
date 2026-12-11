@@ -1247,6 +1247,23 @@
     }
   },
   {
+    "id": 59025,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "babygaga.com",
+        "backyardboss.net",
+        "moms.com",
+        "pocketnow.com"
+      ],
+      "urlFilter": "/assets/js/abb.*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 840376,
     "priority": 10000,
     "action": {

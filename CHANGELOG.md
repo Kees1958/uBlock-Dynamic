@@ -4,6 +4,11 @@ Short, per-release summary of what changed — no implementation detail.
 Lives in the project's docs (since 10.1.4 it is no longer shipped inside the
 extension). The full technical account is CHANGELOG_HISTORY.md.
 
+## 11.3.11
+- **Filter lists updated** (11 December 2026).
+- **AdGuard's scriptlet library updated to 3.0.0.** Cookie and storage settings accept more values, and the AdSense
+  stand-in fills ad boxes a page adds later. The Import ABP box gains 13 new scriptlets.
+
 ## 11.3.10
 - **Ad & cookie leftover cleaner no longer accepts cookie banners.** It now hides the banner with the site's own
   "deny" rules and clicks nothing, so your cookie choice is never changed. Sites such as CNN reloaded after the

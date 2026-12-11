@@ -9,13 +9,13 @@
     "id": "ruleset_annoyances",
     "specificDataFile": "rulesets/ruleset_annoyances-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_annoyances-cosmetic-loader.js",
-    "v": "voxe81"
+    "v": "zn4z6l"
   },
   {
     "id": "ruleset_adguard_base",
     "specificDataFile": "rulesets/ruleset_adguard_base-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_adguard_base-cosmetic-loader.js",
-    "v": "7nlfuy"
+    "v": "glp2bh"
   },
   {
     "id": "ruleset_agbase_overflow_dutch",
@@ -105,13 +105,13 @@
     "id": "ruleset_adguard_german",
     "specificDataFile": "rulesets/ruleset_adguard_german-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_adguard_german-cosmetic-loader.js",
-    "v": "bwo15z"
+    "v": "1s3gain"
   },
   {
     "id": "ruleset_adguard_french",
     "specificDataFile": "rulesets/ruleset_adguard_french-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_adguard_french-cosmetic-loader.js",
-    "v": "uxo671"
+    "v": "1102azh"
   },
   {
     "id": "ruleset_adguard_spanish",
@@ -171,13 +171,13 @@
     "id": "ruleset_adguard_antiadblock",
     "specificDataFile": "rulesets/ruleset_adguard_antiadblock-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_adguard_antiadblock-cosmetic-loader.js",
-    "v": "pefgyy"
+    "v": "1vya83a"
   },
   {
     "id": "ruleset_english_outside_top1m",
     "specificDataFile": "rulesets/ruleset_english_outside_top1m-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_english_outside_top1m-cosmetic-loader.js",
-    "v": "11abc6d"
+    "v": "xl07l0"
   },
   {
     "id": "ruleset_antiadmiral",

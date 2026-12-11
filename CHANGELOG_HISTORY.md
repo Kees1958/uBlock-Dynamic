@@ -17,6 +17,18 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
+## 11.3.11 — Filter update; @adguard/scriptlets 2.6.0 → 3.0.0 (owner 2026-12-11)
+- Filter update 2026-12-11 (`tools/build-rulesets.mjs`, all lists refreshed). 9 attention items: the 8 routine ones
+  plus the scriptlet library update below.
+- @adguard/scriptlets 2.6.0 → 3.0.0 (released 2026-12-10). Major version → scriptlet audit first (owner's choice):
+  SCRIPTLET_AUDIT.md, 11.3.11 entry. Shipped behaviour changes only for the setters (value list widened; no shipped rule
+  uses a new value) and `googlesyndication-adsbygoogle` (1 rule). 13 new scriptlets, used by no list, offered in the
+  Import ABP box (`js/generated/custom-scriptlets/` regenerated and renumbered). Open for the owner: `cxense` in the
+  Import ABP box (it fetches api.cxense.com itself); `TWIN_VALUE_RE` could map more trusted setters now.
+- Quick checks run: scriptlet args/uBO args/uBO patches/remove-node-text/site scope, project-scriptlet shipping,
+  dispatch layout, DNR limits/ID ranges/static IDs/regex/priority order, unsafe split, JSON syntax, annoyances source,
+  Anti-Admiral sections. Browser (e2e) tests not run.
+
 ## 11.3.10 — Ad & cookie leftover cleaner: deny rules only, reload after Apply (owner 2026-12-09)
 
 **Why.** Owner's report (and two MalwareTips users): on CNN the cleaner's panel vanished before Apply in 11.3.7/11.3.8,

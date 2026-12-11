@@ -1,4 +1,4 @@
-Dropped $badfilter lines — 2026-12-09
+Dropped $badfilter lines — 2026-12-11
 169 total. Each was found in a regular filter list (NOT the
 badfilter-quick-fixes list, which converts these to allow rules instead of
 dropping them) and intentionally NOT auto-applied — review and, if you agree

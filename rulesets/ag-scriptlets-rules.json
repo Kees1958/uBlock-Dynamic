@@ -8965,6 +8965,7 @@
   {
     "hostnames": [
       "sexallarab.com",
+      "4gay.fans",
       "str-cash.xyz",
       "cum.st",
       "gaystream.pw",
@@ -9039,6 +9040,7 @@
   {
     "hostnames": [
       "sexallarab.com",
+      "4gay.fans",
       "str-cash.xyz",
       "toon34.com",
       "supjav1.live",
@@ -21490,7 +21492,7 @@
   },
   {
     "hostnames": [
-      "loritrainingstate.com",
+      "juliaeachsomeone.com",
       "claireguessthousand.com",
       "rebeccasciencestreet.com",
       "nicholasbreakplan.com",
@@ -21581,7 +21583,7 @@
   },
   {
     "hostnames": [
-      "loritrainingstate.com",
+      "juliaeachsomeone.com",
       "claireguessthousand.com",
       "rebeccasciencestreet.com",
       "nicholasbreakplan.com",
@@ -21606,6 +21608,7 @@
       "walterprettytheir.com",
       "christopheruntilpoint.com",
       "doujinantena.top",
+      "doujinantena.net",
       "kimochi.info",
       "sxyprn.net",
       "sxyprn.com",
@@ -24722,6 +24725,40 @@
     ],
     "name": "json-prune",
     "args": [
+      "$..[?(@.call_to_action_text)]"
+    ],
+    "ruleset": "ruleset_adguard_base"
+  },
+  {
+    "hostnames": [
+      "pinterest.*"
+    ],
+    "name": "json-prune-fetch-response",
+    "args": [
+      "$..[?(@.call_to_action_text)]",
+      "",
+      "UserHomefeedResource"
+    ],
+    "ruleset": "ruleset_adguard_base"
+  },
+  {
+    "hostnames": [
+      "pinterest.*"
+    ],
+    "name": "json-prune-xhr-response",
+    "args": [
+      "$..[?(@.board.privacy==\"protected\")]",
+      "",
+      "RelatedModulesResource"
+    ],
+    "ruleset": "ruleset_adguard_base"
+  },
+  {
+    "hostnames": [
+      "pinterest.*"
+    ],
+    "name": "json-prune",
+    "args": [
       "resource_response.data.[-].ad_data"
     ],
     "ruleset": "ruleset_adguard_base"
@@ -24733,20 +24770,6 @@
     "name": "json-prune",
     "args": [
       "$..data.*[?(@.is_promoted==true || @.story_pin_data.has_affiliate_products==true)]"
-    ],
-    "ruleset": "ruleset_adguard_base"
-  },
-  {
-    "hostnames": [
-      "pinterest.*"
-    ],
-    "name": "trusted-json-set",
-    "args": [
-      "Object.keys",
-      "$.data[?(@.type==\"pin\" && @.is_promoted==true)]",
-      "$remove$",
-      "",
-      "arg:0"
     ],
     "ruleset": "ruleset_adguard_base"
   },
@@ -29857,6 +29880,7 @@
   },
   {
     "hostnames": [
+      "walesonline.co.uk",
       "leeds-live.co.uk"
     ],
     "name": "abort-current-inline-script",
@@ -31497,6 +31521,50 @@
   },
   {
     "hostnames": [
+      "hooporn.com"
+    ],
+    "name": "prevent-addEventListener",
+    "args": [
+      "click",
+      "window[_0x"
+    ],
+    "ruleset": "ruleset_adguard_base"
+  },
+  {
+    "hostnames": [
+      "4gay.fans"
+    ],
+    "name": "trusted-click-element",
+    "args": [
+      "span.overlay-close > button.btn-close",
+      "",
+      "1000"
+    ],
+    "ruleset": "ruleset_adguard_base"
+  },
+  {
+    "hostnames": [
+      "isbfga.store"
+    ],
+    "name": "prevent-addEventListener",
+    "args": [
+      "click",
+      "/popup/i"
+    ],
+    "ruleset": "ruleset_adguard_base"
+  },
+  {
+    "hostnames": [
+      "vidhigh-play.com"
+    ],
+    "name": "json-prune",
+    "args": [
+      "stream.ads"
+    ],
+    "ruleset": "ruleset_adguard_base"
+  },
+  {
+    "hostnames": [
       "dzapk.com"
     ],
     "name": "prevent-addEventListener",
@@ -31709,6 +31777,7 @@
   },
   {
     "hostnames": [
+      "goqbiqgfas.com",
       "vidara.to",
       "net11.cc",
       "oisauh.com",
@@ -44511,6 +44580,17 @@
     "args": [
       "tie.ad_blocker_detector",
       ""
+    ],
+    "ruleset": "ruleset_adguard_german"
+  },
+  {
+    "hostnames": [
+      "autto.at"
+    ],
+    "name": "prevent-setTimeout",
+    "args": [
+      "alert",
+      "200"
     ],
     "ruleset": "ruleset_adguard_german"
   },
@@ -59192,6 +59272,17 @@
   },
   {
     "hostnames": [
+      "exeygo.com"
+    ],
+    "name": "prevent-element-src-loading",
+    "args": [
+      "script",
+      "/cleverwebserver\\.com|vaudona\\.com|adsboosters\\.xyz/"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
       "topnewsshow.com",
       "racefans.net",
       "foxaholic.com",
@@ -59243,6 +59334,7 @@
   },
   {
     "hostnames": [
+      "fapgoat.com",
       "thothd.com",
       "thothd.*",
       "camhub.one",
@@ -59261,6 +59353,7 @@
   },
   {
     "hostnames": [
+      "fapgoat.com",
       "camgirlfap.com",
       "camfoxes.tv",
       "boysxclusive.com",
@@ -60773,13 +60866,13 @@
       "aii.sh",
       "srnky.com",
       "clksz.com",
-      "fcportables.com",
-      "intercelestial.com"
+      "fcportables.com"
     ],
-    "name": "set-constant",
+    "name": "trusted-set-constant",
     "args": [
-      "navigator.webdriver",
-      "true"
+      "navigator.userAgent",
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 Lighthouse",
+      "/^(?![\\s\\S]*\\/cdn-cgi\\/)[\\s\\S]*(?:fast-down\\.com|lnbzi\\.com|linegee\\.net|aii\\.sh|srnky\\.com|clksz\\.com|fcportables\\.com)/"
     ],
     "ruleset": "ruleset_adguard_antiadblock"
   },
@@ -61980,6 +62073,7 @@
   },
   {
     "hostnames": [
+      "fapgoat.com",
       "camwhores.tv"
     ],
     "name": "set-constant",
@@ -61991,6 +62085,7 @@
   },
   {
     "hostnames": [
+      "fapgoat.com",
       "camwhores.tv"
     ],
     "name": "set-constant",
@@ -62458,8 +62553,30 @@
     ],
     "name": "set-constant",
     "args": [
-      "_carbonads",
-      "emptyObj"
+      "_carbonads.refresh",
+      "noopFunc"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "jsfiddle.net"
+    ],
+    "name": "set-constant",
+    "args": [
+      "_carbonads.reload",
+      "noopFunc"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "jsfiddle.net"
+    ],
+    "name": "trusted-set-constant",
+    "args": [
+      "ethicalads",
+      "{\"wait\":Promise.resolve([{}]),\"reload\":()=>{}}"
     ],
     "ruleset": "ruleset_adguard_antiadblock"
   },
@@ -66587,6 +66704,27 @@
     "args": [
       "load",
       "creativeLoaded-"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "upfilesgo.com"
+    ],
+    "name": "prevent-fetch",
+    "args": [
+      "mode:no-cors"
+    ],
+    "ruleset": "ruleset_adguard_antiadblock"
+  },
+  {
+    "hostnames": [
+      "upfilesgo.com"
+    ],
+    "name": "prevent-element-src-loading",
+    "args": [
+      "script",
+      "/cleverwebserver\\.com|vaudona\\.com|adsboosters\\.xyz/"
     ],
     "ruleset": "ruleset_adguard_antiadblock"
   },
@@ -78437,6 +78575,18 @@
   },
   {
     "hostnames": [
+      "vidhigh-play.com"
+    ],
+    "name": "trusted-replace-fetch-response",
+    "args": [
+      "\"allow_adblock\":false",
+      "\"allow_adblock\":true",
+      "api/stream"
+    ],
+    "ruleset": "ruleset_english_outside_top1m"
+  },
+  {
+    "hostnames": [
       "filecatchers.com"
     ],
     "name": "abort-current-inline-script",
@@ -78808,10 +78958,11 @@
       "fast-down.com",
       "linegee.net"
     ],
-    "name": "set-constant",
+    "name": "trusted-set-constant",
     "args": [
-      "navigator.webdriver",
-      "true"
+      "navigator.userAgent",
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 Lighthouse",
+      "/^(?![\\s\\S]*\\/cdn-cgi\\/)[\\s\\S]*(?:fast-down\\.com|lnbzi\\.com|linegee\\.net|aii\\.sh|srnky\\.com|clksz\\.com|fcportables\\.com)/"
     ],
     "ruleset": "ruleset_english_outside_top1m"
   },
@@ -87377,7 +87528,7 @@
   },
   {
     "hostnames": [
-      "loritrainingstate.com",
+      "juliaeachsomeone.com",
       "claireguessthousand.com",
       "rebeccasciencestreet.com",
       "nicholasbreakplan.com",
@@ -87463,7 +87614,7 @@
   },
   {
     "hostnames": [
-      "loritrainingstate.com",
+      "juliaeachsomeone.com",
       "claireguessthousand.com",
       "rebeccasciencestreet.com",
       "nicholasbreakplan.com",
@@ -92237,6 +92388,7 @@
       "buchstaben.com",
       "calculatorsoup.com",
       "canuckaudiomart.com",
+      "chamsko.pl",
       "chloeting.com",
       "collinsdictionary.com",
       "convertcase.net",
@@ -92357,6 +92509,7 @@
       "adrenaline.com.br",
       "automobile-catalog.com",
       "calculatorsoup.com",
+      "chamsko.pl",
       "culturequizz.com",
       "dictionary.cambridge.org",
       "eponuda.com",
@@ -92391,6 +92544,7 @@
       "automobile-catalog.com",
       "base64decode.org",
       "calculatorsoup.com",
+      "chamsko.pl",
       "culturequizz.com",
       "dictionary.cambridge.org",
       "eponuda.com",

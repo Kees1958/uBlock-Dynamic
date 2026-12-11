@@ -4665,6 +4665,21 @@
     }
   },
   {
+    "id": 455772,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "officedepot.com",
+        "shop.lego.com"
+      ],
+      "urlFilter": "||static.atgsvcs.com/js/atgsvcs.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 1378151,
     "priority": 8002,
     "action": {

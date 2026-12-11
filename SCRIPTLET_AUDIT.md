@@ -4,6 +4,29 @@ Standing record of the scriptlet audit required at every major version (programm
 semantics audit at every major version"). Newest audit on top. Each finding: what differs, which rules, what it does
 to the user, and its status.
 
+## 11.3.11 — @adguard/scriptlets 2.6.0 → 3.0.0 (owner's request 2026-12-11, filter update)
+
+**Scope.** The 2026-12-11 build; @adguard/scriptlets 3.0.0 (released 2026-12-10) against 2.6.0, function by function
+(`dist/scriptlets.corelibs.json` of both npm tarballs) and against AdGuard's own CHANGELOG for 3.0.0. Major only because
+of a Node.js engine requirement (≥ 22.23.5, CVE-2026-111497) and `@adguard/agtree` 5.0.0 — neither reaches the extension.
+
+**Changed functions:** `googlesyndication-adsbygoogle`, `prebid`, `set-cookie`, `set-cookie-reload`,
+`set-local-storage-item`, `set-session-storage-item`. None removed. 13 new: adobe-analytics, adobe-tags, adobe-target,
+adobe-visitor, chartbeat, cxense, jad, kameleoon, optimizely, piano-analytics, sensors-analytics, vwo, wurfl.
+
+| # | Finding | Rules | Effect for the user | Status |
+|---|---|---|---|---|
+| 1 | Setters accept more values (uBO's words such as `agree`/`dismiss`, quoted values, negatives to −32767, `[]` `{}` `""` for storage), still a fixed list | set-cookie 261, set-local-storage-item 50, set-session-storage-item 26, set-cookie-reload 22 | None: every value the shipped rules use was already accepted by 2.6.0 (true/false/yes/no/ok/1/2/0/… /emptyObj/$remove$/disabled/hide). No fetch, eval or element creation in any setter | Checked, no change |
+| 2 | `googlesyndication-adsbygoogle` now also fills placeholders added later and sets `data-ad-status="filled"` | 1 (tempgmailer.com, English outside top 1M) | Anti-adblock checks on that site see a filled ad box. No network, eval or script element | Checked, no change |
+| 3 | `prebid` mock extended | 0 | None (no shipped rule) | Checked |
+| 4 | 13 new scriptlets: no shipped list rule uses them; they reach users only through the Import ABP box (one file per scriptlet, `js/generated/custom-scriptlets/`) | 0 | A user can now write rules with them. `cxense` fetches `api.cxense.com` and the page's own search/widget data itself (credentials omitted, no referrer, no redirects; content inserted as text/links/blob images, never as script) | Open — owner decides whether `cxense` stays offered in the Import ABP box |
+| 5 | Trusted-setter → safe-twin mapping (`js/data/scriptlet-policy.js` `TWIN_VALUE_RE`) still only maps plain words and numbers; 3.0.0's twins now also take `[]` `{}` `""` and quoted values | 0 changed (37 replacements, same as 2026-12-09) | Some trusted uAssets lines that a twin could now run safely stay dropped | Open — possible improvement, proposal only |
+
+**Checked and equal.** No other shipped function changed; uBD's own redirect resources (`web_accessible_resources/`) are
+not AdGuard's files and are untouched; uBO-name mapping and argument tests pass (test-scriptlet-args,
+test-ubo-scriptlet-args, test-ubo-patch-scriptlets, test-remove-node-text, test-scriptlet-site-scope,
+check-project-scriptlets-shipping, check-scriptlet-dispatch-layout). Real-Chrome scriptlet suite not run.
+
 ## 11.1.6 — first full audit (owner's request 2026-11-28, after the Fox News / Admiral report)
 
 **Scope.** 6,803 scriptlet rules, 93 scriptlet names, in the shipped lists of the 2026-11-28 build; @adguard/scriptlets
