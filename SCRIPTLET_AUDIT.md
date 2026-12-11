@@ -4,6 +4,49 @@ Standing record of the scriptlet audit required at every major version (programm
 semantics audit at every major version"). Newest audit on top. Each finding: what differs, which rules, what it does
 to the user, and its status.
 
+## To be monitored
+
+Things deliberately left as they are, with the reason, and what would make us act. Reviewed at every full filter
+build and at every scriptlet audit.
+
+### M1 — `cxense` scriptlet (AdGuard 3.0.0) — decided 2026-12-11: no change, monitor
+
+**What it is.** Cxense (now Piano) is a tracking and personalisation service on news sites; its `cx.js` both tracks and
+runs the site's search box and "recommended articles" boxes. Our lists block `cxense.com` (AdGuard Tracking servers and
+others), so those boxes break. The scriptlet replaces `cx.js`: the tracker never loads, and the scriptlet itself fetches
+only the search results and widget data.
+
+| Option | Result |
+|---|---|
+| Block `cxense.com` (current) | No tracking; site search and recommendation boxes break |
+| Allow `cxense.com` | Everything works, including the full tracking script |
+| `cxense` scriptlet | Search and boxes work without the tracker, but needs an allow rule for `cxense.com` |
+
+**Concerns.** It still contacts a tracker domain (IP, time, widget id or search words; no cookies, no referrer). Search
+requests are locked to `api.cxense.com/document/search` (checked in its code). Thumbnails come from whatever image host
+Cxense's data names (no cookies, no referrer). AdGuard notes it needs an allow rule for `cxense.com` — a broad
+`@@||cxense.com^` lets the real tracker through as well.
+
+**Judgement.** Harmless as an opt-in: no shipped list rule uses it; it only runs when a user writes a rule with it in
+the Import ABP box. It does go against uBD's "no contact with trackers" line, so it is watched.
+
+**Act when** a shipped filter list starts using `cxense` (or a list adds a `cxense.com` allow rule next to it): review
+before that rule ships to users.
+
+### M2 — trusted setters a safe twin could run (AdGuard 3.0.0) — decided 2026-12-11: no change, monitor
+
+**What it is.** A trusted setter from a non-AdGuard list (`trusted-set-cookie`, `trusted-set-local-storage-item`,
+`trusted-set-session-storage-item`) is mapped to its non-trusted AdGuard twin only when its value is a plain word or a
+small number (`js/data/scriptlet-policy.js`, `TWIN_VALUE_RE`); otherwise the rule is dropped. Since 3.0.0 the twins also
+accept `[]`, `{}`, `""` (storage) and quoted values such as `"no"` or `"1"` — still from their own fixed list, so a
+twin can never set anything unsafe.
+
+**Judgement.** Not a safety gain — it would only let more rules run. On 2026-12-11 none of the dropped trusted setters
+has such a value (JSON blob, `'180,,4,,a'`, `[$now$]`, `[15]`, `9999999999999`: no twin accepts them), so a code change
+would rescue nothing (Occam's razor).
+
+**Act when** a full filter build drops a trusted setter whose value a 3.0.0 twin accepts: then widen the twin mapping.
+
 ## 11.3.11 — @adguard/scriptlets 2.6.0 → 3.0.0 (owner's request 2026-12-11, filter update)
 
 **Scope.** The 2026-12-11 build; @adguard/scriptlets 3.0.0 (released 2026-12-10) against 2.6.0, function by function
@@ -19,8 +62,8 @@ adobe-visitor, chartbeat, cxense, jad, kameleoon, optimizely, piano-analytics, s
 | 1 | Setters accept more values (uBO's words such as `agree`/`dismiss`, quoted values, negatives to −32767, `[]` `{}` `""` for storage), still a fixed list | set-cookie 261, set-local-storage-item 50, set-session-storage-item 26, set-cookie-reload 22 | None: every value the shipped rules use was already accepted by 2.6.0 (true/false/yes/no/ok/1/2/0/… /emptyObj/$remove$/disabled/hide). No fetch, eval or element creation in any setter | Checked, no change |
 | 2 | `googlesyndication-adsbygoogle` now also fills placeholders added later and sets `data-ad-status="filled"` | 1 (tempgmailer.com, English outside top 1M) | Anti-adblock checks on that site see a filled ad box. No network, eval or script element | Checked, no change |
 | 3 | `prebid` mock extended | 0 | None (no shipped rule) | Checked |
-| 4 | 13 new scriptlets: no shipped list rule uses them; they reach users only through the Import ABP box (one file per scriptlet, `js/generated/custom-scriptlets/`) | 0 | A user can now write rules with them. `cxense` fetches `api.cxense.com` and the page's own search/widget data itself (credentials omitted, no referrer, no redirects; content inserted as text/links/blob images, never as script) | Open — owner decides whether `cxense` stays offered in the Import ABP box |
-| 5 | Trusted-setter → safe-twin mapping (`js/data/scriptlet-policy.js` `TWIN_VALUE_RE`) still only maps plain words and numbers; 3.0.0's twins now also take `[]` `{}` `""` and quoted values | 0 changed (37 replacements, same as 2026-12-09) | Some trusted uAssets lines that a twin could now run safely stay dropped | Open — possible improvement, proposal only |
+| 4 | 13 new scriptlets: no shipped list rule uses them; they reach users only through the Import ABP box (one file per scriptlet, `js/generated/custom-scriptlets/`) | 0 | A user can now write rules with them. `cxense` fetches `api.cxense.com` and the page's own search/widget data itself (credentials omitted, no referrer, no redirects; content inserted as text/links/blob images, never as script) | No change, monitored — see M1 (owner 2026-12-11) |
+| 5 | Trusted-setter → safe-twin mapping (`js/data/scriptlet-policy.js` `TWIN_VALUE_RE`) still only maps plain words and numbers; 3.0.0's twins now also take `[]` `{}` `""` and quoted values | 0 changed (37 replacements, same as 2026-12-09) | Some trusted uAssets lines that a twin could now run safely stay dropped | No change, monitored — see M2 (owner 2026-12-11) |
 
 **Checked and equal.** No other shipped function changed; uBD's own redirect resources (`web_accessible_resources/`) are
 not AdGuard's files and are untouched; uBO-name mapping and argument tests pass (test-scriptlet-args,

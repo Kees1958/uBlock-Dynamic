@@ -23,8 +23,8 @@ convention and are kept as they are.
 - @adguard/scriptlets 2.6.0 → 3.0.0 (released 2026-12-10). Major version → scriptlet audit first (owner's choice):
   SCRIPTLET_AUDIT.md, 11.3.11 entry. Shipped behaviour changes only for the setters (value list widened; no shipped rule
   uses a new value) and `googlesyndication-adsbygoogle` (1 rule). 13 new scriptlets, used by no list, offered in the
-  Import ABP box (`js/generated/custom-scriptlets/` regenerated and renumbered). Open for the owner: `cxense` in the
-  Import ABP box (it fetches api.cxense.com itself); `TWIN_VALUE_RE` could map more trusted setters now.
+  Import ABP box (`js/generated/custom-scriptlets/` regenerated and renumbered). Owner 2026-12-11: no change for `cxense`
+  (Import ABP box) nor `TWIN_VALUE_RE`; both monitored (SCRIPTLET_AUDIT.md, "To be monitored" M1/M2).
 - Quick checks run: scriptlet args/uBO args/uBO patches/remove-node-text/site scope, project-scriptlet shipping,
   dispatch layout, DNR limits/ID ranges/static IDs/regex/priority order, unsafe split, JSON syntax, annoyances source,
   Anti-Admiral sections. Browser (e2e) tests not run.
