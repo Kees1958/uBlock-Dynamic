@@ -9,7 +9,7 @@
 // Public interface: fetchList, fetchListText, fetchJsonData, applyScriptletTrustGate
 // Dependencies: see the imports below (strictly acyclic; no module imports one that imports it).
 import { withRetry, fetchWithTimeout } from '../lib/fetch-with-retry.mjs';
-import { isTrustedScriptletSource, requiresTrust, safeReplacementFor, SCRIPTLET_POLICY } from '../../js/data/scriptlet-policy.js';
+import { isTrustedScriptletSource, isTwinValueCandidate, requiresTrust, safeReplacementFor, SCRIPTLET_POLICY } from '../../js/data/scriptlet-policy.js';
 import { droppedPolicyScriptlets } from './build-state.mjs';
 import { formatAdguardScriptletLine, parseUboScriptletLine } from './ubo-scriptlet-syntax.mjs';
 import { parseScriptletRules } from './scriptlet-rules.mjs';
@@ -33,11 +33,14 @@ const TRUST_GATE_CONFIG = Object.freeze({
 // (11.1.3, owner's decision) Before a refused line is dropped, the policy is asked for a safe equivalent
 // (safeReplacementFor). A line with one — uBO or AdGuard syntax — is rewritten to that safe scriptlet, in the AdGuard
 // form the build parses, and reported with reason REASON_REPLACED instead of being dropped.
+// (11.3.11) Also returns whether a refused line is an M2 watch candidate (isTwinValueCandidate), from the same parse.
 function safeReplacementLine(line) {
     const parsed = parseUboScriptletLine(line) ?? parseAdguardScriptletLine(line);
-    if ( parsed === null || parsed.exception ) { return null; }
+    if ( parsed === null || parsed.exception ) { return { replacement: null, twinCandidate: false }; }
     const safe = safeReplacementFor(parsed.name, parsed.args);
-    return safe === null ? null : formatAdguardScriptletLine(parsed.hosts, safe.name, safe.args);
+    return safe === null
+        ? { replacement: null, twinCandidate: isTwinValueCandidate(parsed.name, parsed.args) }
+        : { replacement: formatAdguardScriptletLine(parsed.hosts, safe.name, safe.args), twinCandidate: false };
 }
 
 // One AdGuard scriptlet line taken apart ({ hosts, exception: false, name, args }) by the build's own parser
@@ -59,9 +62,9 @@ export function applyScriptletTrustGate(url, text) {
     for ( const line of text.split('\n') ) {
         const m = TRUST_GATE_CONFIG.SCRIPTLET_CALL_RE.exec(line);
         if ( m !== null && line.trimStart().startsWith('!') === false && requiresTrust(m[2]) ) {
-            const replacement = safeReplacementLine(line);
+            const { replacement, twinCandidate } = safeReplacementLine(line);
             const reason = replacement === null ? SCRIPTLET_POLICY.REASON_UNTRUSTED_SOURCE : SCRIPTLET_POLICY.REASON_REPLACED;
-            droppedPolicyScriptlets.push({ source: url, name: m[2], args: [], reason, line: line.trim() });
+            droppedPolicyScriptlets.push({ source: url, name: m[2], args: [], reason, line: line.trim(), twinCandidate });
             if ( replacement !== null ) { kept.push(replacement); }
             continue;
         }

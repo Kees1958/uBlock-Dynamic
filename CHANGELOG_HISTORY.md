@@ -25,6 +25,17 @@ convention and are kept as they are.
   uses a new value) and `googlesyndication-adsbygoogle` (1 rule). 13 new scriptlets, used by no list, offered in the
   Import ABP box (`js/generated/custom-scriptlets/` regenerated and renumbered). Owner 2026-12-11: no change for `cxense`
   (Import ABP box) nor `TWIN_VALUE_RE`; both monitored (SCRIPTLET_AUDIT.md, "To be monitored" M1/M2).
+- "To be monitored" build checks (owner 2026-12-11). `js/data/scriptlet-policy.js`: rule E — `HELD_FOR_REVIEW_NAMES`
+  (`cxense`), `isHeldForReview()`, applied in `scriptletViolationAnySource()` so every filter-list path holds it back
+  (build rule gate, cookie-notice sources/writer, the suite's shipped-data check); own rules
+  (`scriptletRuleRejection()`) deliberately unchanged, run-time guard unchanged (build-time rule, like D). M2 watch —
+  `TWIN_WATCH_NAMES`, `TWIN_VALUE_WATCH_RE`, `isTwinValueCandidate()`; `tools/build/fetch-helpers.mjs` marks refused
+  trusted setters (`twinCandidate`) from the same parse as the safe-replacement step; `tools/build/build-steps.mjs` tags
+  them in dropped-policy-scriptlets.txt and adds the two `To be monitored (M1/M2)` WARNINGs. Rebuilt: no held rule, no
+  candidate today; output unchanged.
+
+**tools (next):** check-mv3-compliance — rule E (alias spellings, build gate, own rules still accepted) and the M2 watch
+(5 candidates, 6 non-candidates), both fault-verified.
 - Quick checks run: scriptlet args/uBO args/uBO patches/remove-node-text/site scope, project-scriptlet shipping,
   dispatch layout, DNR limits/ID ranges/static IDs/regex/priority order, unsafe split, JSON syntax, annoyances source,
   Anti-Admiral sections. Browser (e2e) tests not run.

@@ -6,8 +6,9 @@ to the user, and its status.
 
 ## To be monitored
 
-Things deliberately left as they are, with the reason, and what would make us act. Reviewed at every full filter
-build and at every scriptlet audit.
+Things deliberately left as they are, with the reason, and what would make us act. Every full filter build checks
+them (since 11.3.11) and ends with a `To be monitored (M…)` WARNING when one needs action; also reviewed at every
+scriptlet audit.
 
 ### M1 — `cxense` scriptlet (AdGuard 3.0.0) — decided 2026-12-11: no change, monitor
 
@@ -30,8 +31,13 @@ Cxense's data names (no cookies, no referrer). AdGuard notes it needs an allow r
 **Judgement.** Harmless as an opt-in: no shipped list rule uses it; it only runs when a user writes a rule with it in
 the Import ABP box. It does go against uBD's "no contact with trackers" line, so it is watched.
 
-**Act when** a shipped filter list starts using `cxense` (or a list adds a `cxense.com` allow rule next to it): review
-before that rule ships to users.
+**Check (owner 2026-12-11: hold it back, uBD does not process it).** Policy rule E (`js/data/scriptlet-policy.js`,
+`HELD_FOR_REVIEW_NAMES`): a `cxense` rule in any filter list is refused by the build and the suite and listed in
+`dropped-policy-scriptlets.txt` as "held for review"; the build ends with `To be monitored (M1): N filter-list rule(s)
+held back`. Own rules (Custom Rules, ABP import) still accept it.
+
+**Act when** that warning appears: review the rule (and any `cxense.com` allow rule next to it), then decide to ship it
+(remove the name from `HELD_FOR_REVIEW_NAMES`) or keep it held.
 
 ### M2 — trusted setters a safe twin could run (AdGuard 3.0.0) — decided 2026-12-11: no change, monitor
 
@@ -45,7 +51,11 @@ twin can never set anything unsafe.
 has such a value (JSON blob, `'180,,4,,a'`, `[$now$]`, `[15]`, `9999999999999`: no twin accepts them), so a code change
 would rescue nothing (Occam's razor).
 
-**Act when** a full filter build drops a trusted setter whose value a 3.0.0 twin accepts: then widen the twin mapping.
+**Check.** `isTwinValueCandidate()` (`js/data/scriptlet-policy.js`, `TWIN_VALUE_WATCH_RE`) marks such a dropped rule
+"safe-twin candidate (M2)" in `dropped-policy-scriptlets.txt`; the build ends with `To be monitored (M2): N dropped
+trusted setter rule(s) could run as a safe twin`. Report only — the rule stays dropped.
+
+**Act when** that warning appears: widen the twin mapping (`TWIN_VALUE_RE`) for those values.
 
 ## 11.3.11 — @adguard/scriptlets 2.6.0 → 3.0.0 (owner's request 2026-12-11, filter update)
 

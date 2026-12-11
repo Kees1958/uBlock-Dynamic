@@ -44,6 +44,10 @@ import { isSafeRule } from './safe-update-rules.mjs';
 import { REGEX_SUPPORT_CONFIG, closeRegexSupport, filterSupportedRegexRules, noteShippedRegexRules, openRegexSupport } from './regex-support.mjs';
 import { SITE_MODE_OPTIONS } from '../../js/util/site-mode-parser.js';
 
+// (11.3.11) Mark added to a dropped-policy-scriptlets.txt line that is an M2 watch candidate ("To be monitored",
+// SCRIPTLET_AUDIT.md): a refused trusted setter whose value a safe twin now accepts.
+const POLICY_REPORT_TWIN_CANDIDATE_TAG = ' — safe-twin candidate (M2)';
+
 /******************************************************************************/
 // Main build
 /******************************************************************************/
@@ -328,7 +332,7 @@ export async function stepCompileLists(ctx) {
         // shipped data, ruleset-details.json and ag-scriptlets-rules.json all agree.
         if ( !list.skipScriptlets ) {
             scriptletRules = scriptletRules.filter(r => {
-                const reason = scriptletViolationAnySource(r.name, r.args);   // rules D, B, C (audit 10.6.4: D added)
+                const reason = scriptletViolationAnySource(r.name, r.args);   // rules D, E, B, C (10.6.4: D; 11.3.11: E)
                 if ( reason === null ) { return true; }
                 droppedPolicyScriptlets.push({ source: list.id, name: r.name, args: r.args, reason, hostnames: r.hostnames });
                 return false;
@@ -1368,7 +1372,7 @@ export async function stepWriteReports(ctx) {
             `${droppedPolicyScriptlets.length} total: ${[ ...byReason ].map(([ r, n ]) => `${n} ${r}`).join('; ') || 'none'}.`,
             '',
             ...droppedPolicyScriptlets.map(d => d.line !== undefined
-                ? `[${d.reason}] ${d.source}\n    ${d.line}`
+                ? `[${d.reason}${d.twinCandidate === true ? POLICY_REPORT_TWIN_CANDIDATE_TAG : ''}] ${d.source}\n    ${d.line}`
                 : `[${d.reason}] ${d.source} ${(d.hostnames ?? []).join(',')} ${d.name} ${JSON.stringify(d.args).slice(0, 300)}`),
         ];
         await fs.writeFile(reportPath, lines.join('\n') + '\n', 'utf8');
@@ -1379,6 +1383,18 @@ export async function stepWriteReports(ctx) {
         }
         const replaced = byReason.get(SCRIPTLET_POLICY.REASON_REPLACED) ?? 0;
         if ( replaced !== 0 ) { buildNotices.push({ level: 'NOTICE', text: `Scriptlet policy: ${replaced} rule(s) kept as a safe replacement — ${SCRIPTLET_POLICY.REASON_REPLACED} (see dropped-policy-scriptlets.txt).` }); }
+        // (11.3.11) "To be monitored" checks (SCRIPTLET_AUDIT.md), WARNING so they stand out from the routine items.
+        // M1 / rule E: a filter list started using a held scriptlet — the rule was held back; review it.
+        const held = droppedPolicyScriptlets.filter(d => d.reason === SCRIPTLET_POLICY.REASON_HELD_FOR_REVIEW);
+        if ( held.length !== 0 ) {
+            const names = [ ...new Set(held.map(d => d.name)) ].join(', ');
+            buildNotices.push({ level: 'WARNING', text: `To be monitored (M1): ${held.length} filter-list rule(s) held back — ${names}. Review them (SCRIPTLET_AUDIT.md "To be monitored"; rules in dropped-policy-scriptlets.txt).` });
+        }
+        // M2: a refused trusted setter whose value a safe twin now accepts — time to widen the twin mapping.
+        const twinCandidates = droppedPolicyScriptlets.filter(d => d.twinCandidate === true).length;
+        if ( twinCandidates !== 0 ) {
+            buildNotices.push({ level: 'WARNING', text: `To be monitored (M2): ${twinCandidates} dropped trusted setter rule(s) could run as a safe twin (SCRIPTLET_AUDIT.md "To be monitored"; marked${POLICY_REPORT_TWIN_CANDIDATE_TAG} in dropped-policy-scriptlets.txt).` });
+        }
     }
 
     // ── dropped-platform-rules.txt (11.1.4) — rules a list itself marks as meant for another blocker ("!+ PLATFORM(…)"

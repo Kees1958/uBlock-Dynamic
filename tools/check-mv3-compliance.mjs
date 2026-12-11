@@ -23,7 +23,7 @@
 // Pure read of the tree (plus in-memory fixtures) — nothing to initialise, clear or release.
 import fs from 'fs';
 import path from 'path';
-import { SCRIPTLET_POLICY, isBlockedScriptletFamily, isTrustedScriptletSource, requiresTrust, safeReplacementFor, scriptletPolicyViolation, scriptletRuleRejection, scriptletViolationAnySource } from '../js/data/scriptlet-policy.js';
+import { SCRIPTLET_POLICY, isBlockedScriptletFamily, isHeldForReview, isTrustedScriptletSource, isTwinValueCandidate, requiresTrust, safeReplacementFor, scriptletPolicyViolation, scriptletRuleRejection, scriptletViolationAnySource } from '../js/data/scriptlet-policy.js';
 import { applyScriptletTrustGate } from './build/fetch-helpers.mjs';
 import { convertUboScriptletSyntax } from './build/ubo-scriptlet-syntax.mjs';
 import { DISPATCH_LAYOUT_CONFIG, decodeDispatchSource, decodeLibrarySource, encodeDispatchTables, renderScriptletFile } from './build/scriptlet-dispatch-layout.mjs';
@@ -80,6 +80,24 @@ const CHECK_CONFIG = Object.freeze({
         [ 'trusted-json-edit', true ], [ 'trusted-jsonl-edit-fetch-response', true ], [ 'JSON-EDIT', true ],
         [ 'json-prune', false ], [ 'json-prune-fetch-response', false ], [ 'ubo-json-prune.js', false ], [ 'set-constant', false ],
     ]),
+    // (11.3.11) Rule E: [ name, held back from filter lists ] — own rules keep accepting it (owner 2026-12-11).
+    HELD_FOR_REVIEW_EXAMPLES: Object.freeze([
+        [ 'cxense', true ], [ 'ubo-cxense.js', true ], [ 'CXENSE', true ], [ 'chartbeat', false ], [ 'set-constant', false ],
+    ]),
+    // (11.3.11) M2 watch: [ name, args, is a safe-twin candidate ].
+    TWIN_CANDIDATE_EXAMPLES: Object.freeze([
+        [ 'trusted-set-local-storage-item', [ 'k', '[]' ], true ],
+        [ 'trusted-set-session-storage-item', [ 'k', '{}' ], true ],
+        [ 'trusted-set-cookie', [ 'k', '""' ], true ],
+        [ 'ubo-trusted-set-cookie', [ 'k', '"no"' ], true ],
+        [ 'trusted-set-cookie', [ 'k', '"1"' ], true ],
+        [ 'trusted-set-cookie', [ 'k', 'yes' ], false ],                       // already mapped to the twin today
+        [ 'trusted-set-local-storage-item', [ 'k', '$now$' ], false ],         // already has a safe replacement
+        [ 'trusted-set-local-storage-item', [ 'k', '[15]' ], false ],          // no twin accepts it
+        [ 'trusted-set-local-storage-item', [ 'k', '{"a":1}' ], false ],
+        [ 'trusted-set-cookie', [ 'k', '"no"', 'extra' ], false ],             // not the twin's argument layout
+        [ 'trusted-set-constant', [ 'k', '""' ], false ],                      // not a watched setter
+    ]),
     ADGUARD_URL:     'https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/BaseFilter/sections/specific.txt',
     NON_ADGUARD_URL: 'https://raw.githubusercontent.com/easylist/antiadblockfilters/master/antiadblockfilters/antiadblock_french.txt',
     LOOKALIKE_URL:   'https://raw.githubusercontent.com/AdguardTeamFake/x/master/list.txt',
@@ -129,6 +147,15 @@ function checkPolicy() {
             `policy (rule D): build gate disagrees for ${name}`);
         expect((scriptletRuleRejection(name, []) !== null) === blocked || blocked === false && requiresTrust(name),
             `policy (rule D): own-rule gate disagrees for ${name}`);
+    }
+    for ( const [ name, held ] of CHECK_CONFIG.HELD_FOR_REVIEW_EXAMPLES ) {
+        expect(isHeldForReview(name) === held, `policy (rule E): ${name} held=${!held}, expected ${held}`);
+        expect((scriptletViolationAnySource(name, []) === SCRIPTLET_POLICY.REASON_HELD_FOR_REVIEW) === held,
+            `policy (rule E): build gate disagrees for ${name}`);
+        expect(held === false || scriptletRuleRejection(name, []) === null, `policy (rule E): own rule refused for ${name}`);
+    }
+    for ( const [ name, args, want ] of CHECK_CONFIG.TWIN_CANDIDATE_EXAMPLES ) {
+        expect(isTwinValueCandidate(name, args) === want, `policy (M2 watch): ${name} ${JSON.stringify(args)} -> ${!want}, expected ${want}`);
     }
     // The run-time guard is this function's SOURCE TEXT, evaluated stand-alone in the page: it must not depend on
     // anything outside its own body and must agree with the module on every example.

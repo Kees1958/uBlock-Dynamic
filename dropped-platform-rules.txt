@@ -9161,14 +9161,14 @@ Rules left out because their list marks them for another platform (tools/build/l
     tv2play.hu#@#.adBlock
 [inside an !#if block for another platform] https://raw.githubusercontent.com/hufilter/hufilter/master/sections/adguard-specific/antiadblock.txt
     tv2play.hu#@#.ad-text
+[inside an !#if block for another platform] https://raw.githubusercontent.com/hufilter/hufilter/master/sections/adguard-specific/unbreak.txt
+    @@||adocean.pl^$script,domain=menetrendek.hu
 [inside an !#if block for another platform] https://raw.githubusercontent.com/hufilter/hufilter/master/sections/adguard-specific/ads.txt
     prohardver.hu,mobilarena.hu,logout.hu,hardverapro.hu##div:has(> h4 + div[style*="calc"])
 [inside an !#if block for another platform] https://raw.githubusercontent.com/hufilter/hufilter/master/sections/adguard-specific/ads.txt
     prohardver.hu,mobilarena.hu,logout.hu,hardverapro.hu##.slotHeader > :first-child:not(.search-bar)
 [inside an !#if block for another platform] https://raw.githubusercontent.com/hufilter/hufilter/master/sections/adguard-specific/ads.txt
     444.hu##div[id^="444_nyito_"]
-[inside an !#if block for another platform] https://raw.githubusercontent.com/hufilter/hufilter/master/sections/adguard-specific/unbreak.txt
-    @@||adocean.pl^$script,domain=menetrendek.hu
 [inside an !#if block for another platform] https://raw.githubusercontent.com/DandelionSprout/adfilt/master/NorwegianList.txt
     @@||vgtv.no^$ghide
 [inside an !#if block for another platform] https://raw.githubusercontent.com/DandelionSprout/adfilt/master/NorwegianList.txt

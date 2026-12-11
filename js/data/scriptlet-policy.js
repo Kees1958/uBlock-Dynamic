@@ -31,6 +31,12 @@
  *      build gate, the suite and every own-rule input/run path via isBlockedScriptletFamily(); not part of the
  *      serialized run-time guard, so the shipped scriptlet library needs no rebuild for it (no shipped list uses
  *      the family, and the build now refuses it).
+ *   E. (11.3.11, owner's decision 2026-12-11) Held for review: scriptlets on the "To be monitored" list of
+ *      SCRIPTLET_AUDIT.md (HELD_FOR_REVIEW_NAMES) are refused in every FILTER LIST until the owner has reviewed the
+ *      list rule — uBD does not process them for lists yet. Own rules (Custom Rules, ABP import) still accept them
+ *      (owner's choice); scriptletRuleRejection() therefore does not apply rule E. Build gate and suite only, like D.
+ *   Watch (11.3.11, "To be monitored" M2, no rule): isTwinValueCandidate() spots a REFUSED trusted setter whose value
+ *      the non-trusted AdGuard twin would now accept, so the build can report it; nothing is kept because of it.
  *
  * Public interface:
  *   SCRIPTLET_POLICY                       — names, sources and report reasons, one place
@@ -38,7 +44,10 @@
  *   isTrustedScriptletSource(url)          — true for an AdGuard Team source URL (rule A)
  *   scriptletPolicyViolation(name, args)   — rules B and C: a reason string, or null when the rule may run
  *   isBlockedScriptletFamily(name)         — rule D: true for a json-edit-family name (any alias spelling)
- *   scriptletViolationAnySource(name, args) — rules D+B+C for every source (build, suite): a reason, or null
+ *   isHeldForReview(name)                  — rule E: true for a scriptlet held back from filter lists
+ *   scriptletViolationAnySource(name, args) — rules D+E+B+C for every filter list (build, suite): a reason, or null
+ *   isTwinValueCandidate(name, args)       — M2 watch: a trusted setter with no safe replacement today whose value the
+ *                                            twin's own value list now accepts (true/false)
  *   safeReplacementFor(name, args)         — rule A's safe equivalent of a trusted rule ({ name, args }), or null
  *   scriptletRuleRejection(name, args)     — rules D+A+B+C for rules from an untrusted source (user input):
  *                                            a user-facing message, or null
@@ -69,6 +78,10 @@ export const SCRIPTLET_POLICY = Object.freeze({
         'trusted-jsonl-edit', 'trusted-jsonl-edit-fetch-response', 'trusted-jsonl-edit-xhr-response',
     ]),
     REASON_BLOCKED_FAMILY:     'blocked scriptlet family (json-edit changes the data a page receives)',
+    // Rule E (11.3.11) — base names held back from every filter list until the owner reviewed the rule
+    // (SCRIPTLET_AUDIT.md, "To be monitored"). cxense: M1 — it contacts api.cxense.com, a tracker domain, by itself.
+    HELD_FOR_REVIEW_NAMES:     Object.freeze([ 'cxense' ]),
+    REASON_HELD_FOR_REVIEW:    'held for review (monitored scriptlet, see SCRIPTLET_AUDIT.md "To be monitored")',
     // Rule D — alias spellings uBO accepts for the same scriptlet ("ubo-json-edit.js" = "json-edit").
     ALIAS_PREFIX: 'ubo-',
     ALIAS_SUFFIX: '.js',
@@ -102,6 +115,11 @@ export const SCRIPTLET_POLICY = Object.freeze({
         'trusted-set-attr':                 Object.freeze({ twin: 'set-attr',                 argCount: 3, valueAt: 2, valueRe: /^(?:true|false|\d{1,5})$/ }),
     }),
     TWIN_VALUE_RE:                 /^(?:[A-Za-z_$]{1,32}|-?\d{1,5})$/,
+    // M2 watch (11.3.11, SCRIPTLET_AUDIT.md "To be monitored"): values the setter twins accept since
+    // @adguard/scriptlets 3.0.0 that TWIN_VALUE_RE does not map yet — empty array/object/string and a quoted word or
+    // number ("no", "1"). Report only; the twins themselves still enforce their own fixed value list at run time.
+    TWIN_WATCH_NAMES:              Object.freeze([ 'trusted-set-cookie', 'trusted-set-local-storage-item', 'trusted-set-session-storage-item' ]),
+    TWIN_VALUE_WATCH_RE:           /^(?:\[\]|\{\}|""|"(?:[A-Za-z_$]{1,32}|-?\d{1,5})")$/,
     REASON_REPLACED:               'trusted scriptlet replaced by a safe equivalent',
 });
 
@@ -233,9 +251,16 @@ export function isBlockedScriptletFamily(name) {
     return SCRIPTLET_POLICY.BLOCKED_FAMILY_NAMES.includes(baseScriptletName(name));
 }
 
-// Rules D, B and C — what is refused for EVERY source (the build gate per list, the suite's shipped-data check).
+// Rule E. Alias spellings normalised as in rule D.
+export function isHeldForReview(name) {
+    if ( typeof name !== 'string' ) { return false; }
+    return SCRIPTLET_POLICY.HELD_FOR_REVIEW_NAMES.includes(baseScriptletName(name));
+}
+
+// Rules D, E, B and C — what is refused in EVERY filter list (the build gate per list, the suite's shipped-data check).
 export function scriptletViolationAnySource(name, args) {
     if ( isBlockedScriptletFamily(name) ) { return SCRIPTLET_POLICY.REASON_BLOCKED_FAMILY; }
+    if ( isHeldForReview(name) ) { return SCRIPTLET_POLICY.REASON_HELD_FOR_REVIEW; }
     return scriptletPolicyViolation(name, args);
 }
 
@@ -250,6 +275,18 @@ export function safeReplacementFor(name, args) {
         if ( safe !== null ) { return safe; }
     }
     return null;
+}
+
+// M2 watch: true when this trusted setter has no safe replacement today but its value is one the twin now accepts
+// (TWIN_VALUE_WATCH_RE) and its shape is the twin's (argument count, bounded key). Report only. Pure.
+export function isTwinValueCandidate(name, args) {
+    if ( typeof name !== 'string' || Array.isArray(args) === false ) { return false; }
+    const base = baseScriptletName(name);
+    const spec = SCRIPTLET_POLICY.TWINS[base];
+    if ( SCRIPTLET_POLICY.TWIN_WATCH_NAMES.includes(base) === false || spec === undefined ) { return false; }
+    if ( args.length !== spec.argCount || isBoundedKey(args[0]) === false ) { return false; }
+    if ( safeReplacementFor(name, args) !== null ) { return false; }
+    return SCRIPTLET_POLICY.TWIN_VALUE_WATCH_RE.test(String(args[spec.valueAt]).trim());
 }
 
 // For rules that do NOT come from an AdGuard Team source (Custom Rules, ABP import): rule D refuses the blocked
