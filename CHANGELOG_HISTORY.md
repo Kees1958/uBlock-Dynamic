@@ -34,7 +34,7 @@ convention and are kept as they are.
   them in dropped-policy-scriptlets.txt and adds the two `To be monitored (M1/M2)` WARNINGs. Rebuilt: no held rule, no
   candidate today; output unchanged.
 
-**tools (next):** check-mv3-compliance — rule E (alias spellings, build gate, own rules still accepted) and the M2 watch
+**tools 3.0.36:** check-mv3-compliance — rule E (alias spellings, build gate, own rules still accepted) and the M2 watch
 (5 candidates, 6 non-candidates), both fault-verified.
 - Quick checks run: scriptlet args/uBO args/uBO patches/remove-node-text/site scope, project-scriptlet shipping,
   dispatch layout, DNR limits/ID ranges/static IDs/regex/priority order, unsafe split, JSON syntax, annoyances source,
