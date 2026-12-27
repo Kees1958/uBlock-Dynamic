@@ -49,6 +49,8 @@ import {
 } from '../core/cookie-clicker-rules.js';
 
 import { registerCookieClickerContentScripts } from '../core/scripting-manager.js';
+import { removeCookieBannerBlocks } from '../core/matrix-block-rules.js';
+import { etldPlusOne } from '../core/matrix-classifier.js';
 import { forgetCookieLoopSite, grantSessionClick, rememberCookieLoopSite } from '../core/cookie-loop-sites.js';   // (11.3.2)
 
 import {
@@ -137,7 +139,10 @@ export async function handleCookieClickerAddRule(request, sender) {
     }
     const rule = await addCookieClickerRule({ siteHostname, frameHostname, selector, shadowHostSelector, textFilter });
     // (11.3.2) A new pick for a site is a fresh start: forget that its banner once kept reloading the page.
-    if ( rule !== null ) { await forgetCookieLoopSite(siteHostname); }
+    if ( rule !== null ) {
+        await forgetCookieLoopSite(siteHostname);
+        await removeCookieBannerBlocks(etldPlusOne(`https://${siteHostname}/`));   // the banner must load to be clicked
+    }
     if ( rule === null ) {
         // addCookieClickerRule() returns null for two distinct reasons
         // (missing fields, already checked above and returned separately;

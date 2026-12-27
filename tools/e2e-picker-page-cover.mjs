@@ -2,9 +2,11 @@
 // tools/e2e-picker-page-cover.mjs — (11.3.0, owner's report: picking div[data-page-ads] on tech.ufdmedia.com blanked
 // the page) The element picker warns when a selection hides most of the page or its main content, and Create then
 // needs a second click ("Hide anyway"); a normal selection gets no warning. REAL Chrome with the REAL extension (C42).
+// (next version) The picker's frame is hidden from the page (closed shadow root), a click through it still picks the
+// element under the mouse, and quitting leaves nothing in the page.
 // Chrome: the first of CHROME_CANDIDATES that exists; without it the step is SKIPPED (exit 0) and says so.
 // Exit 0 = pass or skipped, 1 = failed assertion, 2 = could not run (C38).
-/* global document, chrome, Event -- these callbacks run inside Chrome pages */
+/* global document, chrome, window, Event -- these callbacks run inside Chrome pages */
 import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
@@ -63,6 +65,23 @@ try {
     const frame = page.frames().find(f => f.url().includes('/picker/picker.html'));
     if ( frame === undefined ) { throw new Error('the picker did not open'); }
     await frame.evaluate(() => { document.querySelector('#pickerIntroOk')?.click(); });
+    // What the page itself can find of the picker (page scripts run in this same world).
+    async function pageView() {
+        return page.evaluate(() => {
+            const added = [ ...document.documentElement.children ].filter(e => e !== document.head && e !== document.body);
+            return { frames: window.length, iframes: document.querySelectorAll('iframe').length, holders: added.length,
+                openRoots: added.filter(e => e.shadowRoot !== null).length };
+        });
+    }
+    const seen = await pageView();
+    check('the page cannot reach the picker frame', seen.frames === 0 && seen.iframes === 0 && seen.holders === 1 && seen.openRoots === 0, JSON.stringify(seen));
+    await page.bringToFront();
+    const target = await page.evaluate(sel => { const r = document.querySelector(sel).getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }, BANNER_SELECTOR);
+    await page.mouse.move(target.x, target.y);
+    await page.mouse.click(target.x, target.y);
+    await sleep(SELECT_SETTLE_MS);
+    const picked = await frame.evaluate(() => document.querySelector('textarea').value);
+    check('a click through the frame picks the element under the mouse', /takeover-banner|data-sponsor-content/.test(picked), picked);
     async function select(sel) {
         await frame.evaluate(s => { const t = document.querySelector('textarea'); t.value = s; t.dispatchEvent(new Event('input', { bubbles: true })); }, sel);
         await sleep(SELECT_SETTLE_MS);
@@ -79,6 +98,10 @@ try {
     check('the first Create click saves nothing and asks "Hide anyway"', label === CREATE_ANYWAY_LABEL && (await savedSites()).length === 0, label);
     const banner = await select(BANNER_SELECTOR);
     check('a normal pick: no warning, the label is back to Create', banner.warned === false && banner.create !== CREATE_ANYWAY_LABEL, JSON.stringify(banner));
+    await frame.evaluate(() => document.querySelector('#quit').click()).catch(() => {});   // the frame is gone before it can answer
+    await sleep(SELECT_SETTLE_MS);
+    const left = await pageView();
+    check('quitting leaves nothing in the page', left.holders === 0 && left.frames === 0, JSON.stringify(left));
 } catch ( err ) {
     console.log(`DID NOT RUN: ${err.message}`);
     process.exitCode = EXIT_DID_NOT_RUN;

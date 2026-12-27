@@ -11,7 +11,7 @@
 //               "host under the row's domain" case (blocking the domain would also block the excepted host).
 //   Lifecycle — Initiate: lookups before loading degrade to "no exception" (never throw); Perform: load; End: reset
 //               drops the sets; a load still in flight when reset never writes them back (generation guard).
-//   Display   — every verdict has a badge and a hover reason (js/data/risk-badge.js), so no row renders blank.
+//   Display   — every verdict has a badge (js/data/risk-badge.js), so no row renders blank.
 // Exit 0 = pass, 1 = failed assertion, 2 = could not run (C38).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -59,7 +59,7 @@ try {
     B = await import(pathToFileURL(path.join(ROOT, BUILD_TOOL)).href);
 } catch (e) { didNotRun(`cannot load the modules: ${e.message}`); }
 const { RISK_HIGH, RISK_MEDIUM, RISK_LOW } = RL;
-const { RISK_UNKNOWN, RISK_BADGE, DOMAIN_RISK_REASON } = RB;
+const { RISK_UNKNOWN, RISK_BADGE } = RB;
 
 // ── Rule: precedence, all 8 combinations ─────────────────────────────────────────────────────────
 for ( const whitelisted of [ false, true ] ) {
@@ -152,10 +152,19 @@ check('end: a load released mid-flight leaves the reset state (generation guard)
 await M.ensureBreakageRiskDataReady();
 check('restart: the next start loads again', M.breakageRiskOf(exceptionHost) === RISK_MEDIUM);
 
-// ── Display: every verdict renders a badge and a reason ───────────────────────────────────────────
+// ── "!!!" in the DNR tracking filter (next version): needed by many pages, stricter than "medium" ──
+await M.ensureBreakageRiskDataReady();
+for ( const [ host, want ] of [ [ 'js.stripe.com', true ], [ 'www.paypal.com', true ], [ 'www.youtube.com', true ],
+    [ 'ad.doubleclick.net', false ], [ 'scorecardresearch.com', false ], [ 'unknown-host.example', false ] ] ) {
+    check(`needed by many pages: ${host} -> ${want}`, M.isNeededByManyPages(host) === want);
+}
+M.resetBreakageRiskCache();
+check('needed by many pages: after the release only the built-in whitelist answers', M.isNeededByManyPages('cdn.jsdelivr.net') === classifier.isBuiltinWhitelisted('cdn.jsdelivr.net'));
+
+// ── Display: every verdict renders a badge ───────────────────────────────────────────
 for ( const level of [ RISK_HIGH, RISK_MEDIUM, RISK_LOW, RISK_UNKNOWN ] ) {
-    check(`display: ${level} has a badge and a hover reason`,
-        typeof RISK_BADGE[level]?.glyph === 'string' && typeof DOMAIN_RISK_REASON[level] === 'string' && DOMAIN_RISK_REASON[level].length > 0);
+    check(`display: ${level} has a badge`,
+        typeof RISK_BADGE[level]?.glyph === 'string');
 }
 
 console.log(failures === 0 ? 'PASS: Break risk verdict, data, lifecycle and display' : `FAIL: ${failures} check(s)`);

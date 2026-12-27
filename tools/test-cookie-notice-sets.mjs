@@ -224,6 +224,23 @@ for ( const mode of [ A.DECLINE, PA, A.ACCEPT ] ) {
     check('no session: every cookie-notice block rule is released', sessionRules.filter(r => r.id >= 20_100_000).length === 0);
 }
 
+// (next version) The clicker itself runs only in the frames that have a rule (it ran in every frame of every page).
+{
+    async function clickerMatches() {
+        await sm.registerCookieClickerContentScripts();
+        return registered.find(r => r.id === 'ubol-cookie-clicker')?.matches ?? [];
+    }
+    local.delete(CONFIG.COOKIE_CLICKER_STORAGE_KEY);
+    const builtin = await clickerMatches();
+    check('clicker without saved rules: only the built-in rule\'s host', JSON.stringify(builtin) === '["*://*.myprivacy.dpgmedia.nl/*"]', JSON.stringify(builtin));
+    local.set(CONFIG.COOKIE_CLICKER_STORAGE_KEY, { 'www.shop.example': [
+        { frameHostname: 'consent.cmp.example', selector: '#x', enabled: true }, { frameHostname: 'off.example.net', selector: '#x', enabled: false },
+        { frameHostname: 'bad host/*', selector: '#x', enabled: true } ] });
+    const saved = await clickerMatches();
+    check('clicker with a saved rule: + the frame the button is in; not a switched-off or malformed one',
+        saved.length === 2 && saved.includes('*://*.consent.cmp.example/*'), JSON.stringify(saved));
+}
+
 console.log(failures === 0
     ? '\nPASS: cookie-notice sets are classified, built and registered as specified, and saved clicker rules prevail.'
     : `\nFINDINGS: ${failures} — the cookie-notice sets are not as specified.`);

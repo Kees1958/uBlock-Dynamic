@@ -28,41 +28,17 @@ export const MSG_STOP_MATRIX   = 'stopMatrix';    // end session, full cleanup
 
 // panel → SW
 export const MSG_GET_MATRIX_DATA   = 'getMatrixData';   // fetch FIFO array + session metadata
-// Sets or clears a per-SITE, per-domain, per-scope override — payload:
-// { domain, scope: 'all'|'code', action: 'block'|'allow'|null }. Site is
-// NOT part of the payload — the background derives it authoritatively
-// from the currently-running Matrix session (see getCurrentSessionSite()
-// in matrix-panel.js), so a buggy/compromised panel page can't scope an
-// override to a site it isn't actually showing. null clears the override
-// for that (site, domain, scope) triple. See matrix-block-rules.js's
-// header for the full per-site design (deliberately NOT global, unlike
-// real 3P-Matrix-lite's own domain overrides).
-export const MSG_MATRIX_SET_OVERRIDE = 'matrixSetOverride';
-// (11.1.0) Bulk form of MSG_MATRIX_SET_OVERRIDE, for the tracking filter's Block/Allow-by-risk buttons:
-// { changes: [ { domain, scope, action }, … ] } (at most MATRIX_BULK_OVERRIDES_MAX). Same site rule: the site
-// comes from the running session, never from the payload. One storage write and one DNR sync for the batch.
-export const MSG_MATRIX_SET_OVERRIDES = 'matrixSetOverrides';
+// (next version) One click on Allow or Block: { site, name, action: 'allow' | 'block' | null (undo) }. `site` is the
+// website the window SHOWS; the background refuses it unless that is the website it watches (matrix-routes.js).
+export const MSG_MATRIX_SET_CHOICE = 'matrixSetChoice';
 // Reloads the tab the current Matrix session is watching — sent by the
-// panel's REFRESH button. Separate from the row-list re-evaluation
-// refreshMatrixView() already does locally in the panel (see
-// matrix-panel.js): that part needs no round-trip to the background at
-// all, but making an override actually visible on an ALREADY-LOADED page
-// does, since DNR only affects requests made AFTER a rule change — a
+// window's "Reload page" button. A choice becomes visible after it, since DNR only affects requests made AFTER a rule change — a
 // resource that already failed earlier in the page's current load won't
 // retry on its own. tabId is never taken from the request payload — see
 // getCurrentSessionTabId()'s own doc comment in matrix-panel.js.
 export const MSG_RELOAD_MATRIX_TAB = 'reloadMatrixTab';
-// On-demand raw rule lookup for one domain — backs the Matrix panel's
-// expand-row detail column. See js/core/domain-rule-detail.js's own
-// header for the full "why" (a domain-level yes/no can't represent a
-// domain like phncdn.com with both block and allow rules on different
-// paths) and for exactly what this deliberately does NOT resolve
-// (priority ordering, resourceType/initiator matching against the
-// actual page — raw rule data only, no verdict).
-export const MSG_GET_DOMAIN_RULE_DETAIL = 'getDomainRuleDetail';
-
 // SW → panel  (sent via BroadcastChannel)
-export const MSG_MATRIX_ENTRY   = 'matrixEntry';   // new FIFO entry to push into panel UI
+export const MSG_MATRIX_ROWS    = 'matrixRows';    // { session, rows }: everything the window shows (js/core/matrix-rows.js)
 export const MSG_MATRIX_CLOSED  = 'matrixClosed';  // notify panel to close (clash / force-close)
 
 // dashboard → SW  (Manage custom rules → "3P Matrix (block) rules", the

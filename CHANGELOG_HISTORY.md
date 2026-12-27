@@ -17,6 +17,35 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
+## 11.4.0 — DNR tracking filter rebuilt; picker in a closed shadow root; clicker scoped (owner 2026-12-26)
+Source: 11.3.11 (e8f2ead). Design: project doc `claude/ubd-matrix-das-design.md`; Dynamic Ad Shield takes the same code over.
+- **Priority.** `MATRIX_RULES_ALL/CODE_PRIORITY` 400 000/400 001 → 850 000/850 001, above the built-in whitelist (800 000)
+  and the quick fixes (600 000). Since 9.9.1 a Block click on a whitelisted name had no effect (tested: stripe.com). Plus
+  10 per level of the name (`js/core/matrix-choice.js matrixRulePriority()`): with equal numbers Chrome lets an allow beat
+  a block, so "allow the domain, block its subdomain" failed. Rules are rebuilt from storage at every worker start.
+  **Effect on existing users:** a saved block on a whitelisted name that did nothing until now starts to work.
+- **Recording.** `static-block-check.js` and `domain-rule-detail.js` removed. `matrix-record.js` counts per host and column
+  what Chrome reports: blocked = `ERR_BLOCKED_BY_CLIENT` or a redirect to an extension file / `data:`; other redirects are no
+  block and count once per host. Yellow ("elsewhere"): name not found, connection refused, another extension's stand-in
+  file at once; `ERR_BLOCKED_BY_CLIENT` only when the user's own allow covers that request, and only for requests the website
+  itself sends (an `initiatorDomains` allow does not reach requests of an embedded frame).
+- `matrix-panel.js` rewritten: one table of listeners attached/released together; requests a page sends just before Chrome reports it as shown count for that page (without this 2 of 15 reloads missed some); the rows are saved and sent at most once per
+  250 ms; `webNavigation.onCommitted` empties the counts and moves the session to the new website; a click names the site it
+  was made for and is refused when that is no longer the site watched.
+- **Window** (`matrix/`): `matrix-rows.js` (pure) builds the rows, the window only draws. Columns in one table
+  (`js/data/matrix-columns.js`). Bulk route/message, Break risk, switch and More info removed. The store is unchanged; new
+  clicks write `all` only; `code` entries (older versions, cookie banner blocks) keep working.
+- `etldPlusOne()` returns an IP address whole (was its last two numbers).
+- **Picker.** `tool-overlay.js`: the frame sits in a closed shadow root under a holder that is released with it.
+- **Clicker.** Registered for the frame hosts of the built-in and saved rules only (was `<all_urls>`, all frames).
+- `removeCookieBannerBlocks(site)`, called when a click rule is saved.
+- **tools (no version yet):** new steps 112 (`test-matrix-rows.mjs`, `e2e-matrix.mjs`); picker e2e extended; `verify-safe-update.mjs`
+  rule 5 (changed rule files: plain ASCII, no "<"). `filter-routes.js` carries the uBlock Origin Lite header.
+- **Known limits:** an IPv6 address cannot be chosen; `MULTI_PART_SUFFIXES` is a short list, so a name under a suffix it
+  lacks (com.pl) groups under that suffix, as before.
+
+**tools 3.0.37:** checks and tests for the points above.
+
 ## 11.3.11 — Filter update; @adguard/scriptlets 2.6.0 → 3.0.0 (owner 2026-12-11)
 - Filter update 2026-12-11 (`tools/build-rulesets.mjs`, all lists refreshed). 9 attention items: the 8 routine ones
   plus the scriptlet library update below.

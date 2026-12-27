@@ -67,10 +67,8 @@ import {
     MSG_START_MATRIX,
     MSG_STOP_MATRIX,
     MSG_GET_MATRIX_DATA,
-    MSG_MATRIX_SET_OVERRIDE,
-    MSG_MATRIX_SET_OVERRIDES,
+    MSG_MATRIX_SET_CHOICE,
     MSG_RELOAD_MATRIX_TAB,
-    MSG_GET_DOMAIN_RULE_DETAIL,
     MSG_EXPORT_CUSTOM_RULES,
     MSG_IMPORT_CUSTOM_RULES,
     MSG_EXPORT_ALL_SETTINGS,
@@ -587,19 +585,11 @@ export const MESSAGE_ROUTES = Object.freeze({
         requiresInit: true,
         allowedSenders: SENDER_KINDS.EXTENSION_PAGE,
     }),
-    [MSG_MATRIX_SET_OVERRIDE]: Object.freeze({
-        requiresInit: true,
-        allowedSenders: SENDER_KINDS.EXTENSION_PAGE,
-    }),
-    [MSG_MATRIX_SET_OVERRIDES]: Object.freeze({
+    [MSG_MATRIX_SET_CHOICE]: Object.freeze({
         requiresInit: true,
         allowedSenders: SENDER_KINDS.EXTENSION_PAGE,
     }),
     [MSG_RELOAD_MATRIX_TAB]: Object.freeze({
-        requiresInit: true,
-        allowedSenders: SENDER_KINDS.EXTENSION_PAGE,
-    }),
-    [MSG_GET_DOMAIN_RULE_DETAIL]: Object.freeze({
         requiresInit: true,
         allowedSenders: SENDER_KINDS.EXTENSION_PAGE,
     }),

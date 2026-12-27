@@ -88,7 +88,7 @@ for ( const fn of [ 'updateUserRules' ] ) {
 }
 
 const OLD = { USER: 1_000_000 };
-const maxAllowed = budgets.MATRIX_RULES_ALL_PRIORITY;       // everything that is "a user rule" must stay below Matrix
+const maxAllowed = budgets.BADFILTER_QUICKFIXES_PRIORITY;   // every imported/custom rule stays below the quick fixes and the Matrix
 
 // ── 1. imported / custom rules ───────────────────────────────────────────────
 // A previous version wrote this rule at OLD.USER + 10 (a block); the compiled source in storage still

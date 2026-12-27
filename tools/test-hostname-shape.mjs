@@ -9,7 +9,7 @@
 // '_' fails instead of bringing the gap back (C25).
 //
 // Dependencies: js/util/utils.js, js/util/site-mode-parser.js,
-//               js/core/static-block-check.js (read as text), js/util/popunder-parser.js.
+//               js/util/popunder-parser.js.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -61,11 +61,6 @@ console.log('=== Step 89: hostname checks accept underscores (11.0.2) ===');
 
 const { isValidHostnamePattern, PLAIN_HOSTNAME_RE } = await import(moduleUrl('js/util/utils.js'));
 const { extractOptionLinesFromText } = await import(moduleUrl('js/util/site-mode-parser.js'));
-// static-block-check.js imports the extension API at load, so its exported regex is read from the source text.
-const blockCheckSrc = fs.readFileSync(path.join(ROOT, 'js/core/static-block-check.js'), 'utf8');
-const literal = /export const SIMPLE_DOMAIN_RULE = \/(.+)\/([a-z]*);/.exec(blockCheckSrc);
-const SIMPLE_DOMAIN_RULE = literal === null ? /(?!)/ : new RegExp(literal[1], literal[2]);
-check('SIMPLE_DOMAIN_RULE found in js/core/static-block-check.js', literal !== null);
 
 const strictRefused = UNDERSCORE_HOSTS.filter(h => isValidHostnamePattern(h) === false);
 check(`isValidHostnamePattern() accepts underscore hosts (${UNDERSCORE_HOSTS.length})`, strictRefused.length === 0, strictRefused.join(' | '));
@@ -77,8 +72,6 @@ check(`isValidHostnamePattern() still refuses malformed input (${MALFORMED_HOSTS
 const optionText = UNDERSCORE_HOSTS.map(h => `@@${h}$worryfree`).join('\n');
 const optionResult = extractOptionLinesFromText(optionText);
 check('Allow-list option lines accept underscore hosts', JSON.stringify(optionResult).includes(UNDERSCORE_HOSTS[0]), JSON.stringify(optionResult).slice(0, 160));
-const domainRuleMissed = UNDERSCORE_HOSTS.filter(h => SIMPLE_DOMAIN_RULE.exec(`||${h}^`)?.[1] !== h);
-check('whole-domain user rules accept underscore hosts', domainRuleMissed.length === 0, domainRuleMissed.join(' | '));
 
 for ( const rel of SHARED_SHAPE_USERS ) {
     const src = fs.readFileSync(path.join(ROOT, rel), 'utf8');

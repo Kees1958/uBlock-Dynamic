@@ -122,8 +122,8 @@ Grouped together — all three get identical treatment via the same function.
 - **a) Dropped/enriched:** the *only* list where `$badfilter` is
   **converted, not dropped** — each `$badfilter` line becomes an
   `allow` rule at `BADFILTER_QUICKFIXES_PRIORITY` (600 000 since 9.9.1: above
-  the Matrix panel, the sandbox/"Import ABP rules" tier and every list; below
-  the built-in whitelist and the pause list). Currently empty upstream (a live placeholder).
+  the sandbox/"Import ABP rules" tier and every list; below the built-in whitelist, the user's own
+  choices in the DNR tracking filter (850 000) and the pause list). Currently empty upstream (a live placeholder).
 - **b) When:** build time only.
 - **c) Safe/unsafe:** safe (`allow` rules); any unsafe network rule goes to `ruleset_badfilter_quickfixes_unsafe`
   (10.2.0, declared even while empty). Its scriptlet lines are page code (`-scriptlets.js`, normal release only).

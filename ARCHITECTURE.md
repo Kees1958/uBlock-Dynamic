@@ -205,9 +205,9 @@ priority constant. Nothing else may carry a priority number. The ladder, highest
 | Priority | Tier |
 |---|---|
 | 1,000,000 | Pause / Allow-list directive (`TRUSTED_DIRECTIVE_PRIORITY`) |
+| 850,000 (+1; +10 per level of the name) | The user's own choices in the DNR tracking filter (400,000 until 11.3.11, below the whitelist) |
 | 800,000 | Built-in whitelist |
 | 600,000 | Badfilter quick fixes |
-| 400,000 (+1) | Matrix panel |
 | 200,000 (+10/+11/+30) | ABP-import / custom rules |
 | 10,000 | Default filter lists (blocks and `@@` exceptions) |
 | 9,500 | `@@site$worryfree` — the site is outside Worry-free altogether (extra lists and every protection below) |
@@ -379,11 +379,14 @@ test and fails in production.
 signal. It was correct and worked well for local testing, and just as
 silently useless for every packed install. It was removed and replaced
 by two packed-extension-safe alternatives:
-  - `js/core/static-block-check.js` — reads the extension's own bundled
-    `rulesets/*.json` files directly (data already shipped, no
-    restricted API) to catch whole-domain bundled-filter blocks. Known,
-    documented, accepted limitation: whole-domain rules only, not
-    path/pattern-specific ones.
+  - `js/core/static-block-check.js` — read the shipped `rulesets/*.json`
+    and guessed which whole domains are blocked. **Removed in the next
+    version:** measured, 5,274 of 5,786 block rules were invisible to it and
+    allow rules and site-only rules were ignored, so youtube.com showed as
+    blocked while it loaded. Replaced by what Chrome reports per request
+    through `webRequest` (observation only, works for packed installs):
+    `ERR_BLOCKED_BY_CLIENT`, or a redirect to a stand-in file
+    (`js/core/matrix-record.js`).
   - The Block Monitor's own `blockedRules` check (`monitor/monitor-panel.js`)
     — tracks the tool's *own* saved custom rules client-side instead of
     asking Chrome for live match feedback.
@@ -598,7 +601,7 @@ entry in that script's `NAMESPACE_TO_PERMISSION` (or
 | `contextMenus` | The extension's context-menu entries. | `js/workflow/background.js` |
 | `offscreen` | An offscreen document (reason `WORKERS`) that compiles custom/imported filters, because a service worker cannot dynamically import modules. | `js/data/ext-offscreen.js`, `js/offscreen/compile-filters.js` |
 | `browsingData` | The "Clear browsing data at browser start" options (history, and only the data types the user ticks; never passwords). (11.1.6) When a site is switched OFF (the global pause that also did this was removed in 11.1.8): that page's OWN origin's HTTP cache and Cache Storage only — never cookies, logins or other sites; service workers only behind a switch, off by default. | `js/core/history-cleaner.js`, `js/core/pause-refresh.js` |
-| `webRequest` | **Observation only, never blocking** (there is no `webRequestBlocking`): one `onBeforeRequest` listener that lets the Matrix panel list the third-party hosts a page contacts during its timed session. It returns immediately unless a Matrix session is running for that exact tab. The DNR match-feedback APIs cannot do this job — they are unpacked-only (see the HARD CONSTRAINT above). | `js/core/matrix-panel.js` |
+| `webRequest` | **Observation only, never blocking** (there is no `webRequestBlocking`): five listeners (`onBeforeRequest`, `onBeforeRedirect`, `onErrorOccurred`, `onCompleted`, `onResponseStarted`) that count, for the DNR tracking filter window, what the page in ONE tab requests from third parties and what of it is blocked. They exist only while that window's timed session runs, and are filtered on that tab. The DNR match-feedback APIs cannot do this job — they are unpacked-only (see the HARD CONSTRAINT above). | `js/core/matrix-panel.js` |
 
 `host_permissions` is `<all_urls>`: filtering and content-script
 registration apply to every site, and there is no narrower set that would
@@ -661,8 +664,7 @@ just the files the extension loads.
   (bbc.com among them) got a half-exemption, which read as "the whitelist does not work".
 - **GREY** — hosts where ANYONE can publish (`GREY_DOMAINS`: jsdelivr.net, unpkg.com, esm.sh,
   registry.npmjs.org, storage.googleapis.com, firebasestorage.googleapis.com). Trusted as a service, never its
-  content: no filter-list allow, no Worry-free exemption — GREY never touches filter rules. Effects: the
-  Matrix panel's tooltip, a build WARNING when a protection list would block a GREY host as a whole.
+  content: no filter-list allow, no Worry-free exemption — GREY never touches filter rules. Effect: a build WARNING when a protection list would block a GREY host as a whole.
 - **No whole-domain googleapis.com** — too broad (it overrode ad/telemetry API blocks). Only fine-grained hosts.
 
 **Why it is a hard constraint.** A user-content host on WHITE lets any uploaded script pass every filter and

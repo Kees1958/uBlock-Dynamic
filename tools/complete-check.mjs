@@ -986,6 +986,14 @@ await run('111. Element picker — warning before hiding most of the page (11.3.
     execFileSync(process.execPath, [ 'tools/e2e-picker-page-cover.mjs' ], { stdio: 'inherit', cwd: ROOT });
 });
 
+// ── 112. DNR tracking filter: counts, choices and rows (next version, owner's design 2026-12-26) ──
+// What Chrome reports per request → the rows of the window; the user's most precise choice wins, in the logic and in the
+// DNR numbers. Then the same in REAL Chrome (skipped without Chrome).
+await run('112. DNR tracking filter — counts, choices, rows; whitelisted block, subdomain choices, yellow (next version)', () => {
+    execFileSync(process.execPath, [ 'tools/test-matrix-rows.mjs' ], { stdio: 'inherit', cwd: ROOT });
+    execFileSync(process.execPath, [ 'tools/e2e-matrix.mjs' ], { stdio: 'inherit', cwd: ROOT });
+});
+
 // ── Summary ───────────────────────────────────────────────────────────
 console.log(`\n${'═'.repeat(70)}\nSUMMARY\n${'═'.repeat(70)}`);
 for ( const r of results ) {

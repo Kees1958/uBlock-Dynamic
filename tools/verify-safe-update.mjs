@@ -18,6 +18,8 @@
 //      declarative_net_request.rule_resources.
 //   4. Every rule added, removed or changed inside those rulesets is safe
 //      (tools/build/safe-update-rules.mjs).
+//   5. (next version) Every changed ruleset file is plain ASCII without "<" — also one of Google's conditions; a host
+//      name in another script belongs in its xn-- form.
 //
 // Outcomes (principle C38): PASS (exit 0) / FAIL (exit 1, with every reason) /
 // DID NOT RUN (exit 1 — bad arguments, unzip missing, unreadable file).
@@ -35,6 +37,8 @@ const MANIFEST_FILE        = 'manifest.json';
 const MANIFEST_VERSION_KEY = 'version';
 const TEMP_DIR_PREFIX      = 'verify-safe-update-';
 const UNZIP_COMMAND        = 'unzip';
+const FORBIDDEN_TEXT_RE    = /[^\x00-\x7F]|</gu;   // rule 5: not ASCII, or "<"
+const FORBIDDEN_SHOWN      = 5;    // examples named per file
 const MAX_REASONS_SHOWN    = 25;   // keep a failing report readable
 
 console.log('=== Safe-update (skip-review) verification ===');
@@ -142,6 +146,14 @@ function checkRulesetChanges(oldDir, newDir, changedRulesets, reasons) {
     return safeChanges;
 }
 
+function checkRulesetText(newDir, changedRulesets, reasons) {
+    for ( const rel of changedRulesets ) {
+        const found = fs.readFileSync(path.join(newDir, rel), 'utf8').match(FORBIDDEN_TEXT_RE) ?? [];
+        if ( found.length === 0 ) { continue; }
+        reasons.push(`${rel}: ${found.length} character(s) that are not plain ASCII, or "<": ${[ ...new Set(found) ].slice(0, FORBIDDEN_SHOWN).join(' ')}`);
+    }
+}
+
 // ── Main ────────────────────────────────────────────────────────────────────
 const [ previousZip, newZip ] = process.argv.slice(2);
 if ( !previousZip || !newZip ) { didNotRun('usage: node tools/verify-safe-update.mjs <previous-extension.zip> <new-extension.zip>'); }
@@ -163,6 +175,7 @@ try {
     const commonFiles = oldFiles.filter(f => newFiles.includes(f));
     const changedRulesets = checkChangedFiles(oldDir, newDir, commonFiles, declaredRulesets, reasons);
     const safeChanges = checkRulesetChanges(oldDir, newDir, changedRulesets, reasons);
+    checkRulesetText(newDir, changedRulesets, reasons);
 
     console.log(`Previous: ${path.basename(previousZip)} (${oldFiles.length} files)`);
     console.log(`New:      ${path.basename(newZip)} (${newFiles.length} files)`);

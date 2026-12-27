@@ -436,13 +436,13 @@ function renderMatrixRules(rules) {
         const dot = dom.create('span');
         dot.className = `rule-action-dot rule-action-dot-${rowAction}`;
         dot.title = rowAction === 'mixed'
-            ? `Mixed: 3P-all is ${rule.all}, 3P-code is ${rule.code}`
+            ? `Everything: ${rule.all}. Scripts and frames: ${rule.code}.`
             : `This override ${rowAction === 'block' ? 'blocks' : 'allows'} ${rule.domain} on ${rule.site}`;
         const dotCol = dom.create('span');
         dotCol.className = 'scriptlet-risk-badge';
         dotCol.appendChild(dot);
 
-        // Column 3 — action + scope label(s) ("BLOCK 3P-ALL"), in the
+        // Column 3 — action + scope label(s) ("BLOCK ALL"), in the
         // same column position scriptlet rows use for their technical
         // API label (#scriptletRulesList .scriptlet-api-label) — same
         // 15em fixed width (see #matrixRulesList .scriptlet-rule-label
@@ -451,12 +451,12 @@ function renderMatrixRules(rules) {
         // below). The two override scopes can legitimately differ (see
         // rowAction above), so this can't just be a single shared word.
         const sides = [];
-        if ( rule.all ) { sides.push(`${rule.all.toUpperCase()} 3P-ALL`); }
-        if ( rule.code ) { sides.push(`${rule.code.toUpperCase()} 3P-CODE`); }
+        if ( rule.all ) { sides.push(`${rule.all.toUpperCase()} ALL`); }
+        if ( rule.code ) { sides.push(`${rule.code.toUpperCase()} CODE`); }
         const sidesEl = dom.create('span');
         sidesEl.className = 'scriptlet-rule-label';
         sidesEl.textContent = sides.join(' · ');
-        sidesEl.title = sides.join(', ');
+        sidesEl.title = 'ALL: every request from this domain. CODE: its scripts and frames only.';
 
         // Column 4 — the third-party domain being blocked/allowed, in
         // the same column position scriptlet rows use for their

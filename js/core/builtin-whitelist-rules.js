@@ -33,11 +33,9 @@
  * this domain" rule would silently over-grant those domains the
  * exemption they were deliberately NOT given for one resource type.
  *
- * Priority: BUILTIN_WHITELIST_RULES_PRIORITY (dnr-budgets.js) — above
- * every Security toggle and the static filter-list rulesets (so this
- * exemption actually overrides passive/automatic blocking), but below
- * the Matrix panel's own MATRIX_RULES_ALL/CODE_PRIORITY (a user's
- * deliberate Block click always wins over the automatic whitelist).
+ * Priority: BUILTIN_WHITELIST_RULES_PRIORITY (dnr-budgets.js) — above every filter list and imported rule, below the
+ * user's own choices in the DNR tracking filter: a deliberate Block click wins over the whitelist. (That was untrue
+ * from 9.9.1 until the next version: the numbers were the other way round, so such a click did nothing.)
  */
 
 import { dnr } from '../data/ext-compat.js';

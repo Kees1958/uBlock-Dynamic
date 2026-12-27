@@ -159,7 +159,7 @@ import {
     localKeys, localRead, localWrite, localRemove,
 } from '../data/ext.js';
 
-import { PLAIN_HOSTNAME_RE } from '../util/utils.js';
+import { PLAIN_HOSTNAME_RE, isValidHostnamePattern } from '../util/utils.js';
 import { getFilteringModeDetails, getFilteringMode, MODE_NONE } from './mode-manager.js';
 import { getEnabledRulesets } from './static-rulesets.js';
 import { registerCustomFilters } from './filter-manager.js';
@@ -919,24 +919,17 @@ const COOKIE_CLICKER_CS_ID = 'ubol-cookie-clicker';
 // exactly" comment already documents for the identical problem.
 const COOKIE_CLICKER_STORAGE_KEY = 'cookieClicker.rules';
 
-async function hasAnyCookieClickerRulesStored() {
-    // (v8.6.16) Restored — DPG Media's built-in rule is back (per
-    // explicit clarification: it belongs in the always-on manual
-    // cookie-clicker system, not Worry-free/auto-deny) — at least one
-    // site always has real rules now, independent of anything the user
-    // has ever created via the picker. Kept as an explicit constant here
-    // (duplicated, not shared — no import surface between this service-
-    // worker file and the injected content script, same posture as
-    // COOKIE_CLICKER_STORAGE_KEY's own "three independent copies"
-    // comment just above) rather than silently deleting the RELEASE
-    // guard below — if every built-in is ever removed, flipping this
-    // back to false restores the original "off by default" behavior
-    // automatically.
-    const HAS_BUILTIN_COOKIE_CLICKER_RULES = true;
-    if ( HAS_BUILTIN_COOKIE_CLICKER_RULES ) { return true; }
+// (next version, owner 2026-12-26) The frame hosts that have a rule, built-in or saved and enabled. A rule only ever acts
+// in a frame of exactly its own frameHostname (cookie-clicker-click.js), so nothing has to be injected anywhere else.
+// Until now the script went into EVERY frame of every page, to find out there that it had nothing to do.
+// A malformed host is skipped here: in a match pattern it would make the whole registration fail.
+async function getCookieClickerFrameHosts() {
+    const hosts = new Set(BUILTIN_COOKIE_CLICKER_SITES);   // the built-in rules' site and frame are the same host
     const stored = await localRead(COOKIE_CLICKER_STORAGE_KEY).catch(catchExpected('read cookie clicker rules', []));
-    if ( typeof stored !== 'object' || stored === null ) { return false; }
-    return Object.values(stored).some(siteRules => Array.isArray(siteRules) && siteRules.length > 0);
+    for ( const rule of Object.values(stored ?? {}).flat() ) {
+        if ( rule?.enabled !== false && isValidHostnamePattern(rule?.frameHostname) ) { hosts.add(rule.frameHostname); }
+    }
+    return [ ...hosts ];
 }
 
 export async function registerCookieClickerContentScripts() {
@@ -954,20 +947,13 @@ async function registerCookieClickerContentScriptsImpl(precomputedScope) {
     // rules just above — a site the user turned OFF, or filtering
     // off by default, must stop the consent-clicker too, not just
     // DNR network blocking.
-    const { matches: siteModeMatches, excludeMatches: siteModeExcludes } = precomputedScope ?? await buildSiteModeMatchScope();
+    const siteModeScope = precomputedScope ?? await buildSiteModeMatchScope();
+    // The hosts that have a rule, limited to the sites where filtering is on — the scriptlet SITES registration's own
+    // intersection (js/util/scriptlet-site-scope.js), which also covers "filtering on for some sites only".
+    const { matches, excludeMatches } = buildScriptletScopes(await getCookieClickerFrameHosts(), siteModeScope).sites;
 
-    // RELEASE guard: nowhere left to inject into (site-mode scope empty)
-    // — unregister rather than leave a permanently-registered-but-never-
-    // matching script behind. The "no rules anywhere" half of this guard
-    // is now permanently false in practice (DPG Media's built-in rule —
-    // see hasAnyCookieClickerRulesStored()'s own comment), so this now
-    // registers whenever the site-mode scope is non-empty, effectively
-    // always — the per-site "nothing to do here" check still lives
-    // inside cookie-clicker-click.js itself, same as it always did for
-    // the many sites that were never matched even when this guard was
-    // still meaningfully conditional.
-    const hasRules = siteModeMatches.length > 0 && await hasAnyCookieClickerRulesStored();
-    if ( hasRules === false ) {
+    // RELEASE guard: nowhere to inject into — unregister rather than leave a script behind.
+    if ( matches.length === 0 ) {
         return browser.scripting.unregisterContentScripts({
             ids: [ COOKIE_CLICKER_CS_ID ],
         }).catch(catchExpected('unregister cookie clicker content scripts', [ EXPECTED_ERRORS.SCRIPT_NOT_REGISTERED ]));
@@ -979,7 +965,7 @@ async function registerCookieClickerContentScriptsImpl(precomputedScope) {
             '/js/scripting/isolated-api.js',    // self.isolatedAPI — same shared file cosmetic rules use, for topHostname/thisHostname (document.location.ancestorOrigins-based, works inside cross-origin iframes)
             '/js/scripting/cookie-clicker-click.js',
         ],
-        matches: siteModeMatches,
+        matches,
         world: 'ISOLATED',
         allFrames: true,
         // 'document_idle' (not 'document_start' like scriptlets/security,
@@ -994,8 +980,8 @@ async function registerCookieClickerContentScriptsImpl(precomputedScope) {
         // requirement.
         runAt: 'document_idle',
     };
-    if ( siteModeExcludes.length > 0 ) {
-        directive.excludeMatches = siteModeExcludes;
+    if ( excludeMatches.length > 0 ) {
+        directive.excludeMatches = excludeMatches;
     }
 
     let existing = [];
@@ -1094,7 +1080,7 @@ const AUTO_DENY_PRECEDENCE_CS_ID = 'ubol-autodeny-precedence';
 const COOKIE_CLICKER_RULE_SITES_KEY = 'cookieClicker.ruleSites';
 
 // Sites with a BUILT-IN rule — must match the keys of js/scripting/cookie-clicker-click.js's BUILTIN_SITE_RULES
-// (content script, no shared import surface; same posture as HAS_BUILTIN_COOKIE_CLICKER_RULES above).
+// (content script, no shared import surface).
 const BUILTIN_COOKIE_CLICKER_SITES = Object.freeze([ 'myprivacy.dpgmedia.nl' ]);
 
 // A hostname that can safely go into a match pattern (a malformed one would make the WHOLE registration fail).

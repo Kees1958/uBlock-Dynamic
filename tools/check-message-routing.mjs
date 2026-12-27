@@ -16,7 +16,7 @@ function read(p) { return fs.readFileSync(path.join(ROOT, p), 'utf8'); }
 // codebase, not assumed or copied from another project's version of this
 // same check.
 const BROADCAST_ONLY = new Set([
-    'MSG_MATRIX_ENTRY', 'MSG_MATRIX_CLOSED',
+    'MSG_MATRIX_ROWS', 'MSG_MATRIX_CLOSED',
     'MSG_PRIVACY_INSPECTOR_ENTRY', 'MSG_PRIVACY_INSPECTOR_CLOSED',
     // Cookie/consent-clicker: SW -> content-script broadcast (via
     // browser.tabs.sendMessage() with no frameId — see cookie-clicker-

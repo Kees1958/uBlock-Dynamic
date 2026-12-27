@@ -46,3 +46,7 @@ export const RELOAD_AFTER_RESPONSE_DELAY_MS = 200;
 // After a restore, the dashboard waits this long before reloading itself, so its "restored" message can be read
 // (dashboard/settings-io.js).
 export const RESTORE_PAGE_RELOAD_DELAY_MS = 1200;
+
+// (next version) The DNR tracking filter saves and sends its rows at most once per this time, however many requests a
+// page starts (ms).
+export const MATRIX_PUBLISH_DELAY_MS = 250;

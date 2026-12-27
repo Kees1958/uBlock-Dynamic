@@ -32,6 +32,16 @@
 const PAGE_COVER_MAX_ELEMS = 200;
 const PAGE_MAIN_SELECTOR = 'main, [role="main"]';   // the page's main content: hiding it is hiding the page
 
+// The tool's frame fills its holder, which carries the position; it is see-through until the tool draws.
+const FRAME_STYLE = Object.freeze({
+    'background': 'transparent',
+    'border': '0',
+    'color-scheme': 'light dark',
+    'display': 'block',
+    'height': '100%',
+    'width': '100%',
+});
+
 // Largest matched element's area as a share of the page (0..1), and whether a match holds the page's main content.
 function pageCoverOf(elems) {
     const root = document.documentElement;
@@ -61,6 +71,8 @@ self.ubolOverlay = {
     webext: typeof browser === 'object' ? browser : chrome,
     url: new URL(document.baseURI),
     port: null,
+    host: null,    // the holder in the page; its closed shadow root holds the frame
+    frame: null,
     highlightedElements: [],
     secretAttr: (( ) => {
         let secret = String.fromCharCode((Math.random() * 26) + 97);
@@ -104,7 +116,7 @@ self.ubolOverlay = {
         this.pickerCSS = [
             `:root > [${this.secretAttr}] { ${cssStyle} }`,
             `:root > [${this.secretAttr}-loaded] { visibility: visible !important; }`,
-            `:root > [${this.secretAttr}-click] { pointer-events: none !important; }`,
+            `:root > [${this.secretAttr}-click] { pointer-events: none !important; }`,   // the frame inherits both
         ].join('\n');
         this.sendMessage({ what: 'insertCSS', css: this.pickerCSS });
         self.addEventListener('scroll', this.onViewportChanged, { passive: true });
@@ -120,8 +132,9 @@ self.ubolOverlay = {
         self.removeEventListener('scroll', this.onViewportChanged, { passive: true });
         self.removeEventListener('resize', this.onViewportChanged, { passive: true });
         self.removeEventListener('keydown', this.onKeyPressed, true);
-        if ( this.frame ) {
-            this.frame.remove();
+        if ( this.host ) {   // RELEASE: the holder, and with it the shadow root and the frame
+            this.host.remove();
+            this.host = null;
             this.frame = null;
         }
         if ( this.port ) {
@@ -277,7 +290,7 @@ self.ubolOverlay = {
     highlightElements(iter = []) {
         this.highlightedElements =
             Array.from(iter).filter(a =>
-                a instanceof Element && a !== this.frame
+                a instanceof Element && a !== this.host
             );
         this.highlightUpdate();
     },
@@ -311,13 +324,13 @@ self.ubolOverlay = {
             return null;
         }
         const magicAttr = `${this.secretAttr}-click`;
-        this.frame.setAttribute(magicAttr, '');
+        this.host.setAttribute(magicAttr, '');
         let elem = document.elementFromPoint(x, y);
         if ( elem === document.body || elem === document.documentElement ) {
             elem = null;
         }
         // https://github.com/uBlockOrigin/uBlock-issues/issues/380
-        this.frame.removeAttribute(magicAttr);
+        this.host.removeAttribute(magicAttr);
         return elem;
     },
 
@@ -335,6 +348,22 @@ self.ubolOverlay = {
         this.highlightElements([]);
     },
 
+    // (next version, owner 2026-12-26) The tool's frame sits in a CLOSED shadow root, as the cookie clicker's and the ad
+    // cleaner's dialogs do: the page cannot reach the frame, restyle it or post messages to it. The page still sees that
+    // an empty <div> was added. INIT: called once per install(); released in stop().
+    createHost() {
+        const host = document.createElement('div');
+        host.setAttribute(this.secretAttr, '');
+        const frame = document.createElement('iframe');
+        // Property by property: a page's CSP can forbid a style attribute, not this.
+        for ( const [ name, value ] of Object.entries(FRAME_STYLE) ) {
+            frame.style.setProperty(name, value, 'important');
+        }
+        host.attachShadow({ mode: 'closed' }).append(frame);
+        this.host = host;
+        this.frame = frame;
+    },
+
     async install(file, onmessage) {
         this.file = file;
         const dynamicURL = new URL(this.webext.runtime.getURL(file));
@@ -345,12 +374,11 @@ self.ubolOverlay = {
         // No secret (service worker unreachable): release what start() acquired (CSS, listeners) and do not open.
         if ( typeof toolOverlaySecret !== 'string' ) { this.stop(); return false; }
         return new Promise(resolve => {
-            const frame = document.createElement('iframe');
-            const secretAttr = this.secretAttr;
-            frame.setAttribute(secretAttr, '');
+            this.createHost();
+            const { host, frame, secretAttr } = this;
             function onLoad() {
                 frame.onload = null;
-                frame.setAttribute(`${secretAttr}-loaded`, '');
+                host.setAttribute(`${secretAttr}-loaded`, '');
                 const channel = new MessageChannel();
                 const port = channel.port1;
                 port.onmessage = ev => {
@@ -378,7 +406,6 @@ self.ubolOverlay = {
                 frame.contentWindow.focus();
                 self.ubolOverlay.onmessage = onmessage;
                 self.ubolOverlay.port = port;
-                self.ubolOverlay.frame = frame;
                 resolve(true);
             }
             if ( dynamicURL.protocol !== 'safari-web-extension:' ) {
@@ -390,7 +417,7 @@ self.ubolOverlay = {
                 frame.onload = onLoad;
                 frame.setAttribute('src', dynamicURL.href);
             }
-            document.documentElement.append(frame);
+            document.documentElement.append(host);
         });
     },
 };

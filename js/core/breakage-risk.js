@@ -50,10 +50,11 @@
  *   exceptionAnchoredHosts {Set|null} — `||host` exceptions and needed-tracker domains (cover host + subdomains)
  *   exceptionCoveredHosts  {Set|null} — every excepted / needed host AND each of its parents,
  *                                       so "a host under this domain is excepted" is one lookup
+ *   neededDomains {Set|null}          — only the domains of needed-trackers-data.json (isNeededByManyPages())
  *   loadPromise {Promise|null}        — in-flight/completed load, shared by concurrent callers
  *   loadGeneration {number}           — bumped by every reset, so a load still in flight when the session is
  *                                       released never writes its sets back afterwards
- * All three are null/empty until loaded and lost on SW restart; breakageRiskOf() then
+ * All are null/empty until loaded and lost on SW restart; breakageRiskOf() then
  * degrades to "no exception" (never throws) and reconcileMatrixCaches() reloads them.
  */
 
@@ -96,6 +97,7 @@ const EXACT_HOST_RES = Object.freeze([
 
 let exceptionAnchoredHosts = null;
 let exceptionCoveredHosts = null;
+let neededDomains = null;
 let loadPromise = null;
 let loadGeneration = 0;
 
@@ -175,7 +177,8 @@ async function loadNeededHosts() {
         for ( const h of hosts.anchored ) { anchored.add(h); }
         for ( const h of hosts.exact ) { exact.add(h); }
     }
-    for ( const d of Object.keys(needed?.domains ?? {}) ) { anchored.add(d.toLowerCase()); }
+    const neededList = Object.keys(needed?.domains ?? {}).map(d => d.toLowerCase());
+    for ( const d of neededList ) { anchored.add(d); }
     const covered = new Set();
     for ( const h of [ ...anchored, ...exact ] ) {
         for ( const p of hostAndParents(h) ) { covered.add(p); }
@@ -183,6 +186,7 @@ async function loadNeededHosts() {
     if ( generation !== loadGeneration ) { return; }   // GUARD: released while loading — keep the reset state
     exceptionAnchoredHosts = anchored;
     exceptionCoveredHosts = covered;
+    neededDomains = new Set(neededList);
 }
 
 // (11.2.2) Owners holding the loaded data. INIT: ensure adds its owner; RELEASE: releaseBreakageRiskData() removes it
@@ -211,6 +215,7 @@ export function resetBreakageRiskCache() {
     loadGeneration++;
     exceptionAnchoredHosts = null;
     exceptionCoveredHosts = null;
+    neededDomains = null;
     loadPromise = null;
 }
 
@@ -231,4 +236,11 @@ export function breakageRiskOf(host) {
         neededBySites: isNeededBySites(h),
         knownTracker: h !== '' && isKnownTracker(h),
     });
+}
+
+// (next version, owner 2026-12-26) "!!!" in the DNR tracking filter: many pages need this host to work. Stricter than
+// "medium" above: a tracker-list exception for one path (doubleclick.net, scorecardresearch.com) does not count.
+export function isNeededByManyPages(host) {
+    if ( isBuiltinWhitelisted(host) ) { return true; }
+    return neededDomains !== null && (neededDomains.has(host) || isDescendantHostnameOfIter(host, neededDomains));
 }

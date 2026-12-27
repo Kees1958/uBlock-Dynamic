@@ -11,6 +11,7 @@
 //              non-blocked error, for a non-CMP script, or when the user already has an override for that pair;
 //   End      — a user change to a learned pair drops the label (it is the user's rule now); deleting removes the rule.
 // Exit 0 = pass, 1 = failed assertion, 2 = could not run (C38).
+import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 globalThis.self = globalThis;
@@ -88,7 +89,7 @@ function declineModeOn(exempt = []) {
 async function blocked(url, initiator, error = BLOCKED) {
     return learn.handleBlockedScript({ url, initiator, error, type: 'script', tabId: 1 });
 }
-async function pair(site, domain) { return (await matrix.getMatrixOverridesForSite(site))[domain]; }
+async function pair(site, domain) { await matrix.ensureMatrixChoicesLoaded(); return matrix.matrixChoiceOf(site, domain); }
 
 // ── Initiate ──────────────────────────────────────────────────────────────────
 learn.registerCmpLearnedBlocks();
@@ -166,7 +167,7 @@ check('refuse: a first-party copy (cmp.vg.no on vg.no)', await blocked(CASES.SP_
 check('refuse: an error that is not a block', await blocked(CASES.DIDOMI_URL, 'https://other.example', 'net::ERR_FAILED') === false);
 check('refuse: a blocked script that is not a CMP', await blocked(CASES.OTHER_URL, 'https://other.example') === false);
 check('refuse: a non-web initiator', await blocked(CASES.DIDOMI_URL, 'chrome-extension://abc') === false);
-await matrix.setMatrixOverride('user.example', 'privacy-center.org', 'code', 'allow');
+await matrix.importMatrixOverrides([ { site: 'user.example', domain: 'privacy-center.org', code: 'allow' } ]);   // an older scripts-and-frames choice
 check('refuse: the user already allowed that pair -> left as the user set it',
     await blocked(CASES.DIDOMI_URL, CASES.USER_SITE) === false && (await pair('user.example', 'privacy-center.org'))?.code === 'allow'
     && (await pair('user.example', 'privacy-center.org'))?.origin === undefined);
@@ -177,19 +178,28 @@ await matrix.importMatrixOverrides([
     { site: 'imp.example', domain: 'b.example', code: 'block', origin: 'made-up', cmp: 'x' },
     { site: 'imp.example', domain: 'c.example', code: 'block', origin: 'cookie-banner', cmp: 'x'.repeat(500) },
 ]);
-const imp = await matrix.getMatrixOverridesForSite('imp.example');
+const imp = Object.fromEntries([ 'a', 'b', 'c' ].map(n => [ `${n}.example`, matrix.matrixChoiceOf('imp.example', `${n}.example`) ]));
 check('import: a valid origin is kept', imp['a.example']?.origin === 'cookie-banner' && imp['a.example']?.cmp === 'Didomi');
 check('import: an unknown origin is dropped', imp['b.example']?.origin === undefined);
 check('import: an over-long CMP name is dropped (label kept)', imp['c.example']?.origin === 'cookie-banner' && imp['c.example']?.cmp === '');
 
 // ── End ───────────────────────────────────────────────────────────────────────
-await matrix.setMatrixOverride('nrc.nl', 'privacy-center.org', 'all', 'block');
+await matrix.setMatrixChoice('nrc.nl', 'privacy-center.org', 'block');
 const changed = await pair('nrc.nl', 'privacy-center.org');
-check('end: a user change makes it the user\'s rule (label dropped)', changed?.origin === undefined && changed?.code === 'block' && changed?.all === 'block');
+check('end: a user change makes it the user\'s rule (label dropped)', changed?.origin === undefined && changed?.code === null && changed?.all === 'block');
 const uid = (await matrix.getMatrixBlockRules()).find(r => r.site === 'station-drivers.com')?.uid;
 await matrix.deleteMatrixBlockRule(uid);
 check('end: deleting a learned rule removes it and its DNR rule', await pair('station-drivers.com', 'appconsent.io') === undefined
     && dynamicRules.some(r => r.condition.initiatorDomains?.[0] === 'station-drivers.com') === false);
+
+// (next version) Saving a click rule for a site takes its learned blocks away, so the banner loads and can be clicked.
+await matrix.importMatrixOverrides([ { site: 'click.example', domain: 'own.example', all: 'block' },
+    { site: 'click.example', domain: 'cmp.example', code: 'block', origin: 'cookie-banner', cmp: 'Didomi' } ]);
+await matrix.removeCookieBannerBlocks('click.example');
+check('a click rule removes the site\'s learned block (and its DNR rule), not the user\'s own', await pair('click.example', 'cmp.example') === undefined
+    && (await pair('click.example', 'own.example'))?.all === 'block' && dynamicRules.some(r => r.condition.requestDomains?.[0] === 'cmp.example') === false);
+const saveRoute = fs.readFileSync(path.join(ROOT, 'js/workflow/cookie-clicker-routes.js'), 'utf8');
+check('the save route does that before it registers the clicker', /removeCookieBannerBlocks\([\s\S]*await registerCookieClickerContentScripts\(\)/.test(saveRoute));
 
 if ( failures !== 0 ) {
     console.log(`\nFINDINGS: ${failures} — learned cookie banner blocks are broken.`);

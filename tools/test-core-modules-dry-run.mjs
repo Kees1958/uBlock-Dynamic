@@ -115,8 +115,8 @@ section('matrix-block-rules.js — Dynamic DNR overrides (Map<site, Map<domain, 
 
 const mbr = await import(`${ROOT}/js/core/matrix-block-rules.js?t=${Date.now()}`);
 
-await checkAsync('setMatrixOverride creates a new entry with today\'s createdAt', async () => {
-    await mbr.setMatrixOverride('example.com', 'tracker.net', 'all', 'block');
+await checkAsync('setMatrixChoice creates a new entry with today\'s createdAt', async () => {
+    await mbr.setMatrixChoice('example.com', 'tracker.net', 'block');
     const rules = await mbr.getMatrixBlockRules();
     assert.strictEqual(rules.length, 1);
     assert.strictEqual(rules[0].site, 'example.com');
@@ -125,75 +125,44 @@ await checkAsync('setMatrixOverride creates a new entry with today\'s createdAt'
     assert.match(rules[0].createdAt, /^\d{4}-\d{2}-\d{2}$/);
 });
 
-let firstCreatedAt;
-await checkAsync('setMatrixOverride on the SAME pair preserves the original createdAt', async () => {
-    const before = await mbr.getMatrixBlockRules();
-    firstCreatedAt = before[0].createdAt;
-    await mbr.setMatrixOverride('example.com', 'tracker.net', 'code', 'allow');
-    const after = await mbr.getMatrixBlockRules();
-    assert.strictEqual(after.length, 1); // still the same one pair, now with both scopes set
-    assert.strictEqual(after[0].all, 'block');
-    assert.strictEqual(after[0].code, 'allow');
-    assert.strictEqual(after[0].createdAt, firstCreatedAt);
+await checkAsync('setMatrixChoice on a pair with an older scripts-and-frames choice replaces it and keeps createdAt', async () => {
+    const CREATED = '2020-01-01';
+    await mbr.importMatrixOverrides([ { site: 'old.com', domain: 'cdn.net', code: 'block', createdAt: CREATED } ]);
+    await mbr.setMatrixChoice('old.com', 'cdn.net', 'allow');
+    const { all, code, createdAt } = mbr.matrixChoiceOf('old.com', 'cdn.net');
+    assert.deepStrictEqual({ all, code, createdAt }, { all: 'allow', code: null, createdAt: CREATED });
+    await mbr.setMatrixChoice('old.com', 'cdn.net', null);   // undo
+    assert.strictEqual(mbr.matrixChoiceOf('old.com', 'cdn.net'), undefined);
 });
 
-await checkAsync('setMatrixOverride on a second, different pair creates a separate entry', async () => {
-    await mbr.setMatrixOverride('other-site.org', 'ads.example', 'all', 'allow');
+await checkAsync('setMatrixChoice on a second, different pair creates a separate entry', async () => {
+    await mbr.setMatrixChoice('other-site.org', 'ads.example', 'allow');
     const rules = await mbr.getMatrixBlockRules();
     assert.strictEqual(rules.length, 2);
 });
 
-await checkAsync('getMatrixOverridesForSite returns only that site\'s overrides', async () => {
-    const forExample = await mbr.getMatrixOverridesForSite('example.com');
-    assert.deepStrictEqual(Object.keys(forExample), [ 'tracker.net' ]);
-    const forOther = await mbr.getMatrixOverridesForSite('other-site.org');
-    assert.deepStrictEqual(Object.keys(forOther), [ 'ads.example' ]);
-    const forUnknown = await mbr.getMatrixOverridesForSite('nope.test');
-    assert.deepStrictEqual(forUnknown, {});
+await checkAsync('matrixChoiceOf answers per site', async () => {
+    assert.strictEqual(mbr.matrixChoiceOf('example.com', 'tracker.net').all, 'block');
+    assert.strictEqual(mbr.matrixChoiceOf('other-site.org', 'tracker.net'), undefined);
+    assert.strictEqual(mbr.matrixChoiceOf('nope.test', 'tracker.net'), undefined);
 });
 
-// (11.1.0) Bulk form — the tracking filter's Block/Allow-by-risk buttons.
-await checkAsync('setMatrixOverrides applies every valid change with ONE DNR sync, skips invalid ones', async () => {
-    const before = (await mbr.getMatrixBlockRules()).length;
+await checkAsync('one DNR sync per choice; an invalid name writes nothing', async () => {
     let syncs = 0;
     const realUpdate = dnrMock.updateDynamicRules;
     dnrMock.updateDynamicRules = async function(arg) { syncs++; return realUpdate.call(this, arg); };
     try {
-        await mbr.setMatrixOverrides('bulk-site.com', [
-            { domain: 'a.example', scope: 'all', action: 'block' },
-            { domain: 'b.example', scope: 'all', action: 'block' },
-            { domain: 'c.example', scope: 'nope', action: 'block' },   // invalid scope — skipped
-            { domain: 42, scope: 'all', action: 'block' },            // invalid domain — skipped
-        ]);
+        await mbr.setMatrixChoice('sync-site.com', 'a.example', 'block');
+        await mbr.setMatrixChoice('sync-site.com', '', 'block');
+        await mbr.setMatrixChoice('sync-site.com', 'a.example', null);
     } finally {
         dnrMock.updateDynamicRules = realUpdate;   // GUARD (release): the mock is shared by later sections
     }
-    assert.strictEqual(syncs, 1);
-    const forBulk = await mbr.getMatrixOverridesForSite('bulk-site.com');
-    assert.deepStrictEqual(Object.keys(forBulk).sort(), [ 'a.example', 'b.example' ]);
-    assert.strictEqual(forBulk['a.example'].all, 'block');
-    assert.strictEqual((await mbr.getMatrixBlockRules()).length, before + 2);
-    await mbr.setMatrixOverrides('bulk-site.com', [   // clean up: null clears
-        { domain: 'a.example', scope: 'all', action: null }, { domain: 'b.example', scope: 'all', action: null },
-    ]);
-    assert.strictEqual((await mbr.getMatrixBlockRules()).length, before);
-});
-
-await checkAsync('setMatrixOverrides with nothing valid writes nothing (no DNR sync)', async () => {
-    let syncs = 0;
-    const realUpdate = dnrMock.updateDynamicRules;
-    dnrMock.updateDynamicRules = async function(arg) { syncs++; return realUpdate.call(this, arg); };
-    try {
-        await mbr.setMatrixOverrides('bulk-site.com', [ { domain: '', scope: 'all', action: 'block' } ]);
-        await mbr.setMatrixOverrides('bulk-site.com', 'not an array');
-    } finally {
-        dnrMock.updateDynamicRules = realUpdate;
-    }
-    assert.strictEqual(syncs, 0);
+    assert.strictEqual(syncs, 2);
 });
 
 await checkAsync('deleteMatrixOverridesMatching deletes only matching entries (site OR domain substring)', async () => {
-    await mbr.setMatrixOverride('another.com', 'akamaihd.net', 'all', 'block');
+    await mbr.setMatrixChoice('another.com', 'akamaihd.net', 'block');
     const deleted = await mbr.deleteMatrixOverridesMatching('akamaihd');
     assert.strictEqual(deleted, 1);
     const rules = await mbr.getMatrixBlockRules();
@@ -233,7 +202,7 @@ await checkAsync('clearMatrixBlockRules removes everything', async () => {
 });
 
 await checkAsync('DNR rules were actually kept in sync with overrides throughout (not just storage)', async () => {
-    await mbr.setMatrixOverride('sync-test.com', 'blocked.net', 'all', 'block');
+    await mbr.setMatrixChoice('sync-test.com', 'blocked.net', 'block');
     assert.ok(dnrMock._rules.some(r => r.action.type === 'block' && r.condition.requestDomains.includes('blocked.net')));
     await mbr.clearMatrixBlockRules();
     assert.strictEqual(dnrMock._rules.length, 0);

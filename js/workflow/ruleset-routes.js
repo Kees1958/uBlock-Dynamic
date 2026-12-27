@@ -6,7 +6,7 @@
  *   Layer 1 — message-routes.js:  POLICY
  *   Layer 2 — this file:          ADAPTER
  *   Layer 3 — ruleset-manager.js, static-rulesets.js, scripting-manager.js,
- *             static-block-check.js, and the raw dnr API (data/ext-compat.js)
+ *             and the raw dnr API (data/ext-compat.js)
  *             — the actual logic
  *
  * Two of these six (getAllDynamicRules, getAllSessionRules) are pure
@@ -27,8 +27,6 @@ import { dnr } from '../data/ext-compat.js';
 
 import { updateUserRules, getEffectiveUserRules } from '../core/ruleset-manager.js';
 import { getEnabledRulesets, setRulesetEnabled } from '../core/static-rulesets.js';
-import { resetStaticBlockCache } from '../core/static-block-check.js';
-import { refreshUserRuleBlockCache } from '../core/matrix-panel.js';
 import { getLanguageFilterCountries, setLanguageFilterCountries } from '../core/language-filter-countries.js';
 import {
     registerScriptletContentScripts,
@@ -46,11 +44,7 @@ export async function handleGetAllSessionRules() {
 }
 
 export async function handleUpdateUserDnrRules() {
-    const result = await updateUserRules();
-    // (audit 10.6.4, B-1) Same follow-up as background.js's handleSetSandboxFilters(): keep an open
-    // Matrix panel's BLOCKED/NOT BLOCKED view in step with the user's DNR rules just written.
-    await refreshUserRuleBlockCache();
-    return result;
+    return updateUserRules();
 }
 
 export async function handleGetEffectiveUserRules() {
@@ -90,10 +84,6 @@ export async function handleSetRulesetEnabled(request) {
     const bypassAlwaysOnIds = new Set([ request.id ]);
     registerScriptletContentScripts(bypassAlwaysOnIds);
     registerCosmeticContentScripts(bypassAlwaysOnIds);
-    // DDG Tracker Radar's static-block check (js/core/static-block-check.js)
-    // caches which domains are whole-domain-blocked by the currently
-    // enabled rulesets — that selection just changed, so drop the cache.
-    resetStaticBlockCache();
 
     return getEnabledRulesets().then(s => [...s]);
 }

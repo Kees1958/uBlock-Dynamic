@@ -107,9 +107,10 @@
  *  Priority   Constant                                     Kind        What it is
  *  ---------  -------------------------------------------  ----------  ------------------------------------------
  *  1 000 000  TRUSTED_DIRECTIVE_PRIORITY                   dynamic     Pause / Allow-list directive (allowAllRequests)
+ *    850 000  MATRIX_RULES_ALL_PRIORITY (+1 = _CODE;       dynamic     The user's own choices in the DNR tracking filter
+ *             +10 per level of the name, at most +200)                 (next version; was 400 000, below the whitelist)
  *    800 000  BUILTIN_WHITELIST_RULES_PRIORITY             dynamic     Built-in whitelist
  *    600 000  BADFILTER_QUICKFIXES_PRIORITY                static      Badfilter quick-fix allows
- *    400 000  MATRIX_RULES_ALL_PRIORITY (+1 = _CODE)       dynamic     Matrix panel rules
  *    200 000  USER_RULES_PRIORITY (+10 block, +11 redirect, +30 allow)  dynamic  ABP-import / custom rules
  *     10 000  STATIC_FILTER_LIST_PRIORITY                  static      Default filter lists: block; (11.1.3) +1 $redirect,
  *                                                                      +2 @@ allow, +3 $important (STATIC_*_PRIORITY_OFFSET)
@@ -279,20 +280,18 @@ export const BADFILTER_QUICKFIXES_PRIORITY = 600_000;   // 9.9.1 ladder: was USE
 // initiatorDomains: [site] AND requestDomains: [domain].
 export const MATRIX_RULES_BASE_ID  = 10_000_000;
 export const MATRIX_RULES_MAX_DNR  = 5_000;        // IDs 10 000 000 – 10 004 999
-// Higher than every Security toggle priority (1 000 / 1 001) — see this file's "Undo mechanism" note
-// above for why that ordering matters (9.9.1 ladder: Matrix 400 000).
-// Two sub-tiers: CODE_PRIORITY slightly above ALL_PRIORITY so an explicit
-// 3P-code decision takes precedence over a broader 3P-all decision for
-// the resource types the two overlap on (script/frame) — if a
-// domain somehow has both set to conflicting actions, the more specific
-// one (code) wins, matching ordinary "more specific rule wins" intuition.
-export const MATRIX_RULES_ALL_PRIORITY  = 400_000;     // 9.9.1 ladder: was 1 600 000
-export const MATRIX_RULES_CODE_PRIORITY = 400_001;     // 9.9.1 ladder: was 1 600 001
+// (next version, owner 2026-12-26) ABOVE the built-in whitelist (800 000): what the user chooses in the DNR tracking
+// filter always wins. From 9.9.1 until now it was 400 000, so a Block click on a whitelisted name did nothing.
+// A more precise name wins over a wider one: every level of the name adds MATRIX_RULES_DEPTH_STEP (js/core/matrix-choice.js
+// matrixRulePriority()). CODE is one above ALL: an older "scripts and frames only" choice beats the wide one of the same name.
+export const MATRIX_RULES_ALL_PRIORITY  = 850_000;
+export const MATRIX_RULES_CODE_PRIORITY = 850_001;
+export const MATRIX_RULES_DEPTH_STEP    = 10;
+export const MATRIX_RULES_DEPTH_MAX     = 20;          // levels counted; the highest matrix priority is 850 201
 
 // CRITICAL RESOURCE global exemption — BUILTIN_DOMAINS (see matrix-constants.js) auto-allowed
-// everywhere. 9.9.1 ladder: 800 000 — ABOVE the Matrix panel (400 000), so the automatic whitelist
-// beats a deliberate Matrix Block click, and above every list and Security toggle; below only the
-// pause list (1 000 000). Two rules, not one: BUILTIN_DOMAINS encodes PER-RESOURCE-TYPE exemptions
+// everywhere. 800 000 — above every list and imported rule; BELOW the user's own choices in the DNR tracking filter
+// (850 000) and the pause list (1 000 000). Two rules, not one: BUILTIN_DOMAINS encodes PER-RESOURCE-TYPE exemptions
 // (some domains are frame-only or script-only — see js/core/builtin-whitelist-rules.js), so one
 // rule is scoped to script and one to sub_frame, each with its own requestDomains list.
 export const BUILTIN_WHITELIST_RULES_BASE_ID  = 11_000_000;

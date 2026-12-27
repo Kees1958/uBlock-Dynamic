@@ -54,12 +54,10 @@
           survive restart.
         * permissionChangeLock (createLock) - same-lifetime sequencing of
           permission changes only (see the RACE CONDITION GUARDS section below).
-        * matrix-panel.js: entriesByDomain (Map), session (Object|null),
-          sessionTimeoutHandle/watchdogHandle - the live Matrix-panel
-          session state (this project's own 3P traffic monitor; see that
-          file's own header for the full state/guard account - it is the
-          current owner of the session-monitor role this comment block
-          used to describe for the retired block-monitor.js module).
+        * matrix-panel.js: session and record (the counts of the page),
+          two timers - the open DNR tracking filter window's state. Kept
+          in storage.session too, so a restart loses nothing; see that
+          file's own header.
 
     STATE GUARDS
     ------------
@@ -117,11 +115,9 @@
       LOOP GUARDS above.
     - The debounce timer in develop.js (editor auto-save) guards against re-entrancy by
       checking/clearing their own timer id before scheduling a new one.
-    - SESSION_TIMEOUT_MS / watchdogHandle (matrix-panel.js): primary session
-      timeout plus a belt-and-suspenders setInterval fallback for the Matrix
-      panel's own timed session - see that file's own header for the full
-      account (this entry used to describe the retired block-monitor.js
-      module, which matrix-panel.js's session mechanism replaced).
+    - matrix-panel.js: the session's time limit (setTimeout, with the
+      session-deadline.js alarm behind it) and the publish timer
+      (MATRIX_PUBLISH_DELAY_MS) - both cleared when the session stops.
 
 *******************************************************************************/
 
@@ -167,12 +163,10 @@ import {
     handleDeleteMatrixBlockRule,
     handleGetMatrixBlockRules,
     handleGetMatrixData,
-    handleMatrixSetOverride,
-    handleMatrixSetOverrides,
+    handleMatrixSetChoice,
     handleReloadMatrixTab,
     handleStartMatrix,
     handleStopMatrix,
-    handleGetDomainRuleDetail,
 } from './matrix-routes.js';
 
 import {
@@ -312,10 +306,8 @@ import {
     MSG_START_MATRIX,
     MSG_STOP_MATRIX,
     MSG_GET_MATRIX_DATA,
-    MSG_MATRIX_SET_OVERRIDE,
-    MSG_MATRIX_SET_OVERRIDES,
+    MSG_MATRIX_SET_CHOICE,
     MSG_RELOAD_MATRIX_TAB,
-    MSG_GET_DOMAIN_RULE_DETAIL,
     MSG_EXPORT_CUSTOM_RULES,
     MSG_IMPORT_CUSTOM_RULES,
     MSG_EXPORT_ALL_SETTINGS,
@@ -417,7 +409,7 @@ import { isCookiePromptDue, markCookiePromptOffered, unmarkCookiePromptOffered }
 import {
     handleMatrixDeadlineAlarm,
     reconcileMatrixDeadline,
-    reconcileMatrixCaches,
+    reconcileMatrix,
 } from '../core/matrix-panel.js';
 
 
@@ -567,7 +559,7 @@ async function handleKeepAlive() {
 //   filter-routes.js            CSS insert/remove, procedural CSS API, custom (picker) filters, tool-overlay
 //                               secret, custom cosmetic rules
 //   privacy-inspector-routes.js Fingerprint Inspector session + its privacy scriptlet rules
-//   matrix-routes.js            Matrix panel session, Matrix block rules, domain rule detail
+//   matrix-routes.js            Matrix panel session, Matrix block rules
 //   security-routes.js          security config
 //   ruleset-routes.js           dynamic/session/user DNR rules, enabled rulesets, language-filter countries
 //   mode-routes.js              site modes, filtering modes (+ refreshToolbarIconsForOpenTabs()), $worryfree lists
@@ -662,10 +654,8 @@ const ROUTE_HANDLERS = {
     [MSG_START_MATRIX]: handleStartMatrix,
     [MSG_STOP_MATRIX]: handleStopMatrix,
     [MSG_GET_MATRIX_DATA]: handleGetMatrixData,
-    [MSG_MATRIX_SET_OVERRIDE]: handleMatrixSetOverride,
-    [MSG_MATRIX_SET_OVERRIDES]: handleMatrixSetOverrides,
+    [MSG_MATRIX_SET_CHOICE]: handleMatrixSetChoice,
     [MSG_RELOAD_MATRIX_TAB]: handleReloadMatrixTab,
-    [MSG_GET_DOMAIN_RULE_DETAIL]: handleGetDomainRuleDetail,
 };
 
 async function onMessage(request, sender) {
@@ -974,15 +964,9 @@ async function start() {
     // tracking filters are ordinary filter lists, restored with every other list by restoreEnabledRulesetsFromStorage().
     // (10.3.0) The high-risk-site header and sandbox-safe-scripts reconciles that used to follow here were
     // removed with those protections.
-    // Same reconcile-on-every-SW-wake pattern, second instance — Matrix
-    // panel's own blockedDomains/matrixOverridesCache caches (see
-    // matrix-panel.js's reconcileMatrixCaches() for the real bug this
-    // fixes: a mid-session SW restart silently emptied both, with
-    // nothing to rebuild them for the rest of that session). No
-    // autoDenyState/isActive parameter needed here — reconcileMatrixCaches()
-    // determines "is there anything to reconcile" from Matrix's own
-    // session state internally, not an externally-supplied flag.
-    await reconcileMatrixCaches();
+    // Reload what a DNR tracking filter window that is still open needs after a worker restart (choices and look-up
+    // data live in memory). Does nothing when no window is open.
+    await reconcileMatrix();
 
     // Fallback trigger for the restart-only actions below (history/downloads/cookies/etc. "clear at
     // browser start", Worry-free startup) — see RESTART_ONLY_ACTIONS_RAN_KEY's own

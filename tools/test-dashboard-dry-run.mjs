@@ -55,8 +55,9 @@ allPassed &= report('matrix-panel.html: every ID referenced by matrix-panel.js e
 
     const js = fs.readFileSync(path.join(ROOT, 'matrix/matrix-panel.js'), 'utf8');
     const idRefs = new Set();
-    for ( const m of js.matchAll(/qs\$\('#([\w-]+)'\)/g) ) { idRefs.add(m[1]); }
+    for ( const m of js.matchAll(/byId\('([\w-]+)'\)/g) ) { idRefs.add(m[1]); }
 
+    if ( idRefs.size === 0 ) { throw new Error('no byId() references found — this check needs updating'); }
     const missing = [ ...idRefs ].filter(id => !doc.getElementById(id));
     if ( missing.length > 0 ) {
         throw new Error(`IDs referenced in JS but missing from matrix-panel.html: ${missing.join(', ')}`);

@@ -51,7 +51,6 @@ import { getWorryfreeDomains, setWorryfreeDomains, applyWorryfreeRules } from '.
 import { refreshImportedExemptDomains } from '../core/exempt-domains.js';
 import { refreshImportedTabUnderEntries } from '../core/tab-under-guard.js';
 import { getAllCookieClickerRules, deleteCookieClickerRulesMatching, importCookieClickerRules } from '../core/cookie-clicker-rules.js';
-import { refreshUserRuleBlockCache } from '../core/matrix-panel.js';
 import { applySeamlessSwitch } from '../core/cookie-clicker-autodeny-manager.js';
 import { isSeamlessSurfingEnabled } from '../data/seamless-switch.js';
 import { applyAllSiteModes, applyFilteringModeDetails, getAllSiteModes } from '../core/site-mode-apply.js';
@@ -445,9 +444,6 @@ export async function handleImportAllSettings(request) {
         });
         sandboxCompileResult = sandboxApplyReport(sandboxCompileResult, userRulesResult);
         await applyWorryfreeRules();
-        // (audit 10.6.4, B-1) Same follow-up as handleSetSandboxFilters(): an open Matrix panel must
-        // reflect the restored user rules right away, not after the next reconcile/reopen.
-        await refreshUserRuleBlockCache();
     }
 
     // (10.5.0) The 10.0.7 filter-list-reorg re-run for pre-10.0.7 backups was REMOVED with the 10.0.7
@@ -604,16 +600,6 @@ export async function handleSetSandboxFilters(request) {
         rejectedRegexes: userRulesResult?.rejectedRegexes,
     });
     await applyWorryfreeRules();
-    // BUG FIX (10.6.4): a Matrix panel session already running WHILE the
-    // user saves new/changed sandbox rules used to keep showing the OLD
-    // rules' blocked/not-blocked state until the next reconcile (an SW
-    // restart) or the next time the panel is reopened — refreshOverridesCache()
-    // already gets this same "refresh right after the thing it reflects
-    // changes" treatment for Matrix-panel click overrides; this is the
-    // equivalent for the user's own sandbox rules. No-op (cheap) if no
-    // Matrix session is currently running — see refreshUserRuleBlockCache()'s
-    // own header for why.
-    await refreshUserRuleBlockCache();
     return sandboxApplyReport(compileResult, userRulesResult);
 }
 

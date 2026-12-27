@@ -4,22 +4,11 @@
  * Public interface:
  *   etldPlusOne(url)                 — eTLD+1 host extraction, '' on failure
  *   isBuiltinWhitelisted(host)       — true if host is on BUILTIN_DOMAINS
- *                                       (CRITICAL RESOURCE column, green)
- *   isSignalDomain(host)             — true if host is on SIGNAL_DOMAINS
- *                                       (CRITICAL RESOURCE column, yellow —
- *                                       informational only, never implies
- *                                       any block/allow decision)
- *   getBuiltinCategory(host)         — human-readable category string or
- *                                       null, for the column's tooltip
- *   getWhitelistLevel(host)          — WHITELIST_LEVEL.WHITE / .GREY / null
- *                                       (10.2.0 — see matrix-constants.js's
- *                                       "Whitelist levels" block)
- *   getGreyReason(host)              — why anyone can publish on a GREY host,
- *                                       or null
+ *   whitelistFlagsOf(host)           — its { script, frame } flags there, or null
  *
  * Adapted from 3P-Matrix-lite's core/rule-classifier.js — trimmed to the
  * exact-match/suffix-match domain lookup this fork's Matrix panel needs for
- * its CRITICAL RESOURCE column, with the TLD-whitelist/blacklist/CDN-match/
+ * its whitelist colour, with the TLD-whitelist/blacklist/CDN-match/
  * level-based wouldBlock() machinery deliberately not ported (see
  * js/data/matrix-constants.js's header for why — this Matrix panel has no
  * level/mode system).
@@ -32,17 +21,16 @@
 import {
     MULTI_PART_SUFFIXES,
     BUILTIN_DOMAINS,
-    SIGNAL_DOMAINS,
-    BUILTIN_DOMAIN_CATEGORY,
-    WHITELIST_LEVEL,
-    GREY_DOMAINS,
 } from '../data/matrix-constants.js';
 
 /******************************************************************************/
 
+const IP_ADDRESS_RE = /^(?:[\d.]+|\[.+\])$/;   // IPv4 or [IPv6], as the URL API writes them
+
 export function etldPlusOne(url) {
     try {
         const hostname = new URL(url).hostname.toLowerCase();
+        if ( IP_ADDRESS_RE.test(hostname) ) { return hostname; }   // (next version) "10.0.0.1" is no name with a domain "0.1"
         const labels = hostname.split('.');
         if ( labels.length <= 2 ) { return hostname; }
         const last2 = labels.slice(-2).join('.');
@@ -81,29 +69,7 @@ export function isBuiltinWhitelisted(host) {
     return findEntryInMap(host, BUILTIN_DOMAINS) !== null;
 }
 
-export function isSignalDomain(host) {
-    return findEntryInMap(host, SIGNAL_DOMAINS) !== null;
-}
-
-export function getBuiltinCategory(host) {
-    if ( findEntryInMap(host, BUILTIN_DOMAINS) !== null ) {
-        return BUILTIN_DOMAIN_CATEGORY[host] ?? null;
-    }
-    if ( findEntryInMap(host, SIGNAL_DOMAINS) !== null ) {
-        return BUILTIN_DOMAIN_CATEGORY[host] ?? null;
-    }
-    return null;
-}
-
-// Whitelist level (10.2.0). Same longest-suffix lookup as above. A domain is
-// in at most one level (tools/check-whitelist-levels.mjs), so the order of
-// the two lookups does not decide anything.
-export function getWhitelistLevel(host) {
-    if ( findEntryInMap(host, BUILTIN_DOMAINS) !== null ) { return WHITELIST_LEVEL.WHITE; }
-    if ( findEntryInMap(host, GREY_DOMAINS) !== null ) { return WHITELIST_LEVEL.GREY; }
-    return null;
-}
-
-export function getGreyReason(host) {
-    return findEntryInMap(host, GREY_DOMAINS);
+// (next version) { script, frame }: which of the two the built-in whitelist allows for this host; null = not on it.
+export function whitelistFlagsOf(host) {
+    return findEntryInMap(host, BUILTIN_DOMAINS);
 }

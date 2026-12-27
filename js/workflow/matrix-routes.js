@@ -19,9 +19,8 @@
  * Public interface — one function per MSG_* route this feature owns,
  * referenced by background.js's ROUTE_HANDLERS:
  *   handleClearMatrixBlockRules, handleDeleteMatrixBlockRule,
- *   handleGetMatrixBlockRules, handleGetMatrixData, handleMatrixSetOverride,
- *   handleReloadMatrixTab, handleStartMatrix, handleStopMatrix,
- *   handleGetDomainRuleDetail
+ *   handleGetMatrixBlockRules, handleGetMatrixData, handleMatrixSetChoice,
+ *   handleReloadMatrixTab, handleStartMatrix, handleStopMatrix
  */
 
 import { browser, reloadTab } from '../data/ext.js';
@@ -30,10 +29,8 @@ import {
     getMatrixBlockRules,
     deleteMatrixBlockRule,
     clearMatrixBlockRules,
-    setMatrixOverride,
-    setMatrixOverrides,
+    setMatrixChoice,
 } from '../core/matrix-block-rules.js';
-import { MATRIX_BULK_OVERRIDES_MAX } from '../data/matrix-constants.js';
 
 import {
     startMatrix,
@@ -41,21 +38,23 @@ import {
     getMatrixData,
     getCurrentSessionSite,
     getCurrentSessionTabId,
-    refreshOverridesCache,
+    publishMatrix,
 } from '../core/matrix-panel.js';
 
-import { getDomainRuleDetail } from '../core/domain-rule-detail.js';
+import { isValidHostnamePattern } from '../util/utils.js';
 import { catchExpected, EXPECTED_ERRORS } from '../data/expected-errors.js';
 
 /******************************************************************************/
 
 export async function handleClearMatrixBlockRules() {
     await clearMatrixBlockRules();
+    publishMatrix();   // an open window shows the change at once
     return { ok: true };
 }
 
 export async function handleDeleteMatrixBlockRule(request) {
     await deleteMatrixBlockRule(request.uid);
+    publishMatrix();
     return { ok: true };
 }
 
@@ -67,38 +66,21 @@ export async function handleGetMatrixData() {
     return getMatrixData();
 }
 
-export async function handleMatrixSetOverride(request) {
-    // Site comes from the CURRENT session, never from the request payload
-    // — see getCurrentSessionSite()'s own doc comment in matrix-panel.js
-    // for why: a buggy or compromised panel page shouldn't be able to
-    // scope an override to a site it isn't actually showing.
+// { site, name, action: 'allow' | 'block' | null }. A choice is saved only for the site the window is watching NOW: a
+// click that crosses a move to another website (the window still showing the old rows) is refused, never misfiled.
+export async function handleMatrixSetChoice(request) {
     const site = getCurrentSessionSite();
-    if ( !site ) { return { ok: false, error: 'no active Matrix session' }; }
-    await setMatrixOverride(site, request.domain, request.scope, request.action ?? null);
-    await refreshOverridesCache();
-    return { ok: true };
-}
-
-// (11.1.0) The tracking filter's Block/Allow-by-risk buttons — many overrides in one message. Input checked before
-// anything is written (C50): an array, at most MATRIX_BULK_OVERRIDES_MAX entries; a larger or malformed message is
-// refused whole. Per-entry checks (domain string, scope, action) are setMatrixOverrides()'s, the same as one click.
-// Site from the current session only, as handleMatrixSetOverride() above.
-export async function handleMatrixSetOverrides(request) {
-    const site = getCurrentSessionSite();
-    if ( !site ) { return { ok: false, error: 'no active Matrix session' }; }
-    const changes = request.changes;
-    if ( !Array.isArray(changes) || changes.length > MATRIX_BULK_OVERRIDES_MAX ) {
-        return { ok: false, error: 'invalid bulk override request' };
-    }
-    await setMatrixOverrides(site, changes.map(c => ({ domain: c?.domain, scope: c?.scope, action: c?.action ?? null })));
-    await refreshOverridesCache();
+    if ( site === null || request.site !== site ) { return { ok: false, error: 'the page changed' }; }
+    if ( isValidHostnamePattern(request.name) === false ) { return { ok: false, error: 'not a host name' }; }
+    await setMatrixChoice(site, request.name, request.action ?? null);
+    publishMatrix();
     return { ok: true };
 }
 
 // Backs the panel's REFRESH button — see MSG_RELOAD_MATRIX_TAB's own doc
 // comment in message-types.js for why this is a separate round-trip from
 // the panel-local row-list refresh. tabId is server-derived (same
-// reasoning as handleMatrixSetOverride() above), never taken from the
+// reasoning as handleMatrixSetChoice() above), never taken from the
 // request payload.
 export async function handleReloadMatrixTab() {
     const tabId = getCurrentSessionTabId();
@@ -143,20 +125,6 @@ export async function handleStartMatrix(request) {
 export async function handleStopMatrix() {
     await stopMatrix();
     return { ok: true };
-}
-
-// Backs the Matrix panel's expand-row column — see js/core/
-// domain-rule-detail.js's own header for what this deliberately does
-// and does not resolve (raw rule data, no priority/allow-override
-// verdict). No session/sender-derivation needed here (unlike
-// handleMatrixSetOverride's site, or handleReloadMatrixTab's tabId) —
-// this is a pure read against the extension's own bundled ruleset data,
-// scoped by whatever domain string the panel asks about; there's no
-// "which site is this override for" trust question to get wrong, since
-// nothing is written and no site-scoping decision is being made.
-export async function handleGetDomainRuleDetail(request) {
-    if ( typeof request?.domain !== 'string' || request.domain === '' ) { return []; }
-    return getDomainRuleDetail(request.domain);
 }
 
 /******************************************************************************/

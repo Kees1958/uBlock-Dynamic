@@ -3,16 +3,11 @@
  *                          storage + DNR sync
  *
  * Public interface:
- *   getMatrixOverridesForSite(site) — { [domain]: { all, code } } for ONE
- *                                       site only (site = eTLD+1 of the
- *                                       page being browsed)
- *   setMatrixOverride(site, domain, scope, action)
- *                                    — scope: 'all' | 'code'
- *                                      action: 'block' | 'allow' | null (clears)
- *   setMatrixOverrides(site, changes) — (11.1.0) many [{ domain, scope, action }]
- *                                      for one site, ONE storage write and ONE
- *                                      DNR sync (the bulk Block/Allow buttons);
- *                                      setMatrixOverride() is this with one change
+ *   ensureMatrixChoicesLoaded()     — reads the store once; matrixChoiceOf() below answers from then on
+ *   matrixChoiceOf(site, name)      — synchronous: the stored { all, code, … } of a name on a site, or undefined
+ *   setMatrixChoice(site, name, action)
+ *                                    — (next version) one click in the window: 'block' | 'allow' for everything from
+ *                                      that name, or null to undo. Replaces an older "scripts and frames only" choice
  *   getMatrixBlockRules()           — one entry per (site, domain) pair
  *                                      with ANY active override, block OR
  *                                      allow (name kept for API stability
@@ -45,6 +40,7 @@
  *                                      an existing pair is the user's
  *                                      choice and is never touched.
  *                                      Returns true when saved.
+ *   removeCookieBannerBlocks(site) — (next version) deletes that site's blocks saved by learnCookieBannerBlock()
  *
  * (11.3.1) Entry fields: { all, code, createdAt } plus, for a rule the
  * extension saved itself, { origin, cmp }. A user change to such a pair
@@ -62,11 +58,8 @@
  * Two independent scopes per (site, domain) pair:
  *   'all'  — every third-party resource type from that domain, on that site
  *   'code' — only script / sub_frame ("3P-code" in the panel)
- * Both start null (no override). Clicking a scope's cell in the panel sets
- * it to whichever action the panel's current mode implies (block in
- * "default"/filtered mode, allow in "show everything" mode — see
- * matrix/matrix-panel.js's header) or clears it if already set to that
- * action.
+ * (next version, owner 2026-12-26) The window only writes 'all'. 'code' comes from versions before it and from the
+ * automatic cookie banner blocks; those rules keep working. Which one decides: js/core/matrix-choice.js.
  *
  * DNR rule IDs: MATRIX_RULES_BASE_ID range (see dnr-budgets.js). Each
  * (site, domain) pair can contribute up to 2 dynamic rules (one per
@@ -79,17 +72,16 @@ import { todayISODate, isValidISODate } from '../util/utils.js';
 import {
     MATRIX_RULES_BASE_ID,
     MATRIX_RULES_MAX_DNR,
-    MATRIX_RULES_ALL_PRIORITY,
-    MATRIX_RULES_CODE_PRIORITY,
     MATRIX_OVERRIDES_MAX,
 } from './dnr-budgets.js';
+import { CODE_RESOURCE_TYPES, MATRIX_ACTIONS, MATRIX_SCOPES, matrixRulePriority } from './matrix-choice.js';
 import { MATRIX_RULE_ORIGINS, MATRIX_RULE_CMP_NAME_MAX, isMatrixRuleOrigin } from '../data/matrix-rule-origins.js';
 
 const STORAGE_KEY = 'matrixOverrides';
 
 // BUG FIX (found while answering a question about custom-rule caps):
 // MATRIX_OVERRIDES_MAX was defined in dnr-budgets.js but never actually
-// checked anywhere — setMatrixOverride() and importMatrixOverrides()
+// checked anywhere — the click path and importMatrixOverrides()
 // both wrote to `overrides` with no count limit at all. Distinct from,
 // and in ADDITION to, MATRIX_RULES_MAX_DNR above (which only bounds how
 // many overrides ever get synced into a live DNR rule) — without this
@@ -105,28 +97,6 @@ function totalOverrideCount() {
     for ( const siteEntries of overrides.values() ) { total += siteEntries.size; }
     return total;
 }
-
-// "3P-code" resource types — script, frame. DNR's resourceType string for
-// "frame" is 'sub_frame', not 'frame' — translated here, the one place it
-// actually matters, rather than leaking the DNR-specific spelling into
-// every caller (matches the panel's own 'frame' naming).
-//
-// websocket deliberately removed (was present through 8.1.2): neither
-// websocket nor its modern QUIC-based counterpart, webtransport, are
-// "code" in any literal sense — the browser never parses or executes
-// their payload, it only hands received data to whatever script is
-// already running on the page (see the discussion that led to this
-// change). Kept in this scope for a while under the reasoning that it's
-// a live channel closely associated with a third party's active script
-// behavior, but that reasoning cuts both ways: adding webtransport for
-// parity would have made "3P-code" broader and less accurate to its own
-// name, not more so. Removed instead, so "3P-code" means what it says —
-// script and frame, the two resource types that can actually deliver
-// executable code — and third-party live-channel blocking is left to
-// "3P-all" (which already covers every resource type, this one
-// included) rather than being partially, inconsistently folded into
-// "code".
-const CODE_RESOURCE_TYPES = Object.freeze([ 'script', 'sub_frame' ]);
 
 /******************************************************************************/
 // uid encoding — a (site, domain) pair as one string, for Manage Custom
@@ -145,8 +115,7 @@ function parseUid(uid) {
 }
 
 /******************************************************************************/
-// Lazy-loaded cache — mirrors static-block-check.js's pattern (build once,
-// explicit release guard, never silently stale).
+// Lazy-loaded cache — read once, every change goes through it, so it is never stale.
 /******************************************************************************/
 
 let overrides = null; // null until first load — shape: Map<site, Map<domain, { all, code, createdAt }>>
@@ -183,7 +152,7 @@ async function ensureLoaded() {
         // Nested Map, not nested plain objects — overrides accumulates
         // dynamically-keyed entries (arbitrary site/domain hostname
         // strings) with actual property DELETION on top (see
-        // setMatrixOverride()/deleteMatrixBlockRule() below), which is
+        // applyOverrideChange()/deleteMatrixBlockRule() below), which is
         // specifically the combination that forces a V8 plain object
         // into "dictionary mode" (V8 can't revert a hidden-class
         // transition once a property is removed, only add new ones) —
@@ -202,6 +171,10 @@ async function ensureLoaded() {
     await loadPromise;
 }
 
+function isAction(value) {
+    return Object.values(MATRIX_ACTIONS).includes(value);
+}
+
 function isEmptyEntry(entry) {
     return !entry || (!entry.all && !entry.code);
 }
@@ -210,46 +183,30 @@ function isEmptyEntry(entry) {
 // DNR sync
 /******************************************************************************/
 
-async function syncDNRRules() {
-    const dnrRules = [];
-    let index = 0;
-    for ( const [ site, domains ] of overrides ) {
-        for ( const [ domain, entry ] of domains ) {
-            if ( isEmptyEntry(entry) ) { continue; }
-
-            if ( entry.all === 'allow' || entry.all === 'block' ) {
-                if ( index < MATRIX_RULES_MAX_DNR ) {
-                    dnrRules.push({
-                        id: MATRIX_RULES_BASE_ID + index,
-                        priority: MATRIX_RULES_ALL_PRIORITY,
-                        action: { type: entry.all },
-                        condition: {
-                            initiatorDomains: [ site ],
-                            requestDomains: [ domain ],
-                            domainType: 'thirdParty',
-                        },
-                    });
-                    index++;
-                }
-            }
-            if ( entry.code === 'allow' || entry.code === 'block' ) {
-                if ( index < MATRIX_RULES_MAX_DNR ) {
-                    dnrRules.push({
-                        id: MATRIX_RULES_BASE_ID + index,
-                        priority: MATRIX_RULES_CODE_PRIORITY,
-                        action: { type: entry.code },
-                        condition: {
-                            initiatorDomains: [ site ],
-                            requestDomains: [ domain ],
-                            domainType: 'thirdParty',
-                            resourceTypes: [ ...CODE_RESOURCE_TYPES ],
-                        },
-                    });
-                    index++;
-                }
-            }
-        }
+// The DNR rule(s) of one stored entry: one per scope that has a choice.
+function dnrRulesOf(site, name, entry) {
+    const rules = [];
+    for ( const scope of Object.values(MATRIX_SCOPES) ) {
+        if ( isAction(entry[scope]) === false ) { continue; }
+        rules.push({
+            priority: matrixRulePriority(name, scope),
+            action: { type: entry[scope] },
+            condition: {
+                initiatorDomains: [ site ],
+                requestDomains: [ name ],
+                domainType: 'thirdParty',
+                ...(scope === MATRIX_SCOPES.CODE ? { resourceTypes: [ ...CODE_RESOURCE_TYPES ] } : {}),
+            },
+        });
     }
+    return rules;
+}
+
+async function syncDNRRules() {
+    const dnrRules = [ ...overrides ]
+        .flatMap(([ site, names ]) => [ ...names ].flatMap(([ name, entry ]) => dnrRulesOf(site, name, entry)))
+        .slice(0, MATRIX_RULES_MAX_DNR)
+        .map((rule, index) => ({ id: MATRIX_RULES_BASE_ID + index, ...rule }));
 
     const existing = await dnr.getDynamicRules();
     const removeRuleIds = existing
@@ -268,31 +225,19 @@ async function syncDNRRules() {
 // Public API
 /******************************************************************************/
 
-export async function getMatrixOverridesForSite(site) {
-    await ensureLoaded();
-    const domains = overrides.get(site);
-    if ( !domains ) { return {}; }
-    const out = {};
-    for ( const [ domain, entry ] of domains ) {
-        out[domain] = { ...entry };
-    }
-    return out;
+export function ensureMatrixChoicesLoaded() {
+    return ensureLoaded();
 }
 
-export async function setMatrixOverride(site, domain, scope, action) {
-    await setMatrixOverrides(site, [ { domain, scope, action } ]);
+export function matrixChoiceOf(site, name) {
+    return overrides?.get(site)?.get(name);
 }
 
-// (11.1.0) Bulk form — every change is checked and applied in memory exactly as a single click is, then storage
-// and the DNR rules are written ONCE (a per-row loop would rebuild every matrix DNR rule once per row).
-export async function setMatrixOverrides(site, changes) {
+export async function setMatrixChoice(site, name, action) {
     await ensureLoaded();
-    if ( !site || !Array.isArray(changes) ) { return; }
-    let changed = false;
-    for ( const { domain, scope, action } of changes ) {
-        if ( applyOverrideChange(site, domain, scope, action) ) { changed = true; }
-    }
-    if ( !changed ) { return; }
+    if ( !site ) { return; }
+    if ( applyOverrideChange(site, name, MATRIX_SCOPES.ALL, action) === false ) { return; }
+    if ( matrixChoiceOf(site, name)?.code ) { applyOverrideChange(site, name, MATRIX_SCOPES.CODE, null); }
     await persistOverrides();
     await syncDNRRules();
 }
@@ -300,7 +245,7 @@ export async function setMatrixOverrides(site, changes) {
 // One change, in memory only. Returns true when it was applied (false: invalid, or refused by the cap).
 function applyOverrideChange(site, domain, scope, action) {
     if ( !domain || typeof domain !== 'string' ) { return false; }
-    if ( scope !== 'all' && scope !== 'code' ) { return false; }
+    if ( Object.values(MATRIX_SCOPES).includes(scope) === false ) { return false; }
     const siteEntries = overrides.get(site) ?? new Map();
     const isNewPair = !siteEntries.has(domain);
     // MATRIX_OVERRIDES_MAX guard — only a genuinely NEW (site, domain)
@@ -315,7 +260,7 @@ function applyOverrideChange(site, domain, scope, action) {
     // today's) — it answers "when did this pair first become an
     // override", not "when was it last touched".
     const entry = siteEntries.get(domain) ?? { all: null, code: null, createdAt: todayISODate() };
-    entry[scope] = (action === 'allow' || action === 'block') ? action : null;
+    entry[scope] = isAction(action) ? action : null;
     // (11.3.1) A user change makes it the user's rule: the "saved by the extension" label no longer describes it.
     delete entry.origin;
     delete entry.cmp;
@@ -429,14 +374,14 @@ function isValidActionValue(value) {
 // field-by-field rather than trusted, since this reads a user-supplied
 // JSON file, not another part of this codebase. Batches to a single
 // storage write + single DNR resync at the end regardless of entry
-// count, unlike setMatrixOverride() (correct for its own single-click
+// count, unlike setMatrixChoice() (correct for its own single-click
 // use, wasteful here for what could be hundreds of entries at once).
 export async function importMatrixOverrides(rulesArray) {
     await ensureLoaded();
     let imported = 0;
     if ( Array.isArray(rulesArray) ) {
         // MATRIX_OVERRIDES_MAX guard — same "only new pairs count"
-        // reasoning as setMatrixOverride() above; an import entry that
+        // reasoning as applyOverrideChange() above; an import entry that
         // matches an existing (site, domain) pair updates it in place
         // (see existingCreatedAt below) and never consumes a slot.
         let available = Math.max(0, MATRIX_OVERRIDES_MAX - totalOverrideCount());
@@ -510,4 +455,18 @@ export async function learnCookieBannerBlock(site, domain, cmp) {
     await persistOverrides();
     await syncDNRRules();
     return true;
+}
+
+// (next version) The person saved a click rule for this site's banner: the blocks the extension once saved against that
+// same banner would keep it from appearing, so there would be nothing to click. The user's own choices are not touched.
+export async function removeCookieBannerBlocks(site) {
+    await ensureLoaded();
+    const siteEntries = overrides.get(site);
+    if ( siteEntries === undefined ) { return; }
+    const learned = [ ...siteEntries ].filter(([ , entry ]) => entry.origin === MATRIX_RULE_ORIGINS.COOKIE_BANNER);
+    if ( learned.length === 0 ) { return; }
+    for ( const [ name ] of learned ) { siteEntries.delete(name); }
+    if ( siteEntries.size === 0 ) { overrides.delete(site); }
+    await persistOverrides();
+    await syncDNRRules();
 }

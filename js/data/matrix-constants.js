@@ -3,16 +3,14 @@
  *
  * Public interface:
  *   MULTI_PART_SUFFIXES  — common multi-part public suffixes (etldPlusOne)
- *   MATRIX_RESOURCE_TYPES — full third-party webRequest resource type list
- *   MATRIX_CAP            — max FIFO entries per tab session
- *   MATRIX_BULK_OVERRIDES_MAX — max changes in one bulk override message (11.1.0)
- *   BUILTIN_DOMAINS        — domain -> {script, frame} whitelist (CRITICAL
- *                             RESOURCE column, green marker)
+ *   MATRIX_HOSTS_MAX      — max third-party hosts recorded for one page
+ *   MATRIX_REQUESTS_MAX   — max requests followed at one time
+ *   BUILTIN_DOMAINS        — domain -> {script, frame} whitelist (the light
+ *                             green cells of the DNR tracking filter)
  *   SIGNAL_DOMAINS          — domain -> {script, frame} "commonly needed for
- *                             login, review before blocking" list (CRITICAL
- *                             RESOURCE column, yellow marker) — NEVER
- *                             auto-allowed, informational only
- *   BUILTIN_DOMAIN_CATEGORY — domain -> human-readable category, for tooltips
+ *                             login" list — NEVER auto-allowed; since the next
+ *                             version no longer shown, only read by the checks
+ *   BUILTIN_DOMAIN_CATEGORY — domain -> human-readable category (checks)
  *   WHITELIST_LEVEL         — frozen enum { WHITE, GREY } (10.2.0)
  *   GREY_DOMAINS            — domain -> reason; hosts where anyone can publish
  *                             (no allow, no Worry-free exemption — see the
@@ -52,29 +50,11 @@ export const MULTI_PART_SUFFIXES = [
 ];
 
 
-// webRequest resource types Show Matrix observes — the FULL third-party
-// resource set (same as RP_3P above), not a narrow subset. This is
-// deliberately everything: images, media (video/audio), stylesheets, fonts,
-// plugins/objects, pings, and "other", matching how classic uMatrix showed
-// every kind of third-party connection in its matrix view, not just
-// script/frame/xhr/websocket. Kept as its own constant (rather than
-// importing RP_3P directly) since the two lists could diverge later even
-// though they're identical today.
-export const MATRIX_RESOURCE_TYPES = [
-  "sub_frame", "stylesheet", "script", "image", "font", "object",
-  "xmlhttprequest", "ping", "csp_report", "media", "websocket", "webbundle", "other"
-];
+// (next version) Max third-party hosts recorded for one page; hosts after that are not listed.
+export const MATRIX_HOSTS_MAX = 400;
 
-// Max FIFO entries per tab (same cap value/reasoning as MONITOR_CAP in
-// block-monitor.js — kept as a separate constant since the two features are
-
-// independent modules and may need to diverge later).
-export const MATRIX_CAP = 100;
-
-// (11.1.0) Input limit (C50) for MSG_MATRIX_SET_OVERRIDES — the tracking filter's bulk Block/Allow buttons. One change
-// per visible row: at most MATRIX_CAP domain rows plus the subdomain rows of whitelisted domains under them. Generous
-// on purpose (a real session stays far below it); a larger message is refused whole, never half-applied.
-export const MATRIX_BULK_OVERRIDES_MAX = MATRIX_CAP * 5;
+// The most requests followed at one time, until Chrome reports how they ended; the oldest is dropped first.
+export const MATRIX_REQUESTS_MAX = 2_000;
 
 // REMOVED (audit after 9.7.5): MATRIX_DURATION — never imported anywhere.
 // The Matrix panel's session length comes from DEFAULT_SESSION_TIMEOUT_MS
@@ -444,6 +424,7 @@ const BUILTIN_DOMAINS_CORE = {
 // make the one-click decision themselves. Never generates a DNR rule —
 // see core/rule-classifier.js's isSignalDomain() and the INTERNAL
 // WHITELIST column's yellow state in Show Matrix.
+/** @public kept apart from the whitelist on purpose; read by tools/check-whitelist-levels.mjs and tools/check-exemption-channels.mjs */
 export const SIGNAL_DOMAINS = {
   // Identity / SSO — Microsoft
   "account.microsoft.com": { script: false, frame: true },
@@ -839,6 +820,7 @@ function mergeAppCategories(core) {
 }
 
 export const BUILTIN_DOMAINS = mergeAppDomains(BUILTIN_DOMAINS_CORE);
+/** @public every whitelisted domain needs a category; read by tools/check-exemption-channels.mjs */
 export const BUILTIN_DOMAIN_CATEGORY = mergeAppCategories(BUILTIN_DOMAIN_CATEGORY_CORE);
 
 // ── Whitelist levels (10.2.0) ────────────────────────────────────────────────────────────────────────────────
@@ -856,12 +838,14 @@ export const BUILTIN_DOMAIN_CATEGORY = mergeAppCategories(BUILTIN_DOMAIN_CATEGOR
 //           tools/check-whitelist-levels.mjs refusing any such host as WHITE.
 //
 // A domain is in at most one level (checked by tools/check-whitelist-levels.mjs).
+/** @public the two levels; read by tools/check-whitelist-levels.mjs */
 export const WHITELIST_LEVEL = Object.freeze({
     WHITE: 'white',
     GREY:  'grey',
 });
 
 // domain -> why anyone can publish there (shown as the Matrix panel's grey-marker tooltip).
+/** @public hosts that must never be whitelisted; read by the build and by tools/check-whitelist-levels.mjs */
 export const GREY_DOMAINS = Object.freeze({
     'jsdelivr.net':                   'Package CDN — serves any npm or GitHub package anyone publishes',
     'unpkg.com':                      'Package CDN — serves any npm package anyone publishes',

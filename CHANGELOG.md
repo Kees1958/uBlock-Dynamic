@@ -4,6 +4,19 @@ Short, per-release summary of what changed — no implementation detail.
 Lives in the project's docs (since 10.1.4 it is no longer shipped inside the
 extension). The full technical account is CHANGELOG_HISTORY.md.
 
+## 11.4.0
+- **New DNR tracking filter window.** It now counts what the page really requested and shows what loaded and what was
+  blocked, as Chrome reports it. The old window guessed from the filter lists and was sometimes wrong.
+- **Two buttons per domain: allow or block.** Click the same button again to undo. Every subdomain folds open and has its
+  own buttons; the choice for the subdomain wins.
+- **Your own choice now always wins.** Blocking a domain on the built-in whitelist (Stripe, YouTube) did nothing before.
+- **Yellow name:** blocked by another extension or a DNS filter, or not reachable. Allowing it won't help.
+- **"!!!"** marks domains many pages need. The break risk column, the show blocked/allowed switch and the buttons per risk
+  are gone. Older rules for scripts and frames only keep working and show as a half-filled button.
+- **Element picker better hidden from web pages.**
+- **Cookie consent clicker only runs where it has a rule**, no longer in every frame of every page.
+- **Saving a click rule removes the blocks uBD once saved against that site's cookie banner**, so there is something to click.
+
 ## 11.3.11
 - **Filter lists updated** (11 December 2026).
 - **AdGuard's scriptlet library updated to 3.0.0.** Cookie and storage settings accept more values, and the AdSense

@@ -80,10 +80,10 @@ for ( const [ name, v ] of Object.entries(B) ) {
 // descending order are asserted, so neither a drifted number nor a swapped pair passes.
 const LADDER = [
     [ 'TRUSTED_DIRECTIVE_PRIORITY',       1_000_000 ],   // pause / Allow list
+    [ 'MATRIX_RULES_CODE_PRIORITY',         850_001 ],   // the user's own choices (next version; was 400 001, below the whitelist)
+    [ 'MATRIX_RULES_ALL_PRIORITY',          850_000 ],
     [ 'BUILTIN_WHITELIST_RULES_PRIORITY',   800_000 ],
     [ 'BADFILTER_QUICKFIXES_PRIORITY',      600_000 ],
-    [ 'MATRIX_RULES_CODE_PRIORITY',         400_001 ],
-    [ 'MATRIX_RULES_ALL_PRIORITY',          400_000 ],
     [ 'USER_RULES_PRIORITY',                200_000 ],   // ABP import / custom rules (+10/+11/+30 on top)
     [ 'STATIC_FILTER_LIST_PRIORITY',         10_000 ],   // default filter lists
     [ 'WORRY_FREE_SITE_ALLOW_PRIORITY',       9_500 ],   // "@@site$worryfree" (10.0.0): the whole site is outside Worry-free
@@ -111,8 +111,13 @@ for ( const [ name, expected ] of LADDER ) {
     previous = { name, value: actual };
 }
 // The user rules carry small offsets on top of USER_RULES_PRIORITY (see ruleset-manager.js); they must
-// stay inside the tier: above the default lists and below the Matrix panel.
-if ( !(B.USER_RULES_PRIORITY + 99 < B.MATRIX_RULES_ALL_PRIORITY) ) { fail('A2: the user-rule offsets would reach the Matrix tier'); }
+// stay inside the tier: above the default lists and below the quick fixes, the next tier up.
+if ( !(B.USER_RULES_PRIORITY + 99 < B.BADFILTER_QUICKFIXES_PRIORITY) ) { fail('A2: the user-rule offsets would reach the quick fixes tier'); }
+// The user's own choices grow with the depth of the name; the deepest must stay below the pause list, and one level
+// deeper must beat a "scripts and frames" choice of the level above it.
+const matrixTop = B.MATRIX_RULES_CODE_PRIORITY + B.MATRIX_RULES_DEPTH_MAX * B.MATRIX_RULES_DEPTH_STEP;
+if ( !(matrixTop < B.TRUSTED_DIRECTIVE_PRIORITY) ) { fail(`A2: the deepest matrix priority (${matrixTop}) reaches the pause list`); }
+if ( !(B.MATRIX_RULES_DEPTH_STEP > B.MATRIX_RULES_CODE_PRIORITY - B.MATRIX_RULES_ALL_PRIORITY) ) { fail('A2: one level deeper must beat the CODE offset'); }
 
 
 // ── B + C. shipped rulesets and outcomes ─────────────────────────────────────

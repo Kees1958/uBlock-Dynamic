@@ -22,10 +22,6 @@ const STANDALONE_NUMBER_RE = /(?<![\w.#\-/])\d+(?![\w.\-/])/;   // "5", "5:00" �
 const MIN_WORD_LETTERS = 3;                                     // a JS string is UI text only if it holds a real word
 // Hits that are not a copy of any constant. Key: file; value: [ text fragment, reason ].
 const ALLOWLIST = Object.freeze({
-    'matrix/matrix-panel.js': [
-        [ '(0=', 'the "none" tier is defined as zero matching rules — 0 is the definition, not a copy of a constant' ],
-        [ '(1 of ', 'grammar: "1 of N domains in a combined rule" — this one domain out of the derived count' ],
-    ],
     // (10.7.0) The tracking-element sizes are defined in privacy/privacy-probe.js's TRACKING_ELEMENT_CONFIG — a MAIN-world
     // page script that cannot import a shared module (and must not expose a page-visible global), so these two
     // explanations state the owner's spec (1x1 frames; 1x1 and 3x3 images) in words.
