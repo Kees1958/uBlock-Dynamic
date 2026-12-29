@@ -20,6 +20,8 @@
 //      (tools/build/safe-update-rules.mjs).
 //   5. (next version) Every changed ruleset file is plain ASCII without "<" — also one of Google's conditions; a host
 //      name in another script belongs in its xn-- form.
+//   6. (11.4.2) The hide-rule carrier in the new package is valid and belongs to the hide-rule file in the same package
+//      (js/core/hide-rule-carrier.js); otherwise the extension would ignore it.
 //
 // Outcomes (principle C38): PASS (exit 0) / FAIL (exit 1, with every reason) /
 // DID NOT RUN (exit 1 — bad arguments, unzip missing, unreadable file).
@@ -30,6 +32,8 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import { execFileSync } from 'child_process';
+import { QUICKFIXES_RULESET_ID } from '../js/core/builtin-exemption-carriers.js';
+import { readHideRuleCarrier } from '../js/core/hide-rule-carrier.js';
 import { isSafeRule } from './build/safe-update-rules.mjs';
 
 // ── Configuration (the only place these live) ───────────────────────────────
@@ -154,6 +158,15 @@ function checkRulesetText(newDir, changedRulesets, reasons) {
     }
 }
 
+function checkHideRuleCarrier(newDir, reasons) {
+    const rulesets = path.join(newDir, 'rulesets');
+    const carrier = readHideRuleCarrier(readJson(path.join(rulesets, `${QUICKFIXES_RULESET_ID}.json`), 'the Bad filter fixes rules'));
+    if ( carrier === null ) { reasons.push('the hide-rule carrier is missing or invalid — the extension would ignore changed hide rules'); return 0; }
+    const data = readJson(path.join(rulesets, `${QUICKFIXES_RULESET_ID}-cosmetic-specific.json`), 'the Bad filter fixes hide rules');
+    if ( carrier.of !== data.v ) { reasons.push(`the hide-rule carrier belongs to hide-rule file ${carrier.of}, the package holds ${data.v}`); }
+    return Object.keys(carrier.sites).length;
+}
+
 // ── Main ────────────────────────────────────────────────────────────────────
 const [ previousZip, newZip ] = process.argv.slice(2);
 if ( !previousZip || !newZip ) { didNotRun('usage: node tools/verify-safe-update.mjs <previous-extension.zip> <new-extension.zip>'); }
@@ -176,10 +189,11 @@ try {
     const changedRulesets = checkChangedFiles(oldDir, newDir, commonFiles, declaredRulesets, reasons);
     const safeChanges = checkRulesetChanges(oldDir, newDir, changedRulesets, reasons);
     checkRulesetText(newDir, changedRulesets, reasons);
+    const carriedSites = checkHideRuleCarrier(newDir, reasons);
 
     console.log(`Previous: ${path.basename(previousZip)} (${oldFiles.length} files)`);
     console.log(`New:      ${path.basename(newZip)} (${newFiles.length} files)`);
-    console.log(`Changed declared rulesets: ${changedRulesets.length ? changedRulesets.join(', ') : 'none'}; safe rule changes: ${safeChanges}`);
+    console.log(`Changed declared rulesets: ${changedRulesets.length ? changedRulesets.join(', ') : 'none'}; safe rule changes: ${safeChanges}; sites with carried hide rules: ${carriedSites}`);
 
     if ( reasons.length === 0 ) {
         console.log('PASS: eligible for Chrome Web Store skip-review (only the manifest version and safe rules in declared rulesets differ).');

@@ -580,6 +580,14 @@ Constants, page globals and WHICH FILE RUNS WHERE: `js/data/scriptlet-library.js
   on all 52,398 probed hostnames.
 - A changed library or data file is page code, never a `rule_resources` file: it always needs a normal release.
 
+## Hide rules in a fast (skip-review) update (11.4.2)
+
+Hide rules are not rule files, so they need a full review. For the Bad filter fixes list only, a fast update carries the DIFFERENCE with
+the last full release inside that list's rule file: one inert allow rule (method CONNECT, reserved domain) with a `_metadata` field, per
+changed site its complete current rules (`js/core/hide-rule-carrier.js`). `tools/build-safe-filters.mjs` writes it; the service worker merges
+it into `css.specific.<id>` when the version `<file stamp>+<difference>` changes. A full release writes it empty. The data are CSS
+selectors only; scriptlets are not carried (owner's decision 2026-12-25: first see how Google handles hide rules).
+
 ## Declared manifest permissions — why each one exists (C19)
 
 Every permission in `manifest.json` is listed here with the reason it is

@@ -996,6 +996,12 @@ await run('112. DNR tracking filter — counts, choices, rows; whitelisted block
     execFileSync(process.execPath, [ 'tools/e2e-matrix.mjs' ], { stdio: 'inherit', cwd: ROOT });
 });
 
+// ── 113. Hide rules in a fast update (11.4.2, owner 2026-12-29) ──
+// Difference with the last full release, carried in the Bad filter fixes rule file; merge, guards, the build step, dates.
+await run('113. Hide rules in a fast (skip-review) update — difference, merge, guards, dates (11.4.2)', () => {
+    execFileSync(process.execPath, [ 'tools/test-hide-rule-carrier.mjs' ], { stdio: 'inherit', cwd: ROOT });
+});
+
 // ── Summary ───────────────────────────────────────────────────────────
 console.log(`\n${'═'.repeat(70)}\nSUMMARY\n${'═'.repeat(70)}`);
 for ( const r of results ) {

@@ -4,6 +4,10 @@ Short, per-release summary of what changed — no implementation detail.
 Lives in the project's docs (since 10.1.4 it is no longer shipped inside the
 extension). The full technical account is CHANGELOG_HISTORY.md.
 
+## 11.4.2
+- **Prepared: faster fixes for hide rules.** The Bad filter fixes list can now add, change and withdraw hide rules in a quick
+  update, also a rule of another list that breaks a site. Until now that had to wait for a full release. Nothing changes on pages.
+
 ## 11.4.1
 - **Pages start faster.** uBD now puts much less code into each page: large fixes that few sites need are loaded on those
   sites only. No rule was dropped.

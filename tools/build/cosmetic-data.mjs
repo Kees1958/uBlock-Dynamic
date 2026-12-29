@@ -6,8 +6,9 @@
 // build-state.mjs, and two data-file URLs. A replayed build is byte-identical
 // (tools/verify-build-unchanged.mjs).
 //
-// Public interface: COSMETIC_SPECIFIC_CONFIG, DISPATCH_SHAPE_CONFIG, buildCosmeticFile, buildCosmeticSpecificData, buildCosmeticSpecificLoader, parseCosmeticRules, stampCosmeticSpecificData
+// Public interface: COSMETIC_SPECIFIC_CONFIG, DISPATCH_SHAPE_CONFIG, buildCosmeticFile, buildCosmeticSpecificData, buildCosmeticSpecificLoader, parseCosmeticExceptions, parseCosmeticRules, stampCosmeticSpecificData
 // Dependencies: see the imports below (strictly acyclic; no module imports one that imports it).
+import { encodeSiteTable, shortHash } from '../../js/util/cosmetic-specific-data.js';
 import { droppedGenericDomainQualifiers } from './build-state.mjs';
 import { GENERIC_DOMAIN_QUALIFIER_RE, filterGenericDomainQualifier, isTLDKept } from './tld-scope.mjs';
 
@@ -19,6 +20,16 @@ import { GENERIC_DOMAIN_QUALIFIER_RE, filterGenericDomainQualifier, isTLDKept } 
 /******************************************************************************/
 
 export function parseCosmeticRules(text, tldCheckFn = isTLDKept, allowGenericDomainQualifier = false) {
+    return parseCosmeticLines(text, tldCheckFn, allowGenericDomainQualifier).hideMap;
+}
+
+// (11.4.2) The list's own "site#@#selector" lines, Map<hostname, Set<selector>>: used for a hand-written list whose exceptions
+// must also switch off hide rules of OTHER lists (the Bad filter fixes list, emitCosmeticExceptions).
+export function parseCosmeticExceptions(text, tldCheckFn = isTLDKept) {
+    return parseCosmeticLines(text, tldCheckFn, false).exceptMap;
+}
+
+function parseCosmeticLines(text, tldCheckFn, allowGenericDomainQualifier) {
     const hideMap   = new Map();   // hostname → Set<selector>
     const exceptMap = new Map();   // hostname → Set<selector>
 
@@ -78,7 +89,7 @@ export function parseCosmeticRules(text, tldCheckFn = isTLDKept, allowGenericDom
         if ( hideMap.get(hn).size === 0 ) { hideMap.delete(hn); }
     }
 
-    return hideMap;
+    return { hideMap, exceptMap };
 }
 
 /******************************************************************************/
@@ -181,12 +192,8 @@ export function buildCosmeticFile(cosmeticMap) {
 //
 // Deliberately simpler than the full contract css-specific.js's reader
 // supports, because OUR data never exercises the more general cases:
-//   - No negative (exception/unhide) selector indices — parseCosmeticRules()
-//     above already resolves #@# exceptions by subtracting them from
-//     hideMap BEFORE cosmeticMap is ever returned (see its own "Apply
-//     exceptions" step). By the time this function sees cosmeticMap, every
-//     selector remaining is a plain apply-selector — this generator never
-//     needs to emit a bitwise-complemented index.
+//   - Negative (exception/unhide) selector indices only for a list with emitCosmeticExceptions (11.4.2, `exceptMap`);
+//     for every other list parseCosmeticRules() has already subtracted the list's own #@# lines.
 //   - No procedural ('{'-prefixed JSON) selectors — parseCosmeticRules()
 //     explicitly skips any line containing '#?#'/'#$#'/'#%#' at parse time;
 //     only plain '##selector' lines ever reach cosmeticMap.
@@ -230,72 +237,16 @@ export function buildCosmeticFile(cosmeticMap) {
 // source, so the exclusion was removed rather than left in as unwarranted
 // caution.
 //
-// CRITICAL correctness constraint, verified against isolated-api.js's real
-// binarySearch(), not assumed: the `hostnames` array MUST be sorted by
-// LENGTH ASCENDING, with lexicographic order only as a tiebreak for equal
-// lengths — binarySearch() compares `needle.length - candidate.length`
-// FIRST. A plain alphabetical sort here would silently corrupt every
-// lookup (wrong or missing matches, no error) — this is exactly the
-// failure mode the differential test (tools/check-cosmetic-specific-
-// format-equivalence.mjs) exists to catch before this ever reaches
-// registration.
-export function buildCosmeticSpecificData(cosmeticMap) {
-    if ( cosmeticMap.size === 0 ) { return null; }
-
-    // Shared, deduplicated selector pool — same dedup spirit as
-    // buildCustomScriptletsDispatch()'s fnVarMap, applied to selector text
-    // instead of function bodies.
-    const selectorIndex = new Map(); // selector string -> index in `selectors`
-    const selectors = [];
-    const selectorListIndex = new Map(); // comma-joined-indices string -> index in `selectorLists`
-    const selectorLists = [];
-
-    // hostnames/selectorListRefs built as parallel arrays, sorted together
-    // at the end — length-ascending-then-lexicographic, per the CRITICAL
-    // correctness constraint above.
-    const hostnameEntries = []; // { hostname, selectorListRef }
-    let hasEntities = false;
-
-    for ( const [ hostname, selectorSet ] of cosmeticMap ) {
-        hasEntities ||= hostname.endsWith('.*');
-        const indices = [];
-        for ( const selector of selectorSet ) {
-            let idx = selectorIndex.get(selector);
-            if ( idx === undefined ) {
-                idx = selectors.length;
-                selectors.push(selector);
-                selectorIndex.set(selector, idx);
-            }
-            indices.push(idx);
-        }
-        // Matches css-specific.js's own read side exactly: `JSON.parse('['
-        // + selectorLists[ilist] + ']')` — so what's stored here must be
-        // valid content for that wrapping, i.e. a bare comma-joined list of
-        // integers, nothing else.
-        const key = indices.join(',');
-        let listRef = selectorListIndex.get(key);
-        if ( listRef === undefined ) {
-            listRef = selectorLists.length;
-            selectorLists.push(key);
-            selectorListIndex.set(key, listRef);
-        }
-        hostnameEntries.push({ hostname, selectorListRef: listRef });
+// The encoding itself, with its sort-order constraint, is js/util/cosmetic-specific-data.js (11.4.2: the service worker needs it
+// too, js/core/hide-rule-carrier.js).
+export function buildCosmeticSpecificData(cosmeticMap, exceptMap = new Map(), allowEmpty = false) {
+    if ( cosmeticMap.size === 0 && exceptMap.size === 0 && allowEmpty === false ) { return null; }
+    const table = new Map([ ...cosmeticMap ].map(([ hn, selectors ]) => [ hn, { hide: [ ...selectors ], unhide: [] } ]));
+    for ( const [ hn, selectors ] of exceptMap ) {
+        if ( table.has(hn) === false ) { table.set(hn, { hide: [], unhide: [] }); }
+        table.get(hn).unhide.push(...selectors);
     }
-
-    hostnameEntries.sort((a, b) => {
-        const d = a.hostname.length - b.hostname.length;
-        if ( d !== 0 ) { return d; }
-        return a.hostname < b.hostname ? -1 : (a.hostname > b.hostname ? 1 : 0);
-    });
-
-    return {
-        hostnames: hostnameEntries.map(e => e.hostname),
-        selectorListRefs: hostnameEntries.map(e => e.selectorListRef),
-        selectorLists,
-        selectors,
-        hasEntities,
-        regexes: [],
-    };
+    return encodeSiteTable(table);
 }
 
 /******************************************************************************/
@@ -334,13 +285,7 @@ export const COSMETIC_SPECIFIC_CONFIG = Object.freeze({
 // changes — don't touch this data at all). Collisions are an accepted,
 // low-stakes risk here: worst case is one unnecessary storage write, not
 // a correctness bug, so this deliberately isn't a cryptographic hash.
-function shortHash(str) {
-    let h = 0;
-    for ( let i = 0, n = str.length; i < n; i++ ) {
-        h = (Math.imul(31, h) + str.charCodeAt(i)) | 0;
-    }
-    return (h >>> 0).toString(36);
-}
+// (11.4.2: shortHash() itself lives in js/util/cosmetic-specific-data.js.)
 
 // Stamps buildCosmeticSpecificData()'s output with a version field derived
 // from its own content — called once per ruleset, right before writing the

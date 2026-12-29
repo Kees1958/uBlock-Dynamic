@@ -21,7 +21,7 @@
 // tools/build/build-steps.mjs fails the build if one ever does.
 //
 // Public interface:
-//   QUICKFIXES_RULESET_PATH                       — where the runtime reads the carriers from
+//   QUICKFIXES_RULESET_ID, QUICKFIXES_RULESET_PATH — the list, and where the runtime reads the carriers from
 //   buildExemptionCarrierRules(firstId, byOption)  — pure: { worryfree:[] } → carrier rules
 //   readExemptionCarrierDomains(rules)             — pure: shipped rules → { worryfree:[] }
 //   isExemptionCarrierRule(rule)                   — pure: true for a carrier (build-time signature check)
@@ -31,7 +31,8 @@
 import { WORRY_FREE_SITE_ALLOW_PRIORITY } from './dnr-budgets.js';
 import { SITE_MODE_OPTIONS } from '../util/site-mode-parser.js';
 
-export const QUICKFIXES_RULESET_PATH = '/rulesets/ruleset_badfilter_quickfixes.json';
+export const QUICKFIXES_RULESET_ID = 'ruleset_badfilter_quickfixes';
+export const QUICKFIXES_RULESET_PATH = `/rulesets/${QUICKFIXES_RULESET_ID}.json`;
 
 // option -> carrier signature. The ONLY place these shapes are declared.
 const CARRIERS = Object.freeze({

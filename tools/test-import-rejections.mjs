@@ -6,7 +6,7 @@
 //   2. cosmetic lines the editor cannot apply           (classifySandboxCosmeticLine via annotateUnusableCosmeticLines)
 //   3. rules validateRules() drops after translation    (explainValidationDrop)
 //   4. what Chrome refuses at apply time                (rejectedRegexes annotated; caps / refused batch -> notice)
-//   5. a file import skips rules that are already there  (js/util/merge-imported-rules.js, 11.4.1)
+//   5. a file import skips rules that are already there  (js/core/merge-imported-rules.js, 11.4.1)
 // Every part runs the REAL module functions (C42); a working rule (the NOS redirect) must never be touched.
 // Usage: node tools/test-import-rejections.mjs        Outcomes (C38): PASS / FAIL / DID NOT RUN.
 import fs from 'fs';
@@ -140,7 +140,7 @@ async function main() {
     check('settings restore uses the same notice', /formatSandboxApplyNotice\(result\.sandboxCompile/.test(io));
 
     // 5 — file import without doubles
-    const { mergeImportedRules } = await imp('js/util/merge-imported-rules.js');
+    const { mergeImportedRules } = await imp('js/core/merge-imported-rules.js');
     const DAY = '2026-12-29';
     const FILE = '[Adblock Plus 2.0]\r\n! My list\r\n||ads.example^\r\nshop.example##.banner\r\n||ads.example^\r\n';
     const first = mergeImportedRules('', FILE, DAY);

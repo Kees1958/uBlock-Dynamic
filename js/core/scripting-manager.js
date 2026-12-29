@@ -170,6 +170,8 @@ import {
 } from '../data/cookie-notice-sets.js';
 import { registerToolbarIconToggler } from './action.js';
 import { createLock } from '../util/async-lock.js';
+import { QUICKFIXES_RULESET_ID, QUICKFIXES_RULESET_PATH } from './builtin-exemption-carriers.js';
+import { applyHideRuleSites, carriedVersion, readHideRuleCarrier } from './hide-rule-carrier.js';
 import {
     SCRIPTLET_COMMON_ENDINGS, SCRIPTLET_LIBRARY_END_FILE, SCRIPTLET_LIBRARY_ENTITY_END_FILE, SCRIPTLET_LIBRARY_ENTITY_FILE,
     SCRIPTLET_LIBRARY_FILE, SCRIPTLET_SITES_FILE,
@@ -726,6 +728,20 @@ const COSMETIC_SPECIFIC_VERSION_FIELD = 'v';
 // user custom-rule storage, that this function has no business reading).
 const COSMETIC_SPECIFIC_REGISTRY_KEY = '__uBolCssSpecificRegistry';
 
+// The carrier in the shipped rule file, read once per service-worker life (package data; null = none or invalid: the normal hide
+// rules then apply alone). A failed read is logged and retried on the next pass.
+let hideRuleCarrierCache;
+async function readShippedHideRuleCarrier() {
+    if ( hideRuleCarrierCache !== undefined ) { return hideRuleCarrierCache; }
+    try {
+        hideRuleCarrierCache = readHideRuleCarrier(await (await fetch(browser.runtime.getURL(QUICKFIXES_RULESET_PATH))).json());
+        return hideRuleCarrierCache;
+    } catch (reason) {
+        console.error('[uBlock-Dynamic] hide rules: cannot read the carried changes:', reason);
+        return null;
+    }
+}
+
 export async function registerCosmeticContentScripts(bypassAlwaysOnIds) {
     return withRegistrationLock(() => registerCosmeticContentScriptsImpl(undefined, bypassAlwaysOnIds));
 }
@@ -789,13 +805,19 @@ async function registerCosmeticContentScriptsImpl(precomputedScope, bypassAlways
     // re-fetch/re-write data that hasn't actually changed since last time.
     const registry = await localRead(COSMETIC_SPECIFIC_REGISTRY_KEY).catch(catchExpected('read cosmetic registry', [])) ?? {};
     const nextRegistry = { ...registry };
+    // (11.4.2) A fast update carries changed hide rules of the Bad filter fixes list in its rule file (hide-rule-carrier.js):
+    // merged here, once, into what goes to storage. The page script reads storage as always.
+    const carrier = await readShippedHideRuleCarrier();
     for ( const entry of wantedEntries ) {
-        if ( registry[entry.id] === entry.v ) { continue; } // already current
+        const carried = entry.id === QUICKFIXES_RULESET_ID ? carriedVersion(entry.v, carrier) : null;
+        const wantedVersion = carried ?? entry.v;
+        if ( registry[entry.id] === wantedVersion ) { continue; } // already current
         try {
             const resp = await fetch(browser.runtime.getURL(`/${entry.specificDataFile}`));
-            const data = await resp.json();
+            const shipped = await resp.json();
+            const data = carried === null ? shipped : { ...applyHideRuleSites(shipped, carrier.sites), [COSMETIC_SPECIFIC_VERSION_FIELD]: carried };
             await localWrite(`${COSMETIC_SPECIFIC_STORAGE_PREFIX}${entry.id}`, data);
-            nextRegistry[entry.id] = data[COSMETIC_SPECIFIC_VERSION_FIELD] ?? entry.v;
+            nextRegistry[entry.id] = wantedVersion;
         } catch (reason) {
             console.error(`[uBlock-Dynamic] cosmetic specific-data init (${entry.id}):`, reason);
             // Leave nextRegistry[entry.id] as whatever it was — a failed

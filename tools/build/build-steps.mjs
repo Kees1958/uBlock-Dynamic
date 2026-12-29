@@ -15,7 +15,7 @@ import { SCRIPTLET_POLICY, scriptletViolationAnySource } from '../../js/data/scr
 import { ROOT, __dirname } from './build-paths.mjs';
 import { UNSUPPORTED_LINES_CONFIG } from './unsupported-lines.mjs';
 import { STEP_OK, agBaseLanguageBucketText, buildNotices, droppedBadfilters, droppedGenericDomainQualifiers, droppedPlatformLines, droppedPolicyScriptlets, droppedUnsupportedListLines, droppedUnsupportedScriptletScopes, droppedWildcardDomains, expandedWildcardDomains, resetBuildAccumulators, setTopSitesSet, topSitesSet, worryfreeExemptDomains } from './build-state.mjs';
-import { COSMETIC_SPECIFIC_CONFIG, buildCosmeticFile, buildCosmeticSpecificData, buildCosmeticSpecificLoader, stampCosmeticSpecificData } from './cosmetic-data.mjs';
+import { COSMETIC_SPECIFIC_CONFIG, buildCosmeticFile, buildCosmeticSpecificData, buildCosmeticSpecificLoader, parseCosmeticExceptions, stampCosmeticSpecificData } from './cosmetic-data.mjs';
 import { extractCountryOverflow } from './country-overflow.mjs';
 import { easylistCookieTextFor, resetEasylistCookieCache } from './easylist-cookie-international.mjs';
 import { antiadblockCountryTextFor, resetAntiadblockSplitCache } from './antiadblock-country-split.mjs';
@@ -41,8 +41,10 @@ import {
 } from '../../js/data/scriptlet-library.js';
 import { applyScriptletExceptions } from './scriptlet-rules.mjs';
 import { buildExemptionCarrierRules, isExemptionCarrierRule } from '../../js/core/builtin-exemption-carriers.js';
+import { buildHideRuleCarrier, isHideRuleCarrier } from '../../js/core/hide-rule-carrier.js';
 import { buildPopunderCarrierRules, isPopunderCarrierRule } from '../../js/core/popunder-carriers.js';
 import { extractPopunderLines } from '../../js/util/popunder-parser.js';
+import { QUICK_FIX_DATES_CONFIG, findOldFixes } from './quick-fix-dates.mjs';
 import { REMOVEPARAM_COMPANIONS, UNSAFE_RULE_COMPANIONS } from '../../js/data/ruleset-companions.js';
 import { isSafeRule } from './safe-update-rules.mjs';
 import { REGEX_SUPPORT_CONFIG, closeRegexSupport, filterSupportedRegexRules, noteShippedRegexRules, openRegexSupport } from './regex-support.mjs';
@@ -225,6 +227,14 @@ function isRemoveparamRule(rule) {
 // companion; a list with a removeparam companion (10.7.6) sends its $removeparam rules there instead, at
 // list.removeparamCompanionPriority when set. A list without a companion for a rule kind has those rules
 // dropped with a warning (dropUnsafeRulesWithWarning()).
+// Writes one list's hide-rule data and loader; returns its entry for cosmetic-files.json.
+async function writeCosmeticSpecificFiles(rulesetDir, id, specificData) {
+    const dataName = `${id}-cosmetic-specific.json`, loaderName = `${id}-cosmetic-loader.js`;
+    await fs.writeFile(path.join(rulesetDir, dataName), JSON.stringify(specificData), 'utf8');
+    await fs.writeFile(path.join(rulesetDir, loaderName), buildCosmeticSpecificLoader(id), 'utf8');
+    return { id, specificDataFile: `rulesets/${dataName}`, loaderFile: `rulesets/${loaderName}`, v: specificData[COSMETIC_SPECIFIC_CONFIG.VERSION_FIELD] };
+}
+
 function splitUnsafeRules(list, rules) {
     const unsafeId = UNSAFE_RULE_COMPANIONS[list.id] ?? null;
     const removeparamId = REMOVEPARAM_COMPANIONS[list.id] ?? null;
@@ -351,6 +361,8 @@ export async function stepCompileLists(ctx) {
         // "@@domain$saferegions" lines are ignored — rule-parsers.mjs) become carrier allow rules in its own ruleset (js/core/builtin-exemption-carriers.js), read back
         // by the runtime. GUARD: no compiled rule may already look like a carrier — the runtime would mistake it
         // for an exemption — so that aborts the build instead of shipping a silent extra exemption.
+        const carriedListHideData = list.carryHideRules === true
+            ? stampCosmeticSpecificData(buildCosmeticSpecificData(cosmeticMap, parseCosmeticExceptions(text), true)) : null;
         if ( list.emitExemptionCarriers === true ) {
             const lookalikes = dnrRules.filter(isExemptionCarrierRule);
             if ( lookalikes.length !== 0 ) {
@@ -380,6 +392,19 @@ export async function stepCompileLists(ctx) {
             const popunderFirstId = dnrRules.reduce((max, r) => Math.max(max, r.id), 0) + 1;
             const popunderCarriers = buildPopunderCarrierRules(popunderFirstId, popunderLines.entries);
             dnrRules = dnrRules.concat(popunderCarriers);
+
+            // (11.4.2) Hide-rule carrier: a full build ships it without differences, tied to the normal hide-rule file of this
+            // build; tools/build-safe-filters.mjs fills it for a fast update. Same GUARD as above.
+            if ( dnrRules.some(isHideRuleCarrier) ) { throw new Error(`${list.id}: a compiled rule has the hide-rule-carrier signature — change it in js/core/hide-rule-carrier.js`); }
+            const carrierId = dnrRules.reduce((max, r) => Math.max(max, r.id), 0) + 1;
+            dnrRules = dnrRules.concat(buildHideRuleCarrier(carrierId, carriedListHideData[COSMETIC_SPECIFIC_CONFIG.VERSION_FIELD], {}));
+
+            // Dates in the hand-written list: name old fixes, never drop one (quick-fix-dates.mjs).
+            const { old, undated } = findOldFixes(text, Date.now());
+            for ( const { date, note, rules } of old ) {
+                buildNotices.push({ level: 'NOTICE', text: `${list.name}: fix of ${date} (${rules} rule(s)${note ? `, "${note}"` : ''}) is older than ${QUICK_FIX_DATES_CONFIG.MAX_AGE_DAYS} days — check whether the site still needs it.` });
+            }
+            if ( undated > 0 ) { buildNotices.push({ level: 'NOTICE', text: `${list.name}: ${undated} rule(s) without a date — put "! YYYY-MM-DD why" above a fix to be reminded to check it.` }); }
             console.log(`  $popunder carriers: ${popunderCarriers.map(r => `${r.condition.requestDomains.length} network(s) for ${r.condition.initiatorDomains.length} site(s)`).join(', ') || 'none'}`);
         }
 
@@ -580,6 +605,10 @@ export async function stepCompileLists(ctx) {
             allScriptletExceptions.push(e);
         }
 
+        // (11.4.2) carryHideRules (Bad filter fixes): the normal hide-rule files always exist, also without a rule, and the list's
+        // own exceptions are kept in them (js/core/hide-rule-carrier.js). The legacy fixture below has no form for either.
+        if ( list.carryHideRules === true ) { allCosmeticFiles.push(await writeCosmeticSpecificFiles(rulesetDir, list.id, carriedListHideData)); }
+
         // Build per-ruleset cosmetic JS file — OLD embedded-blob format,
         // written ONLY to the test-fixture dir (see GUARD comments at the
         // top of build()) as ground truth for the differential test. NOT
@@ -598,19 +627,8 @@ export async function stepCompileLists(ctx) {
                 // Storage-backed path — live since 7.7.9, the ONLY path
                 // since 7.7.10 (no more runtime rollback flag — see
                 // js/core/scripting-manager.js).
-                const specificData = stampCosmeticSpecificData(buildCosmeticSpecificData(cosmeticMap));
-                if ( specificData ) {
-                    const specificDataFile = `rulesets/${list.id}-cosmetic-specific.json`;
-                    await fs.writeFile(path.join(rulesetDir, `${list.id}-cosmetic-specific.json`), JSON.stringify(specificData), 'utf8');
-                    const loaderFile = `rulesets/${list.id}-cosmetic-loader.js`;
-                    await fs.writeFile(path.join(rulesetDir, `${list.id}-cosmetic-loader.js`), buildCosmeticSpecificLoader(list.id), 'utf8');
-                    allCosmeticFiles.push({
-                        id: list.id,
-                        specificDataFile,
-                        loaderFile,
-                        v: specificData[COSMETIC_SPECIFIC_CONFIG.VERSION_FIELD],
-                    });
-                }
+                const specificData = list.carryHideRules === true ? null : stampCosmeticSpecificData(buildCosmeticSpecificData(cosmeticMap));
+                if ( specificData ) { allCosmeticFiles.push(await writeCosmeticSpecificFiles(rulesetDir, list.id, specificData)); }
             }
         }
 

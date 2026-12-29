@@ -17,9 +17,31 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
+## 11.4.2 — hide rules in a fast (skip-review) update (owner 2026-12-29)
+Source: 11.4.1 test version. Filter lists not refreshed. Project doc: `claude/quick-fixes-and-ubol-ag-review-2026-12-25.md` 4d.
+- **What.** The Bad filter fixes rule file always holds one inert rule with a `_metadata` field: per changed site its complete current
+  hide rules, as the difference with the normal hide-rule file of the last full release (empty in a full release). The service worker
+  merges it once into storage (`registerCosmeticContentScriptsImpl()`); the page script is unchanged.
+- **Why the difference and not dates or batches:** it can also withdraw a rule, a skipped update is no loss, and nothing has to be kept in
+  sync: Chrome replaces a package as a whole, and `of` ties the difference to the file it belongs to.
+- **Files.** `js/core/hide-rule-carrier.js`, `js/util/cosmetic-specific-data.js` (the format, moved out of `tools/build/cosmetic-data.mjs`,
+  now shared; output byte-identical on three lists), `tools/build/carry-hide-rules.mjs` (step 3b of `build-safe-filters.mjs`),
+  `verify-safe-update.mjs` rule 6.
+- **`site#@#selector` lines of this list now also switch off hide rules of other lists** (they were dropped by the build).
+- **Dates:** `! YYYY-MM-DD why` above a fix; the build names fixes older than 183 days and never drops one (`tools/build/quick-fix-dates.mjs`).
+- **Tested** in Chromium with one profile: full release, fast fix, next fast fix, full release; a real AdGuard Base rule switched off and on.
+- **Not known:** whether Google lets such an update skip the review. This version itself needs a full review.
+- **Limits:** no "<" and only plain ASCII in a carried site (else the whole site waits for a full release, reported); at most 300 sites.
+- `merge-imported-rules.js` moved from `js/util/` to `js/core/`: it imports a constant, which util/ may not.
+- **Bug fix (tools): a fast update can be built again.** Since the zip carries page scripts without comments,
+  `build-safe-filters.mjs` compared them with the commented source and refused every fast update (17 files differ). Both tools now
+  use `tools/build/strip-page-scripts.mjs`.
+
+**tools 3.0.39:** the build parts above, `test-hide-rule-carrier.mjs` (step 113).
+
 ## 11.4.1 — scriptlet rules divided anew; ABP import without doubles (owner 2026-12-29)
 Source: 11.4.0 test version (1f48e1d). Filter lists NOT refreshed (still 11 December): do that before the store release.
-- **Import ABP rules, file import without doubles** (owner 2026-12-29): `js/util/merge-imported-rules.js mergeImportedRules()`.
+- **Import ABP rules, file import without doubles** (owner 2026-12-29): `js/core/merge-imported-rules.js mergeImportedRules()`.
   Same line = same rule; a refused (commented out) rule counts as present; a rule switched off by hand does not. The message now
   gives the numbers added and skipped. `tools/test-import-rejections.mjs` part 5.
 - **Scriptlet rules divided anew** (owner 2026-12-29: "squeeze every performance drop out"). Why: every page of any site loaded a

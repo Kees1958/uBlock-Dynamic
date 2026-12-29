@@ -31,6 +31,7 @@
          cannot ship (and must not overwrite) — abort, change nothing.
       3. Run the REAL, full build (tools/build-rulesets.mjs), unmodified — lists feed each other (AdGuard
          Base's side effects feed later lists), so skipping lists mid-run could silently corrupt output.
+      3b. (11.4.2) Put the changed hide rules of the Bad filter fixes list into its rule file (js/core/hide-rule-carrier.js).
       4. Choose the rulesets to ship: every baseline rule_resources entry (or only the named ids) that is
          not an unsafe-rule companion and whose new file has only safe rules.
       5. Write the shipped tree: every baseline file back to its baseline bytes (manifest.json included —
@@ -57,6 +58,9 @@ import { isSafeRule } from './build/safe-update-rules.mjs';
 import { findLeftOutFiles, describeLeftOutFile, formatLeftOutReport } from './build/safe-update-report.mjs';
 import { ALL_UNSAFE_COMPANION_PAIRS } from '../js/data/ruleset-companions.js';
 import { NEVER_SHIP } from './build/release-files.mjs';
+import { isStripped, strippedText } from './build/strip-page-scripts.mjs';
+import { carryHideRuleChanges } from './build/carry-hide-rules.mjs';
+import { QUICKFIXES_RULESET_ID } from '../js/core/builtin-exemption-carriers.js';
 
 // ── Configuration (the only place these live) ───────────────────────────────
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -111,6 +115,14 @@ function isBuildOutput(rel) {
     return BUILD_OUTPUT_DIRS.some(prefix => rel.startsWith(prefix));
 }
 
+// Is the working tree's file the published one? A page script is published without its comments (strip-page-scripts.mjs).
+function isPublished(rel, publishedBytes) {
+    const here = path.join(ROOT, rel);
+    if ( fs.existsSync(here) === false ) { return false; }
+    const bytes = fs.readFileSync(here);
+    return bytes.equals(publishedBytes) || (isStripped(rel) && strippedText(bytes.toString('utf8'), rel) === publishedBytes.toString('utf8'));
+}
+
 function readRules(file) {
     try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return null; }
 }
@@ -133,7 +145,7 @@ function restoreBaselineBytes(baseDir, baseFiles, keep) {
         if ( keep.has(rel) ) { continue; }
         const here = path.join(ROOT, rel);
         const want = fs.readFileSync(path.join(baseDir, rel));
-        if ( fs.existsSync(here) && fs.readFileSync(here).equals(want) ) { continue; }
+        if ( isPublished(rel, want) ) { continue; }   // a commented page script stays: packaging strips it again
         fs.mkdirSync(path.dirname(here), { recursive: true });
         fs.writeFileSync(here, want);
         restored++;
@@ -174,10 +186,8 @@ function main() {
     console.log(`SAFE filter update against the published ${baseManifest.version} (${baseFiles.length} files).`);
 
     // 2 — GUARD: the working tree's code is the published code
-    const drift = baseFiles.filter(rel => rel !== MANIFEST_FILE && !isBuildOutput(rel)).filter(rel => {
-        const here = path.join(ROOT, rel);
-        return !fs.existsSync(here) || !fs.readFileSync(here).equals(fs.readFileSync(path.join(baseDir, rel)));
-    });
+    const drift = baseFiles.filter(rel => rel !== MANIFEST_FILE && !isBuildOutput(rel))
+        .filter(rel => isPublished(rel, fs.readFileSync(path.join(baseDir, rel))) === false);
     if ( drift.length > 0 ) {
         fail(`the working tree is not the published ${baseManifest.version} code — ${drift.length} file(s) differ, e.g. ` +
              `${drift.slice(0, 5).join(', ')}. A SAFE update ships the published code unchanged; release this work normally first.`);
@@ -188,6 +198,16 @@ function main() {
     console.log('\nRunning the real build (fetches everything, exactly as normal)...\n');
     execFileSync(process.execPath, [ path.join(ROOT, 'tools', 'build-rulesets.mjs') ], { cwd: ROOT, stdio: 'inherit' });
     const postBuildRulesets = snapshotRulesetsDir(ROOT);
+
+    // 3b — (11.4.2) the Bad filter fixes list's changed hide rules go into its rule file, as the difference with the published
+    // normal file (which step 5 puts back)
+    let carried;
+    try {
+        carried = carryHideRuleChanges(path.join(ROOT, RULESETS_DIR), path.join(baseDir, RULESETS_DIR));
+    } catch (err) {
+        restoreBaselineBytes(baseDir, baseFiles, new Set());   // GUARD: leave the published files, not a half-made update
+        fail(`hide rules cannot be carried along — ${err.message}`);
+    }
 
     // 4 — choose the rulesets to ship
     const declared = baseManifest.declarative_net_request?.rule_resources ?? [];
@@ -218,7 +238,8 @@ function main() {
     // 6a — what this build compiled besides rule files, per updated list (reported, never shipped)
     const leftOutItems = [];
     for ( const id of updated ) {
-        const names = findLeftOutFiles(id, preBuildRulesets, postBuildRulesets);
+        const names = findLeftOutFiles(id, preBuildRulesets, postBuildRulesets)
+            .filter(n => (id === QUICKFIXES_RULESET_ID && carried.dataFile === n) === false);   // carried in the rule file, see 3b
         if ( names.length > 0 ) {
             leftOutItems.push({ id, descriptions: names.map(n => describeLeftOutFile(n, postBuildRulesets.get(n))) });
         }
@@ -239,6 +260,7 @@ function main() {
     if ( leftOutCompanions.length > 0 ) {
         console.log(`\nNOT INCLUDED — unsafe-rule companions that changed (need a normal release): ${leftOutCompanions.join(', ')}`);
     }
+    console.log(carried.summary);
     const report = formatLeftOutReport(leftOutItems);
     if ( report !== '' ) { console.log(report); }
     console.log(`\n${restored} file(s) set back to the published ${baseManifest.version} bytes, ${removed} build-only file(s) removed.`);

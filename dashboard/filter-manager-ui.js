@@ -8,7 +8,7 @@ import { dom, qs$ } from '../js/ui/dom.js';
 import { loadRulesetDetailsMap } from '../js/data/ruleset-details-loader.js';
 import { TRACKING_FILTERS, TRACKING_FILTER_RULESET_IDS } from '../js/data/tracking-filters.js';
 import { checkImportFileSize } from '../js/util/input-limits.js';
-import { mergeImportedRules } from '../js/util/merge-imported-rules.js';
+import { mergeImportedRules } from '../js/core/merge-imported-rules.js';
 
 /******************************************************************************/
 
@@ -69,7 +69,7 @@ startsSandboxEditor();
 // loadContent() — see js/ui/filter-editor.js) — never a raw DOM write to
 // the CodeMirror container, which would desync the editor's own internal
 // view state from what's actually rendered.
-// (11.4.1) Rules that are already in the box are skipped (js/util/merge-imported-rules.js).
+// (11.4.1) Rules that are already in the box are skipped (js/core/merge-imported-rules.js).
 /******************************************************************************/
 
 const elSandboxIoStatus = qs$('#sandboxIoStatus');

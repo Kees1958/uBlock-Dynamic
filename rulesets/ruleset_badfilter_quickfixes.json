@@ -82,5 +82,29 @@
       "urlFilter": "||eviltracker.net",
       "isUrlFilterCaseSensitive": false
     }
+  },
+  {
+    "id": 1498413,
+    "priority": 600000,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "requestDomains": [
+        "hide-rules.invalid"
+      ],
+      "requestMethods": [
+        "connect"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    },
+    "_metadata": {
+      "hideRules": {
+        "of": "13nhkz0",
+        "sites": {}
+      }
+    }
   }
 ]

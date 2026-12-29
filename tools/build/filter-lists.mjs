@@ -179,6 +179,9 @@ export const FILTER_LISTS = [
         // this ruleset (js/core/builtin-exemption-carriers.js) instead of a generated JS module — so adding one
         // is a SAFE (skip-review) update like any other line of this list.
         emitExemptionCarriers: true,
+        // (11.4.2) Its hide rules can change in a fast update (js/core/hide-rule-carrier.js), so its hide-rule files always
+        // exist, and its "site#@#selector" lines also switch off hide rules of other lists.
+        carryHideRules: true,
         enabled: true,
     },
     // AdGuard and EasyList annoyances (9.9.0; always-on Built-in default since 10.0.7). Seven
