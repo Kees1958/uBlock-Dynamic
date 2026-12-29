@@ -8,6 +8,7 @@ import { dom, qs$ } from '../js/ui/dom.js';
 import { loadRulesetDetailsMap } from '../js/data/ruleset-details-loader.js';
 import { TRACKING_FILTERS, TRACKING_FILTER_RULESET_IDS } from '../js/data/tracking-filters.js';
 import { checkImportFileSize } from '../js/util/input-limits.js';
+import { mergeImportedRules } from '../js/util/merge-imported-rules.js';
 
 /******************************************************************************/
 
@@ -68,6 +69,7 @@ startsSandboxEditor();
 // loadContent() — see js/ui/filter-editor.js) — never a raw DOM write to
 // the CodeMirror container, which would desync the editor's own internal
 // view state from what's actually rendered.
+// (11.4.0) Rules that are already in the box are skipped (js/util/merge-imported-rules.js).
 /******************************************************************************/
 
 const elSandboxIoStatus = qs$('#sandboxIoStatus');
@@ -129,11 +131,13 @@ async function importSandboxFiltersFromFile(file) {
         showSandboxIoStatus('Nothing to import — the file was empty.', true);
         return;
     }
-    const existingText = (await sendMessage({ what: 'getSandboxFilters' }) ?? '').trim();
-    const mergedText = existingText === ''
-        ? importedText
-        : `${existingText}\n\n! ── Imported ${new Date().toISOString().slice(0, 10)} ──\n${importedText}`;
-    const result = await sendMessage({ what: 'setSandboxFilters', text: mergedText });
+    const existingText = await sendMessage({ what: 'getSandboxFilters' });
+    const merged = mergeImportedRules(existingText, importedText, new Date().toISOString().slice(0, 10));
+    if ( merged.added === 0 ) {                               // nothing to save, so nothing to compile again
+        showSandboxIoStatus(merged.skipped === 0 ? 'Nothing to import — the file has no rules.' : 'Nothing to import — all rules in the file are already here.');
+        return;
+    }
+    const result = await sendMessage({ what: 'setSandboxFilters', text: merged.text });
     // Refresh the editor's own displayed content from the now-confirmed
     // backend state — treats the editor as a view of that state, same
     // as its own initial loadContent() call above.
@@ -143,7 +147,8 @@ async function importSandboxFiltersFromFile(file) {
         showSandboxIoStatus(notice.text, true);
         return;
     }
-    showSandboxIoStatus(`Imported ABP rules (appended to existing rules).${notice ? ` ${notice.text}` : ''}`);
+    const counts = `${merged.added} rule${merged.added === 1 ? '' : 's'} added${merged.skipped === 0 ? '' : `, ${merged.skipped} already there and skipped`}.`;
+    showSandboxIoStatus(notice ? `${counts} ${notice.text}` : counts);
 }
 
 dom.on('#exportSandboxFilters', 'click', ev => {

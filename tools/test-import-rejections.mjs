@@ -6,6 +6,7 @@
 //   2. cosmetic lines the editor cannot apply           (classifySandboxCosmeticLine via annotateUnusableCosmeticLines)
 //   3. rules validateRules() drops after translation    (explainValidationDrop)
 //   4. what Chrome refuses at apply time                (rejectedRegexes annotated; caps / refused batch -> notice)
+//   5. a file import skips rules that are already there  (js/util/merge-imported-rules.js, 11.4.0)
 // Every part runs the REAL module functions (C42); a working rule (the NOS redirect) must never be touched.
 // Usage: node tools/test-import-rejections.mjs        Outcomes (C38): PASS / FAIL / DID NOT RUN.
 import fs from 'fs';
@@ -137,6 +138,26 @@ async function main() {
     check('the editor shows the stored (annotated) text right after a save', /getSandboxFilters' \}\);\s*\n\s*if \( typeof stored === 'string'/.test(ui));
     const io = fs.readFileSync(path.join(ROOT, 'dashboard/settings-io.js'), 'utf8');
     check('settings restore uses the same notice', /formatSandboxApplyNotice\(result\.sandboxCompile/.test(io));
+
+    // 5 — file import without doubles
+    const { mergeImportedRules } = await imp('js/util/merge-imported-rules.js');
+    const DAY = '2026-12-29';
+    const FILE = '[Adblock Plus 2.0]\r\n! My list\r\n||ads.example^\r\nshop.example##.banner\r\n||ads.example^\r\n';
+    const first = mergeImportedRules('', FILE, DAY);
+    check('import in an empty box: 2 rules, the double inside the file once', first.added === 2 && first.skipped === 1, JSON.stringify(first));
+    const twice = mergeImportedRules(first.text, FILE, DAY);
+    check('the same file again: nothing added, box unchanged', twice.added === 0 && twice.skipped === 3 && twice.text === first.text, JSON.stringify(twice));
+    const more = mergeImportedRules(first.text, `${FILE}##.generic-ad\n@@||ads.example^`, DAY);
+    check('new rules only, under a line with the date; comments not repeated', more.added === 2
+        && more.text === `${first.text}\n\n! ── Imported ${DAY} ──\n##.generic-ad\n@@||ads.example^`, more.text);
+    const refusedBox = `!||bad.example^$foo\n${REJECTED_PREFIX}unknown option`;
+    check('a refused rule in the box counts as present', mergeImportedRules(refusedBox, '||bad.example^$foo', DAY).added === 0);
+    const refusedFile = mergeImportedRules('', refusedBox, DAY);
+    check('a refused rule in an exported file is offered again, without its old reason', refusedFile.text === '||bad.example^$foo', refusedFile.text);
+    check('a rule switched off by hand is added', mergeImportedRules('! ||off.example^', '||off.example^', DAY).added === 1);
+    const doubles = '||a.example^\n||a.example^';
+    check('doubles already in the box are left alone', mergeImportedRules(doubles, '||b.example^', DAY).text.startsWith(`${doubles}\n`));
+    check('a file with comments only adds nothing', mergeImportedRules('||a.example^', '! hello', DAY).text === '||a.example^');
 
     console.log(failures === 0 ? '\nPASS' : `\n${failures} assertion(s) failed.`);
     process.exit(failures === 0 ? 0 : 1);

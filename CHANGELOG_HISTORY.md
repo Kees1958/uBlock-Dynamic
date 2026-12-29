@@ -43,6 +43,9 @@ Source: 11.3.11 (e8f2ead). Design: project doc `claude/ubd-matrix-das-design.md`
   rule 5 (changed rule files: plain ASCII, no "<"). `filter-routes.js` carries the uBlock Origin Lite header.
 - **Known limits:** an IPv6 address cannot be chosen; `MULTI_PART_SUFFIXES` is a short list, so a name under a suffix it
   lacks (com.pl) groups under that suffix, as before.
+- **Import ABP rules, file import without doubles** (owner 2026-12-29): `js/util/merge-imported-rules.js mergeImportedRules()`.
+  Same line = same rule; a refused (commented out) rule counts as present; a rule switched off by hand does not. The message now
+  gives the numbers added and skipped. `tools/test-import-rejections.mjs` part 5.
 
 **tools 3.0.37:** checks and tests for the points above.
 

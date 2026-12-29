@@ -13,6 +13,7 @@ extension). The full technical account is CHANGELOG_HISTORY.md.
 - **Yellow name:** blocked by another extension or a DNS filter, or not reachable. Allowing it won't help.
 - **"!!!"** marks domains many pages need. The break risk column, the show blocked/allowed switch and the buttons per risk
   are gone. Older rules for scripts and frames only keep working and show as a half-filled button.
+- **Importing an ABP file skips rules you already have.** Importing the same file twice doubled every rule.
 - **Element picker better hidden from web pages.**
 - **Cookie consent clicker only runs where it has a rule**, no longer in every frame of every page.
 - **Saving a click rule removes the blocks uBD once saved against that site's cookie banner**, so there is something to click.
