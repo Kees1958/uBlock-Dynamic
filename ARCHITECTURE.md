@@ -550,23 +550,28 @@ explicit enough yet.
 
 ---
 
-## Scriptlets — one shared library, data-only list files, ONE registration (after 10.4.4)
+## Scriptlets — shared libraries, data files, and only what a page can use (11.4.0)
 
-Ported from uBlock Origin Lite's `scriptlet-begin.js` / `scriptlet-end.js` design (C21), not reinvented.
-Constants: `js/data/scriptlet-library.js` (read by both the runtime and the build).
+Library + data + end file is the form of uBlock Origin Lite's `scriptlet-begin.js` / `scriptlet-end.js` (C21), not reinvented.
+Constants, page globals and WHICH FILE RUNS WHERE: `js/data/scriptlet-library.js` (read by both the runtime and the build).
 
-- `rulesets/scriptlet-library.js` — every scriptlet function used by ANY list, once, keyed by its scriptlet
-  name; publishes them on one non-enumerable global. `rulesets/scriptlet-library-end.js` deletes that global.
-- `rulesets/<id>-scriptlets.js` — per list: only the names it uses, its dispatch data and the lookup; it calls
-  `LIB[name]`. Format, encoder, renderers and decoders: `tools/build/scriptlet-dispatch-layout.mjs`.
-- `js/core/scripting-manager.js` registers ONE MAIN-world directive `ag-scriptlets-main`: library, every enabled
-  list's data file (manifest order), end file. Files of one registration run in that order at `document_start`,
-  before any page script, so the page never sees the library. The per-list `ag-scriptlets-<id>` registrations of
-  10.4.4 and older are unregistered by the first pass (prefix match).
+- `rulesets/scriptlet-library.js` / `scriptlet-library-entity.js` — scriptlet functions, once, keyed by scriptlet name, on a
+  non-enumerable page global of their own; the matching `…-end.js` deletes it. A data file holds only the names it uses, its
+  keys, rows and arguments and the lookup; it calls `LIB[name]`. Format: `tools/build/scriptlet-dispatch-layout.mjs`.
+- `tools/build/scriptlet-split.mjs` divides each list's full table over the files; limits in `SPLIT_CONFIG`. Registrations
+  (`js/core/scripting-manager.js`, all MAIN world, `document_start`, before any page script):
+  `ag-scriptlets-sites` (listed sites) · `…-rare-<name>` (scriptlets on fewer than 100 sites) · `…-entity` ("name.*" rules, every
+  page) · `…-heavy-<name>` (large functions few "name.*" rules call: name.com, name.nl …) · `…-heavy-_rest` (those rules on every
+  ending not in `SCRIPTLET_COMMON_ENDINGS`). Refused by Chrome: one `ag-scriptlets-main` with everything on all sites.
+- **Traps.** Chrome runs an extension file only once per page: registrations that share a page never share a library or end file.
+  A rule with both a site and a "name.*" key must sit on one side only (`siteAndEntityTables()`), or it runs twice.
+- Not chosen: AdGuard's way (the service worker looks the site up and injects with `executeScript` on navigation; read in
+  tswebextension 8.0.3). In a copy it was in place before the page's first script in 4 of 150 loads.
+- Guards: `tools/test-scriptlet-split.mjs` (every page runs exactly the lists' rules, each once, through the real registration code).
 - Each call gets `{ name: <scriptlet name>, uniqueId: "<list id>:<row>" }`: two lists' identical rules both still
   run (keep-twice), and the name is a valid attribute name for `prevent-element-src-loading` (a bare number,
   passed up to 10.4.4, makes its `setAttribute()` throw).
-- Carry-over of a list whose download failed: its data file's names are added to the new library; a carried-over
+- Carry-over of a list whose download failed: its files are joined to the full table again (`joinList()`) and divided anew; a carried-over
   file from before this layout stops the build (it cannot be mixed in).
 - Guards: `tools/check-scriptlet-dispatch-layout.mjs` (suite step 50) runs library + data + end together (fuzz
   against a reference walk), checks the shipped library publishes exactly the names the data files call and the

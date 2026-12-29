@@ -13,7 +13,7 @@ import path from 'path';
 import { ROOT } from './build-paths.mjs';
 import { topSitesSet } from './build-state.mjs';
 import { readJsonOr } from './build-steps.mjs';
-import { SCRIPTLET_LIBRARY_END_FILE, SCRIPTLET_LIBRARY_ENTITY_FILE, SCRIPTLET_LIBRARY_FILE, SCRIPTLET_SITES_FILE } from '../../js/data/scriptlet-library.js';
+import { SCRIPTLET_LIBRARY_END_FILE, SCRIPTLET_LIBRARY_ENTITY_END_FILE, SCRIPTLET_LIBRARY_ENTITY_FILE, SCRIPTLET_LIBRARY_FILE, SCRIPTLET_SITES_FILE } from '../../js/data/scriptlet-library.js';
 
 // ── Post-conditions ─────────────────────────────────────────────────────
 // Each returns null when satisfied, or a one-line description of what is
@@ -83,8 +83,11 @@ export async function checkWriteScriptletFiles(ctx) {
     const entries = await readJsonOr(path.join(ctx.rulesetDir, 'scriptlet-files.json'), null);
     if ( Array.isArray(entries) === false ) { return 'scriptlet-files.json is missing or unreadable'; }
     for ( const entry of entries ) {
-        if ( await fileExists(entry.file) === false ) { return `registered scriptlet file missing: ${entry.file}`; }
+        if ( entry.file !== undefined && await fileExists(entry.file) === false ) { return `registered scriptlet file missing: ${entry.file}`; }
         if ( entry.entityFile !== undefined && await fileExists(entry.entityFile) === false ) { return `registered "name.*" scriptlet file missing: ${entry.entityFile}`; }
+    }
+    for ( const { file } of entries.flatMap(e => [ ...(e.rare ?? []), ...(e.heavy ?? []) ]) ) {   // (11.4.0)
+        if ( await fileExists(file) === false ) { return `registered scriptlet file missing: ${file}`; }
     }
     // (10.5.6) Every list has its site list (the SITES registration's matches come from it).
     const sites = await readJsonOr(path.join(ROOT, SCRIPTLET_SITES_FILE), null);
@@ -92,7 +95,7 @@ export async function checkWriteScriptletFiles(ctx) {
     const unlisted = entries.find(e => Array.isArray(sites[e.id]) === false);
     if ( unlisted !== undefined ) { return `${SCRIPTLET_SITES_FILE} has no site list for ${unlisted.id}`; }
     // The shared library and its end file are registered around every data file (after 10.4.4).
-    for ( const file of [ SCRIPTLET_LIBRARY_FILE, SCRIPTLET_LIBRARY_ENTITY_FILE, SCRIPTLET_LIBRARY_END_FILE ] ) {
+    for ( const file of [ SCRIPTLET_LIBRARY_FILE, SCRIPTLET_LIBRARY_END_FILE, SCRIPTLET_LIBRARY_ENTITY_FILE, SCRIPTLET_LIBRARY_ENTITY_END_FILE ] ) {
         if ( await fileExists(file) === false ) { return `shared scriptlet library file missing: ${file}`; }
     }
     return null;

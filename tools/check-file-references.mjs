@@ -48,7 +48,7 @@ for ( const fname of [ 'rulesets/scriptlet-files.json', 'rulesets/cosmetic-files
     if ( !fs.existsSync(full) ) { continue; }
     const entries = JSON.parse(fs.readFileSync(full, 'utf8'));
     const list = Array.isArray(entries) ? entries : Object.values(entries).flat();
-    const missingHere = list.filter(e => e?.file && !exists(e.file)).map(e => e.file);
+    const missingHere = list.flatMap(e => [ e, ...(e?.rare ?? []), ...(e?.heavy ?? []), { file: e?.entityFile } ]).filter(e => e?.file && !exists(e.file)).map(e => e.file);
     // New storage-backed fields (live since 7.7.9, sole path since 7.7.10 —
     // see CHANGELOG.md): every cosmetic entry should now carry these, so
     // check them with the same rigor `.file` got when it was still live.

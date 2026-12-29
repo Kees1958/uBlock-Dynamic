@@ -5,14 +5,16 @@
  * mostly AdGuard Base's table for ~14,000 sites) and searched it for its own hostname — on most sites without a
  * hit. Measured in Chrome (10.5.5): pages reached DOMContentLoaded 35-45 ms later; without that data, about as
  * fast as with no extension. Now Chrome itself decides, from match patterns, which pages get it:
- *   SITES  — the sites the lists name, each with its subdomains;
- *   ENTITY — every other page (the "name.*" rules, which no match pattern can express).
+ *   SITES  — the sites the lists name, each with its subdomains (also used per rare or heavy scriptlet);
+ *   ENTITY — every page (the "name.*" rules, which no match pattern can express). Up to 11.3 "every other page": the
+ *            exclude list of all SITES patterns cost more on every page than the light entity library does (11.4.0).
  * See js/data/scriptlet-library.js for the files each registration carries.
  *
  * Public interface:
  *   sitePattern(host)                         — the one Chrome match pattern for a site and its subdomains
  *   topLevelSites(keys)                       — the keys that are not a subdomain of another key (fewer patterns)
- *   buildScriptletScopes(siteKeys, siteMode)  — { sites, entity }: matches/excludeMatches of both registrations
+ *   buildScriptletScope(siteKeys, siteMode)   — { matches, excludeMatches } of a registration limited to these sites
+ *   entityHosts(entityKeys, endings)          — (11.4.0) "name.*" keys written out for a list of endings
  *   directiveUpdate(existing, wanted)         — the fields of `wanted` that differ from the registered script,
  *                                               or null when nothing differs (skip the call)
  * Dependencies: none. Pure functions: everything is allocated inside the call, nothing is kept.
@@ -50,12 +52,10 @@ export function topLevelSites(keys) {
     return [ ...all ].filter(k => IPV4_RE.test(k) || parentsOf(k).every(p => all.has(p) === false)).sort();
 }
 
-// siteKeys: every site key of the enabled lists. siteMode: buildSiteModeMatchScope()'s result
-// ({ matches, excludeMatches, allowedHosts }). Normal mode: SITES runs on the listed sites; ENTITY everywhere else.
-// Reverse mode (filtering on only for `allowedHosts`): both are limited to the allowed sites — SITES to the listed
-// sites inside them, ENTITY to the allowed sites minus the listed ones. Sites switched off (excludeMatches) are
-// excluded from both, exactly as the single registration excluded them.
-export function buildScriptletScopes(siteKeys, siteMode) {
+// siteKeys: the sites to run on. siteMode: buildSiteModeMatchScope()'s result ({ matches, excludeMatches, allowedHosts }).
+// Normal mode: these sites. Reverse mode (filtering on only for `allowedHosts`): these sites as far as they lie inside the
+// allowed ones. Sites switched off (excludeMatches) are excluded in both.
+export function buildScriptletScope(siteKeys, siteMode) {
     const sites = topLevelSites(siteKeys);
     const sitePatterns = sites.map(sitePattern);
     const siteModeExcludes = siteMode.excludeMatches ?? [];
@@ -76,10 +76,17 @@ export function buildScriptletScopes(siteKeys, siteMode) {
         }
         siteMatches = [ ...out ].sort();
     }
-    return {
-        sites:  { matches: siteMatches, excludeMatches: [ ...siteModeExcludes ] },
-        entity: { matches: [ ...siteMode.matches ], excludeMatches: [ ...siteModeExcludes, ...sitePatterns ] },
-    };
+    return { matches: siteMatches, excludeMatches: [ ...siteModeExcludes ] };
+}
+
+// (11.4.0) The addresses of "name.*" keys for the given endings: "name.com", "name.nl" … (their patterns include subdomains).
+// A plain site among the keys (tools/build/scriptlet-split.mjs puts a few there) counts when it has one of these endings.
+export function entityHosts(keys, endings) {
+    return keys.flatMap(key => {
+        const stem = key.slice(0, key.lastIndexOf(LABEL_SEP) + 1), ending = key.slice(stem.length);
+        if ( ending === '*' ) { return endings.map(e => stem + e); }
+        return endings.includes(ending) ? [ key ] : [];
+    });
 }
 
 // Order-insensitive comparison for pattern lists, order-sensitive for js (file order matters).

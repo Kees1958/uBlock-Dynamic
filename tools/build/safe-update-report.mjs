@@ -12,6 +12,7 @@
 // calls, so there is nothing to initialise, clear or release.
 
 import { decodeDispatchSource } from './scriptlet-dispatch-layout.mjs';
+import { scriptletDataOf } from './scriptlet-split.mjs';
 
 /******************************************************************************/
 // Single place for every limit and file-name rule of the report.
@@ -56,8 +57,9 @@ export function describeLeftOutFile(name, text) {
     if ( text === undefined ) {
         return `  ${name}: no longer produced by the list (the shipped copy stays until a normal release)`;
     }
-    if ( name.endsWith('-scriptlets.js') ) {
-        const decoded = decodeDispatchSource(text);
+    const data = scriptletDataOf(name, text);
+    if ( data !== null ) {
+        const decoded = decodeDispatchSource(data.dataText, data.libGlobal);
         const byRow = new Map();
         for ( const [ host, refs ] of decoded.entries ) {
             for ( const [ fnIndex, row, args ] of refs ) {

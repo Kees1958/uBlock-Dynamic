@@ -1,0 +1,1 @@
+(()=>{"use strict";delete globalThis["__usd_scriptlets_entity_c84d20f6"]})();

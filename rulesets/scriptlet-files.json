@@ -1,35 +1,1507 @@
 [
   {
     "id": "ruleset_badfilter_quickfixes",
-    "file": "rulesets/ruleset_badfilter_quickfixes-scriptlets.js"
+    "rare": [
+      {
+        "name": "disable-fave-ssai",
+        "file": "rulesets/ruleset_badfilter_quickfixes-scriptlet-rare-disable-fave-ssai.js",
+        "sites": [
+          "cnn.com"
+        ]
+      },
+      {
+        "name": "stub-window-object",
+        "file": "rulesets/ruleset_badfilter_quickfixes-scriptlet-rare-stub-window-object.js",
+        "sites": [
+          "cnn.com"
+        ]
+      }
+    ]
   },
   {
     "id": "ruleset_annoyances",
-    "file": "rulesets/ruleset_annoyances-scriptlets.js"
+    "file": "rulesets/ruleset_annoyances-scriptlets.js",
+    "rare": [
+      {
+        "name": "hide-in-shadow-dom",
+        "file": "rulesets/ruleset_annoyances-scriptlet-rare-hide-in-shadow-dom.js",
+        "sites": [
+          "debenhams.com"
+        ]
+      },
+      {
+        "name": "remove-class",
+        "file": "rulesets/ruleset_annoyances-scriptlet-rare-remove-class.js",
+        "sites": [
+          "artnews.com",
+          "bloomberglinea.com",
+          "bloomberglinea.com.br",
+          "bottegaverde.com",
+          "deadline.com",
+          "forbes.com",
+          "goodhousekeeping.com",
+          "nikkei.com",
+          "onbuy.com",
+          "revolutionrace.de",
+          "scientificamerican.com",
+          "tantaly.de",
+          "thehindu.com",
+          "washingtontimes.com",
+          "wwd.com"
+        ]
+      },
+      {
+        "name": "remove-cookie",
+        "file": "rulesets/ruleset_annoyances-scriptlet-rare-remove-cookie.js",
+        "sites": [
+          "ac-illust.com",
+          "cbr.com",
+          "jungefreiheit.de",
+          "moneyvox.fr",
+          "novagente.pt",
+          "photo-ac.com",
+          "stackshare.io"
+        ]
+      },
+      {
+        "name": "set-cookie-reload",
+        "file": "rulesets/ruleset_annoyances-scriptlet-rare-set-cookie-reload.js",
+        "sites": [
+          "androidpolice.com",
+          "babylonbee.com",
+          "bankbazaar.com",
+          "fajn-brigady.cz",
+          "hotcars.com",
+          "justetf.com",
+          "macpaw.com",
+          "pocket-lint.com",
+          "qiita.com",
+          "snopes.com",
+          "sportmo.shop",
+          "tumblr.com"
+        ]
+      },
+      {
+        "name": "set-session-storage-item",
+        "file": "rulesets/ruleset_annoyances-scriptlet-rare-set-session-storage-item.js",
+        "sites": [
+          "chillflix.lol",
+          "dream.ai",
+          "eminem.com",
+          "hetzner.com",
+          "ifixit.com",
+          "macpaw.com",
+          "maxicours.com",
+          "perplexity.ai",
+          "semafor.com"
+        ]
+      },
+      {
+        "name": "trusted-click-element",
+        "file": "rulesets/ruleset_annoyances-scriptlet-rare-trusted-click-element.js",
+        "sites": [
+          "betten-abc.de",
+          "bonappetit.com",
+          "de.mammotion.com",
+          "deezer.com",
+          "healthline.com",
+          "lectricebikes.com",
+          "levelup.gitconnected.com",
+          "mail.proton.me",
+          "perplexity.ai",
+          "redfin.com",
+          "sensiseeds.com",
+          "shop.hbo.com",
+          "sk7mobile.com",
+          "ssga.com",
+          "summitracing.com",
+          "thedailybeast.com",
+          "trees.com",
+          "uranusgeneralstore.com",
+          "zeelool.com"
+        ]
+      },
+      {
+        "name": "trusted-set-cookie",
+        "file": "rulesets/ruleset_annoyances-scriptlet-rare-trusted-set-cookie.js",
+        "sites": [
+          "bestproducts.com",
+          "burton.com",
+          "community.simtropolis.com",
+          "cos.com",
+          "esports.gg",
+          "fallinginreverse.com",
+          "games.gg",
+          "groupon.com",
+          "groupon.de",
+          "la-croix.com",
+          "natro.com",
+          "qz.com",
+          "revolutionrace.pl",
+          "roamless.com",
+          "soundcore.com",
+          "studysmarter.de",
+          "thegreatoutdoorsmag.com",
+          "underarmour.com",
+          "wish.com",
+          "yozm.wishket.com"
+        ]
+      },
+      {
+        "name": "trusted-set-cookie-reload",
+        "file": "rulesets/ruleset_annoyances-scriptlet-rare-trusted-set-cookie-reload.js",
+        "sites": [
+          "blog.kilo.ai",
+          "hockeyfeed.com"
+        ]
+      },
+      {
+        "name": "trusted-set-local-storage-item",
+        "file": "rulesets/ruleset_annoyances-scriptlet-rare-trusted-set-local-storage-item.js",
+        "sites": [
+          "benchlm.ai",
+          "blog.bytebytego.com",
+          "chelseasmessyapron.com",
+          "chubbycable.com",
+          "covergirl.com",
+          "crayonsandcravings.com",
+          "dinnersdishesanddesserts.com",
+          "fikfap.com",
+          "fortnitetracker.com",
+          "game-maps.com",
+          "giphy.com",
+          "gonnawantseconds.com",
+          "grailed.com",
+          "healthline.com",
+          "inverse.com",
+          "joyousapron.com",
+          "kiwico.com",
+          "laurenslatest.com",
+          "lemonsandzest.com",
+          "leparisien.fr",
+          "mixnews.lv",
+          "north-herts.gov.uk",
+          "remanga.org",
+          "rua.gr",
+          "searchfloor.is",
+          "shein.com",
+          "socradar.io",
+          "soraraw.net",
+          "southerndiscourse.com",
+          "tanstack.com",
+          "tapatalk.com",
+          "tesa.com",
+          "thegentlemansjournal.com",
+          "theintercept.com",
+          "therokuchannel.roku.com",
+          "thetechenabler.substack.com",
+          "timeweb.cloud",
+          "venturebeat.com",
+          "vuejs.org",
+          "wokularach.pl"
+        ]
+      },
+      {
+        "name": "trusted-set-session-storage-item",
+        "file": "rulesets/ruleset_annoyances-scriptlet-rare-trusted-set-session-storage-item.js",
+        "sites": [
+          "kia.com",
+          "searchfloor.org",
+          "soundcloud.com"
+        ]
+      }
+    ]
   },
   {
     "id": "ruleset_adguard_base",
     "file": "rulesets/ruleset_adguard_base-scriptlets.js",
-    "entityFile": "rulesets/ruleset_adguard_base-scriptlets-entity.js"
+    "entityFile": "rulesets/ruleset_adguard_base-scriptlets-entity.js",
+    "rare": [
+      {
+        "name": "adjust-setInterval",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-adjust-setInterval.js",
+        "sites": [
+          "adshnk.com",
+          "adshrink.it",
+          "allinonerebornvip.blogspot.com",
+          "apk4free.net",
+          "busuu.com",
+          "coolmathgames.com",
+          "dl.surf",
+          "emulatorjs.com",
+          "fileq.games",
+          "freeomovie.to",
+          "gameflare.com",
+          "games.word.tips",
+          "mybestgames.dk",
+          "novelgames.com",
+          "play.dictionary.com",
+          "porngameshub.com",
+          "premid.app",
+          "send-anywhere.com",
+          "ufreegames.com"
+        ]
+      },
+      {
+        "name": "adjust-setTimeout",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-adjust-setTimeout.js",
+        "sites": [
+          "animeidhentai.com",
+          "asuracomic.net",
+          "dvdgayonline.com",
+          "economictimes.indiatimes.com",
+          "flickr.com",
+          "flyordie.com",
+          "gamingbible.com",
+          "gizchina.com",
+          "imgur.com",
+          "independent.co.uk",
+          "katfile.online",
+          "katfile.vip",
+          "katfile.ws",
+          "ladbible.com",
+          "pogo.com",
+          "porndrake.com",
+          "quizlet.com",
+          "spanishdict.com",
+          "sportbible.com",
+          "standard.co.uk",
+          "telugubulletin.com",
+          "tyla.com",
+          "ultimedia.com",
+          "unilad.com",
+          "uniladtech.com",
+          "uppit.com",
+          "www.youtube.com"
+        ]
+      },
+      {
+        "name": "amazon-apstag",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-amazon-apstag.js",
+        "sites": [
+          "standard.co.uk",
+          "theroot.com"
+        ]
+      },
+      {
+        "name": "google-ima3-dai",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-google-ima3-dai.js",
+        "sites": [
+          "play.aetv.com",
+          "play.history.com"
+        ]
+      },
+      {
+        "name": "googletagservices-gpt",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-googletagservices-gpt.js",
+        "sites": [
+          "britannica.com"
+        ]
+      },
+      {
+        "name": "hide-in-shadow-dom",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-hide-in-shadow-dom.js",
+        "sites": [
+          "bing.com",
+          "cgmagonline.com",
+          "faroutmagazine.co.uk",
+          "gizchina.com",
+          "microsoftstart.msn.com",
+          "msn.com",
+          "ntp.msn.com"
+        ]
+      },
+      {
+        "name": "href-sanitizer",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-href-sanitizer.js",
+        "sites": [
+          "cnet.com",
+          "fibwatch.art",
+          "rd.com"
+        ]
+      },
+      {
+        "name": "inject-css-in-shadow-dom",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-inject-css-in-shadow-dom.js",
+        "sites": [
+          "adblock.turtlecute.org",
+          "kio.ac",
+          "msn.com",
+          "usatoday.com"
+        ]
+      },
+      {
+        "name": "json-prune-fetch-response",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-json-prune-fetch-response.js",
+        "sites": [
+          "cnn.com",
+          "m.youtube.com",
+          "patient.info",
+          "tiktok.com",
+          "youtube.com"
+        ]
+      },
+      {
+        "name": "json-prune-xhr-response",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-json-prune-xhr-response.js",
+        "sites": [
+          "facebook.com",
+          "facebookwkhpilnemxj7asaniu7vnjjbiltxjqhye3mhbshg7kx5tfyd.onion",
+          "youtube.com"
+        ]
+      },
+      {
+        "name": "m3u-prune",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-m3u-prune.js",
+        "sites": [
+          "10.com.au",
+          "adultswim.com",
+          "aetv.com",
+          "fox.com",
+          "foxsports.com",
+          "foxweather.com",
+          "fyi.tv",
+          "history.com",
+          "mylifetime.com",
+          "sbs.com.au"
+        ]
+      },
+      {
+        "name": "noeval",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-noeval.js",
+        "sites": [
+          "123moviesfree.love",
+          "hitomi.la"
+        ]
+      },
+      {
+        "name": "prevent-constructor",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-prevent-constructor.js",
+        "sites": [
+          "4runner6g.com",
+          "broncosportforum.com",
+          "echo24.de",
+          "f150gen14.com",
+          "f150lightningforum.com",
+          "gumtree.com",
+          "jeepgladiatorforum.com",
+          "jlwranglerforums.com",
+          "macanevowners.com",
+          "mavericktruckclub.com",
+          "slateforums.com",
+          "taycanforum.com",
+          "thenation.com",
+          "theverge.com"
+        ]
+      },
+      {
+        "name": "prevent-innerHTML",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-prevent-innerHTML.js",
+        "sites": [
+          "chamsko.pl",
+          "fantasysports.yahoo.com",
+          "sports.yahoo.com",
+          "tap4porn.cc",
+          "theverge.com",
+          "www.yahoo.com",
+          "wykop.pl"
+        ]
+      },
+      {
+        "name": "prevent-navigation",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-prevent-navigation.js",
+        "sites": [
+          "limetorrents.fun",
+          "limetorrents.net",
+          "limetorrents.org",
+          "limetorrents.store",
+          "proceedflow.info",
+          "tikfap.app"
+        ]
+      },
+      {
+        "name": "prevent-popads-net",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-prevent-popads-net.js",
+        "sites": [
+          "x-x-x.tube"
+        ]
+      },
+      {
+        "name": "prevent-refresh",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-prevent-refresh.js",
+        "sites": [
+          "edoujin.net"
+        ]
+      },
+      {
+        "name": "remove-class",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-remove-class.js",
+        "sites": [
+          "cbssports.com",
+          "criollasx.com",
+          "dmax.de",
+          "fapality.com",
+          "fileq.games",
+          "getsubs.cc",
+          "gg.deals",
+          "gizmodo.com",
+          "go.gets4link.com",
+          "history.com",
+          "jamieoliver.com",
+          "javbake.com",
+          "javcensored.net",
+          "link.paid4link.com",
+          "mentalfloss.com",
+          "oceantech.xyz",
+          "p4link.com",
+          "paid4.link",
+          "paid4file.com",
+          "pcgamebenchmark.com",
+          "sbs.com.au",
+          "seattletimes.com",
+          "secure.goskippy.com",
+          "shopthemedetector.com",
+          "slideshare.net",
+          "softpedia.com",
+          "sxyporn.org",
+          "sxyprn.com",
+          "tempo.co",
+          "theportugalnews.com",
+          "usingenglish.com",
+          "velo.outsideonline.com",
+          "xvideos.com",
+          "xvideos2.com"
+        ]
+      },
+      {
+        "name": "remove-cookie",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-remove-cookie.js",
+        "sites": [
+          "aawweb.beauty",
+          "colourxh.site",
+          "fullxh.com",
+          "galleryxh.site",
+          "interxh.site",
+          "megaxh.com",
+          "openxh.com",
+          "openxh1.com",
+          "seexh.com",
+          "stripchat.com",
+          "tr.myxh.today",
+          "tr.usbxh.life",
+          "valuexh.life",
+          "xhaccess.com",
+          "xhadult2.com",
+          "xhadult3.com",
+          "xhamster.com",
+          "xhamster.desi",
+          "xhamster.one",
+          "xhamster1.desi",
+          "xhamster10.com",
+          "xhamster12.com",
+          "xhamster14.com",
+          "xhamster15.com",
+          "xhamster19.com",
+          "xhamster19.desi",
+          "xhamster2.com",
+          "xhamster2.desi",
+          "xhamster20.desi",
+          "xhamster22.com",
+          "xhamster27.com",
+          "xhamster4.desi",
+          "xhamster40.com",
+          "xhamster42.desi",
+          "xhamster43.desi",
+          "xhamster44.desi",
+          "xhamster46.desi",
+          "xhamster5.desi",
+          "xhamster7.com",
+          "xhamster8.com",
+          "xhamster9.com",
+          "xhamsterporno.mx",
+          "xhbig.com",
+          "xhbranch5.com",
+          "xhchannel.com",
+          "xhdate.world",
+          "xhlease.world",
+          "xhmoon5.com",
+          "xhofficial.com",
+          "xhopen.com",
+          "xhplanet2.com",
+          "xhplus.live",
+          "xhspot.com",
+          "xhtotal.com",
+          "xhtree.com",
+          "xhvid.com",
+          "xhwebsite2.com",
+          "xhwide1.com",
+          "xhwide2.com",
+          "xhwide5.com"
+        ]
+      },
+      {
+        "name": "remove-in-shadow-dom",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-remove-in-shadow-dom.js",
+        "sites": [
+          "microsoftstart.msn.com",
+          "ntp.msn.com"
+        ]
+      },
+      {
+        "name": "remove-request-query-parameter",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-remove-request-query-parameter.js",
+        "sites": [
+          "amcplus.com",
+          "ifc.com"
+        ]
+      },
+      {
+        "name": "set-attr",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-set-attr.js",
+        "sites": [
+          "getsubs.cc",
+          "slickdeals.net"
+        ]
+      },
+      {
+        "name": "set-cookie-reload",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-set-cookie-reload.js",
+        "sites": [
+          "aawweb.beauty",
+          "brightestgames.com",
+          "colourxh.site",
+          "fullxh.com",
+          "galleryxh.site",
+          "greatandhra.com",
+          "interxh.site",
+          "megaxh.com",
+          "openxh.com",
+          "openxh1.com",
+          "seexh.com",
+          "stripchat.com",
+          "tr.myxh.today",
+          "tr.usbxh.life",
+          "valuexh.life",
+          "xhaccess.com",
+          "xhadult2.com",
+          "xhadult3.com",
+          "xhamster.com",
+          "xhamster.desi",
+          "xhamster.one",
+          "xhamster1.desi",
+          "xhamster10.com",
+          "xhamster12.com",
+          "xhamster14.com",
+          "xhamster15.com",
+          "xhamster19.com",
+          "xhamster19.desi",
+          "xhamster2.com",
+          "xhamster2.desi",
+          "xhamster20.desi",
+          "xhamster22.com",
+          "xhamster27.com",
+          "xhamster4.desi",
+          "xhamster40.com",
+          "xhamster42.desi",
+          "xhamster43.desi",
+          "xhamster44.desi",
+          "xhamster46.desi",
+          "xhamster5.desi",
+          "xhamster7.com",
+          "xhamster8.com",
+          "xhamster9.com",
+          "xhamsterporno.mx",
+          "xhbig.com",
+          "xhbranch5.com",
+          "xhchannel.com",
+          "xhdate.world",
+          "xhlease.world",
+          "xhmoon5.com",
+          "xhofficial.com",
+          "xhopen.com",
+          "xhplanet2.com",
+          "xhplus.live",
+          "xhspot.com",
+          "xhtotal.com",
+          "xhtree.com",
+          "xhvid.com",
+          "xhwebsite2.com",
+          "xhwide1.com",
+          "xhwide2.com",
+          "xhwide5.com",
+          "xnxx.fit",
+          "xxx18.uno"
+        ]
+      },
+      {
+        "name": "set-session-storage-item",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-set-session-storage-item.js",
+        "sites": [
+          "analust.com",
+          "azmovies.to",
+          "claudelog.com",
+          "fibwatch.art",
+          "mirchi9.com",
+          "njavtv.com",
+          "pornoxo.com",
+          "redflix.club",
+          "redflix.co",
+          "redflix.one",
+          "thepointsguy.com",
+          "thisav2.com",
+          "wizzair.com"
+        ]
+      },
+      {
+        "name": "trusted-click-element",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-trusted-click-element.js",
+        "sites": [
+          "4gay.fans",
+          "7mmtv.sx",
+          "ab.nanacdn.com",
+          "abysscdn.com",
+          "abyssplayer.com",
+          "adblockeronstape.me",
+          "adblockplustape.xyz",
+          "adblockstrtape.link",
+          "adblockstrtech.link",
+          "advertape.net",
+          "advertisertape.com",
+          "antiadtape.com",
+          "ap7am.com",
+          "asmrfreeplayer.fun",
+          "busuu.com",
+          "c.newsnow.co.uk",
+          "c.newsnow.com",
+          "cinejosh.com",
+          "emulatorjs.com",
+          "fembedx.top",
+          "filmespi.online",
+          "gaystream.click",
+          "gaystream.pw",
+          "gettapeads.com",
+          "hdsex.org",
+          "hihihaha1.xyz",
+          "hydrax.net",
+          "imx.to",
+          "jetvid.top",
+          "kissasian.com.lv",
+          "mov18plus.cloud",
+          "musicbusinessworldwide.com",
+          "nazarickol.com",
+          "newsnow.com",
+          "noblocktape.com",
+          "playembedapi.site",
+          "player-cdn.com",
+          "playhydrax.com",
+          "redirect-ads.com",
+          "stape.fun",
+          "stapewithadblock.monster",
+          "strcloud.link",
+          "streamadblockplus.com",
+          "strtape.cloud",
+          "tapeadsenjoyer.com",
+          "tapeadvertisement.com",
+          "tapeantiads.com",
+          "tapelovesads.org",
+          "tapepops.com",
+          "tapewithadblock.org",
+          "telugu360.com",
+          "tpead.net",
+          "truthsocial.com",
+          "tubeload.co",
+          "turbobit.net",
+          "turbobits.cc",
+          "turbobiyt.net",
+          "turbobyt.com",
+          "turbobyte.net",
+          "turbovid.co",
+          "veev.to",
+          "watchadsontape.com"
+        ]
+      },
+      {
+        "name": "trusted-create-element",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-trusted-create-element.js",
+        "sites": [
+          "rootz.so"
+        ]
+      },
+      {
+        "name": "trusted-json-set",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-trusted-json-set.js",
+        "sites": [
+          "animelok.live",
+          "chatgpt.com",
+          "hk01.com",
+          "tubitv.com"
+        ]
+      },
+      {
+        "name": "trusted-replace-fetch-response",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-trusted-replace-fetch-response.js",
+        "sites": [
+          "bitchute.com",
+          "nytimes.com",
+          "popcornflix.com",
+          "rootz.so",
+          "spotify.com"
+        ]
+      },
+      {
+        "name": "trusted-replace-outbound-text",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-trusted-replace-outbound-text.js",
+        "sites": [
+          "chatgpt.com"
+        ]
+      },
+      {
+        "name": "trusted-replace-xhr-response",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-trusted-replace-xhr-response.js",
+        "sites": [
+          "lookmovie2.la",
+          "lookmovie2.to",
+          "nba.com",
+          "pandora.com",
+          "scribd.com",
+          "toonitube.com",
+          "watch.shout-tv.com",
+          "watch.shudder.com"
+        ]
+      },
+      {
+        "name": "trusted-set-constant",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-trusted-set-constant.js",
+        "sites": [
+          "1337x.st",
+          "1337x.to",
+          "1337x.unblock2.xyz",
+          "1337xx.to",
+          "devuploads.com",
+          "nbcolympics.com",
+          "nxxn.live",
+          "sexwebseries.com",
+          "wunderground.com",
+          "x1337x.cc",
+          "x1337x.eu",
+          "x1337x.ws"
+        ]
+      },
+      {
+        "name": "trusted-set-cookie",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-trusted-set-cookie.js",
+        "sites": [
+          "9minecraft.net",
+          "check-host.net",
+          "fileplanet.com",
+          "filmcomment.com",
+          "governing.com",
+          "jasmr.net",
+          "sweetshow.com",
+          "theporndude.com",
+          "tnaflix.com",
+          "tubepleasure.com",
+          "underhentai.net"
+        ]
+      },
+      {
+        "name": "trusted-set-cookie-reload",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-trusted-set-cookie-reload.js",
+        "sites": [
+          "hardgif.com",
+          "sex-videos.xyz",
+          "xxx-sex.fun"
+        ]
+      },
+      {
+        "name": "trusted-set-local-storage-item",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-trusted-set-local-storage-item.js",
+        "sites": [
+          "aruble.net",
+          "bhadohimusic.in.net",
+          "bleachmyeyes.com",
+          "bzmh.org",
+          "edukaroo.com",
+          "emojipedia.org",
+          "ernax.pro",
+          "fullpornxxx.net",
+          "g-mh.org",
+          "getav.net",
+          "igay69.com",
+          "mega.nz",
+          "movieapne.biz",
+          "picazor.com",
+          "reelsmunkey.com",
+          "salix.pages.dev",
+          "usanowday.com",
+          "watchapne.biz",
+          "watchporn.to",
+          "willow.arlen.icu"
+        ]
+      },
+      {
+        "name": "xml-prune",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-xml-prune.js",
+        "sites": [
+          "amazon.co.uk",
+          "amazon.com",
+          "amazon.de",
+          "animalplanet.com",
+          "cookingchanneltv.com",
+          "discoveryplus.com",
+          "foodnetwork.com",
+          "foxtel.com.au",
+          "go.discovery.com",
+          "go.tlc.com",
+          "hbomax.com",
+          "hgtv.com",
+          "hulu.com",
+          "investigationdiscovery.com",
+          "paramountplus.com",
+          "pluto.tv",
+          "primevideo.com",
+          "sciencechannel.com",
+          "starzplay.com",
+          "travelchannel.com",
+          "tvnz.co.nz"
+        ]
+      }
+    ],
+    "heavy": [
+      {
+        "name": "abort-on-stack-trace",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-heavy-abort-on-stack-trace.js",
+        "keys": [
+          "animeunity.*",
+          "anizle.*",
+          "asiaflix.*",
+          "colegialasdeverdad.*",
+          "daddylive.*",
+          "kaa.*",
+          "nsw2u.*",
+          "nxsha.*",
+          "powstream.*",
+          "rivestream.*",
+          "sitenable.*",
+          "vixcloud.*",
+          "zone-telechargement.*"
+        ]
+      },
+      {
+        "name": "json-prune",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-heavy-json-prune.js",
+        "keys": [
+          "0gomovies.*",
+          "123movies.*",
+          "1337x.*",
+          "akwam.*",
+          "akwams.*",
+          "animepahe.*",
+          "discoveryplus.*",
+          "downloadhub.*",
+          "dramacool.*",
+          "ero-labs.*",
+          "faselhd.*",
+          "gdtot.*",
+          "gupload.*",
+          "kissanime.*",
+          "kissasian.*",
+          "mkvcinemas.*",
+          "moviesjoy.*",
+          "pinterest.*",
+          "southpark.*",
+          "southparkstudios.*",
+          "strims.*",
+          "tuktukcinema.*",
+          "vidsrc.*",
+          "viptube.*",
+          "y2mate.*"
+        ]
+      },
+      {
+        "name": "json-prune-fetch-response",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-heavy-json-prune-fetch-response.js",
+        "keys": [
+          "pinterest.*"
+        ]
+      },
+      {
+        "name": "json-prune-xhr-response",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-heavy-json-prune-xhr-response.js",
+        "keys": [
+          "pinterest.*"
+        ]
+      },
+      {
+        "name": "prevent-setInterval",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-heavy-prevent-setInterval.js",
+        "keys": [
+          "dlhd.*",
+          "klmanga.*",
+          "manga1000.*",
+          "netcine.*"
+        ]
+      },
+      {
+        "name": "remove-node-text",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-heavy-remove-node-text.js",
+        "keys": [
+          "cambro.*",
+          "fxstreet.*",
+          "notebookcheck.*",
+          "pandamovies.*",
+          "txxx.*",
+          "xnxx.*"
+        ]
+      },
+      {
+        "name": "set-cookie-reload",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-heavy-set-cookie-reload.js",
+        "keys": [
+          "xhamster13.*",
+          "xhamster16.*",
+          "xhamster17.*",
+          "xhamster18.*",
+          "xhamster3.*"
+        ]
+      },
+      {
+        "name": "trusted-click-element",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-heavy-trusted-click-element.js",
+        "keys": [
+          "adblockstreamtape.*",
+          "adblocktape.*",
+          "read.amazon.*",
+          "shavetape.*",
+          "streamadblocker.*",
+          "streamtape.*",
+          "streamtapeadblock.*",
+          "streamtapeadblockuser.*"
+        ]
+      },
+      {
+        "name": "trusted-json-set",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-heavy-trusted-json-set.js",
+        "keys": [
+          "pinterest.*"
+        ]
+      },
+      {
+        "name": "trusted-replace-argument",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-heavy-trusted-replace-argument.js",
+        "keys": [
+          "weloma.*"
+        ]
+      },
+      {
+        "name": "trusted-replace-node-text",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-heavy-trusted-replace-node-text.js",
+        "keys": [
+          "1337x.*",
+          "embedme.*",
+          "filemoon.*",
+          "finfang.*",
+          "fmoonembed.*",
+          "hellnaw.*",
+          "katfile.*",
+          "moonembed.*",
+          "sosalkino.*",
+          "xnhau.*",
+          "xnxx.*",
+          "z12z0vla.*"
+        ]
+      },
+      {
+        "name": "trusted-set-cookie-reload",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-heavy-trusted-set-cookie-reload.js",
+        "keys": [
+          "sexvideos.*"
+        ]
+      },
+      {
+        "name": "xml-prune",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-heavy-xml-prune.js",
+        "keys": [
+          "discoveryplus.*"
+        ]
+      }
+    ]
   },
   {
     "id": "ruleset_adguard_dutch",
-    "file": "rulesets/ruleset_adguard_dutch-scriptlets.js"
+    "file": "rulesets/ruleset_adguard_dutch-scriptlets.js",
+    "rare": [
+      {
+        "name": "adjust-setTimeout",
+        "file": "rulesets/ruleset_adguard_dutch-scriptlet-rare-adjust-setTimeout.js",
+        "sites": [
+          "geenstijl.nl",
+          "omroepbrabant.nl"
+        ]
+      },
+      {
+        "name": "json-prune-fetch-response",
+        "file": "rulesets/ruleset_adguard_dutch-scriptlet-rare-json-prune-fetch-response.js",
+        "sites": [
+          "bnnvara.nl",
+          "npo.nl",
+          "npodoc.nl",
+          "vpro.nl"
+        ]
+      },
+      {
+        "name": "remove-class",
+        "file": "rulesets/ruleset_adguard_dutch-scriptlet-rare-remove-class.js",
+        "sites": [
+          "datumprikker.nl"
+        ]
+      },
+      {
+        "name": "xml-prune",
+        "file": "rulesets/ruleset_adguard_dutch-scriptlet-rare-xml-prune.js",
+        "sites": [
+          "goplay.be",
+          "play.tv"
+        ]
+      }
+    ]
   },
   {
     "id": "ruleset_adguard_german",
     "file": "rulesets/ruleset_adguard_german-scriptlets.js",
-    "entityFile": "rulesets/ruleset_adguard_german-scriptlets-entity.js"
+    "entityFile": "rulesets/ruleset_adguard_german-scriptlets-entity.js",
+    "rare": [
+      {
+        "name": "adjust-setInterval",
+        "file": "rulesets/ruleset_adguard_german-scriptlet-rare-adjust-setInterval.js",
+        "sites": [
+          "chip.de",
+          "restegourmet.de"
+        ]
+      },
+      {
+        "name": "adjust-setTimeout",
+        "file": "rulesets/ruleset_adguard_german-scriptlet-rare-adjust-setTimeout.js",
+        "sites": [
+          "chip.de",
+          "spielaffe.de"
+        ]
+      },
+      {
+        "name": "hide-in-shadow-dom",
+        "file": "rulesets/ruleset_adguard_german-scriptlet-rare-hide-in-shadow-dom.js",
+        "sites": [
+          "3c-bap.gmx.at",
+          "3c-bap.gmx.ch",
+          "3c-bap.gmx.net",
+          "3c.web.de"
+        ]
+      },
+      {
+        "name": "inject-css-in-shadow-dom",
+        "file": "rulesets/ruleset_adguard_german-scriptlet-rare-inject-css-in-shadow-dom.js",
+        "sites": [
+          "gmx.at",
+          "gmx.net",
+          "web.de"
+        ]
+      },
+      {
+        "name": "prevent-navigation",
+        "file": "rulesets/ruleset_adguard_german-scriptlet-rare-prevent-navigation.js",
+        "sites": [
+          "adhs-zentrum.de"
+        ]
+      },
+      {
+        "name": "remove-class",
+        "file": "rulesets/ruleset_adguard_german-scriptlet-rare-remove-class.js",
+        "sites": [
+          "duden.de",
+          "familie.de",
+          "gartenforum.de",
+          "giga.de",
+          "hartware.de",
+          "kino.de",
+          "spiele.rtl.de"
+        ]
+      },
+      {
+        "name": "trusted-dispatch-event",
+        "file": "rulesets/ruleset_adguard_german-scriptlet-rare-trusted-dispatch-event.js",
+        "sites": [
+          "wiesn.tv"
+        ]
+      },
+      {
+        "name": "trusted-replace-fetch-response",
+        "file": "rulesets/ruleset_adguard_german-scriptlet-rare-trusted-replace-fetch-response.js",
+        "sites": [
+          "otz.de"
+        ]
+      },
+      {
+        "name": "trusted-replace-xhr-response",
+        "file": "rulesets/ruleset_adguard_german-scriptlet-rare-trusted-replace-xhr-response.js",
+        "sites": [
+          "brigitte.de",
+          "fitforfun.de",
+          "plus.rtl.de"
+        ]
+      },
+      {
+        "name": "trusted-set-attr",
+        "file": "rulesets/ruleset_adguard_german-scriptlet-rare-trusted-set-attr.js",
+        "sites": [
+          "dermanostic.com"
+        ]
+      },
+      {
+        "name": "trusted-set-local-storage-item",
+        "file": "rulesets/ruleset_adguard_german-scriptlet-rare-trusted-set-local-storage-item.js",
+        "sites": [
+          "watchdirty.to"
+        ]
+      }
+    ]
   },
   {
     "id": "ruleset_adguard_french",
     "file": "rulesets/ruleset_adguard_french-scriptlets.js",
-    "entityFile": "rulesets/ruleset_adguard_french-scriptlets-entity.js"
+    "entityFile": "rulesets/ruleset_adguard_french-scriptlets-entity.js",
+    "rare": [
+      {
+        "name": "adjust-setInterval",
+        "file": "rulesets/ruleset_adguard_french-scriptlet-rare-adjust-setInterval.js",
+        "sites": [
+          "nakastream.tv",
+          "tf1info.fr"
+        ]
+      },
+      {
+        "name": "adjust-setTimeout",
+        "file": "rulesets/ruleset_adguard_french-scriptlet-rare-adjust-setTimeout.js",
+        "sites": [
+          "20min.ch",
+          "cosmopolitan.fr",
+          "lessentiel.lu",
+          "magicmaman.com",
+          "marieclaire.fr",
+          "sudouest.fr",
+          "supersoluce.com"
+        ]
+      },
+      {
+        "name": "prevent-requestAnimationFrame",
+        "file": "rulesets/ruleset_adguard_french-scriptlet-rare-prevent-requestAnimationFrame.js",
+        "sites": [
+          "cookomix.com"
+        ]
+      },
+      {
+        "name": "remove-class",
+        "file": "rulesets/ruleset_adguard_french-scriptlet-rare-remove-class.js",
+        "sites": [
+          "mapcustomizer.com"
+        ]
+      },
+      {
+        "name": "set-session-storage-item",
+        "file": "rulesets/ruleset_adguard_french-scriptlet-rare-set-session-storage-item.js",
+        "sites": [
+          "nakastream.tv"
+        ]
+      },
+      {
+        "name": "trusted-create-element",
+        "file": "rulesets/ruleset_adguard_french-scriptlet-rare-trusted-create-element.js",
+        "sites": [
+          "empire-anime.com",
+          "empire-streamz.fr"
+        ]
+      },
+      {
+        "name": "trusted-set-constant",
+        "file": "rulesets/ruleset_adguard_french-scriptlet-rare-trusted-set-constant.js",
+        "sites": [
+          "cinemaclock.com"
+        ]
+      }
+    ],
+    "heavy": [
+      {
+        "name": "abort-on-stack-trace",
+        "file": "rulesets/ruleset_adguard_french-scriptlet-heavy-abort-on-stack-trace.js",
+        "keys": [
+          "flemmix.*"
+        ]
+      },
+      {
+        "name": "prevent-fetch",
+        "file": "rulesets/ruleset_adguard_french-scriptlet-heavy-prevent-fetch.js",
+        "keys": [
+          "darkino.*"
+        ]
+      },
+      {
+        "name": "prevent-xhr",
+        "file": "rulesets/ruleset_adguard_french-scriptlet-heavy-prevent-xhr.js",
+        "keys": [
+          "empire-streaming.*"
+        ]
+      },
+      {
+        "name": "remove-node-text",
+        "file": "rulesets/ruleset_adguard_french-scriptlet-heavy-remove-node-text.js",
+        "keys": [
+          "japscan.*"
+        ]
+      },
+      {
+        "name": "trusted-create-element",
+        "file": "rulesets/ruleset_adguard_french-scriptlet-heavy-trusted-create-element.js",
+        "keys": [
+          "empire-stream.*",
+          "empire-streaming.*"
+        ]
+      },
+      {
+        "name": "trusted-set-constant",
+        "file": "rulesets/ruleset_adguard_french-scriptlet-heavy-trusted-set-constant.js",
+        "keys": [
+          "japscan.*"
+        ]
+      }
+    ]
   },
   {
     "id": "ruleset_adguard_spanish",
     "file": "rulesets/ruleset_adguard_spanish-scriptlets.js",
-    "entityFile": "rulesets/ruleset_adguard_spanish-scriptlets-entity.js"
+    "entityFile": "rulesets/ruleset_adguard_spanish-scriptlets-entity.js",
+    "rare": [
+      {
+        "name": "adjust-setInterval",
+        "file": "rulesets/ruleset_adguard_spanish-scriptlet-rare-adjust-setInterval.js",
+        "sites": [
+          "compucalitv.tv",
+          "cuevana-3.wtf",
+          "fgtd.online",
+          "infohojeonline.blogspot.com",
+          "player.poseidonhd2.co",
+          "sejasaudavel.net",
+          "xupalace.org"
+        ]
+      },
+      {
+        "name": "adjust-setTimeout",
+        "file": "rulesets/ruleset_adguard_spanish-scriptlet-rare-adjust-setTimeout.js",
+        "sites": [
+          "anime-latino.com",
+          "anitube.us",
+          "anitube.vip",
+          "arnolds.com.br",
+          "coempregos.com.br",
+          "dicasdereceitas.net",
+          "dicasgeeks.net",
+          "fgtd.online",
+          "guiacripto.online",
+          "hinatasoul.com",
+          "jogoscompleto.xyz",
+          "modsimuladores.com",
+          "mundodeportivo.com",
+          "nutricaohoje.website",
+          "portecnologia.com",
+          "receitasoncaseiras.online",
+          "sabornutritivo.com",
+          "subsbr.net",
+          "terra.com.br",
+          "vejaideias.com.br",
+          "ver-peliculas-online.com",
+          "ver-peliculas-online.org",
+          "verpeliculasonline.org"
+        ]
+      },
+      {
+        "name": "google-ima3-dai",
+        "file": "rulesets/ruleset_adguard_spanish-scriptlet-rare-google-ima3-dai.js",
+        "sites": [
+          "nmas.com.mx"
+        ]
+      },
+      {
+        "name": "googletagservices-gpt",
+        "file": "rulesets/ruleset_adguard_spanish-scriptlet-rare-googletagservices-gpt.js",
+        "sites": [
+          "mundodeportivo.com",
+          "turbo.pt"
+        ]
+      },
+      {
+        "name": "href-sanitizer",
+        "file": "rulesets/ruleset_adguard_spanish-scriptlet-rare-href-sanitizer.js",
+        "sites": [
+          "hentai-id.tv",
+          "pelismart.tv",
+          "saopaulosecreto.com",
+          "seriesmp4.club"
+        ]
+      },
+      {
+        "name": "m3u-prune",
+        "file": "rulesets/ruleset_adguard_spanish-scriptlet-rare-m3u-prune.js",
+        "sites": [
+          "vix.com"
+        ]
+      },
+      {
+        "name": "prevent-constructor",
+        "file": "rulesets/ruleset_adguard_spanish-scriptlet-rare-prevent-constructor.js",
+        "sites": [
+          "nexustc18.com"
+        ]
+      },
+      {
+        "name": "prevent-refresh",
+        "file": "rulesets/ruleset_adguard_spanish-scriptlet-rare-prevent-refresh.js",
+        "sites": [
+          "4br.me",
+          "cl1ca.com",
+          "dev.encurta.app",
+          "enrt.eu",
+          "ent4.net",
+          "fir3.net"
+        ]
+      },
+      {
+        "name": "prevent-requestAnimationFrame",
+        "file": "rulesets/ruleset_adguard_spanish-scriptlet-rare-prevent-requestAnimationFrame.js",
+        "sites": [
+          "manhastro.net",
+          "seriesemcena.com.br"
+        ]
+      },
+      {
+        "name": "remove-class",
+        "file": "rulesets/ruleset_adguard_spanish-scriptlet-rare-remove-class.js",
+        "sites": [
+          "beachcam.meo.pt",
+          "canalnet.tv"
+        ]
+      },
+      {
+        "name": "set-attr",
+        "file": "rulesets/ruleset_adguard_spanish-scriptlet-rare-set-attr.js",
+        "sites": [
+          "animegratis.org",
+          "plplayer.com",
+          "portalyaoi.com"
+        ]
+      },
+      {
+        "name": "set-session-storage-item",
+        "file": "rulesets/ruleset_adguard_spanish-scriptlet-rare-set-session-storage-item.js",
+        "sites": [
+          "doramaexpress.com",
+          "esportesdavez.com",
+          "redirectnflix.com",
+          "yandispoiler.net"
+        ]
+      },
+      {
+        "name": "trusted-click-element",
+        "file": "rulesets/ruleset_adguard_spanish-scriptlet-rare-trusted-click-element.js",
+        "sites": [
+          "compucalitv.tv"
+        ]
+      },
+      {
+        "name": "trusted-replace-xhr-response",
+        "file": "rulesets/ruleset_adguard_spanish-scriptlet-rare-trusted-replace-xhr-response.js",
+        "sites": [
+          "vix.com"
+        ]
+      },
+      {
+        "name": "trusted-set-constant",
+        "file": "rulesets/ruleset_adguard_spanish-scriptlet-rare-trusted-set-constant.js",
+        "sites": [
+          "cinelatino.net",
+          "cinemitas.org",
+          "cineplus123.org",
+          "otakufilmes.org",
+          "paraveronline.org",
+          "verpelis.gratis"
+        ]
+      },
+      {
+        "name": "trusted-set-cookie",
+        "file": "rulesets/ruleset_adguard_spanish-scriptlet-rare-trusted-set-cookie.js",
+        "sites": [
+          "animegratis.net"
+        ]
+      },
+      {
+        "name": "xml-prune",
+        "file": "rulesets/ruleset_adguard_spanish-scriptlet-rare-xml-prune.js",
+        "sites": [
+          "play.mercadolibre.cl",
+          "play.mercadolibre.com.ar",
+          "play.mercadolivre.com.br",
+          "vix.com"
+        ]
+      }
+    ],
+    "heavy": [
+      {
+        "name": "abort-on-stack-trace",
+        "file": "rulesets/ruleset_adguard_spanish-scriptlet-heavy-abort-on-stack-trace.js",
+        "keys": [
+          "netcine.*"
+        ]
+      },
+      {
+        "name": "prevent-element-src-loading",
+        "file": "rulesets/ruleset_adguard_spanish-scriptlet-heavy-prevent-element-src-loading.js",
+        "keys": [
+          "sussytoons.*"
+        ]
+      },
+      {
+        "name": "prevent-fetch",
+        "file": "rulesets/ruleset_adguard_spanish-scriptlet-heavy-prevent-fetch.js",
+        "keys": [
+          "redecanais.*",
+          "redecanaistv.*",
+          "sussytoons.*"
+        ]
+      },
+      {
+        "name": "set-cookie-reload",
+        "file": "rulesets/ruleset_adguard_spanish-scriptlet-heavy-set-cookie-reload.js",
+        "keys": [
+          "pelisflix2.*"
+        ]
+      },
+      {
+        "name": "trusted-click-element",
+        "file": "rulesets/ruleset_adguard_spanish-scriptlet-heavy-trusted-click-element.js",
+        "keys": [
+          "assistirfilmeshdgratis.*",
+          "playdede.*"
+        ]
+      },
+      {
+        "name": "trusted-replace-node-text",
+        "file": "rulesets/ruleset_adguard_spanish-scriptlet-heavy-trusted-replace-node-text.js",
+        "keys": [
+          "player.cuevana.*",
+          "player.cuevana2.*",
+          "player.cuevana2espanol.*",
+          "player.cuevana3.*",
+          "player.gnula.*"
+        ]
+      }
+    ]
   },
   {
     "id": "ruleset_easylist_italian",
@@ -42,15 +1514,169 @@
   {
     "id": "ruleset_easylist_portuguese",
     "file": "rulesets/ruleset_easylist_portuguese-scriptlets.js",
-    "entityFile": "rulesets/ruleset_easylist_portuguese-scriptlets-entity.js"
+    "entityFile": "rulesets/ruleset_easylist_portuguese-scriptlets-entity.js",
+    "rare": [
+      {
+        "name": "adjust-setInterval",
+        "file": "rulesets/ruleset_easylist_portuguese-scriptlet-rare-adjust-setInterval.js",
+        "sites": [
+          "cuevana-3.wtf",
+          "infohojeonline.blogspot.com",
+          "player.poseidonhd2.co",
+          "sejasaudavel.net",
+          "xupalace.org"
+        ]
+      },
+      {
+        "name": "adjust-setTimeout",
+        "file": "rulesets/ruleset_easylist_portuguese-scriptlet-rare-adjust-setTimeout.js",
+        "sites": [
+          "anitube.us",
+          "anitube.vip",
+          "arnolds.com.br",
+          "coempregos.com.br",
+          "hinatasoul.com",
+          "jogoscompleto.xyz",
+          "modsimuladores.com",
+          "mundodeportivo.com",
+          "nutricaohoje.website",
+          "portecnologia.com",
+          "receitasoncaseiras.online",
+          "terra.com.br",
+          "vejaideias.com.br"
+        ]
+      },
+      {
+        "name": "googletagservices-gpt",
+        "file": "rulesets/ruleset_easylist_portuguese-scriptlet-rare-googletagservices-gpt.js",
+        "sites": [
+          "mundodeportivo.com",
+          "turbo.pt"
+        ]
+      },
+      {
+        "name": "href-sanitizer",
+        "file": "rulesets/ruleset_easylist_portuguese-scriptlet-rare-href-sanitizer.js",
+        "sites": [
+          "hentai-id.tv",
+          "pelismart.tv",
+          "saopaulosecreto.com"
+        ]
+      },
+      {
+        "name": "m3u-prune",
+        "file": "rulesets/ruleset_easylist_portuguese-scriptlet-rare-m3u-prune.js",
+        "sites": [
+          "vix.com"
+        ]
+      },
+      {
+        "name": "prevent-refresh",
+        "file": "rulesets/ruleset_easylist_portuguese-scriptlet-rare-prevent-refresh.js",
+        "sites": [
+          "dev.encurta.app",
+          "enrt.eu",
+          "ent4.net",
+          "fir3.net"
+        ]
+      },
+      {
+        "name": "prevent-requestAnimationFrame",
+        "file": "rulesets/ruleset_easylist_portuguese-scriptlet-rare-prevent-requestAnimationFrame.js",
+        "sites": [
+          "seriesemcena.com.br"
+        ]
+      },
+      {
+        "name": "remove-class",
+        "file": "rulesets/ruleset_easylist_portuguese-scriptlet-rare-remove-class.js",
+        "sites": [
+          "beachcam.meo.pt",
+          "canalnet.tv"
+        ]
+      },
+      {
+        "name": "trusted-replace-xhr-response",
+        "file": "rulesets/ruleset_easylist_portuguese-scriptlet-rare-trusted-replace-xhr-response.js",
+        "sites": [
+          "vix.com"
+        ]
+      },
+      {
+        "name": "trusted-set-constant",
+        "file": "rulesets/ruleset_easylist_portuguese-scriptlet-rare-trusted-set-constant.js",
+        "sites": [
+          "cinelatino.net",
+          "cinemitas.org",
+          "cineplus123.org",
+          "paraveronline.org",
+          "verpelis.gratis"
+        ]
+      },
+      {
+        "name": "xml-prune",
+        "file": "rulesets/ruleset_easylist_portuguese-scriptlet-rare-xml-prune.js",
+        "sites": [
+          "play.mercadolibre.cl",
+          "play.mercadolibre.com.ar",
+          "play.mercadolivre.com.br",
+          "vix.com"
+        ]
+      }
+    ],
+    "heavy": [
+      {
+        "name": "set-cookie-reload",
+        "file": "rulesets/ruleset_easylist_portuguese-scriptlet-heavy-set-cookie-reload.js",
+        "keys": [
+          "pelisflix2.*"
+        ]
+      },
+      {
+        "name": "trusted-click-element",
+        "file": "rulesets/ruleset_easylist_portuguese-scriptlet-heavy-trusted-click-element.js",
+        "keys": [
+          "assistirfilmeshdgratis.*"
+        ]
+      },
+      {
+        "name": "trusted-replace-node-text",
+        "file": "rulesets/ruleset_easylist_portuguese-scriptlet-heavy-trusted-replace-node-text.js",
+        "keys": [
+          "player.cuevana.*",
+          "player.cuevana2.*",
+          "player.cuevana2espanol.*",
+          "player.cuevana3.*",
+          "player.gnula.*"
+        ]
+      }
+    ]
   },
   {
     "id": "ruleset_easylist_latvian",
-    "file": "rulesets/ruleset_easylist_latvian-scriptlets.js"
+    "file": "rulesets/ruleset_easylist_latvian-scriptlets.js",
+    "rare": [
+      {
+        "name": "adjust-setInterval",
+        "file": "rulesets/ruleset_easylist_latvian-scriptlet-rare-adjust-setInterval.js",
+        "sites": [
+          "liepajniekiem.lv"
+        ]
+      }
+    ]
   },
   {
     "id": "ruleset_hungarian",
-    "file": "rulesets/ruleset_hungarian-scriptlets.js"
+    "file": "rulesets/ruleset_hungarian-scriptlets.js",
+    "rare": [
+      {
+        "name": "remove-class",
+        "file": "rulesets/ruleset_hungarian-scriptlet-rare-remove-class.js",
+        "sites": [
+          "pcworld.hu"
+        ]
+      }
+    ]
   },
   {
     "id": "ruleset_easylist_czech_slovak",
@@ -63,20 +1689,466 @@
   {
     "id": "ruleset_easylist_bulgarian",
     "file": "rulesets/ruleset_easylist_bulgarian-scriptlets.js",
-    "entityFile": "rulesets/ruleset_easylist_bulgarian-scriptlets-entity.js"
+    "entityFile": "rulesets/ruleset_easylist_bulgarian-scriptlets-entity.js",
+    "rare": [
+      {
+        "name": "prevent-refresh",
+        "file": "rulesets/ruleset_easylist_bulgarian-scriptlet-rare-prevent-refresh.js",
+        "sites": [
+          "novsport.com"
+        ]
+      },
+      {
+        "name": "trusted-set-constant",
+        "file": "rulesets/ruleset_easylist_bulgarian-scriptlet-rare-trusted-set-constant.js",
+        "sites": [
+          "i.cdn.bg",
+          "nova.bg"
+        ]
+      }
+    ],
+    "heavy": [
+      {
+        "name": "abort-on-stack-trace",
+        "file": "rulesets/ruleset_easylist_bulgarian-scriptlet-heavy-abort-on-stack-trace.js",
+        "keys": [
+          "cdn.bg-gledai.*",
+          "cdn.gledaitv.*"
+        ]
+      }
+    ]
   },
   {
     "id": "ruleset_adguard_antiadblock",
     "file": "rulesets/ruleset_adguard_antiadblock-scriptlets.js",
-    "entityFile": "rulesets/ruleset_adguard_antiadblock-scriptlets-entity.js"
+    "entityFile": "rulesets/ruleset_adguard_antiadblock-scriptlets-entity.js",
+    "rare": [
+      {
+        "name": "adjust-setInterval",
+        "file": "rulesets/ruleset_adguard_antiadblock-scriptlet-rare-adjust-setInterval.js",
+        "sites": [
+          "arkadium.com",
+          "crdroid.net",
+          "crosswordsolver.org",
+          "games.miamiherald.com"
+        ]
+      },
+      {
+        "name": "adjust-setTimeout",
+        "file": "rulesets/ruleset_adguard_antiadblock-scriptlet-rare-adjust-setTimeout.js",
+        "sites": [
+          "arkadium.com",
+          "okteve.com",
+          "redketchup.io",
+          "top.gg"
+        ]
+      },
+      {
+        "name": "googletagservices-gpt",
+        "file": "rulesets/ruleset_adguard_antiadblock-scriptlet-rare-googletagservices-gpt.js",
+        "sites": [
+          "historicaerials.com",
+          "redketchup.io"
+        ]
+      },
+      {
+        "name": "prevent-constructor",
+        "file": "rulesets/ruleset_adguard_antiadblock-scriptlet-rare-prevent-constructor.js",
+        "sites": [
+          "watchnow7.space"
+        ]
+      },
+      {
+        "name": "prevent-innerHTML",
+        "file": "rulesets/ruleset_adguard_antiadblock-scriptlet-rare-prevent-innerHTML.js",
+        "sites": [
+          "dzapk.com"
+        ]
+      },
+      {
+        "name": "prevent-navigation",
+        "file": "rulesets/ruleset_adguard_antiadblock-scriptlet-rare-prevent-navigation.js",
+        "sites": [
+          "wispbyte.com"
+        ]
+      },
+      {
+        "name": "prevent-requestAnimationFrame",
+        "file": "rulesets/ruleset_adguard_antiadblock-scriptlet-rare-prevent-requestAnimationFrame.js",
+        "sites": [
+          "needrom.com",
+          "pussyspace.com",
+          "pussyspace.net",
+          "themezon.net"
+        ]
+      },
+      {
+        "name": "remove-class",
+        "file": "rulesets/ruleset_adguard_antiadblock-scriptlet-rare-remove-class.js",
+        "sites": [
+          "apkmirror.com",
+          "postimees.ee",
+          "sms24.me",
+          "soranews24.com"
+        ]
+      },
+      {
+        "name": "remove-cookie",
+        "file": "rulesets/ruleset_adguard_antiadblock-scriptlet-rare-remove-cookie.js",
+        "sites": [
+          "gsmarena.com"
+        ]
+      },
+      {
+        "name": "set-attr",
+        "file": "rulesets/ruleset_adguard_antiadblock-scriptlet-rare-set-attr.js",
+        "sites": [
+          "chronicle.com",
+          "panel.freemcserver.net",
+          "soranews24.com"
+        ]
+      },
+      {
+        "name": "set-cookie-reload",
+        "file": "rulesets/ruleset_adguard_antiadblock-scriptlet-rare-set-cookie-reload.js",
+        "sites": [
+          "pornone.com"
+        ]
+      },
+      {
+        "name": "set-session-storage-item",
+        "file": "rulesets/ruleset_adguard_antiadblock-scriptlet-rare-set-session-storage-item.js",
+        "sites": [
+          "bleachernation.com",
+          "footmercato.net",
+          "ranker.com"
+        ]
+      },
+      {
+        "name": "spoof-css",
+        "file": "rulesets/ruleset_adguard_antiadblock-scriptlet-rare-spoof-css.js",
+        "sites": [
+          "10.com.au",
+          "1001tracklists.com",
+          "eshentai.tv",
+          "startpage.com"
+        ]
+      },
+      {
+        "name": "trusted-click-element",
+        "file": "rulesets/ruleset_adguard_antiadblock-scriptlet-rare-trusted-click-element.js",
+        "sites": [
+          "flightaware.com"
+        ]
+      },
+      {
+        "name": "trusted-create-element",
+        "file": "rulesets/ruleset_adguard_antiadblock-scriptlet-rare-trusted-create-element.js",
+        "sites": [
+          "demolandia.net",
+          "hentaihaven.xxx",
+          "needrom.com",
+          "wouterplanet.com"
+        ]
+      },
+      {
+        "name": "trusted-dispatch-event",
+        "file": "rulesets/ruleset_adguard_antiadblock-scriptlet-rare-trusted-dispatch-event.js",
+        "sites": [
+          "royalroad.com"
+        ]
+      },
+      {
+        "name": "trusted-json-set",
+        "file": "rulesets/ruleset_adguard_antiadblock-scriptlet-rare-trusted-json-set.js",
+        "sites": [
+          "iqiyi.com",
+          "tap4porn.cc"
+        ]
+      },
+      {
+        "name": "trusted-replace-xhr-response",
+        "file": "rulesets/ruleset_adguard_antiadblock-scriptlet-rare-trusted-replace-xhr-response.js",
+        "sites": [
+          "filext.com"
+        ]
+      },
+      {
+        "name": "trusted-set-attr",
+        "file": "rulesets/ruleset_adguard_antiadblock-scriptlet-rare-trusted-set-attr.js",
+        "sites": [
+          "decrypt.day",
+          "superpsx.com",
+          "tempmail.ninja"
+        ]
+      },
+      {
+        "name": "trusted-set-constant",
+        "file": "rulesets/ruleset_adguard_antiadblock-scriptlet-rare-trusted-set-constant.js",
+        "sites": [
+          "aii.sh",
+          "choralia.net",
+          "clksz.com",
+          "fcportables.com",
+          "jsfiddle.net",
+          "lnbzi.com",
+          "royalroad.com",
+          "srnky.com",
+          "startpage.com"
+        ]
+      },
+      {
+        "name": "trusted-set-local-storage-item",
+        "file": "rulesets/ruleset_adguard_antiadblock-scriptlet-rare-trusted-set-local-storage-item.js",
+        "sites": [
+          "canakkalekalem.com",
+          "duckduckgo.com",
+          "nexusmangas.com",
+          "scrolller.com",
+          "vaughn.live"
+        ]
+      }
+    ],
+    "heavy": [
+      {
+        "name": "abort-on-stack-trace",
+        "file": "rulesets/ruleset_adguard_antiadblock-scriptlet-heavy-abort-on-stack-trace.js",
+        "keys": [
+          "autoscout24.*",
+          "uiiumovie.*"
+        ]
+      },
+      {
+        "name": "google-ima3",
+        "file": "rulesets/ruleset_adguard_antiadblock-scriptlet-heavy-google-ima3.js",
+        "keys": [
+          "southpark.*",
+          "southparkstudios.*"
+        ]
+      },
+      {
+        "name": "json-prune",
+        "file": "rulesets/ruleset_adguard_antiadblock-scriptlet-heavy-json-prune.js",
+        "keys": [
+          "tv.yandex.*"
+        ]
+      },
+      {
+        "name": "prevent-element-src-loading",
+        "file": "rulesets/ruleset_adguard_antiadblock-scriptlet-heavy-prevent-element-src-loading.js",
+        "keys": [
+          "anisearch.*",
+          "fragrantica.*",
+          "lustesthd.*",
+          "olamovies.*",
+          "rbtv77.*",
+          "vidbox.*"
+        ]
+      },
+      {
+        "name": "prevent-fetch",
+        "file": "rulesets/ruleset_adguard_antiadblock-scriptlet-heavy-prevent-fetch.js",
+        "keys": [
+          "ddys.*",
+          "javbee.*",
+          "kissjav.*",
+          "southpark.*",
+          "southparkstudios.*",
+          "sportsbite.*",
+          "vidbox.*"
+        ]
+      },
+      {
+        "name": "prevent-setInterval",
+        "file": "rulesets/ruleset_adguard_antiadblock-scriptlet-heavy-prevent-setInterval.js",
+        "keys": [
+          "mylink.*",
+          "shavetape.*",
+          "streamtape.*",
+          "tranimeizle.*"
+        ]
+      }
+    ]
   },
   {
     "id": "ruleset_english_outside_top1m",
-    "file": "rulesets/ruleset_english_outside_top1m-scriptlets.js"
+    "file": "rulesets/ruleset_english_outside_top1m-scriptlets.js",
+    "rare": [
+      {
+        "name": "adjust-setInterval",
+        "file": "rulesets/ruleset_english_outside_top1m-scriptlet-rare-adjust-setInterval.js",
+        "sites": [
+          "games.metro.us",
+          "maxstream.video",
+          "tempatwisata.pro"
+        ]
+      },
+      {
+        "name": "adjust-setTimeout",
+        "file": "rulesets/ruleset_english_outside_top1m-scriptlet-rare-adjust-setTimeout.js",
+        "sites": [
+          "maxstream.video",
+          "unilad.co.uk"
+        ]
+      },
+      {
+        "name": "googlesyndication-adsbygoogle",
+        "file": "rulesets/ruleset_english_outside_top1m-scriptlet-rare-googlesyndication-adsbygoogle.js",
+        "sites": [
+          "tempgmailer.com"
+        ]
+      },
+      {
+        "name": "m3u-prune",
+        "file": "rulesets/ruleset_english_outside_top1m-scriptlet-rare-m3u-prune.js",
+        "sites": [
+          "10play.com.au"
+        ]
+      },
+      {
+        "name": "prevent-constructor",
+        "file": "rulesets/ruleset_english_outside_top1m-scriptlet-rare-prevent-constructor.js",
+        "sites": [
+          "xdownloaderz.com"
+        ]
+      },
+      {
+        "name": "prevent-requestAnimationFrame",
+        "file": "rulesets/ruleset_english_outside_top1m-scriptlet-rare-prevent-requestAnimationFrame.js",
+        "sites": [
+          "brutaluniverse.com",
+          "conceptartworld.com",
+          "mrproblogger.com"
+        ]
+      },
+      {
+        "name": "remove-class",
+        "file": "rulesets/ruleset_english_outside_top1m-scriptlet-rare-remove-class.js",
+        "sites": [
+          "blackwoodacademy.org",
+          "cryptednews.space",
+          "laptrinhx.com",
+          "seoliv.com",
+          "sms24.info",
+          "starkroboticsfrc.com",
+          "tiktokcounter.net"
+        ]
+      },
+      {
+        "name": "set-attr",
+        "file": "rulesets/ruleset_english_outside_top1m-scriptlet-rare-set-attr.js",
+        "sites": [
+          "apkmoddone.com"
+        ]
+      },
+      {
+        "name": "spoof-css",
+        "file": "rulesets/ruleset_english_outside_top1m-scriptlet-rare-spoof-css.js",
+        "sites": [
+          "10play.com.au"
+        ]
+      },
+      {
+        "name": "trusted-click-element",
+        "file": "rulesets/ruleset_english_outside_top1m-scriptlet-rare-trusted-click-element.js",
+        "sites": [
+          "moum.top",
+          "qiwi.gg"
+        ]
+      },
+      {
+        "name": "trusted-create-element",
+        "file": "rulesets/ruleset_english_outside_top1m-scriptlet-rare-trusted-create-element.js",
+        "sites": [
+          "appnee.com",
+          "datanaukri.com",
+          "ff14angler.com",
+          "moviemaniak.com",
+          "sonixgvn.net"
+        ]
+      },
+      {
+        "name": "trusted-replace-fetch-response",
+        "file": "rulesets/ruleset_english_outside_top1m-scriptlet-rare-trusted-replace-fetch-response.js",
+        "sites": [
+          "vidhigh-play.com"
+        ]
+      },
+      {
+        "name": "trusted-replace-outbound-text",
+        "file": "rulesets/ruleset_english_outside_top1m-scriptlet-rare-trusted-replace-outbound-text.js",
+        "sites": [
+          "infinityscans.net",
+          "infinityscans.org",
+          "infinityscans.xyz",
+          "uploadmall.com"
+        ]
+      },
+      {
+        "name": "trusted-set-attr",
+        "file": "rulesets/ruleset_english_outside_top1m-scriptlet-rare-trusted-set-attr.js",
+        "sites": [
+          "codingnepalweb.com"
+        ]
+      },
+      {
+        "name": "trusted-set-constant",
+        "file": "rulesets/ruleset_english_outside_top1m-scriptlet-rare-trusted-set-constant.js",
+        "sites": [
+          "fast-down.com",
+          "idlixku.com",
+          "linegee.net"
+        ]
+      },
+      {
+        "name": "trusted-set-local-storage-item",
+        "file": "rulesets/ruleset_english_outside_top1m-scriptlet-rare-trusted-set-local-storage-item.js",
+        "sites": [
+          "apnetv.biz",
+          "sourcecon.com"
+        ]
+      }
+    ]
   },
   {
     "id": "ruleset_antiadmiral",
     "file": "rulesets/ruleset_antiadmiral-scriptlets.js",
-    "entityFile": "rulesets/ruleset_antiadmiral-scriptlets-entity.js"
+    "entityFile": "rulesets/ruleset_antiadmiral-scriptlets-entity.js",
+    "rare": [
+      {
+        "name": "json-prune-fetch-response",
+        "file": "rulesets/ruleset_antiadmiral-scriptlet-rare-json-prune-fetch-response.js",
+        "sites": [
+          "prydwen.gg"
+        ]
+      },
+      {
+        "name": "prevent-innerHTML",
+        "file": "rulesets/ruleset_antiadmiral-scriptlet-rare-prevent-innerHTML.js",
+        "sites": [
+          "chloeting.com",
+          "currently.att.yahoo.com",
+          "fantasysports.yahoo.com",
+          "kinobox.cz",
+          "sports.yahoo.com",
+          "www.yahoo.com"
+        ]
+      }
+    ],
+    "heavy": [
+      {
+        "name": "remove-node-text",
+        "file": "rulesets/ruleset_antiadmiral-scriptlet-heavy-remove-node-text.js",
+        "keys": [
+          "babla.*",
+          "fxstreet.*",
+          "gentside.*",
+          "notebookcheck.*",
+          "ohmymag.*",
+          "wieistmeineip.*",
+          "willyweather.*"
+        ]
+      }
+    ]
   }
 ]

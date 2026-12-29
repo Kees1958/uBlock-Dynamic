@@ -33,8 +33,12 @@ import { buildAdCleanerData, writeAdCleanerData } from './ad-cleaner-sources.mjs
 import { releasePrivacyBadgerNeededHosts } from './privacy-badger-unbreak.mjs';
 import { AD_CLEANER_DATA_FILE } from '../../js/data/ad-cleaner.js';
 import { COOKIE_NOTICE_MODE_FILES, COOKIE_NOTICE_SITES_FILE } from '../../js/data/cookie-notice-sets.js';
-import { decodeDispatchSource, encodeDispatchTables, renderLibraryEndFile, renderLibraryFile, renderScriptletFile, splitSitesAndEntities, verifyRoundTrip } from './scriptlet-dispatch-layout.mjs';
-import { SCRIPTLET_ENTITY_DATA_SUFFIX, SCRIPTLET_LIBRARY_END_FILE, SCRIPTLET_LIBRARY_ENTITY_FILE, SCRIPTLET_LIBRARY_FILE, SCRIPTLET_SITES_FILE } from '../../js/data/scriptlet-library.js';
+import { decodeDispatchSource, encodeDispatchTables, renderLibraryEndFile, renderLibraryFile, renderScriptletFile, verifyRoundTrip } from './scriptlet-dispatch-layout.mjs';
+import { joinList, renderSingleFile, scriptletDataOf, selectSeparateNames, splitList } from './scriptlet-split.mjs';
+import {
+    SCRIPTLET_ENTITY_DATA_SUFFIX, SCRIPTLET_ENTITY_GLOBAL, SCRIPTLET_HEAVY_FILE_MARK, SCRIPTLET_LIBRARY_END_FILE, SCRIPTLET_LIBRARY_ENTITY_END_FILE,
+    SCRIPTLET_LIBRARY_ENTITY_FILE, SCRIPTLET_LIBRARY_FILE, SCRIPTLET_LIBRARY_GLOBAL, SCRIPTLET_RARE_FILE_MARK, SCRIPTLET_SITES_FILE,
+} from '../../js/data/scriptlet-library.js';
 import { applyScriptletExceptions } from './scriptlet-rules.mjs';
 import { buildExemptionCarrierRules, isExemptionCarrierRule } from '../../js/core/builtin-exemption-carriers.js';
 import { buildPopunderCarrierRules, isPopunderCarrierRule } from '../../js/core/popunder-carriers.js';
@@ -945,15 +949,75 @@ export async function stepScriptletExceptions(ctx) {
 
 // Names a carried-over data file calls. A file from before the shared library carries its own functions and
 // cannot run in the combined registration's library scheme: stop with the reason instead of shipping a mix.
+// Every scriptlet file of one registry entry (js/data/scriptlet-library.js "Files per list").
+function scriptletFilesOf(entry) {
+    return [ entry.file, entry.entityFile, ...(entry.rare ?? []).map(r => r.file), ...(entry.heavy ?? []).map(h => h.file) ].filter(Boolean);
+}
+// (11.4.0) A carried-over list's full data file, joined from all its shipped files (scriptlet-split.mjs).
+async function readCarriedOverScriptletText(entry) {
+    const parts = await Promise.all(scriptletFilesOf(entry).map(async file =>
+        scriptletDataOf(path.basename(file), await fs.readFile(path.join(ROOT, file), 'utf8'))));
+    return joinList(entry.id, parts);
+}
 async function readCarriedOverScriptletNames(entry) {
-    const text = await fs.readFile(path.join(ROOT, entry.file), 'utf8');
     try {
-        return decodeDispatchSource(text).fnNames;
+        return decodeDispatchSource(await readCarriedOverScriptletText(entry)).fnNames;
     } catch (err) {
         throw new Error(`${entry.id}: its download failed and its previous scriptlet file (${entry.file}) is not in the ` +
             `shared-library layout, so it cannot be carried over — re-run the build when the list is reachable (${err.message})`,
             { cause: err });
     }
+}
+
+// (11.4.0) Divides every list's full data file (fullTexts: list id -> text) over the files Chrome loads
+// (tools/build/scriptlet-split.mjs) and writes them, with both libraries and the site list. Returns the registry entries.
+export async function writeSplitScriptlets(fullTexts, libraryEntries) {
+    const bodies = new Map(libraryEntries);
+    const names = selectSeparateNames([ ...fullTexts.values() ], bodies);
+    const entries = [], sitesById = {};
+    const sharedNames = new Set(), entityNames = new Set();
+    async function write(file, text) { await fs.writeFile(path.join(ROOT, file), text, 'utf8'); return Buffer.byteLength(text, 'utf8') / 1024; }
+    let singleFiles = 0;
+    async function writeSingles(id, mark, singles, keysField) {
+        const out = [];
+        for ( const single of singles ) {
+            const file = `rulesets/${id}${mark}${single.name}.js`;
+            await write(file, renderSingleFile(single.name, bodies.get(single.name), single.dataText));
+            out.push({ name: single.name, file, [keysField]: single[keysField] });
+            singleFiles++;
+        }
+        return out;
+    }
+    for ( const [ id, text ] of fullTexts ) {
+        const split = splitList(text, names);
+        const entry = { id };
+        sitesById[id] = split.sites;
+        if ( split.mainText !== null ) {
+            entry.file = `rulesets/${id}-scriptlets.js`;
+            await write(entry.file, split.mainText);
+            for ( const n of split.mainNames ) { sharedNames.add(n); }
+        }
+        if ( split.entityText !== null ) {
+            entry.entityFile = `rulesets/${id}${SCRIPTLET_ENTITY_DATA_SUFFIX}`;
+            await write(entry.entityFile, split.entityText);
+            for ( const n of split.entityNames ) { entityNames.add(n); }
+        }
+        if ( split.rare.length > 0 ) { entry.rare = await writeSingles(id, SCRIPTLET_RARE_FILE_MARK, split.rare, 'sites'); }
+        if ( split.heavy.length > 0 ) { entry.heavy = await writeSingles(id, SCRIPTLET_HEAVY_FILE_MARK, split.heavy, 'keys'); }
+        entries.push(entry);
+    }
+    for ( const [ file, endFile, used, libGlobal ] of [
+        [ SCRIPTLET_LIBRARY_FILE, SCRIPTLET_LIBRARY_END_FILE, sharedNames, SCRIPTLET_LIBRARY_GLOBAL ],
+        [ SCRIPTLET_LIBRARY_ENTITY_FILE, SCRIPTLET_LIBRARY_ENTITY_END_FILE, entityNames, SCRIPTLET_ENTITY_GLOBAL ],
+    ] ) {
+        const sizeKB = await write(file, renderLibraryFile(libraryEntries.filter(([ name ]) => used.has(name)), libGlobal));
+        await write(endFile, renderLibraryEndFile(libGlobal));
+        console.log(`  ${path.basename(file)}: ${sizeKB.toFixed(0)} KB (${used.size} shared scriptlet functions)`);
+    }
+    await write(SCRIPTLET_SITES_FILE, JSON.stringify(sitesById));
+    console.log(`  ${names.rare.size} rare and ${names.heavy.size} heavy scriptlets in ${singleFiles} files of their own; ` +
+        `${path.basename(SCRIPTLET_SITES_FILE)}: ${Object.values(sitesById).reduce((n, list) => n + list.length, 0)} sites`);
+    return entries;
 }
 
 /******************************************************************************/
@@ -975,27 +1039,25 @@ export async function stepWriteScriptletFiles(ctx) {
         rulesByRuleset.get(rs).push(rule);
     }
 
-    const scriptletFiles = [];
-    const libraryNames = new Set();   // every library name a shipped data file calls
+    const fullTexts = new Map();      // list id -> its full data file (divided over the shipped files below)
+    const libraryNames = new Set();   // every scriptlet name a list calls
     for ( const [rulesetId, rules] of rulesByRuleset ) {
         const built = buildScriptletFile(rulesetId, rules);
         if ( !built ) { continue; }
         const { code, fnNames } = built;
         for ( const n of fnNames ) { libraryNames.add(n); }
-        const outPath = path.join(rulesetDir, `${rulesetId}-scriptlets.js`);
-        await fs.writeFile(outPath, code, 'utf8');
         const sizeKB = Buffer.byteLength(code, 'utf8') / 1024;
-        console.log(`  ${rulesetId}-scriptlets.js: ${sizeKB.toFixed(0)} KB`);
-        scriptletFiles.push({ id: rulesetId, file: `rulesets/${rulesetId}-scriptlets.js` });
+        console.log(`  ${rulesetId}: ${sizeKB.toFixed(0)} KB scriptlet rules`);
+        fullTexts.set(rulesetId, code);
     }
 
     // Carried-over lists: their scriptlet file was not rewritten (no rules
     // accumulated for them this run) — keep their previous registry entry.
     // Its data file calls the shared library by name, so those names must be in this build's library too.
     for ( const entry of previousBuild.scriptletFiles ) {
-        if ( carriedOverIds.has(entry.id) && !scriptletFiles.some(f => f.id === entry.id) ) {
+        if ( carriedOverIds.has(entry.id) && fullTexts.has(entry.id) === false ) {
             for ( const n of await readCarriedOverScriptletNames(entry) ) { libraryNames.add(n); }
-            scriptletFiles.push(entry);
+            fullTexts.set(entry.id, await readCarriedOverScriptletText(entry));
         }
     }
 
@@ -1007,34 +1069,7 @@ export async function stepWriteScriptletFiles(ctx) {
         if ( body === undefined ) { throw new Error(`scriptlet library: no function source for "${name}"`); }
         return [ name, body ];
     });
-    const libraryCode = renderLibraryFile(libraryEntries);
-    await fs.writeFile(path.join(ROOT, SCRIPTLET_LIBRARY_FILE), libraryCode, 'utf8');
-    await fs.writeFile(path.join(ROOT, SCRIPTLET_LIBRARY_END_FILE), renderLibraryEndFile(), 'utf8');
-    console.log(`  ${path.basename(SCRIPTLET_LIBRARY_FILE)}: ${(Buffer.byteLength(libraryCode, 'utf8') / 1024).toFixed(0)} KB (${libraryEntries.length} shared scriptlet functions)`);
-
-    // (10.5.6) Site / entity split (js/data/scriptlet-library.js): from each list's WRITTEN data file (carried-over
-    // lists included, so every list is split the same way), its site keys, its "name.*"-only file and the entity
-    // library. The entity library publishes only what the entity files call — a subset of the full library.
-    const sitesById = {};
-    const entityLibraryNames = new Set();
-    for ( const entry of scriptletFiles ) {
-        const split = splitSitesAndEntities(await fs.readFile(path.join(ROOT, entry.file), 'utf8'));
-        sitesById[entry.id] = split.sites;
-        delete entry.entityFile;
-        if ( split.entityCode !== null ) {
-            entry.entityFile = `rulesets/${entry.id}${SCRIPTLET_ENTITY_DATA_SUFFIX}`;
-            await fs.writeFile(path.join(ROOT, entry.entityFile), split.entityCode, 'utf8');
-            for ( const n of split.entityNames ) { entityLibraryNames.add(n); }
-        }
-    }
-    const entityLibraryEntries = libraryEntries.filter(([ name ]) => entityLibraryNames.has(name));
-    if ( entityLibraryEntries.length !== entityLibraryNames.size ) { throw new Error('scriptlet entity library: a called name is missing from the library'); }
-    const entityLibraryCode = renderLibraryFile(entityLibraryEntries);
-    await fs.writeFile(path.join(ROOT, SCRIPTLET_LIBRARY_ENTITY_FILE), entityLibraryCode, 'utf8');
-    await fs.writeFile(path.join(ROOT, SCRIPTLET_SITES_FILE), JSON.stringify(sitesById), 'utf8');
-    const siteCount = Object.values(sitesById).reduce((n, list) => n + list.length, 0);
-    console.log(`  ${path.basename(SCRIPTLET_LIBRARY_ENTITY_FILE)}: ${(Buffer.byteLength(entityLibraryCode, 'utf8') / 1024).toFixed(0)} KB ` +
-        `(${entityLibraryEntries.length} functions for "name.*" rules); ${path.basename(SCRIPTLET_SITES_FILE)}: ${siteCount} sites`);
+    const scriptletFiles = await writeSplitScriptlets(fullTexts, libraryEntries);
     // Deterministic order = the manifest's ruleset order (FILTER_LISTS
     // order), so a run with a carried-over list writes the SAME registry
     // as a normal run instead of appending the kept entry at the end.
@@ -1248,7 +1283,7 @@ export async function stepCleanOrphans(ctx) {
     // over lists included); the shared library files have other names and are never matched.
     const SCRIPTLET_DATA_SUFFIX = '-scriptlets.js';
     const writtenScriptletFiles = new Set((await readJsonOr(path.join(rulesetDir, 'scriptlet-files.json'), []))
-        .flatMap(e => [ e.file, e.entityFile ]).filter(Boolean).map(f => path.basename(String(f))));
+        .flatMap(scriptletFilesOf).map(f => path.basename(String(f))));
     let orphansRemoved = 0;
     for ( const f of await fs.readdir(rulesetDir).catch(() => []) ) {
         if ( f.startsWith(COOKIE_NOTICE_FILE_PREFIX) ) {
@@ -1259,7 +1294,8 @@ export async function stepCleanOrphans(ctx) {
             continue;
         }
         if ( fixedNames.has(f) ) { continue; }
-        if ( f.endsWith(SCRIPTLET_DATA_SUFFIX) || f.endsWith(SCRIPTLET_ENTITY_DATA_SUFFIX) ) {   // (10.5.6) entity files too
+        if ( f.endsWith(SCRIPTLET_DATA_SUFFIX) || f.endsWith(SCRIPTLET_ENTITY_DATA_SUFFIX) ||
+             f.includes(SCRIPTLET_RARE_FILE_MARK) || f.includes(SCRIPTLET_HEAVY_FILE_MARK) ) {
             if ( writtenScriptletFiles.has(f) ) { continue; }
             await fs.unlink(path.join(rulesetDir, f)).catch(() => {});
             orphansRemoved++;

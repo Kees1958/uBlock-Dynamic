@@ -27,7 +27,10 @@ import { SCRIPTLET_POLICY, isBlockedScriptletFamily, isHeldForReview, isTrustedS
 import { applyScriptletTrustGate } from './build/fetch-helpers.mjs';
 import { convertUboScriptletSyntax } from './build/ubo-scriptlet-syntax.mjs';
 import { DISPATCH_LAYOUT_CONFIG, decodeDispatchSource, decodeLibrarySource, encodeDispatchTables, renderScriptletFile } from './build/scriptlet-dispatch-layout.mjs';
-import { SCRIPTLET_LIBRARY_FILE } from '../js/data/scriptlet-library.js';
+import { scriptletDataOf, singleFileParts } from './build/scriptlet-split.mjs';
+import {
+    SCRIPTLET_ENTITY_GLOBAL, SCRIPTLET_HEAVY_FILE_MARK, SCRIPTLET_LIBRARY_ENTITY_FILE, SCRIPTLET_LIBRARY_FILE, SCRIPTLET_RARE_FILE_MARK, SCRIPTLET_SINGLE_GLOBAL,
+} from '../js/data/scriptlet-library.js';
 import { RULESET_COMPANIONS } from '../js/data/ruleset-companions.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -245,8 +248,8 @@ function receivesAdguardBaseCountryContent(id) {
 function rowsOf(decoded) {
     return decoded.rowTable.map(r => ({ name: decoded.fnNames[r.fnIndex], args: r.args }));
 }
-function checkScriptletFile(rel, text, adguardContent, report) {
-    const decoded = decodeDispatchSource(text);
+function checkScriptletFile(rel, text, adguardContent, report, libGlobal) {
+    const decoded = decodeDispatchSource(text, libGlobal);
     for ( const { name, args } of rowsOf(decoded) ) {
         const reason = scriptletViolationAnySource(name, args);   // rules D, B, C
         if ( reason !== null ) { report.push(`${rel}: ${name} — ${reason}`); }
@@ -258,12 +261,14 @@ function checkShippedData() {
     const urlOf = new Map(details.map(d => [ d.id, String(d.url ?? '') ]));
     const report = [];
     const dir = path.join(ROOT, 'rulesets');
-    for ( const file of fs.readdirSync(dir).filter(f => f.endsWith('-scriptlets.js')).sort() ) {
-        const id = file.slice(0, -'-scriptlets.js'.length);
+    for ( const file of fs.readdirSync(dir).filter(f => f.endsWith('.js')).sort() ) {
+        const data = scriptletDataOf(file, fs.readFileSync(path.join(dir, file), 'utf8'));   // rare files too (11.4.0)
+        if ( data === null ) { continue; }
+        const { id } = data;
         const urls = urlOf.get(id) ?? '';
         const adguardContent = urls.split(' + ').some(isTrustedScriptletSource) || CHECK_CONFIG.ADGUARD_DERIVED_LISTS.includes(id)
             || receivesAdguardBaseCountryContent(id);
-        checkScriptletFile(`rulesets/${file}`, fs.readFileSync(path.join(dir, file), 'utf8'), adguardContent, report);
+        checkScriptletFile(`rulesets/${file}`, data.dataText, adguardContent, report, data.libGlobal);
     }
     for ( const line of report.slice(0, CHECK_CONFIG.MAX_REPORTED) ) { failures.push(`data: ${line}`); }
     if ( report.length > CHECK_CONFIG.MAX_REPORTED ) { failures.push(`data: … and ${report.length - CHECK_CONFIG.MAX_REPORTED} more`); }
@@ -275,11 +280,17 @@ function checkShippedData() {
             failures.push(`data: rulesets/${file} carries a uBO scriptlet "+js(…)" as a hide selector — rebuild`);
         }
     }
-    // The shared library must publish every function through the CURRENT run-time guard.
-    const lib = readText(SCRIPTLET_LIBRARY_FILE);
-    try { decodeLibrarySource(lib); } catch (err) { failures.push(`library: ${err.message} — the run-time guard is missing or outdated (rebuild)`); return; }
-    expect(lib.endsWith(DISPATCH_LAYOUT_CONFIG.LIB_TAIL) && lib.includes(`const V=${scriptletPolicyViolation.toString()};`),
-        'library: rulesets/scriptlet-library.js does not carry the current run-time policy guard (rebuild)');
+    // Every library — the two shared ones and the one inside each self-contained file — must publish its functions through
+    // the CURRENT run-time guard.
+    const guard = `const V=${scriptletPolicyViolation.toString()};`;
+    const libraries = [ [ SCRIPTLET_LIBRARY_FILE, readText(SCRIPTLET_LIBRARY_FILE), undefined ], [ SCRIPTLET_LIBRARY_ENTITY_FILE, readText(SCRIPTLET_LIBRARY_ENTITY_FILE), SCRIPTLET_ENTITY_GLOBAL ] ];
+    for ( const file of fs.readdirSync(dir).filter(f => f.includes(SCRIPTLET_RARE_FILE_MARK) || f.includes(SCRIPTLET_HEAVY_FILE_MARK)) ) {
+        libraries.push([ `rulesets/${file}`, singleFileParts(fs.readFileSync(path.join(dir, file), 'utf8')).libraryText, SCRIPTLET_SINGLE_GLOBAL ]);
+    }
+    for ( const [ name, lib, libGlobal ] of libraries ) {
+        try { decodeLibrarySource(lib, libGlobal); } catch (err) { failures.push(`library ${name}: ${err.message} — the run-time guard is missing or outdated (rebuild)`); continue; }
+        expect(lib.endsWith(DISPATCH_LAYOUT_CONFIG.LIB_TAIL) && lib.includes(guard), `library: ${name} does not carry the current run-time policy guard (rebuild)`);
+    }
 }
 
 // ── 4. Remote code in the package ─────────────────────────────────────────────

@@ -30,6 +30,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { decodeDispatchSource } from './build/scriptlet-dispatch-layout.mjs';
+import { scriptletDataOf } from './build/scriptlet-split.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const isMainModule = process.argv[1] !== undefined &&
@@ -74,14 +75,16 @@ function checkScriptletFiles() {
     let scanned = 0;
     if ( fs.existsSync(RULESETS_DIR) === false ) { return { violations, scanned }; }
     for ( const name of fs.readdirSync(RULESETS_DIR) ) {
-        if ( name.endsWith('-scriptlets.js') === false ) { continue; }
+        if ( name.endsWith('.js') === false ) { continue; }
+        const data = scriptletDataOf(name, fs.readFileSync(path.join(RULESETS_DIR, name), 'utf8'));
+        if ( data === null ) { continue; }
         scanned++;
-        const code = fs.readFileSync(path.join(RULESETS_DIR, name), 'utf8');
+        const code = data.dataText;
         // Dispatch-table keys come from the real decoder of the generated
         // layout (10.1.7: sorted hostname array H), not a text heuristic.
         let keys;
         try {
-            keys = [ ...decodeDispatchSource(code).entries.keys() ];
+            keys = [ ...decodeDispatchSource(code, data.libGlobal).entries.keys() ];
         } catch (e) {
             violations.push(`${name}: not decodable as the scriptlet dispatch layout — ${e.message}`);
             continue;

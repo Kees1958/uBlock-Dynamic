@@ -5,7 +5,7 @@
 // the lists actually name) and which get the much smaller ENTITY one (everywhere else — the "name.*" rules no
 // match pattern can express). A wrong pattern here silently either leaks scriptlet rules onto a site that is not
 // theirs, or (the worse direction) drops the sites registration's protection on a site it should cover. Drives the
-// REAL exported functions — sitePattern, topLevelSites, buildScriptletScopes, directiveUpdate — not a re-implemented
+// REAL exported functions — sitePattern, topLevelSites, buildScriptletScope, entityHosts, directiveUpdate — not a re-implemented
 // copy (C21/C24). Exit 0 = pass, 1 = failed assertion, 2 = could not run (C38).
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -31,10 +31,10 @@ async function main() {
     try {
         mod = await import(pathToFileURL(path.join(ROOT, MODULE)).href);
     } catch ( err ) { didNotRun(`cannot import ${MODULE} (${err.message})`); }
-    for ( const fn of [ 'sitePattern', 'topLevelSites', 'buildScriptletScopes', 'directiveUpdate' ] ) {
+    for ( const fn of [ 'sitePattern', 'topLevelSites', 'buildScriptletScope', 'entityHosts', 'directiveUpdate' ] ) {
         if ( typeof mod[fn] !== 'function' ) { didNotRun(`${MODULE} does not export ${fn} — this check needs updating`); }
     }
-    const { sitePattern, topLevelSites, buildScriptletScopes, directiveUpdate } = mod;
+    const { sitePattern, topLevelSites, buildScriptletScope, entityHosts, directiveUpdate } = mod;
 
     console.log('\n── sitePattern() ──');
     check('normal host -> "*://*.host/*" (covers the host and its subdomains)', sitePattern('example.com') === '*://*.example.com/*');
@@ -51,46 +51,27 @@ async function main() {
     check('a false-positive guard: "notasub-a.com" is not treated as a subdomain of "a.com"',
         sameSet(topLevelSites([ 'a.com', 'notasub-a.com' ]), [ 'a.com', 'notasub-a.com' ]));
 
-    console.log('\n── buildScriptletScopes() — normal mode (siteMode.allowedHosts absent) ──');
+    console.log('\n── buildScriptletScope() — normal mode (siteMode.allowedHosts absent) ──');
     {
         const siteMode = { matches: [ '<all_urls>' ], excludeMatches: [ '*://*.off.example/*' ] };
-        const r = buildScriptletScopes([ 'a.com', 'b.com' ], siteMode);
-        check('SITES matches are exactly the per-site patterns', sameSet(r.sites.matches, [ '*://*.a.com/*', '*://*.b.com/*' ]));
-        check('SITES carries the same exclude list as the overall site mode (an off-site stays off for SITES too)',
-            sameSet(r.sites.excludeMatches, siteMode.excludeMatches));
-        check('ENTITY matches everywhere the site mode itself allows (normally all sites)', sameSet(r.entity.matches, siteMode.matches));
-        check('ENTITY excludes the off-site AND every listed site (so SITES+ENTITY never both run on the same page)',
-            sameSet(r.entity.excludeMatches, [ ...siteMode.excludeMatches, '*://*.a.com/*', '*://*.b.com/*' ]));
+        const r = buildScriptletScope([ 'a.com', 'b.com' ], siteMode);
+        check('matches are exactly the per-site patterns', sameSet(r.matches, [ '*://*.a.com/*', '*://*.b.com/*' ]));
+        check('carries the exclude list of the overall site mode (a site switched off stays off)', sameSet(r.excludeMatches, siteMode.excludeMatches));
     }
 
-    console.log('\n── buildScriptletScopes() — reverse mode (filtering on only for siteMode.allowedHosts) ──');
+    console.log('\n── buildScriptletScope() — reverse mode (filtering on only for siteMode.allowedHosts) ──');
     {
-        // allowed: only on.example (and subdomains). Listed sites: a.com (not allowed) and sub.on.example (allowed,
-        // and inside the allowed host) and on.example itself is also allowed directly.
+        // allowed: only on.example (and subdomains). Listed sites: a.com (not allowed) and sub.on.example (allowed).
         const siteMode = { matches: [ '*://on.example/*', '*://*.on.example/*' ], excludeMatches: [], allowedHosts: [ 'on.example' ] };
-        const r = buildScriptletScopes([ 'a.com', 'sub.on.example' ], siteMode);
-        check('a listed site outside the allowed scope is dropped from SITES entirely (not allowed to run anywhere)',
-            r.sites.matches.every(p => p.includes('a.com') === false));
-        check('a listed site inside the allowed scope keeps its own (deeper) pattern',
-            r.sites.matches.includes('*://*.sub.on.example/*'));
-        check('ENTITY still runs on the rest of the allowed scope (on.example itself, not just its listed subdomain)',
-            sameSet(r.entity.matches, siteMode.matches));
-        check('ENTITY excludes the listed+allowed site so the two registrations never overlap in reverse mode',
-            r.entity.excludeMatches.some(p => p.includes('sub.on.example')));
+        const r = buildScriptletScope([ 'a.com', 'sub.on.example' ], siteMode);
+        check('only the listed site inside the allowed scope is left, with its own (deeper) pattern', sameSet(r.matches, [ '*://*.sub.on.example/*' ]));
+        check('an allowed site inside a listed one is limited to the allowed one',
+            sameSet(buildScriptletScope([ 'example' ], siteMode).matches, siteMode.matches));
     }
 
-    console.log('\n── buildScriptletScopes() — fault injection (proves this check actually catches the bug) ──');
-    {
-        // A deliberately-broken scope builder that forgets to exclude the listed sites from ENTITY — the exact
-        // regression this module exists to prevent (SITES and ENTITY would both run on a listed site: harmless
-        // duplication at best, a sign the split silently stopped excluding at worst).
-        const siteMode = { matches: [ '<all_urls>' ], excludeMatches: [] };
-        const broken = { entity: { matches: siteMode.matches, excludeMatches: [] } }; // missing the sitePatterns exclusion
-        const real = buildScriptletScopes([ 'a.com' ], siteMode);
-        check('fault check: the broken (unexcluded) shape is distinguishable from the real result',
-            sameSet(broken.entity.excludeMatches, real.entity.excludeMatches) === false);
-        check('…and the real result does exclude the listed site from ENTITY', real.entity.excludeMatches.includes('*://*.a.com/*'));
-    }
+    console.log('\n── entityHosts() ──');
+    check('a "name.*" key gives one address per ending', sameSet(entityHosts([ 'kat.*', 'tv.kat.*' ], [ 'com', 'nl' ]), [ 'kat.com', 'kat.nl', 'tv.kat.com', 'tv.kat.nl' ]));
+    check('a plain site counts only when it has one of the endings', sameSet(entityHosts([ 'kat.com', 'kat.zz' ], [ 'com', 'nl' ]), [ 'kat.com' ]));
 
     console.log('\n── directiveUpdate() ──');
     {
@@ -112,6 +93,6 @@ async function main() {
 }
 
 main().then(() => {
-    console.log(failures ? `\nFAIL: ${failures} problem(s)` : '\nPASS: scriptlet-site-scope.js\'s site/entity split is correct.');
+    console.log(failures ? `\nFAIL: ${failures} problem(s)` : '\nPASS: scriptlet-site-scope.js\'s scopes are correct.');
     process.exit(failures ? EXIT_FAIL : EXIT_PASS);
 }).catch(err => didNotRun(err.stack ?? err.message));

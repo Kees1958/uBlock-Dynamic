@@ -26,6 +26,7 @@ import {
     DISPATCH_LAYOUT_CONFIG as L, decodeDispatchSource, decodeLibrarySource, encodeDispatchTables,
     renderLibraryEndFile, renderLibraryFile, renderScriptletFile, verifyRoundTrip,
 } from './build/scriptlet-dispatch-layout.mjs';
+import { scriptletDataOf } from './build/scriptlet-split.mjs';
 import {
     SCRIPTLET_LIBRARY_END_FILE, SCRIPTLET_LIBRARY_FILE, SCRIPTLET_LIBRARY_GLOBAL,
 } from '../js/data/scriptlet-library.js';
@@ -95,9 +96,9 @@ const RECORDER_NAMES = Array.from({ length: CHECK_CONFIG.FNS_COUNT }, (_, k) => 
 const RECORDER_LIBRARY = renderLibraryFile(RECORDER_NAMES.map((n, k) =>
     [ n, `function r${k}(s,a){__rec.push([${k},s.name,s.uniqueId,a])}` ]));
 // Shipped data files run against a library that records ANY name (the real bodies need a browser page).
-function recordingLibraryContext(pageHost, calls) {
+function recordingLibraryContext(pageHost, calls, libGlobal) {
     const ctx = vm.createContext({ location: { hostname: pageHost } });
-    Object.defineProperty(ctx, SCRIPTLET_LIBRARY_GLOBAL, { value: new Proxy({}, {
+    Object.defineProperty(ctx, libGlobal, { value: new Proxy({}, {
         get: (t, name) => (s, a) => { calls.push([ name, s.name, s.uniqueId, a ]); },
     }) });
     return ctx;
@@ -196,14 +197,17 @@ function checkShipped(violations, calledNames) {
     let scanned = 0;
     if ( fs.existsSync(dir) === false ) { return scanned; }
     for ( const name of fs.readdirSync(dir).sort() ) {
-        if ( name.endsWith('-scriptlets.js') === false ) { continue; }
-        scanned++;
-        const text = fs.readFileSync(path.join(dir, name), 'utf8');
-        let decoded;
-        try { decoded = decodeDispatchSource(text); }
+        // (11.4.0) Also the self-contained rare files; scriptletDataOf() throws when one does not publish exactly what it calls.
+        let decoded, data;
+        try {
+            data = scriptletDataOf(name, name.endsWith('.js') ? fs.readFileSync(path.join(dir, name), 'utf8') : '');
+            if ( data === null ) { continue; }
+            decoded = decodeDispatchSource(data.dataText, data.libGlobal);
+        }
         catch (e) { violations.push(`${name}: does not decode as the dispatch layout — ${e.message}`); continue; }
-        for ( const n of decoded.fnNames ) { calledNames.add(n); }
-        if ( `${decoded.fileTag}-scriptlets.js` !== name ) {
+        scanned++;
+        if ( data.libGlobal === SCRIPTLET_LIBRARY_GLOBAL ) { for ( const n of decoded.fnNames ) { calledNames.add(n); } }
+        if ( decoded.fileTag !== data.id ) {
             violations.push(`${name}: uniqueId prefix "${decoded.fileTag}" is not the file's own list id.`);
         }
         const keys = [ ...decoded.entries.keys() ];
@@ -217,7 +221,7 @@ function checkShipped(violations, calledNames) {
         const probes = [ ...CHECK_CONFIG.SHIPPED_PROBE_HOSTS, ...keys.filter(k => k.endsWith('.*') === false).slice(0, 5) ];
         for ( const page of probes ) {
             try {
-                const calls = runWithStubFns(text, page);
+                const calls = runWithStubFns(data.dataText, page, data.libGlobal);
                 if ( calls.length === 0 && keys.includes(page) ) { violations.push(`${name}: key "${page}" ran no scriptlet.`); }
             } catch (e) {
                 violations.push(`${name}: running the file for "${page}" threw — ${e.message}`);
@@ -228,9 +232,9 @@ function checkShipped(violations, calledNames) {
     return scanned;
 }
 // Run a shipped data file exactly as shipped, against a library that records every call.
-function runWithStubFns(text, pageHost) {
+function runWithStubFns(text, pageHost, libGlobal) {
     const calls = [];
-    vm.runInContext(text, recordingLibraryContext(pageHost, calls), { timeout: 20000 });
+    vm.runInContext(text, recordingLibraryContext(pageHost, calls, libGlobal), { timeout: 20000 });
     return calls;
 }
 

@@ -44,6 +44,7 @@ if ( !scriptletFiles.some(e => e.id === ORDINARY) || !cosmeticFiles.some(e => e.
 
 // ── Minimal browser/chrome mock ───────────────────────────────────────────────
 const storage = new Map();
+const refusedIds = new Set();   // registrations the stand-in browser refuses (part 6)
 const registered = new Map();
 function mkArea() { return {
     get: async keys => {
@@ -70,7 +71,10 @@ globalThis.chrome = globalThis.browser = {
             const all = [ ...registered.values() ];
             return filter?.ids ? all.filter(d => filter.ids.includes(d.id)) : all;
         },
-        registerContentScripts: async list => { for ( const d of list ) { registered.set(d.id, JSON.parse(JSON.stringify(d))); } },
+        registerContentScripts: async list => {
+            if ( list.some(d => refusedIds.has(d.id)) ) { throw new Error('refused by the test'); }
+            for ( const d of list ) { registered.set(d.id, JSON.parse(JSON.stringify(d))); }
+        },
         updateContentScripts: async list => { for ( const d of list ) { registered.set(d.id, JSON.parse(JSON.stringify(d))); } },
         unregisterContentScripts: async ({ ids } = {}) => { for ( const id of (ids ?? [ ...registered.keys() ]) ) { registered.delete(id); } },
     },
@@ -139,24 +143,27 @@ try {
     check('no session: annoyances scriptlets ARE registered (always-on default)', directiveFor('scriptlet', ANNOY) !== undefined);
     check('no session: annoyances hide rules ARE registered (always-on default)', directiveFor('cosmetic', ANNOY) !== undefined);
     check('no session: an ordinary list IS still registered (scriptlets)', directiveFor('scriptlet', ORDINARY) !== undefined);
-    // (10.7.4) TWO registrations again (the 10.5.6 shape): ONE shared SITES registration carrying EVERY list's data
-    // file between ONE library file and ONE end file, plus ONE shared ENTITY (ag-scriptlets-entity, the "name.*"
-    // rules — present because ORDINARY, AdGuard Base, has some). 10.6.0's one-SITES-registration-per-list broke every
-    // site named by two lists: Chrome runs an extension file once per page, so the first list's end file deleted the
-    // library before the second list's data file ran (cnn.com: Quick-fixes behind AdGuard Base).
-    const combined = [ ...registered.values() ].filter(d => d.id.includes('scriptlet'));
-    const sites = combined.find(d => d.id === 'ag-scriptlets-sites');
-    const entity = combined.find(d => d.id === 'ag-scriptlets-entity');
-    function endsRight(d) { return d?.js.at(-1) === '/rulesets/scriptlet-library-end.js'; }
-    check('scriptlets: exactly two registrations — one shared SITES + one shared ENTITY, library-first/end-file-last',
-        combined.length === 2 && endsRight(sites) && endsRight(entity) &&
-        sites.js[0] === '/rulesets/scriptlet-library.js' && entity.js[0] === '/rulesets/scriptlet-library-entity.js',
-        combined.map(d => d.id).join(', '));
-    check('…and the SITES registration carries BOTH lists\' data files with exactly ONE library and ONE end file (the fix)',
-        sites.js.includes(`/rulesets/${ANNOY}-scriptlets.js`) && sites.js.includes(`/rulesets/${ORDINARY}-scriptlets.js`) &&
-        sites.js.filter(f => f === '/rulesets/scriptlet-library.js').length === 1 &&
-        sites.js.filter(f => f === '/rulesets/scriptlet-library-end.js').length === 1);
-    check('…and no 10.6.0-style per-list SITES registration is left', combined.every(d => !d.id.startsWith('ag-scriptlets-sites-')));
+    // (11.4.0) js/data/scriptlet-library.js: ONE SITES registration with EVERY list's data file between ONE library and ONE end
+    // file (10.6.0's one per list broke every site named by two lists: Chrome runs a file once per page), ONE ENTITY
+    // registration in the same form with its OWN library and end file, and the self-contained rare and heavy files.
+    const all = [ ...registered.values() ].filter(d => d.id.startsWith('ag-scriptlets-'));
+    const sites = all.find(d => d.id === 'ag-scriptlets-sites');
+    const entity = all.find(d => d.id === 'ag-scriptlets-entity');
+    const wantedEntries = scriptletFiles.filter(f => [ ANNOY, ORDINARY ].includes(f.id));
+    function bundle(lib, field) { return [ `/rulesets/${lib}.js`, ...wantedEntries.map(f => f[field]).filter(Boolean).map(f => `/${f}`), `/rulesets/${lib}-end.js` ]; }
+    check('scriptlets: SITES and ENTITY each hold their library, exactly the enabled lists\' files, their own end file',
+        JSON.stringify(sites?.js) === JSON.stringify(bundle('scriptlet-library', 'file')) && JSON.stringify(entity?.js) === JSON.stringify(bundle('scriptlet-library-entity', 'entityFile')));
+    check('ENTITY runs on every page, without an exclude list of all sites', entity?.matches.length === 1 && (entity?.excludeMatches ?? []).length === 0);
+    const wantedRare = wantedEntries.flatMap(f => (f.rare ?? []).map(r => `/${r.file}`)).sort();
+    const wantedHeavy = wantedEntries.flatMap(f => (f.heavy ?? []).map(h => `/${h.file}`)).sort();
+    function filesOf(prefix) { return all.filter(d => d.id.startsWith(prefix) && d.id !== 'ag-scriptlets-heavy-_rest').flatMap(d => d.js).sort(); }
+    const rest = all.find(d => d.id === 'ag-scriptlets-heavy-_rest');
+    check('the rare and heavy files of exactly the enabled lists are registered, the heavy ones also for unusual endings',
+        wantedRare.length > 0 && wantedHeavy.length > 0 && JSON.stringify(filesOf('ag-scriptlets-rare-')) === JSON.stringify(wantedRare) &&
+        JSON.stringify(filesOf('ag-scriptlets-heavy-')) === JSON.stringify(wantedHeavy) && JSON.stringify([ ...rest?.js ?? [] ].sort()) === JSON.stringify(wantedHeavy) &&
+        rest.excludeMatches.includes('*://*.com/*'), `${wantedRare.length} rare, ${wantedHeavy.length} heavy`);
+    check('every scriptlet registration: MAIN world, document_start, all frames', all.every(d => d.world === 'MAIN' && d.runAt === 'document_start' && d.allFrames === true));
+    check('no 10.6.0-style per-list SITES registration is left', all.every(d => !d.id.startsWith('ag-scriptlets-sites-')));
     check('no session: an ordinary list IS still registered (hide rules)', directiveFor('cosmetic', ORDINARY) !== undefined);
     // (11.1.0) The cosmetic fix: Chrome runs a file once per page, so every list's loader must sit in ONE registration
     // ahead of the ONE reader — per-list registrations let only the first list's site rules be read.
@@ -201,6 +208,17 @@ try {
     await registerBoth();
     check('re-enabled (no bypass): annoyances scriptlets registered again', directiveFor('scriptlet', ANNOY) !== undefined);
     check('re-enabled (no bypass): annoyances hide rules registered again', directiveFor('cosmetic', ANNOY) !== undefined);
+
+    // 6 — (11.4.0) Chrome refuses one registration: never a part of the scriptlets only, but the all-sites registration.
+    for ( const refused of [ 'ag-scriptlets-sites', 'ag-scriptlets-entity', all.find(d => d.id.startsWith('ag-scriptlets-rare-')).id ] ) {
+        registered.clear();
+        refusedIds.add(refused);
+        await manager.registerScriptletContentScripts();
+        const left = [ ...registered.values() ].filter(d => d.id.startsWith('ag-scriptlets-'));
+        check(`${refused} refused: only the all-sites registration is left, with every file`,
+            left.length === 1 && left[0].id === 'ag-scriptlets-main' && [ ...sites.js, ...entity.js, ...wantedRare, ...wantedHeavy ].every(f => left[0].js.includes(f)), left.map(d => d.id).join(', '));
+        refusedIds.clear();
+    }
 } finally {
     config.worryfreeState.domains = ORIG_DOMAINS;   // GUARD (release): leave the shared config as found
 }

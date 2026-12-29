@@ -36,7 +36,6 @@
 //   decodeDispatchSource(text)                 — data file text -> { hostnames, entries, fnNames, fileTag, ... }
 //   decodeLibrarySource(text)                  — library file text -> { names, fnsText }
 //   verifyRoundTrip(byHostname, text)          — throws unless decode(text) holds exactly the input table
-//   splitSitesAndEntities(text)                — (10.5.6) data file text -> its site keys + its "name.*"-only file
 //   (11.0.0) Every renderer/decoder takes an optional LAST argument `libGlobal` (default SCRIPTLET_LIBRARY_GLOBAL): the
 //   page-global name the library publishes under. A registration that can run on the SAME page as the SITES registration
 //   (Seamless surfing's cookie-consent sets, js/data/cookie-notice-sets.js) needs its own: "a second copy of the library
@@ -457,40 +456,4 @@ export function verifyRoundTrip(byHostname, text, libGlobal = SCRIPTLET_LIBRARY_
             ruleIdByRow.set(outRow, ruleId);
         });
     }
-}
-
-/******************************************************************************/
-// (10.5.6) Site / entity split — see js/data/scriptlet-library.js for the two registrations it feeds.
-// From ONE generated data file (so a carried-over list is split exactly like a freshly built one):
-//   sites      — every non-entity key, sorted (the SITES registration is limited to these sites);
-//   entityCode — a data file holding ONLY the "name.*" keys and the rows they reference (null when the list has
-//                none), names pruned to the ones those rows call; same file tag, same lookup walk;
-//   entityNames — the library names entityCode calls (the entity library is their union over all lists).
-// On a page that is not one of `sites` (nor a subdomain of one) no site key can match, so entityCode collects
-// exactly the rows the full file collects there. Pure: nothing is kept between calls.
-/******************************************************************************/
-export function splitSitesAndEntities(text) {
-    const L = DISPATCH_LAYOUT_CONFIG;
-    const decoded = decodeDispatchSource(text);
-    const sites = [];
-    const entityTable = new Map();   // key -> [ fnIndex (remapped below), row, args ]
-    for ( const [ key, entries ] of decoded.entries ) {
-        if ( key.endsWith(L.ENTITY_SUFFIX) ) { entityTable.set(key, entries); } else { sites.push(key); }
-    }
-    sites.sort();
-    if ( entityTable.size === 0 ) { return { sites, entityCode: null, entityNames: [] }; }
-
-    // Keep only the names the entity rows call, in their original order, and renumber the function index.
-    const usedFn = new Set();
-    for ( const entries of entityTable.values() ) { for ( const [ fnIndex ] of entries ) { usedFn.add(fnIndex); } }
-    const keptFn = [ ...usedFn ].sort((a, b) => a - b);
-    const newFnIndex = new Map(keptFn.map((fn, i) => [ fn, i ]));
-    const entityNames = keptFn.map(fn => decoded.fnNames[fn]);
-    const byHostname = new Map();
-    for ( const [ key, entries ] of entityTable ) {
-        byHostname.set(key, entries.map(([ fnIndex, row, args ]) => [ newFnIndex.get(fnIndex), row, args ]));
-    }
-    const entityCode = renderScriptletFile(entityNames, encodeDispatchTables(byHostname), true, decoded.fileTag);
-    verifyRoundTrip(byHostname, entityCode);   // C13a: the written entity file holds exactly this table
-    return { sites, entityCode, entityNames };
 }

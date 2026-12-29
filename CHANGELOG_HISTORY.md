@@ -46,6 +46,17 @@ Source: 11.3.11 (e8f2ead). Design: project doc `claude/ubd-matrix-das-design.md`
 - **Import ABP rules, file import without doubles** (owner 2026-12-29): `js/util/merge-imported-rules.js mergeImportedRules()`.
   Same line = same rule; a refused (commented out) rule counts as present; a rule switched off by hand does not. The message now
   gives the numbers added and skipped. `tools/test-import-rejections.mjs` part 5.
+- **Scriptlet rules divided anew** (owner 2026-12-29: "squeeze every performance drop out"). Why: every page of any site loaded a
+  316 KB library for the "name.*" rules and was compared with an exclude list of 16,462 patterns; a listed site loaded all 69
+  functions (472 KB), while half of the sites need 8 KB or less. What: SITES 158 KB, ENTITY 71 KB on every page without exclude
+  list, 43 rare scriptlets on their own sites, 19 heavy "name.*" scriptlets on written-out addresses for 88 common endings and
+  through one registration for every other ending (`js/data/scriptlet-library.js`, `tools/build/scriptlet-split.mjs`). Measured in the
+  real extension (Chromium, 4 rounds): ordinary pages 45 -> 34 ms to the first page script, listed sites 53 -> 48 ms, unusual
+  endings about 4 ms slower; without any extension 18 ms. Checked: 42,846 page addresses in five settings run exactly the old
+  rules, each once; 635 pages in Chromium ran the same scriptlets as before. **Limits:** scriptlets of different registrations have
+  no fixed order between them any more; a new common ending is a line in `SCRIPTLET_COMMON_ENDINGS`.
+- **Bug fix: the scriptlet fallback works again.** When Chrome refuses a registration, all scriptlets go to the single
+  all-sites registration. The guard looked for ids that no longer exist since 10.7.4, so it never fired.
 
 **tools 3.0.37:** checks and tests for the points above.
 

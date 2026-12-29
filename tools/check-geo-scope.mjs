@@ -17,6 +17,7 @@ import path from 'path';
 import { OUT_OF_SCOPE_CCTLDS, isTLDKept } from './build/tld-scope.mjs';
 import { applyGeoScopeToNetworkRule } from './build/list-parser.mjs';
 import { decodeDispatchSource } from './build/scriptlet-dispatch-layout.mjs';
+import { scriptletDataOf } from './build/scriptlet-split.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -81,9 +82,11 @@ function checkShipped() {
             for ( const h of JSON.parse(fs.readFileSync(full, 'utf8')).hostnames ?? [] ) {
                 if ( outOfScope(h) ) { leaks.push(`${name}: hostname ${h}`); }
             }
-        } else if ( name.endsWith('-scriptlets.js') ) {
+        } else if ( name.endsWith('.js') ) {
+            const data = scriptletDataOf(name, fs.readFileSync(full, 'utf8'));
+            if ( data === null ) { continue; }
             files++;
-            for ( const h of decodeDispatchSource(fs.readFileSync(full, 'utf8')).hostnames ) {
+            for ( const h of decodeDispatchSource(data.dataText, data.libGlobal).hostnames ) {
                 if ( outOfScope(h) ) { leaks.push(`${name}: hostname ${h}`); }
             }
         }

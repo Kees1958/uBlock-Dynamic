@@ -29,14 +29,10 @@
  * All other modules that need content scripts registered must go through here.
  *
  * Five namespaced registration groups, each with its own prefix/id and lifecycle:
- *   ag-scriptlets-*      MAIN world     — (10.6.0) one SITES registration PER enabled list
- *                                        (`ag-scriptlets-sites-<ruleset id>`, scoped to only that
- *                                        list's own sites — a site named by one list no longer also
- *                                        receives every other enabled list's scriptlet bytes), plus
- *                                        ONE shared ENTITY registration (`ag-scriptlets-entity`, the
- *                                        "name.*" rules no match pattern can express) and a single
- *                                        `ag-scriptlets-main` all-sites fallback the GUARD below falls
- *                                        back to if a per-list registration is ever refused
+ *   ag-scriptlets-*      MAIN world     — `…sites` (site rules, on the sites the lists name), `…rare-<name>` (a rare
+ *                                        scriptlet, on its sites), `…entity` ("name.*" rules, every page), `…heavy-<name>`
+ *                                        and `…heavy-_rest` (large functions few "name.*" rules use), or, when one is
+ *                                        refused, the single `…main` with every file on all sites
  *                                        (js/data/scriptlet-library.js, js/util/scriptlet-site-scope.js)
  *   ag-cosmetic-*        ISOLATED world — pre-compiled per-ruleset cosmetic CSS files
  *   sec-*                MAIN world     — security toggle scriptlets (inline code)
@@ -55,7 +51,7 @@
  *                                       ubol-autodeny groups (each via its own
  *                                       existing-vs-wanted diff — no blanket
  *                                       wipe; see OPTIMIZE.md 1.1)
- *   registerScriptletContentScripts() — registers/updates the ag-scriptlets-* group (per-list SITES + shared ENTITY)
+ *   registerScriptletContentScripts() — registers/updates the ag-scriptlets-* group (js/data/scriptlet-library.js)
  *   catchUpAlreadyOpenTabsForScriptlets() — (10.6.0, fix #5) one-time imperative
  *                                       injection of the combined scriptlet files into
  *                                       already-open http(s) tabs, called only at a
@@ -174,8 +170,11 @@ import {
 } from '../data/cookie-notice-sets.js';
 import { registerToolbarIconToggler } from './action.js';
 import { createLock } from '../util/async-lock.js';
-import { SCRIPTLET_LIBRARY_FILE, SCRIPTLET_LIBRARY_END_FILE, SCRIPTLET_LIBRARY_ENTITY_FILE, SCRIPTLET_SITES_FILE } from '../data/scriptlet-library.js';
-import { buildScriptletScopes, directiveUpdate } from '../util/scriptlet-site-scope.js';
+import {
+    SCRIPTLET_COMMON_ENDINGS, SCRIPTLET_LIBRARY_END_FILE, SCRIPTLET_LIBRARY_ENTITY_END_FILE, SCRIPTLET_LIBRARY_ENTITY_FILE,
+    SCRIPTLET_LIBRARY_FILE, SCRIPTLET_SITES_FILE,
+} from '../data/scriptlet-library.js';
+import { buildScriptletScope, directiveUpdate, entityHosts, sitePattern } from '../util/scriptlet-site-scope.js';
 import { catchExpected, EXPECTED_ERRORS } from '../data/expected-errors.js';
 
 /******************************************************************************/
@@ -300,8 +299,7 @@ const SCRIPTLET_CS_PREFIX = 'ag-scriptlets-';
 // every scriptlet function; those older ids are still matched by SCRIPTLET_CS_PREFIX, so the first registration
 // pass after an update unregisters them too.
 const SCRIPTLET_CS_ID = `${SCRIPTLET_CS_PREFIX}main`;
-// The one shared ENTITY registration (every page not named by the SITES registration below — the "name.*" rules,
-// which no match pattern can express). See js/data/scriptlet-library.js, js/util/scriptlet-site-scope.js.
+// The one shared ENTITY registration ("name.*" rules, every page). See js/data/scriptlet-library.js for all of these.
 // (10.6.0–10.7.3 per-list ids `${SCRIPTLET_CS_PREFIX}sites-<ruleset id>` share SCRIPTLET_CS_PREFIX, so the first
 // registration pass after the update unregisters them.)
 const SCRIPTLET_ENTITY_CS_ID = `${SCRIPTLET_CS_PREFIX}entity`;
@@ -314,6 +312,11 @@ const SCRIPTLET_ENTITY_CS_ID = `${SCRIPTLET_CS_PREFIX}entity`;
 // Cost, measured (owner's decision, Occam): a scriptlet site now also compiles the other lists' data files, ~8-11 ms
 // per page load on those sites only; nothing changes anywhere else.
 const SCRIPTLET_SITES_CS_ID = `${SCRIPTLET_CS_PREFIX}sites`;
+// (11.4.0) One registration per rare scriptlet (site rules) and per heavy one ("name.*" rules on the common endings), and
+// one for the heavy rules on every other ending. A scriptlet name never contains the "rest" id's leading "_".
+const SCRIPTLET_RARE_CS_PREFIX = `${SCRIPTLET_CS_PREFIX}rare-`;
+const SCRIPTLET_HEAVY_CS_PREFIX = `${SCRIPTLET_CS_PREFIX}heavy-`;
+const SCRIPTLET_HEAVY_REST_CS_ID = `${SCRIPTLET_HEAVY_CS_PREFIX}_rest`;
 
 // (10.5.6) Parsed rulesets/scriptlet-sites.json ({ list id: [site, ...] }) — same lifetime and reasoning as
 // scriptletFilesCache below (static per version, reloaded once after a worker restart). null = could not be read:
@@ -388,19 +391,37 @@ const ALWAYS_ON_RULESETS = new Set([
 // respect to its inputs — scriptletFiles/enabledRulesets/bypassAlwaysOnIds in, a plain data shape out; no I/O, no
 // browser.* calls, so it is safe to call from any context that already has those three values in hand.
 function getWantedScriptletEntries(scriptletFiles, enabledRulesets, bypassAlwaysOnIds) {
-    const wanted = [];
-    const allSiteKeys = [], entityFiles = [];
+    const siteKeys = [], siteFiles = [], entityFiles = [];
+    const rareByName = new Map(), heavyByName = new Map();   // scriptlet name -> its entries of the wanted lists
+    let listCount = 0;
     let sitesComplete = scriptletSitesCache !== null;
-    for ( const { id, file, entityFile } of scriptletFiles ) {
+    function addEntries(byName, entries) {
+        for ( const entry of entries ?? [] ) {
+            if ( byName.has(entry.name) === false ) { byName.set(entry.name, []); }
+            byName.get(entry.name).push(entry);
+        }
+    }
+    for ( const { id, file, entityFile, rare, heavy } of scriptletFiles ) {
         const treatAsAlwaysOn = ALWAYS_ON_RULESETS.has(id) && !bypassAlwaysOnIds?.has(id);
         if ( !treatAsAlwaysOn && !enabledRulesets.has(id) ) { continue; }
-        const sites = scriptletSitesCache?.[id];
-        if ( !Array.isArray(sites) ) { sitesComplete = false; }
-        wanted.push({ id, file, sites: Array.isArray(sites) ? sites : [] });
-        if ( Array.isArray(sites) ) { allSiteKeys.push(...sites); }
+        listCount++;
+        if ( file ) {
+            const sites = scriptletSitesCache?.[id];
+            if ( Array.isArray(sites) ) { siteKeys.push(...sites); } else { sitesComplete = false; }
+            siteFiles.push(`/${file}`);
+        }
         if ( entityFile ) { entityFiles.push(`/${entityFile}`); }
+        addEntries(rareByName, rare);
+        addEntries(heavyByName, heavy);
     }
-    return { wanted, allSiteKeys, entityFiles, sitesComplete };
+    function filesOf(byName) { return [ ...byName.values() ].flat().map(entry => `/${entry.file}`); }
+    // Each group in the order Chrome must run it: library, data, end. Empty when no wanted list needs it.
+    const siteBundle = siteFiles.length === 0 ? [] : [ `/${SCRIPTLET_LIBRARY_FILE}`, ...siteFiles, `/${SCRIPTLET_LIBRARY_END_FILE}` ];
+    const entityBundle = entityFiles.length === 0 ? [] : [ `/${SCRIPTLET_LIBRARY_ENTITY_FILE}`, ...entityFiles, `/${SCRIPTLET_LIBRARY_ENTITY_END_FILE}` ];
+    return {
+        listCount, siteKeys, sitesComplete, siteBundle, entityBundle, rareByName, heavyByName, heavyFiles: filesOf(heavyByName),
+        allFiles: [ ...siteBundle, ...filesOf(rareByName), ...entityBundle, ...filesOf(heavyByName) ],
+    };
 }
 
 export async function registerScriptletContentScripts(bypassAlwaysOnIds) {
@@ -453,48 +474,34 @@ async function registerScriptletContentScriptsImpl(precomputedScope, bypassAlway
         }
     }
 
-    // (10.7.4) ONE combined SITES registration again (the 10.5.6 shape) — see SCRIPTLET_SITES_CS_ID for why the
-    // 10.6.0 per-list split was reverted. ENTITY stays ONE combined registration (union of every list's entity files).
-    const { wanted, allSiteKeys, entityFiles, sitesComplete } = getWantedScriptletEntries(scriptletFiles, enabledRulesets, bypassAlwaysOnIds);
-    const base = { ...SCRIPTLET_INJECTION };
-    function withExcludes(directive, excludeMatches) {
-        if ( excludeMatches.length > 0 ) { directive.excludeMatches = excludeMatches; }
-        return directive;
-    }
-    // The single all-sites registration (10.5.5/10.5.6 shape): the fallback whenever the split cannot be built or
-    // Chrome refuses part of it (GUARD below).
-    const dataFiles = wanted.map(w => `/${w.file}`);
-    const allSitesDirective = dataFiles.length === 0 ? null : withExcludes({
-        id: SCRIPTLET_CS_ID, ...base,
-        js: [ `/${SCRIPTLET_LIBRARY_FILE}`, ...dataFiles, `/${SCRIPTLET_LIBRARY_END_FILE}` ],
-        matches: siteModeMatches,
-    }, siteModeExcludes);
+    const W = getWantedScriptletEntries(scriptletFiles, enabledRulesets, bypassAlwaysOnIds);
+    const siteMode = { matches: siteModeMatches, excludeMatches: siteModeExcludes, allowedHosts: siteModeScope.allowedHosts ?? null };
+    const everywhere = { matches: siteModeMatches, excludeMatches: siteModeExcludes };
     const toRegister = [];
-    if ( wanted.length > 0 && sitesComplete ) {
-        const siteModeForScopes = { matches: siteModeMatches, excludeMatches: siteModeExcludes, allowedHosts: siteModeScope.allowedHosts ?? null };
-        // One call over the union of every wanted list's sites: SITES matches it, ENTITY excludes it, so the two stay
-        // mutually exclusive everywhere (same guarantee as 10.5.6) — every page gets at most ONE library + end pair.
-        const combined = buildScriptletScopes(allSiteKeys, siteModeForScopes);
-        if ( entityFiles.length > 0 ) {
-            toRegister.push(withExcludes({
-                id: SCRIPTLET_ENTITY_CS_ID, ...base,
-                js: [ `/${SCRIPTLET_LIBRARY_ENTITY_FILE}`, ...entityFiles, `/${SCRIPTLET_LIBRARY_END_FILE}` ],
-                matches: combined.entity.matches,
-            }, combined.entity.excludeMatches));
+    function add(id, js, scope) {
+        if ( js.length === 0 || scope.matches.length === 0 ) { return; }
+        const directive = { ...SCRIPTLET_INJECTION, id, js, matches: scope.matches };
+        if ( scope.excludeMatches.length > 0 ) { directive.excludeMatches = scope.excludeMatches; }
+        toRegister.push(directive);
+    }
+    function filesOf(entries) { return entries.map(entry => `/${entry.file}`); }
+    if ( W.sitesComplete ) {
+        // (10.7.4) ONE combined SITES registration — see SCRIPTLET_SITES_CS_ID for why the 10.6.0 per-list split was reverted.
+        add(SCRIPTLET_SITES_CS_ID, W.siteBundle, buildScriptletScope(W.siteKeys, siteMode));
+        for ( const [ name, entries ] of W.rareByName ) {
+            add(`${SCRIPTLET_RARE_CS_PREFIX}${name}`, filesOf(entries), buildScriptletScope(entries.flatMap(e => e.sites), siteMode));
         }
-        // The ONE SITES directive: only the data files of lists that name at least one site (a list with only
-        // entity rules has nothing to do here).
-        const siteDataFiles = wanted.filter(w => w.sites.length > 0).map(w => `/${w.file}`);
-        if ( siteDataFiles.length > 0 && combined.sites.matches.length > 0 ) {
-            toRegister.push(withExcludes({
-                id: SCRIPTLET_SITES_CS_ID, ...base,
-                js: [ `/${SCRIPTLET_LIBRARY_FILE}`, ...siteDataFiles, `/${SCRIPTLET_LIBRARY_END_FILE}` ],
-                matches: combined.sites.matches,
-            }, combined.sites.excludeMatches));
+        add(SCRIPTLET_ENTITY_CS_ID, W.entityBundle, everywhere);
+        for ( const [ name, entries ] of W.heavyByName ) {
+            const hosts = entityHosts(entries.flatMap(e => e.keys), SCRIPTLET_COMMON_ENDINGS);
+            add(`${SCRIPTLET_HEAVY_CS_PREFIX}${name}`, filesOf(entries), buildScriptletScope(hosts, siteMode));
         }
-    } else if ( allSitesDirective !== null ) {
+        add(SCRIPTLET_HEAVY_REST_CS_ID, W.heavyFiles, {
+            matches: siteModeMatches, excludeMatches: [ ...siteModeExcludes, ...SCRIPTLET_COMMON_ENDINGS.map(sitePattern) ],
+        });
+    } else if ( W.listCount > 0 ) {
         console.error('[uBlock-Dynamic] scriptlets: site list unavailable — using the all-sites registration');
-        toRegister.push(allSitesDirective);
+        add(SCRIPTLET_CS_ID, W.allFiles, everywhere);
     }
 
     // Every registration of this group, by prefix — includes the per-list ids of an install updated from
@@ -525,23 +532,21 @@ async function registerScriptletContentScriptsImpl(precomputedScope, bypassAlway
         registerErrorLabel: '[uBlock-Dynamic] registerContentScripts:',
     });
 
-    // GUARD (never less protection): if Chrome refused ANY of the per-list SITES registrations (e.g. a pattern it
-    // rejects), fall back to the single all-sites registration — never leave only SOME lists' SITES data applied
-    // while others silently lost theirs.
-    const wantedSitesIds = toRegister
-        .filter(d => d.id.startsWith(`${SCRIPTLET_CS_PREFIX}sites-`))
-        .map(d => d.id);
-    if ( allSitesDirective !== null && wantedSitesIds.length > 0 ) {
-        const after = await browser.scripting.getRegisteredContentScripts({ ids: wantedSitesIds }).catch(catchExpected('read registered scriptlet content scripts', [], []));
-        if ( after.length < wantedSitesIds.length ) {
-            console.error('[uBlock-Dynamic] scriptlets: a per-list site registration was refused — using the all-sites registration');
-            await browser.scripting.unregisterContentScripts({ ids: [ SCRIPTLET_ENTITY_CS_ID, ...wantedSitesIds ] }).catch(catchExpected('unregister scriptlet entity/site content scripts', [ EXPECTED_ERRORS.SCRIPT_NOT_REGISTERED ]));
-            await registerOrUpdateContentScripts([ allSitesDirective ], new Map(), {
-                updateErrorLabel: '[uBlock-Dynamic] updateContentScripts:',
-                registerErrorLabel: '[uBlock-Dynamic] registerContentScripts:',
-            });
-        }
+    // GUARD (never less protection): if Chrome refused ANY of them (e.g. a pattern it rejects), fall back to the single
+    // all-sites registration of every file — never leave only a part of the scriptlets applied. (11.4.0) It looked for the
+    // per-list ids of 10.6.0, which no longer exist since 10.7.4, so it never fired.
+    const registeredNow = await browser.scripting.getRegisteredContentScripts({ ids: [ ...wantedIds ] }).catch(catchExpected('read registered scriptlet content scripts', [], []));
+    if ( wantedIds.has(SCRIPTLET_CS_ID) || registeredNow.length === wantedIds.size ) { return; }
+    console.error('[uBlock-Dynamic] scriptlets: a registration was refused — using the all-sites registration');
+    if ( registeredNow.length > 0 ) {
+        await browser.scripting.unregisterContentScripts({ ids: registeredNow.map(d => d.id) }).catch(catchExpected('unregister scriptlet content scripts', [ EXPECTED_ERRORS.SCRIPT_NOT_REGISTERED ]));
     }
+    toRegister.length = 0;
+    add(SCRIPTLET_CS_ID, W.allFiles, everywhere);
+    await registerOrUpdateContentScripts(toRegister, new Map(), {
+        updateErrorLabel: '[uBlock-Dynamic] updateContentScripts:',
+        registerErrorLabel: '[uBlock-Dynamic] registerContentScripts:',
+    });
 }
 
 /******************************************************************************/
@@ -553,7 +558,7 @@ async function registerScriptletContentScriptsImpl(precomputedScope, bypassAlway
 // tabs" pass for its own content scripts after a restart — approved for this project as fix #5.
 //
 // Deliberately coarser-grained than the declarative registration above, for this ONE-TIME pass only: rather than
-// replicating the per-list SITES/ENTITY split (which needs the full siteModeScope plus buildScriptletScopes()
+// replicating the split over registrations (which needs the full siteModeScope plus buildScriptletScope()
 // hostname-pattern matching this module already does for registration), this injects the SAME combined "every
 // wanted list's files" shape into each eligible tab via chrome.scripting.executeScript() with an explicit
 // tabId. Targeting a tab directly bypasses Chrome's own match-pattern evaluation entirely — the extension names
@@ -591,10 +596,8 @@ export async function catchUpAlreadyOpenTabsForScriptlets() {
     // bypassAlwaysOnIds is intentionally omitted (undefined) here: this pass runs only at a genuine
     // restart/install, when there is no in-flight ruleset-toggle override to honor — the same two situations
     // ALWAYS_ON_RULESETS's own comment describes as needing the plain always-on treatment.
-    const { wanted } = getWantedScriptletEntries(scriptletFiles, enabledRulesets, undefined);
-    const dataFiles = wanted.map(w => `/${w.file}`);
-    if ( dataFiles.length === 0 ) { return; }
-    const files = [ `/${SCRIPTLET_LIBRARY_FILE}`, ...dataFiles, `/${SCRIPTLET_LIBRARY_END_FILE}` ];
+    const { allFiles: files } = getWantedScriptletEntries(scriptletFiles, enabledRulesets, undefined);
+    if ( files.length === 0 ) { return; }
 
     // Query scoped to http(s) only (GUARD: never attempt injection into chrome://, the Web Store, or other
     // pages executeScript cannot reach at all) — same scheme restriction mode-routes.js's sibling
@@ -950,7 +953,7 @@ async function registerCookieClickerContentScriptsImpl(precomputedScope) {
     const siteModeScope = precomputedScope ?? await buildSiteModeMatchScope();
     // The hosts that have a rule, limited to the sites where filtering is on — the scriptlet SITES registration's own
     // intersection (js/util/scriptlet-site-scope.js), which also covers "filtering on for some sites only".
-    const { matches, excludeMatches } = buildScriptletScopes(await getCookieClickerFrameHosts(), siteModeScope).sites;
+    const { matches, excludeMatches } = buildScriptletScope(await getCookieClickerFrameHosts(), siteModeScope);
 
     // RELEASE guard: nowhere to inject into — unregister rather than leave a script behind.
     if ( matches.length === 0 ) {
@@ -1137,7 +1140,7 @@ async function cookieNoticeDirectives(modeFiles, siteModeScope, ruleSitePatterns
     const sites = await readCookieNoticeSites();
     const directives = [];
     function scoped(siteKeys) {
-        const { matches, excludeMatches } = buildScriptletScopes(siteKeys, siteModeScope).sites;
+        const { matches, excludeMatches } = buildScriptletScope(siteKeys, siteModeScope);
         if ( matches.length === 0 ) { return null; }
         const all = [ ...excludeMatches, ...ruleSitePatterns ];
         return all.length > 0 ? { matches, excludeMatches: all } : { matches };
