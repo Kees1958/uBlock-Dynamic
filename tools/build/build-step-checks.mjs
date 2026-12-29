@@ -86,7 +86,7 @@ export async function checkWriteScriptletFiles(ctx) {
         if ( entry.file !== undefined && await fileExists(entry.file) === false ) { return `registered scriptlet file missing: ${entry.file}`; }
         if ( entry.entityFile !== undefined && await fileExists(entry.entityFile) === false ) { return `registered "name.*" scriptlet file missing: ${entry.entityFile}`; }
     }
-    for ( const { file } of entries.flatMap(e => [ ...(e.rare ?? []), ...(e.heavy ?? []) ]) ) {   // (11.4.0)
+    for ( const { file } of entries.flatMap(e => [ ...(e.rare ?? []), ...(e.heavy ?? []) ]) ) {   // (11.4.1)
         if ( await fileExists(file) === false ) { return `registered scriptlet file missing: ${file}`; }
     }
     // (10.5.6) Every list has its site list (the SITES registration's matches come from it).

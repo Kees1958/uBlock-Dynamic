@@ -69,7 +69,7 @@ startsSandboxEditor();
 // loadContent() — see js/ui/filter-editor.js) — never a raw DOM write to
 // the CodeMirror container, which would desync the editor's own internal
 // view state from what's actually rendered.
-// (11.4.0) Rules that are already in the box are skipped (js/util/merge-imported-rules.js).
+// (11.4.1) Rules that are already in the box are skipped (js/util/merge-imported-rules.js).
 /******************************************************************************/
 
 const elSandboxIoStatus = qs$('#sandboxIoStatus');

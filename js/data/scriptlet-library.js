@@ -9,13 +9,13 @@
  *
  * Which registration runs where (tools/build/scriptlet-split.mjs divides the rules; every rule is in exactly one of them):
  *   SITES  — site rules, on the sites the lists name (SCRIPTLET_SITES_FILE): shared library + every enabled list's data + end.
- *   RARE   — (11.4.0) site rules of a scriptlet that only few sites use: one registration per scriptlet, on those sites, with
+ *   RARE   — (11.4.1) site rules of a scriptlet that only few sites use: one registration per scriptlet, on those sites, with
  *            self-contained files (one function + the list's rows + clean-up).
- *   ENTITY — "name.*" rules (any TLD), which no match pattern can express: on every page. (11.4.0) So it is kept light: its own
+ *   ENTITY — "name.*" rules (any TLD), which no match pattern can express: on every page. (11.4.1) So it is kept light: its own
  *            small library, without the large functions that only a few of these rules call, and no longer an exclude list of
  *            every site of SITES (16,000 patterns that Chrome compared on every page). Its own page global and end file, as it
  *            now runs on the same page as SITES and Chrome runs a file only once per page.
- *   HEAVY  — (11.4.0) the "name.*" rules that call such a large function. For the common endings the addresses are written
+ *   HEAVY  — (11.4.1) the "name.*" rules that call such a large function. For the common endings the addresses are written
  *            out (name.com, name.nl …), one registration per scriptlet. Pages with any other ending get all of these files
  *            through one registration (HEAVY-REST), so no address is missed.
  *
@@ -54,7 +54,7 @@ export const SCRIPTLET_HEAVY_FILE_MARK = '-scriptlet-heavy-';
 // Generated: { "<list id>": [ "<site>", ... ] } — every site key of each list's `file`: where SITES runs.
 export const SCRIPTLET_SITES_FILE = 'rulesets/scriptlet-sites.json';
 
-// (11.4.0) Last label of the addresses most visits go to. HEAVY writes a "name.*" rule out for each of these; a page with
+// (11.4.1) Last label of the addresses most visits go to. HEAVY writes a "name.*" rule out for each of these; a page with
 // any other ending gets HEAVY-REST. A longer list makes unusual endings faster and every page a little slower (more patterns).
 export const SCRIPTLET_COMMON_ENDINGS = Object.freeze([
     // generic

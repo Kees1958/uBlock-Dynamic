@@ -262,7 +262,7 @@ function checkShippedData() {
     const report = [];
     const dir = path.join(ROOT, 'rulesets');
     for ( const file of fs.readdirSync(dir).filter(f => f.endsWith('.js')).sort() ) {
-        const data = scriptletDataOf(file, fs.readFileSync(path.join(dir, file), 'utf8'));   // rare files too (11.4.0)
+        const data = scriptletDataOf(file, fs.readFileSync(path.join(dir, file), 'utf8'));   // rare files too (11.4.1)
         if ( data === null ) { continue; }
         const { id } = data;
         const urls = urlOf.get(id) ?? '';

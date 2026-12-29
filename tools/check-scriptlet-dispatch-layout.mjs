@@ -197,7 +197,7 @@ function checkShipped(violations, calledNames) {
     let scanned = 0;
     if ( fs.existsSync(dir) === false ) { return scanned; }
     for ( const name of fs.readdirSync(dir).sort() ) {
-        // (11.4.0) Also the self-contained rare files; scriptletDataOf() throws when one does not publish exactly what it calls.
+        // (11.4.1) Also the self-contained rare files; scriptletDataOf() throws when one does not publish exactly what it calls.
         let decoded, data;
         try {
             data = scriptletDataOf(name, name.endsWith('.js') ? fs.readFileSync(path.join(dir, name), 'utf8') : '');

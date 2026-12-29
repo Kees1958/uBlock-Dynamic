@@ -1,5 +1,5 @@
 // ── merge-imported-rules.js ──────────────────────────────────────────────────
-// (11.4.0, owner 2026-12-29) Import ABP rules, "Import rules" (a file): adds only what is not in the box yet. Until then
+// (11.4.1, owner 2026-12-29) Import ABP rules, "Import rules" (a file): adds only what is not in the box yet. Until then
 // importing the same file twice doubled every rule.
 //
 // Public interface:

@@ -312,7 +312,7 @@ const SCRIPTLET_ENTITY_CS_ID = `${SCRIPTLET_CS_PREFIX}entity`;
 // Cost, measured (owner's decision, Occam): a scriptlet site now also compiles the other lists' data files, ~8-11 ms
 // per page load on those sites only; nothing changes anywhere else.
 const SCRIPTLET_SITES_CS_ID = `${SCRIPTLET_CS_PREFIX}sites`;
-// (11.4.0) One registration per rare scriptlet (site rules) and per heavy one ("name.*" rules on the common endings), and
+// (11.4.1) One registration per rare scriptlet (site rules) and per heavy one ("name.*" rules on the common endings), and
 // one for the heavy rules on every other ending. A scriptlet name never contains the "rest" id's leading "_".
 const SCRIPTLET_RARE_CS_PREFIX = `${SCRIPTLET_CS_PREFIX}rare-`;
 const SCRIPTLET_HEAVY_CS_PREFIX = `${SCRIPTLET_CS_PREFIX}heavy-`;
@@ -533,7 +533,7 @@ async function registerScriptletContentScriptsImpl(precomputedScope, bypassAlway
     });
 
     // GUARD (never less protection): if Chrome refused ANY of them (e.g. a pattern it rejects), fall back to the single
-    // all-sites registration of every file — never leave only a part of the scriptlets applied. (11.4.0) It looked for the
+    // all-sites registration of every file — never leave only a part of the scriptlets applied. (11.4.1) It looked for the
     // per-list ids of 10.6.0, which no longer exist since 10.7.4, so it never fired.
     const registeredNow = await browser.scripting.getRegisteredContentScripts({ ids: [ ...wantedIds ] }).catch(catchExpected('read registered scriptlet content scripts', [], []));
     if ( wantedIds.has(SCRIPTLET_CS_ID) || registeredNow.length === wantedIds.size ) { return; }

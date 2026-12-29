@@ -143,7 +143,7 @@ try {
     check('no session: annoyances scriptlets ARE registered (always-on default)', directiveFor('scriptlet', ANNOY) !== undefined);
     check('no session: annoyances hide rules ARE registered (always-on default)', directiveFor('cosmetic', ANNOY) !== undefined);
     check('no session: an ordinary list IS still registered (scriptlets)', directiveFor('scriptlet', ORDINARY) !== undefined);
-    // (11.4.0) js/data/scriptlet-library.js: ONE SITES registration with EVERY list's data file between ONE library and ONE end
+    // (11.4.1) js/data/scriptlet-library.js: ONE SITES registration with EVERY list's data file between ONE library and ONE end
     // file (10.6.0's one per list broke every site named by two lists: Chrome runs a file once per page), ONE ENTITY
     // registration in the same form with its OWN library and end file, and the self-contained rare and heavy files.
     const all = [ ...registered.values() ].filter(d => d.id.startsWith('ag-scriptlets-'));
@@ -209,7 +209,7 @@ try {
     check('re-enabled (no bypass): annoyances scriptlets registered again', directiveFor('scriptlet', ANNOY) !== undefined);
     check('re-enabled (no bypass): annoyances hide rules registered again', directiveFor('cosmetic', ANNOY) !== undefined);
 
-    // 6 — (11.4.0) Chrome refuses one registration: never a part of the scriptlets only, but the all-sites registration.
+    // 6 — (11.4.1) Chrome refuses one registration: never a part of the scriptlets only, but the all-sites registration.
     for ( const refused of [ 'ag-scriptlets-sites', 'ag-scriptlets-entity', all.find(d => d.id.startsWith('ag-scriptlets-rare-')).id ] ) {
         registered.clear();
         refusedIds.add(refused);

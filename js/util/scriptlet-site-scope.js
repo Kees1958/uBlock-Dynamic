@@ -7,14 +7,14 @@
  * fast as with no extension. Now Chrome itself decides, from match patterns, which pages get it:
  *   SITES  — the sites the lists name, each with its subdomains (also used per rare or heavy scriptlet);
  *   ENTITY — every page (the "name.*" rules, which no match pattern can express). Up to 11.3 "every other page": the
- *            exclude list of all SITES patterns cost more on every page than the light entity library does (11.4.0).
+ *            exclude list of all SITES patterns cost more on every page than the light entity library does (11.4.1).
  * See js/data/scriptlet-library.js for the files each registration carries.
  *
  * Public interface:
  *   sitePattern(host)                         — the one Chrome match pattern for a site and its subdomains
  *   topLevelSites(keys)                       — the keys that are not a subdomain of another key (fewer patterns)
  *   buildScriptletScope(siteKeys, siteMode)   — { matches, excludeMatches } of a registration limited to these sites
- *   entityHosts(entityKeys, endings)          — (11.4.0) "name.*" keys written out for a list of endings
+ *   entityHosts(entityKeys, endings)          — (11.4.1) "name.*" keys written out for a list of endings
  *   directiveUpdate(existing, wanted)         — the fields of `wanted` that differ from the registered script,
  *                                               or null when nothing differs (skip the call)
  * Dependencies: none. Pure functions: everything is allocated inside the call, nothing is kept.
@@ -79,7 +79,7 @@ export function buildScriptletScope(siteKeys, siteMode) {
     return { matches: siteMatches, excludeMatches: [ ...siteModeExcludes ] };
 }
 
-// (11.4.0) The addresses of "name.*" keys for the given endings: "name.com", "name.nl" … (their patterns include subdomains).
+// (11.4.1) The addresses of "name.*" keys for the given endings: "name.com", "name.nl" … (their patterns include subdomains).
 // A plain site among the keys (tools/build/scriptlet-split.mjs puts a few there) counts when it has one of these endings.
 export function entityHosts(keys, endings) {
     return keys.flatMap(key => {

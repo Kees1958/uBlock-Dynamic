@@ -163,7 +163,7 @@ try {
     check('…is file-based (files, not func) — never re-parses the dispatch module\'s function bodies for this pass', Array.isArray(call1?.files));
     const { SCRIPTLET_LIBRARY_FILE, SCRIPTLET_LIBRARY_END_FILE } = await import(path.join(ROOT, 'js/data/scriptlet-library.js'));
     check('…files start with the shared scriptlet library file', call1?.files?.[0] === `/${SCRIPTLET_LIBRARY_FILE}`);
-    // (11.4.0) After the shared group: the rare files, the "name.*" group and the heavy files of the same lists.
+    // (11.4.1) After the shared group: the rare files, the "name.*" group and the heavy files of the same lists.
     const inCall = scriptletFiles.filter(f => call1?.files?.includes(`/${f.file}`));
     const others = inCall.flatMap(f => [ f.entityFile, ...(f.rare ?? []).map(r => r.file), ...(f.heavy ?? []).map(h => h.file) ]).filter(Boolean).map(f => `/${f}`);
     check('…then every other scriptlet file of the same lists', call1?.files?.indexOf(`/${SCRIPTLET_LIBRARY_END_FILE}`) === inCall.length + 1 &&

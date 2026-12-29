@@ -554,7 +554,7 @@ await run('49. C41 — CRUD for every data element, Initiate-Perform-End for eve
 // negative tests, and a decode + dead-key + run check of every shipped file.
 await run('50. Scriptlet dispatch layout — equivalence, guards, shipped files', () => {
     execFileSync(process.execPath, [ 'tools/check-scriptlet-dispatch-layout.mjs' ], { stdio: 'inherit', cwd: ROOT });
-    // (11.4.0) Division over files and registrations: every page still runs exactly the lists' rules, each once.
+    // (11.4.1) Division over files and registrations: every page still runs exactly the lists' rules, each once.
     execFileSync(process.execPath, [ 'tools/test-scriptlet-split.mjs' ], { stdio: 'inherit', cwd: ROOT });
 });
 

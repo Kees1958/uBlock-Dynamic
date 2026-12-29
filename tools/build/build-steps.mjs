@@ -953,7 +953,7 @@ export async function stepScriptletExceptions(ctx) {
 function scriptletFilesOf(entry) {
     return [ entry.file, entry.entityFile, ...(entry.rare ?? []).map(r => r.file), ...(entry.heavy ?? []).map(h => h.file) ].filter(Boolean);
 }
-// (11.4.0) A carried-over list's full data file, joined from all its shipped files (scriptlet-split.mjs).
+// (11.4.1) A carried-over list's full data file, joined from all its shipped files (scriptlet-split.mjs).
 async function readCarriedOverScriptletText(entry) {
     const parts = await Promise.all(scriptletFilesOf(entry).map(async file =>
         scriptletDataOf(path.basename(file), await fs.readFile(path.join(ROOT, file), 'utf8'))));
@@ -969,7 +969,7 @@ async function readCarriedOverScriptletNames(entry) {
     }
 }
 
-// (11.4.0) Divides every list's full data file (fullTexts: list id -> text) over the files Chrome loads
+// (11.4.1) Divides every list's full data file (fullTexts: list id -> text) over the files Chrome loads
 // (tools/build/scriptlet-split.mjs) and writes them, with both libraries and the site list. Returns the registry entries.
 export async function writeSplitScriptlets(fullTexts, libraryEntries) {
     const bodies = new Map(libraryEntries);

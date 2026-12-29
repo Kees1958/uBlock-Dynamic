@@ -4,6 +4,12 @@ Short, per-release summary of what changed — no implementation detail.
 Lives in the project's docs (since 10.1.4 it is no longer shipped inside the
 extension). The full technical account is CHANGELOG_HISTORY.md.
 
+## 11.4.1
+- **Pages start faster.** uBD now puts much less code into each page: large fixes that few sites need are loaded on those
+  sites only. No rule was dropped.
+- **Importing an ABP file skips rules you already have.** Importing the same file twice doubled every rule.
+- **Scriptlets fall back to all sites again when Chrome refuses a part of them.** This had not worked since 10.7.4.
+
 ## 11.4.0
 - **New DNR tracking filter window.** It now counts what the page really requested and shows what loaded and what was
   blocked, as Chrome reports it. The old window guessed from the filter lists and was sometimes wrong.
@@ -13,9 +19,6 @@ extension). The full technical account is CHANGELOG_HISTORY.md.
 - **Yellow name:** blocked by another extension or a DNS filter, or not reachable. Allowing it won't help.
 - **"!!!"** marks domains many pages need. The break risk column, the show blocked/allowed switch and the buttons per risk
   are gone. Older rules for scripts and frames only keep working and show as a half-filled button.
-- **Importing an ABP file skips rules you already have.** Importing the same file twice doubled every rule.
-- **Pages start faster.** uBD now puts much less code into each page: large fixes that few sites need are loaded on those
-  sites only. No rule was dropped.
 - **Element picker better hidden from web pages.**
 - **Cookie consent clicker only runs where it has a rule**, no longer in every frame of every page.
 - **Saving a click rule removes the blocks uBD once saved against that site's cookie banner**, so there is something to click.

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // ── tools/test-scriptlet-split.mjs ────────────────────────────────────────────────────
-// The division of the scriptlet rules over files and registrations (11.4.0; tools/build/scriptlet-split.mjs,
+// The division of the scriptlet rules over files and registrations (11.4.1; tools/build/scriptlet-split.mjs,
 // js/core/scripting-manager.js — the registrations come from the REAL registration code, on a stand-in browser):
 //   1. on every page all registrations together run exactly the rules of the enabled lists, each once: every site the lists
 //      name, its "www." form, "name.*" rules on common, uncommon and unknown endings, filtering switched off for a site,

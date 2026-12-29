@@ -550,7 +550,7 @@ explicit enough yet.
 
 ---
 
-## Scriptlets — shared libraries, data files, and only what a page can use (11.4.0)
+## Scriptlets — shared libraries, data files, and only what a page can use (11.4.1)
 
 Library + data + end file is the form of uBlock Origin Lite's `scriptlet-begin.js` / `scriptlet-end.js` (C21), not reinvented.
 Constants, page globals and WHICH FILE RUNS WHERE: `js/data/scriptlet-library.js` (read by both the runtime and the build).
