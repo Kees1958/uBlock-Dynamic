@@ -14,7 +14,7 @@ import { pathToFileURL } from 'url';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const EXT_ORIGIN = 'chrome-extension://abcdefghijklmnop';
 const EXT_ID = 'abcdefghijklmnop';
-const SOURCE_DIRS = [ 'js', 'dashboard', 'popup', 'matrix', 'privacy' ];
+const SOURCE_DIRS = [ 'js', 'dashboard', 'popup', 'matrix', 'privacy', 'welcome' ];
 // js: [ ... ] / files: [ ... ] arrays in registerContentScripts() / executeScript() directives.
 const SCRIPT_LIST_RE = /\b(?:js|files)\s*:\s*\[([^\]]*)\]/g;
 const SCRIPT_PATH_RE = /['"`]\/?([\w./-]+\.js)['"`]/g;

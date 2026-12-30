@@ -11,7 +11,10 @@
 }
 
 :root {
-    --popup-min-width: 290px;
+    --popup-min-width: 320px;   /* (11.5.0) was 290px: room for the five words of the icon band */
+    --band-icon-size: 22px;     /* icon band: drawing size */
+    --band-word-size: 11px;     /* icon band: the word under the icon */
+    --band-disabled-opacity: 0.4;   /* icon band: a tool that cannot be used on this page */
     --action-radius: 6px;
 
     /* Site mode dot colours */
@@ -162,10 +165,9 @@ body.busy aside {
     display: none !important;
 }
 
+/* (11.5.0) No line of its own: .simpleMenu's top line follows directly (they showed as a double line). */
 #siteModeSelector {
-    border-bottom: 1px solid var(--surface-2);
     margin-bottom: 0.5em;
-    padding-bottom: 0.75em;
     }
 
 /* ── Action-button box (the site mode button; the Pause filtering button that shared it was removed in 11.1.8) ── */
@@ -257,15 +259,6 @@ body.busy aside {
     padding: 0.45em 0.5em 0.45em 0;
     unicode-bidi: embed;
 }
-.simpleMenu .menuItem.powerToolHidden {
-    /* (11.0.0) A power-tool line while "I am an advanced user" is off, or (11.1.8) while the power tools are closed;
-       also the "Show / Hide power tools" line itself for a simple user — js/data/power-tools.js, popup.js */
-    display: none;
-}
-/* (11.1.8) The open power-tool lines sit indented under their "Hide power tools" line. */
-.simpleMenu .menuItem.powerTool {
-    padding-inline-start: 1em;
-}
 .simpleMenu .menuItem:hover {
     background-color: color-mix(in srgb, var(--dashboard-happy-green) 16%, var(--surface-1));
     color: var(--dashboard-happy-green);
@@ -273,6 +266,58 @@ body.busy aside {
 
 .simpleMenu .menuItem:not(.enabled) {
     display: none;
+}
+
+/* (11.5.0) Both menu lines need a web page: elsewhere the empty menu would leave a stray line above the icon band. */
+:root:not(.isHTTP) .simpleMenu {
+    display: none;
+}
+
+/* ── Icon band (11.5.0): the four tools and Settings, equal widths ── */
+#toolBand {
+    border-top: 1px solid var(--surface-2);
+    display: grid;
+    gap: 2px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin-top: 0.2em;
+    padding-top: 0.6em;
+}
+.toolButton {
+    background: transparent;
+    border: 0;
+    border-radius: var(--action-radius);
+    color: var(--ink-1);
+    cursor: pointer;
+    flex-direction: column;
+    font-family: inherit;
+    font-size: var(--band-word-size);
+    gap: 3px;
+    padding: 6px 0;
+}
+.toolIcon {
+    fill: none;
+    height: var(--band-icon-size);
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.6;
+    width: var(--band-icon-size);
+}
+.toolIcon .dot {
+    stroke-width: 2.2;
+}
+.toolButton:not([disabled]):hover,
+.toolButton:focus-visible {
+    background-color: color-mix(in srgb, var(--dashboard-happy-green) 16%, var(--surface-1));
+}
+.toolButton:focus-visible {
+    outline: 2px solid var(--ink-1);
+    outline-offset: -2px;
+}
+.toolButton[disabled] {
+    background: transparent;
+    filter: none;
+    opacity: var(--band-disabled-opacity);
 }
 
 /* Mouse-driven devices — JS adds .desktop to :root */

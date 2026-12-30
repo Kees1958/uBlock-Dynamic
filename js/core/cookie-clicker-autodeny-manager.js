@@ -38,7 +38,7 @@
  *   getAutoDenyState()              — { active, untilMs: null, startedAtMs } | { active: false }
  *   startAutoDeny()                 — begin (or restart, e.g. after a new cookie-banner choice) the session
  *   clearAutoDenyOnBrowserStartup() — end it on a genuine browser launch (background.js then starts it again
- *                                     when Seamless surfing is on — always, unless an advanced user turned it off)
+ *                                     when Seamless surfing is on — always, unless the person turned it off)
  *   stopAutoDeny()                  — (11.0.0) the one full stop (session + pending picker resume)
  *   applySeamlessSwitch(enabled)    — (11.0.0) start if on and not running, stop if off (js/data/seamless-switch.js)
  *   retireTimedSession()            — one-time 10.7.1 step: make a pre-update timed session open-ended
@@ -219,7 +219,7 @@ export async function clearAutoDenyOnBrowserStartup() {
 
 // (11.0.0) The one full stop: ends the session through restoreNow() and releases a pending picker-resume (its storage
 // entry and fallback job), so a paused session cannot come back by itself. Used at browser start (above) and when an
-// advanced user turns Seamless surfing off (applySeamlessSwitch). Safe to call with no session (restoreNow guard).
+// person turns Seamless surfing off (applySeamlessSwitch). Safe to call with no session (restoreNow guard).
 export async function stopAutoDeny() {
     await restoreNow();
     await localRemove(PENDING_RESUME_STORAGE_KEY);   // RELEASE — 10.0.7 picker resume

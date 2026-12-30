@@ -76,6 +76,11 @@ the tab bar from it; HTML and popup text use `[data-ui-name]` placeholders (`js/
 A tab's `pane` key is a stored contract and never follows a label rename (Options keeps `security`). The
 one content-script copy (`worry-free-picker.js`) is guarded by `tools/check-ui-name-copies.mjs`.
 
+**Popup and welcome page (11.5.0).** Every user has every tool: the popup's icon band (`#toolBand`) and the right-click menu offer the
+same tools in the same order (`tools/test-popup-tools.mjs`). Tools that act on a web page are disabled elsewhere, never hidden. The welcome
+page (`welcome/`, opened by `js/core/welcome-page.js`) is for new installations only and has no setting of its own. The old "I am an
+advanced user" answer is a read-only record (`js/data/advanced-user-answer.js`).
+
 ## Why `scripting/`, `offscreen/`, `generated/`, `resources/` sit outside this model
 
 Four additional top-level folders exist under `js/` that are **not**

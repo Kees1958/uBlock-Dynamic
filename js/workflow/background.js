@@ -263,7 +263,6 @@ import {
     saveSecurityConfig,
     securityConfig,
 } from '../data/config.js';
-import { CONTEXT_MENU_TOOL_IDS, POWER_TOOLS_SETTING_KEY, arePowerToolsExpanded, arePowerToolsShown } from '../data/power-tools.js';
 
 import {
     DEFERRED_JOBS_ALARM_NAME,
@@ -326,7 +325,7 @@ import {
     MSG_AD_CLEANER_LAUNCH,
     MSG_AD_CLEANER_KEEP,
 } from '../data/message-types.js';
-import { AD_CLEANER_NAME, COOKIE_CLICKER_NAME, DNR_TRACKING_FILTER_NAME, FINGERPRINT_INSPECTOR_NAME } from '../data/ui-names.js';   // (11.0.0) right-click item titles
+import { AD_CLEANER_NAME, COOKIE_CLICKER_NAME, DNR_TRACKING_FILTER_NAME, ELEMENT_PICKER_NAME, FINGERPRINT_INSPECTOR_NAME } from '../data/ui-names.js';   // (11.0.0) right-click item titles
 import { SEAMLESS_ENABLED_SETTING_KEY, isSeamlessSurfingEnabled } from '../data/seamless-switch.js';   // (11.0.0) Seamless surfing always on
 
 // ── Tier 4 — util/ ──────────────────────────────────────────────────────────
@@ -405,6 +404,7 @@ import {
 } from './cookie-clicker-routes.js';
 // (11.0.0) Ad leftover cleaner — launch and keep (js/data/ad-cleaner.js).
 import { handleAdCleanerKeep, handleAdCleanerLaunch } from './ad-cleaner-routes.js';
+import { isNewInstall, openWelcomePage } from '../core/welcome-page.js';
 import { isCookiePromptDue, markCookiePromptOffered, unmarkCookiePromptOffered } from '../core/seamless-cookie-prompt.js';
 import {
     handleMatrixDeadlineAlarm,
@@ -532,10 +532,6 @@ async function handlePopupPanelData(request) {
     return {
         level,
         autoReload: rulesetConfig.autoReload,
-        // (11.0.0) "I am an advanced user (unhide power tools)" — the popup hides the power-tool lines when false.
-        powerTools: arePowerToolsShown(securityConfig),
-        // (11.1.8) The "Show / Hide power tools" line's remembered state (false whenever powerTools is false).
-        powerToolsExpanded: arePowerToolsExpanded(securityConfig),
     };
 }
 
@@ -1353,7 +1349,7 @@ async function runBrowserRestartOnlyActionsOnce() {
     // free ends up inactive anyway. Awaiting it here is the entire
     // fix; no other logic needed to change.
     await clearAutoDenyOnBrowserStartup();
-    // (11.0.0, owner's decision) On at EVERY browser start (js/data/seamless-switch.js): an advanced user's "off" lasts
+    // (11.0.0, owner's decision) On at EVERY browser start (js/data/seamless-switch.js): an "off" lasts
     // only for the browser session it was chosen in, so it is switched back on here, then the session starts.
     // Replaces the removed "Enable Seamless surfing on startup" option.
     if ( isSeamlessSurfingEnabled(securityConfig) === false ) {
@@ -1434,7 +1430,7 @@ const CONTEXT_MENU_ITEMS = Object.freeze([
     },
     {
         id: CONTEXT_MENU_IDS.PICKER,
-        title: 'Cosmetic element picker',
+        title: ELEMENT_PICKER_NAME,
         contexts: [ 'page', 'frame', 'image', 'video', 'audio' ],
     },
     {
@@ -1454,13 +1450,7 @@ const CONTEXT_MENU_ITEMS = Object.freeze([
     },
 ]);
 
-// (11.0.0) The items shown: every item when the power tools are shown, else only those js/data/power-tools.js keeps
-// for everyone ((11.1.8) the Ad leftover cleaner). Rebuilt here at install/update and whenever the stored setting changes
-// (storage listener below) — the context menu stays in this file (owner's decision 2026-11-16), no route imports it.
-function visibleContextMenuItems() {
-    if ( arePowerToolsShown(securityConfig) ) { return CONTEXT_MENU_ITEMS; }
-    return CONTEXT_MENU_ITEMS.filter(item => CONTEXT_MENU_TOOL_IDS.always.includes(item.id));
-}
+// (11.5.0) Every user gets every item. The menu is (re)built at install and update only.
 // GUARD (race): one rebuild at a time — two overlapping removeAll()/create() runs would create an id twice.
 const contextMenuLock = createLock('context-menus');
 // (11.0.2, audit 11.0.2 finding 3) create() has no promise form: its failures arrive only through runtime.lastError,
@@ -1480,29 +1470,23 @@ function rebuildContextMenus() {
         // otherwise hit the same duplicate-ID error create() throws for an
         // already-existing ID; this makes the whole block safely re-runnable.
         await browser.contextMenus.removeAll();
-        for ( const item of visibleContextMenuItems() ) {
+        for ( const item of CONTEXT_MENU_ITEMS ) {
             await createContextMenuItem(item);
         }
     }).catch(reason => {
-        // (11.0.2) Callers fire and forget (install/update, setting change): a failure is logged here, never unhandled.
+        // (11.0.2) Callers fire and forget (install/update): a failure is logged here, never unhandled.
         console.error('[uBlock-Dynamic] context menu not rebuilt:', reason);
     });
 }
 
-// (11.0.0) The setting changed (Options tab, the one-time upgrade switch, Restore settings): rebuild the menu.
-browser.storage.onChanged.addListener((changes, area) => {
-    if ( area !== 'local' || changes.securityConfig === undefined ) { return; }
-    const before = changes.securityConfig.oldValue?.[POWER_TOOLS_SETTING_KEY];
-    const after = changes.securityConfig.newValue?.[POWER_TOOLS_SETTING_KEY];
-    if ( before === after ) { return; }
-    isFullyInitialized.then(rebuildContextMenus);
-});
-
-browser.runtime.onInstalled.addListener(( ) => {
+browser.runtime.onInstalled.addListener(details => {
     isFullyInitialized.then(( ) => {
+        // (11.5.0) New users only, once: the welcome page (js/core/welcome-page.js). After full initialisation, so it can
+        // show the language filter that was just chosen. It logs its own failure.
+        if ( isNewInstall(details, process.firstRun) ) { openWelcomePage(); }
         rebuildContextMenus();
         // (11.0.0) Seamless surfing is always on: an install or update starts it now (not only at the next browser
-        // start), unless an advanced user turned it off. A running session is left as it is.
+        // start), unless the person turned it off. A running session is left as it is.
         applySeamlessSwitch(isSeamlessSurfingEnabled(securityConfig)).catch(reason => {
             console.error('[uBlock-Dynamic] onInstalled: Seamless surfing not started:', reason);
         });
@@ -1523,8 +1507,6 @@ browser.runtime.onInstalled.addListener(( ) => {
 // (the other three, inside their own handleStart*() functions).
 function onContextMenuClicked(info, tab) {
     if ( tab instanceof Object === false || typeof tab.id !== 'number' ) { return; }
-    // (11.0.0) GUARD: a hidden power tool never opens, even from a menu entry that has not been rebuilt yet.
-    if ( CONTEXT_MENU_TOOL_IDS.power.includes(info.menuItemId) && arePowerToolsShown(securityConfig) === false ) { return; }
 
     switch ( info.menuItemId ) {
     case CONTEXT_MENU_IDS.PICKER: {

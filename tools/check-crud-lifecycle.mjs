@@ -35,22 +35,18 @@ function stripLineComments(text) { return text.replace(/^\s*\/\/.*$/gm, ''); }
 // Where a Read of a securityConfig key counts (behaviour code). NOT config.js itself (that is the Create) and NOT the update plumbing.
 const READER_DIRS = [ 'js/core', 'js/scripting', 'js/offscreen', 'js/security', 'popup', 'privacy', 'matrix' ];
 // Single files that also CONSUME a key (the service worker's startup flow).
-// (11.0.0) js/data/power-tools.js: arePowerToolsShown() is the one reader of advancedUser — popup, background and
-// dashboard all read it through that function (by POWER_TOOLS_SETTING_KEY, never the literal), so the literal is there.
 // (11.0.0) js/data/seamless-switch.js: isSeamlessSurfingEnabled() is the one reader of seamlessSurfingEnabled (same shape).
 // (11.2.2) js/data/browser-handled-signals.js: OMIT_BROWSER_SIGNALS_SETTING_KEY (11.3.0; was leaveSignalsToBrowser) is
 // read by js/core/privacy-inspector.js probeSkipFiles() through that constant, so the literal omitBrowserSignals is there.
-const READER_FILES = [ 'js/workflow/background.js', 'js/data/power-tools.js', 'js/data/seamless-switch.js', 'js/data/browser-handled-signals.js' ];
+const READER_FILES = [ 'js/workflow/background.js', 'js/data/seamless-switch.js', 'js/data/browser-handled-signals.js' ];
 // securityConfig keys with NO dashboard checkbox ON PURPOSE. Each needs a reason; a new key here is a decision, not a default.
 // Empty since 10.5.0 — blockPings (the one key that used to live here) was removed outright, not just
 // its checkbox; see CHANGELOG_HISTORY.md. Kept as an object, not deleted, so a future "no checkbox by
 // design" key needs no new plumbing here.
 const NO_CHECKBOX_BY_DESIGN = Object.freeze({
-    // (11.0.0, owner's decision) Seamless surfing is always on; an advanced user turns it off (and back on) from the
+    // (11.0.0, owner's decision) Seamless surfing is always on; it is turned off (and back on) from the
     // Seamless surfing prompt's own choices, not from an Options checkbox (js/data/seamless-switch.js).
-    seamlessSurfingEnabled: 'switched from the Seamless surfing prompt (advanced users only), not an Options checkbox',
-    // (11.1.8, owner's decision) The popup's "Show / Hide power tools" line is the switch (js/data/power-tools.js).
-    powerToolsExpanded: 'switched from the popup\'s "Show / Hide power tools" line, not an Options checkbox',
+    seamlessSurfingEnabled: 'switched from the Seamless surfing prompt choices, not an Options checkbox',
 });
 // The test file + label substring proving each lifecycle step of each process (Part 4). One entry per process module.
 const PROCESS_REGISTRY = Object.freeze({
@@ -123,7 +119,7 @@ check('securityConfig has toggles to audit', toggleKeys.length > 5, `${toggleKey
 const exportIncludes = /securityConfig:\s*structuredClone\(securityConfig\)/.test(settingsRoutes);
 // (10.5.0) The import keeps only known keys before merging (pickKnownKeys(securityConfig, payload.securityConfig) —
 // replaced the 10.3.0 retired-key strip), so the second Object.assign() argument is a wrapped call — match either shape.
-const importMerges = /Object\.assign\(securityConfig,\s*(payload\.securityConfig|pickKnownKeys\(securityConfig,\s*payload\.securityConfig\))/.test(settingsRoutes);
+const importMerges = /const restored = pickKnownKeys\(securityConfig,\s*payload\.securityConfig\);[\s\S]{0,400}Object\.assign\(securityConfig,\s*restored\)/.test(settingsRoutes);
 check('Delete/Create via backup: the settings export carries the whole securityConfig and the import merges it back', exportIncludes && importMerges);
 const readMissing = [];
 const updateMissing = [];

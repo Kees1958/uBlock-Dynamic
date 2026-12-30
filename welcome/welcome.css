@@ -1,0 +1,96 @@
+/* ── welcome.css ── (11.5.0) the welcome page after a new installation. Colours: css/default.css tokens (light + dark). */
+
+/* 1. SETTINGS */
+:root {
+    --welcome-width: 600px;      /* widest line of text */
+    --welcome-gap: 16px;         /* space inside and between the blocks */
+    --welcome-radius: 8px;
+    --welcome-card: var(--surface-0);        /* a block's background */
+    --welcome-error-ink: rgb(176, 42, 30);   /* 5.77:1 on surface-1 (popup.css --mode-off-text-color) */
+}
+:root.dark {
+    --welcome-card: var(--surface-2);        /* surface-0 is pure black in dark mode */
+    --welcome-error-ink: #ff7070;            /* 6.36:1 on surface-1 dark */
+}
+
+/* 2. LAYOUT */
+main {
+    box-sizing: border-box;
+    margin: 0 auto;
+    max-width: var(--welcome-width);
+    padding: calc(2 * var(--welcome-gap)) var(--welcome-gap);
+}
+header {
+    align-items: center;
+    display: flex;
+    gap: var(--welcome-gap);
+    margin-bottom: var(--welcome-gap);
+}
+section {
+    background-color: var(--welcome-card);
+    border: 1px solid var(--border-1);
+    border-radius: var(--welcome-radius);
+    margin-bottom: var(--welcome-gap);
+    padding: var(--welcome-gap);
+}
+footer {
+    text-align: end;
+}
+
+/* 3. TEXT */
+h1 {
+    font-size: 1.6em;
+    line-height: 1.3;
+    margin: 0;
+}
+h2 {
+    font-size: 1.1em;
+    margin: 0 0 0.4em;
+}
+p {
+    margin: 0;
+}
+section > p {
+    margin-bottom: 0.5em;
+}
+ul {
+    margin: 0;
+    padding-inline-start: 1.2em;
+}
+small {
+    color: var(--ink-2);
+    display: block;
+    font-size: 0.93em;
+}
+#saveStatus {
+    color: var(--welcome-error-ink);
+    margin-bottom: var(--welcome-gap);
+}
+
+/* 4. CONTROLS */
+.choice {
+    align-items: flex-start;
+    cursor: pointer;
+    display: flex;
+    gap: 0.6em;
+    padding: 0.4em 0;
+}
+.choice input {
+    flex-shrink: 0;
+    margin: 0.25em 0 0;
+}
+.linkButton {
+    background: transparent;
+    border: 0;
+    color: var(--link-ink);
+    cursor: pointer;
+    font-family: inherit;
+    min-height: 0;
+    padding: 0;
+    text-decoration: underline;
+}
+#done {
+    cursor: pointer;
+    font-family: inherit;
+    min-width: 8em;
+}

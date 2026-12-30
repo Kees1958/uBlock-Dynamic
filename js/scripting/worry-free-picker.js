@@ -81,9 +81,8 @@ self.__uBolWorryFreePicker = { stop: removeDialog };
 
 // (10.7.1, owner's decision) No duration choice any more. The prompt asks one thing — what Seamless surfing does
 // with cookie banners — and each button enables it with that choice, or switches a running session to it. It opens from the popup line (always, also while running) and once after the update. Sessions
-// are open-ended (cookie-clicker-autodeny-manager.js). (11.0.0) Seamless surfing is on at every browser start; an
-// advanced user can turn it off for the rest of the browser session with this prompt's fourth choice, shown only when the background says so (SEAMLESS_PROMPT_OFFER_OFF_GLOBAL,
-// js/data/seamless-switch.js — the background re-checks the answer). The choice is stored by the background and also
+// are open-ended (cookie-clicker-autodeny-manager.js). (11.0.0) Seamless surfing is on at every browser start; this
+// prompt's fourth choice turns it off for the rest of the browser session (js/data/seamless-switch.js; (11.5.0) for every user). The choice is stored by the background and also
 // applies when a session starts by itself at browser start (js/data/cookie-banner-action.js).
 // (10.5.0) Content script — cannot import js/data/ui-names.js, so the feature name is copied ONCE
 // here and tools/check-ui-name-copies.mjs proves it equal to WORRY_FREE_NAME (Part D step 51 rule).
@@ -97,7 +96,6 @@ const CAPTION_TEXT = `${WORRY_FREE_NAME}: what should happen with cookie banners
 // Button order = the order of the stacked buttons. `action` values must match COOKIE_BANNER_ACTIONS in
 // js/data/cookie-banner-action.js (a content script cannot import it; the background re-validates every value).
 // (11.0.0, owner's decision) Three modes; the default "accept, else decline" first.
-// `advancedOnly` choices are shown only to advanced users (11.0.0: the off choice).
 // `explain` is that choice's own line in the explanation (owner 2026-11-19: one sentence per option, each on its own line).
 const CHOICES = Object.freeze([
 // Texts: the owner's own wording (2026-11-19, second pass), one line per option.
@@ -109,11 +107,9 @@ const CHOICES = Object.freeze([
         explain: 'Decline cookies: the fewest cookies, but a few websites may not work (because they require cookies).' }),
     // MIRROR of js/data/seamless-switch.js SEAMLESS_OFF_ACTION — proven equal by tools/test-seamless-always-on.mjs.
     // (11.2.1, owner's wording) The button reads just "Off" — the fourth option next to the three modes.
-    Object.freeze({ action: 'off',           label: 'Off', advancedOnly: true,
+    Object.freeze({ action: 'off',           label: 'Off',
         explain: 'You can turn ' + WORRY_FREE_NAME + ' off for this browser session. Click ' + WORRY_FREE_NAME + ' in the toolbar popup to activate again.' }),
 ]);
-// MIRROR of js/data/seamless-switch.js SEAMLESS_PROMPT_OFFER_OFF_GLOBAL (set by the launch; read and cleared below).
-const OFFER_OFF_GLOBAL = '__usd_seamless_offer_off_5d2a90';
 // (11.2.1) No longer mentions the anti-tracking filters: they are ordinary filter lists, independent of this mode.
 const EXPLANATION_TEXT = WORRY_FREE_NAME + ' clicks cookie banners away for you on the websites you visit.';
 const DISMISS_HINT_TEXT = 'Press Escape or click outside this box to keep your current choice.';
@@ -234,17 +230,13 @@ function buildDialog() {
     `;
     const choiceRow = root.querySelector('.row');
     const lines = root.querySelector('.explanation-lines');
-    // GUARD: read the launch's flag once and clear it (it is for this one prompt).
-    const advanced = self[OFFER_OFF_GLOBAL] === true;
-    self[OFFER_OFF_GLOBAL] = undefined;
-    const shownChoices = CHOICES.filter(c => c.advancedOnly !== true || advanced);
-    for ( const text of [ ...shownChoices.map(c => c.explain), COOKIE_CLICKER_HINT_TEXT ] ) {
+    for ( const text of [ ...CHOICES.map(c => c.explain), COOKIE_CLICKER_HINT_TEXT ] ) {
         const p = document.createElement('p');
         p.className = 'explanation-intro';
         p.textContent = text;
         lines.append(p);
     }
-    for ( const choice of shownChoices ) {
+    for ( const choice of CHOICES ) {
         const btn = document.createElement('button');
         btn.className = 'choice';
         btn.type = 'button';

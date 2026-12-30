@@ -15,7 +15,7 @@ import path from 'node:path';
 
 // ── Config — every tunable declared once ──────────────────────────────────────────────────────────
 const ROOT = path.resolve(import.meta.dirname, '..');
-const UI_DIRS = [ 'dashboard', 'popup', 'picker', 'matrix', 'privacy', 'js/ui' ];
+const UI_DIRS = [ 'dashboard', 'popup', 'picker', 'matrix', 'privacy', 'welcome', 'js/ui' ];
 const UI_FILE_RE = /\.(html|js)$/;
 const SKIP_FILE_RE = /codemirror|cm6\.bundle/;                 // vendored editor
 const STANDALONE_NUMBER_RE = /(?<![\w.#\-/])\d+(?![\w.\-/])/;   // "5", "5:00" — not "Kees1958", "v2", "1.5", "/2/"

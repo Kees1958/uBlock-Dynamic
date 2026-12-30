@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Welcome to uBlock Dynamic</title>
+<link rel="stylesheet" href="../css/default.css">
+<link rel="stylesheet" href="../css/common.css">
+<link rel="stylesheet" href="welcome.css">
+<link rel="icon" type="image/png" href="../img/icon_64.png">
+</head>
+
+<!-- (11.5.0, owner's decision 2026-12-29) Welcome page: opens once, after a NEW installation (js/core/welcome-page.js). uBD
+     already works with its defaults while this page is open; every change is saved at once, Done only closes the page. -->
+<body>
+<main>
+    <header>
+        <img src="../img/icon_64.png" alt="" width="40" height="40">
+        <div>
+            <h1>uBlock Dynamic is on</h1>
+            <p>You don't have to do anything. There are three things you can change.</p>
+        </div>
+    </header>
+
+    <section>
+        <h2>1. Languages</h2>
+        <p id="languageLine" aria-live="polite"></p>
+        <button id="changeLanguages" class="linkButton" type="button">Add or change languages</button>
+    </section>
+
+    <section>
+        <h2 id="cookieHeading">2. Cookie banners</h2>
+        <p>uBlock Dynamic clicks cookie banners away for you. What should it answer?</p>
+        <div id="cookieChoices" role="radiogroup" aria-labelledby="cookieHeading"></div>
+    </section>
+
+    <section>
+        <h2>3. Privacy</h2>
+        <label class="choice">
+            <input id="clearHistory" type="checkbox">
+            <span><strong>Clear my browsing history every time the browser starts</strong>
+            <small>Your cookies, passwords and sign-ins stay. Untick this if you want to keep your history.</small></span>
+        </label>
+    </section>
+
+    <section>
+        <h2>Good to know</h2>
+        <ul>
+            <li>Keep uBlock Dynamic within reach: click the puzzle piece next to the address bar, then the pin.</li>
+            <li>Does a website not work? Click the uBlock Dynamic icon, then "Turn off".</li>
+            <li>Reload the pages that were already open.</li>
+        </ul>
+    </section>
+
+    <p id="saveStatus" role="alert" hidden></p>
+    <footer><button id="done" class="preferred" type="button">Done</button></footer>
+</main>
+
+<script src="../js/ui/theme.js" type="module"></script>
+<script src="welcome.js" type="module"></script>
+</body>
+</html>

@@ -26,7 +26,7 @@ function keydownListeners(window) { return [ ...(window.__keydown ?? []) ]; }
 const MSG_DISMISS = 'seamlessCookiePromptDismiss';    // js/data/message-types.js MSG_SEAMLESS_COOKIE_PROMPT_DISMISS
 const SETTLE_MS = 20;
 // (11.0.0) Three modes; the default "accept, else decline" first.
-const EXPECTED_LABELS = Object.freeze([ 'Accept, else decline', 'Accept cookies', 'Decline cookies' ]);
+const EXPECTED_LABELS = Object.freeze([ 'Accept, else decline', 'Accept cookies', 'Decline cookies', 'Off' ]);
 
 function didNotRun(reason) {
     console.log(`DID NOT RUN: ${reason}`);

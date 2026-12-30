@@ -19,6 +19,7 @@
  * State owned: none (CUSTOM_RULES_EXPORT_FORMAT / ALL_SETTINGS_EXPORT_FORMAT are constants).
  */
 
+import { ADVANCED_USER_ANSWER_KEY, isAdvancedUserAnswer } from '../data/advanced-user-answer.js';
 import { browser, getCurrentVersion } from '../data/ext.js';
 import { dnr } from '../data/ext-compat.js';
 import {
@@ -304,7 +305,10 @@ export async function handleImportAllSettings(request) {
     if ( payload.securityConfig && typeof payload.securityConfig === 'object' ) {
         // GUARD (C6, 10.5.0): only settings this version knows, with the right type — replaces the
         // 10.3.0 retired-key list and its "moved to 3P-Matrix" restore alert.
-        Object.assign(securityConfig, pickKnownKeys(securityConfig, payload.securityConfig));
+        const restored = pickKnownKeys(securityConfig, payload.securityConfig);
+        // (11.5.0) GUARD: a backup of someone who was never asked must not erase this person's kept answer.
+        if ( isAdvancedUserAnswer(restored[ADVANCED_USER_ANSWER_KEY]) === false ) { delete restored[ADVANCED_USER_ANSWER_KEY]; }
+        Object.assign(securityConfig, restored);
         await saveSecurityConfig();
         applied.securityConfig = true;
     }
@@ -472,6 +476,7 @@ export async function handleImportAllSettings(request) {
 /******************************************************************************/
 
 export async function handleResetAllSettings() {
+    const advancedUserAnswer = securityConfig[ADVANCED_USER_ANSWER_KEY];   // carried over below
     // BUG FIX (found via a real report — "restore defaults doesn't
     // re-enable a filter the user had disabled"): clearing extension
     // storage does NOT touch Chrome's own DNR ruleset enable/disable
@@ -503,6 +508,11 @@ export async function handleResetAllSettings() {
             browser.storage.local.clear(),
             browser.storage.session.clear(),
         ]);
+        // (11.5.0) The kept "advanced user" answer is a record, not a setting (js/data/advanced-user-answer.js): it survives
+        // the reset. Every other key gets its default at the next start (js/data/config.js).
+        if ( isAdvancedUserAnswer(advancedUserAnswer) ) {
+            await browser.storage.local.set({ securityConfig: { [ADVANCED_USER_ANSWER_KEY]: advancedUserAnswer } });
+        }
     } catch (reason) {
         console.error('[uBlock-Dynamic] handleResetAllSettings: storage clear failed:', reason);
         return { ok: false, error: String(reason?.message ?? reason) };

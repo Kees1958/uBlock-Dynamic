@@ -10,7 +10,7 @@ import fs from 'fs';
 import path from 'path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const SCAN_DIRS = [ 'js', 'dashboard', 'popup', 'matrix', 'privacy' ];
+const SCAN_DIRS = [ 'js', 'dashboard', 'popup', 'matrix', 'privacy', 'welcome' ];
 const EXCLUDED_DIRS = [ 'js/generated' ];
 // Assignments / calls that parse a string as HTML.
 const SINK_RE = /\.(?:innerHTML|outerHTML)\s*=(?!=)|\.insertAdjacentHTML\s*\(|document\.write(?:ln)?\s*\(/g;

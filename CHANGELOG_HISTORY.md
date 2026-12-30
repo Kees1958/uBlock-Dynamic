@@ -17,6 +17,24 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
+## 11.5.0 — popup icon band, every tool for everyone, welcome page (owner 2026-12-29)
+Source: 11.4.2. Filter lists not refreshed.
+- **Why.** With Dynamic Ad Shield coming as the simple sister extension, uBD is the version for people who want the tools: the
+  "I am an advanced user" option (11.0.0) and the popup's "Show / Hide power tools" line (11.1.8) are removed.
+- **Popup.** `#toolBand`: five buttons (own drawings, inline SVG), word and hover name from `js/data/ui-names.js` (`data-ui-name`, new
+  `data-ui-title`). Tools that need a web page start disabled and are enabled by `popup.js`: grey elsewhere, not hidden.
+- **Kept answer.** `securityConfig.advancedUser` stays as a record (`js/data/advanced-user-answer.js`): true / false / null (never asked,
+  new installs from 11.5.0). Read-only for pages, survives "Reset to defaults", a backup without an answer never erases it. Meant for
+  the advice to try Dynamic Ad Shield; nothing reads it yet. Known limit: users from before 11.0.0 were switched ON then and cannot be
+  told apart from people who ticked the box.
+- **Seamless surfing "Off"** for everyone; the launch flag and the advanced-only checks are gone.
+- **Welcome page** (`welcome/`, `js/core/welcome-page.js`): only when Chrome reports a new installation AND there are no stored settings.
+  Saves through the existing messages. A cookie choice or Done counts as the answer to the once-shown Seamless surfing prompt.
+- **Shared:** language row names moved to `js/data/language-filter-label.js` (dashboard + welcome page).
+- **Tested** in Chromium: new install, update from 11.4.2 with the answer "no", restarts, each icon, light and dark.
+
+**tools 3.0.40:** `test-popup-tools.mjs` replaces `test-power-tools.mjs`; `welcome/` added to the folder lists of the checks.
+
 ## 11.4.2 — hide rules in a fast (skip-review) update (owner 2026-12-29)
 Source: 11.4.1 test version. Filter lists not refreshed. Project doc: `claude/quick-fixes-and-ubol-ag-review-2026-12-25.md` 4d.
 - **What.** The Bad filter fixes rule file always holds one inert rule with a `_metadata` field: per changed site its complete current

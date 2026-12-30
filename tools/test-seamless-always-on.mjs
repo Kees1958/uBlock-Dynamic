@@ -1,16 +1,15 @@
 #!/usr/bin/env node
-// tools/test-seamless-always-on.mjs — (11.0.0) Seamless surfing is always on; only advanced users can turn it off. HARD.
+// tools/test-seamless-always-on.mjs — (11.0.0) Seamless surfing is always on; the prompt's Off lasts one browser session. HARD.
 // What it is: js/data/seamless-switch.js. Four parts:
 //   1. Mirrors + default: the prompt's copies equal their sources; the setting defaults ON; a saved value of the removed
 //      startup option does not carry over (everyone updating is on).
-//   2. Routes (real cookie-clicker-routes.js / security-routes.js / session manager, chrome mocked): "off" is refused in
-//      simple mode and accepted in advanced mode (session stopped); picking a mode turns it back on (session running);
-//      the off switch through setSecurityConfig needs advanced mode; switching to simple mode turns it back on in
-//      "accept, else decline"; an "on" for a running session keeps it as it is.
+//   2. Routes (real cookie-clicker-routes.js / security-routes.js / session manager, chrome mocked): "off" stops the
+//      session for every user ((11.5.0) no advanced mode any more); picking a mode turns it back on; an "on" for a running
+//      session keeps it as it is.
 //   3. Service worker wiring (static): browser start switches it back on (off lasts one browser session) and starts it;
 //      install / update applies the switch.
-//   4. Prompt (real js/scripting/worry-free-picker.js in JSDOM): the off choice and its line only for advanced users;
-//      one explanation line per option; the "change it later" line fits the mode; the launch flag is cleared.
+//   4. Prompt (real js/scripting/worry-free-picker.js in JSDOM): four choices for everyone, the off choice last;
+//      one explanation line per option; no launch flag needed.
 // Outcomes (C38): PASS / FINDINGS (fails) / DID NOT RUN (fails).
 
 import fs from 'fs';
@@ -71,10 +70,9 @@ globalThis.chrome = globalThis.browser = {
 };
 globalThis.fetch = async url => ({ json: async () => JSON.parse(read(String(url))), text: async () => read(String(url)) });
 
-let sw, pt, cfg, routes, sec, mgr, JSDOM;
+let sw, cfg, routes, sec, mgr, JSDOM;
 try {
     sw = await import(path.join(ROOT, 'js/data/seamless-switch.js'));
-    pt = await import(path.join(ROOT, 'js/data/power-tools.js'));
     cfg = await import(path.join(ROOT, 'js/data/config.js'));
     routes = await import(path.join(ROOT, 'js/workflow/cookie-clicker-routes.js'));
     sec = await import(path.join(ROOT, 'js/workflow/security-routes.js'));
@@ -84,7 +82,6 @@ try {
     didNotRun(`cannot import the modules under test (${err.stack})`);
 }
 const KEY = sw.SEAMLESS_ENABLED_SETTING_KEY;
-const ADV = pt.POWER_TOOLS_SETTING_KEY;
 const S = cfg.securityConfig;
 async function running() { return (await mgr.getAutoDenyState())?.active === true; }
 
@@ -92,9 +89,8 @@ async function running() { return (await mgr.getAutoDenyState())?.active === tru
 console.log('--- 1. mirrors + default ---');
 const prompt = read(CONFIG.PROMPT);
 check('prompt off choice = SEAMLESS_OFF_ACTION', prompt.includes(`action: '${sw.SEAMLESS_OFF_ACTION}'`));
-check('prompt launch flag = SEAMLESS_PROMPT_OFFER_OFF_GLOBAL', prompt.includes(`const OFFER_OFF_GLOBAL = '${sw.SEAMLESS_PROMPT_OFFER_OFF_GLOBAL}';`));
 check('default is ON', S[KEY] === true && sw.isSeamlessSurfingEnabled({}) && sw.isSeamlessSurfingEnabled({ [KEY]: false }) === false);
-local.set('securityConfig', { [CONFIG.RETIRED_STARTUP_KEY]: false, [ADV]: true });
+local.set('securityConfig', { [CONFIG.RETIRED_STARTUP_KEY]: false });
 await cfg.loadRulesetConfig();
 check('a saved "startup off" does not carry over: on after the update', S[KEY] === true && Object.hasOwn(S, CONFIG.RETIRED_STARTUP_KEY) === false);
 
@@ -102,24 +98,16 @@ check('a saved "startup off" does not carry over: on after the update', S[KEY] =
 console.log('--- 2. routes ---');
 try {
     await mgr.startAutoDeny();
-    S[ADV] = false;
     await routes.handleCookieClickerAutoDenyStart({ cookieBannerAction: 'off' }, {});
-    check('simple mode: "off" refused, session keeps running', S[KEY] === true && await running());
-    await sec.handleSetSecurityConfig({ key: KEY, value: false });
-    check('simple mode: off through setSecurityConfig refused', S[KEY] === true && await running());
-
-    S[ADV] = true;
-    await routes.handleCookieClickerAutoDenyStart({ cookieBannerAction: 'off' }, {});
-    check('advanced: "off" turns it off and stops the session', S[KEY] === false && await running() === false
+    check('"off" turns it off and stops the session', S[KEY] === false && await running() === false
         && local.get('securityConfig')?.[KEY] === false);
     await routes.handleCookieClickerAutoDenyStart({ cookieBannerAction: 'decline' }, {});
     check('picking a mode turns it back on and starts the session', S[KEY] === true && await running() && S.seamlessCookieBannerAction === 'decline');
 
     await sec.handleSetSecurityConfig({ key: KEY, value: false });
-    check('advanced: off through setSecurityConfig stops the session', S[KEY] === false && await running() === false);
-    await sec.handleSetSecurityConfig({ key: ADV, value: false });
-    check('switching to simple mode turns it back on, in "accept, else decline", running', S[KEY] === true && await running()
-        && S.seamlessCookieBannerAction === 'prefer-accept');
+    check('off through setSecurityConfig stops the session', S[KEY] === false && await running() === false);
+    await sec.handleSetSecurityConfig({ key: KEY, value: true });
+    check('on through setSecurityConfig starts it again', S[KEY] === true && await running());
 
     const before = (await mgr.getAutoDenyState()).startedAtMs;
     await mgr.applySeamlessSwitch(true);
@@ -133,43 +121,37 @@ try {
 // ── 3. Service worker wiring ──────────────────────────────────────────────────
 console.log('--- 3. service worker wiring ---');
 const bg = read('js/workflow/background.js');
-check('browser start: an advanced user\'s "off" is reset (off lasts one browser session), then the session starts',
+check('browser start: an "off" is reset (off lasts one browser session), then the session starts',
     /await clearAutoDenyOnBrowserStartup\(\);[\s\S]{0,600}if \( isSeamlessSurfingEnabled\(securityConfig\) === false \) \{\s*securityConfig\[SEAMLESS_ENABLED_SETTING_KEY\] = true;\s*await saveSecurityConfig\(\);\s*\}\s*await startAutoDeny\(\);/.test(bg));
-check('install / update: the switch is applied', /onInstalled\.addListener[\s\S]{0,400}applySeamlessSwitch\(isSeamlessSurfingEnabled\(securityConfig\)\)/.test(bg));
+check('install / update: the switch is applied', /onInstalled\.addListener[\s\S]{0,900}applySeamlessSwitch\(isSeamlessSurfingEnabled\(securityConfig\)\)/.test(bg));
 check('restoring a backup applies the switch', /applySeamlessSwitch\(isSeamlessSurfingEnabled\(securityConfig\)\)/.test(read('js/workflow/settings-routes.js')));
 
 // ── 4. Prompt ─────────────────────────────────────────────────────────────────
 console.log('--- 4. prompt ---');
-function renderPrompt(advanced) {
+function renderPrompt() {
     const dom = new JSDOM('<!doctype html><html><body></body></html>', { url: 'https://example.com/', runScripts: 'outside-only' });
     const w = dom.window;
     const roots = [];
     const orig = w.Element.prototype.attachShadow;
     w.Element.prototype.attachShadow = function(o) { const r = orig.call(this, { ...o, mode: 'open' }); roots.push(r); return r; };
     w.chrome = { runtime: { sendMessage: async () => {} } };
-    w[sw.SEAMLESS_PROMPT_OFFER_OFF_GLOBAL] = advanced;
     w.eval(prompt);
     const root = roots[0];
     const out = {
         actions: [ ...root.querySelectorAll('button.choice') ].map(b => b.dataset.action),
         lines: [ ...root.querySelectorAll('.explanation-lines .explanation-intro') ].map(p => p.textContent),
-        flagCleared: w[sw.SEAMLESS_PROMPT_OFFER_OFF_GLOBAL] === undefined,
     };
     w.close();
     return out;
 }
 try {
-    const adv = renderPrompt(true);
-    const simple = renderPrompt(false);
-    check('advanced: four choices, the off choice last', JSON.stringify(adv.actions) === JSON.stringify([ 'prefer-accept', 'accept', 'decline', 'off' ]), adv.actions.join(','));
-    check('simple: three choices, no off', JSON.stringify(simple.actions) === JSON.stringify([ 'prefer-accept', 'accept', 'decline' ]), simple.actions.join(','));
-    // The owner's own wording (2026-11-19): one line per shown option, then the Cookie consent clicker line.
-    check('one explanation line per shown option, then the Cookie consent clicker line', adv.lines.length === 5 && simple.lines.length === 4
-        && /^Automate missed cookie prompts with the 'Cookie consent clicker'\.$/.test(adv.lines.at(-1)) && adv.lines.at(-1) === simple.lines.at(-1));
-    check('advanced: the off line says "for this browser session" and how to activate again',
-        adv.lines[3] === 'You can turn Seamless surfing off for this browser session. Click Seamless surfing in the toolbar popup to activate again.', adv.lines[3]);
-    check('simple: no off line', simple.lines.every(l => /turn Seamless surfing off/.test(l) === false));
-    check('the launch flag is cleared after reading', adv.flagCleared && simple.flagCleared);
+    const shown = renderPrompt();
+    check('four choices, the off choice last', JSON.stringify(shown.actions) === JSON.stringify([ 'prefer-accept', 'accept', 'decline', 'off' ]), shown.actions.join(','));
+    // The owner's own wording (2026-11-19): one line per option, then the Cookie consent clicker line.
+    check('one explanation line per option, then the Cookie consent clicker line', shown.lines.length === 5
+        && /^Automate missed cookie prompts with the 'Cookie consent clicker'\.$/.test(shown.lines.at(-1)));
+    check('the off line says "for this browser session" and how to activate again',
+        shown.lines[3] === 'You can turn Seamless surfing off for this browser session. Click Seamless surfing in the toolbar popup to activate again.', shown.lines[3]);
 } catch ( err ) {
     didNotRun(`prompt failed in JSDOM (${err.stack})`);
 }

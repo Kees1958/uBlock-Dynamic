@@ -35,8 +35,7 @@ import { WORRY_FREE_NAME } from '../data/ui-names.js';
 import { securityConfig, saveSecurityConfig } from '../data/config.js';
 import { COOKIE_BANNER_SETTING_KEY, cookieBannerActionFor, cookieBannerBundleFor, isCookieBannerAction } from '../data/cookie-banner-action.js';
 import { markCookiePromptAnswered } from '../core/seamless-cookie-prompt.js';
-import { SEAMLESS_ENABLED_SETTING_KEY, SEAMLESS_OFF_ACTION, SEAMLESS_PROMPT_OFFER_OFF_GLOBAL, isSeamlessSurfingEnabled } from '../data/seamless-switch.js';
-import { arePowerToolsShown } from '../data/power-tools.js';
+import { SEAMLESS_ENABLED_SETTING_KEY, SEAMLESS_OFF_ACTION, isSeamlessSurfingEnabled } from '../data/seamless-switch.js';
 import { applyCookieBannerBundle } from '../core/cookie-banner-apply.js';
 
 import {
@@ -232,7 +231,7 @@ export async function handleClearCookieClickerRules() {
 // so the popup never needs the settings object.
 export async function handleCookieClickerAutoDenyGet() {
     const state = await getAutoDenyState();
-    // (11.0.0) seamlessEnabled: lets the popup line say "off" when an advanced user turned it off.
+    // (11.0.0) seamlessEnabled: lets the popup line say "off" when the person turned it off.
     return { ...state, cookieBannerAction: cookieBannerActionFor(securityConfig), seamlessEnabled: isSeamlessSurfingEnabled(securityConfig) };
 }
 
@@ -256,13 +255,9 @@ export async function handleCookieClickerAutoDenyStart(request, sender) {
     // inside startAutoDeny() and the immediate apply below both pick the matching bundle. Validated here (C6) — a
     // missing/unknown value keeps the stored choice. Answering also retires the once-after-update prompt.
     const choice = request?.cookieBannerAction;
-    // (11.0.0, owner's decision) "Turn Seamless surfing off" — the prompt's fourth choice, only offered (and only
-    // accepted) while "I am an advanced user" is on. Off lasts for this browser session only (js/data/seamless-switch.js).
+    // (11.0.0, owner's decision) "Turn Seamless surfing off" — the prompt's fourth choice. Off lasts for this browser
+    // session only (js/data/seamless-switch.js).
     if ( choice === SEAMLESS_OFF_ACTION ) {
-        if ( arePowerToolsShown(securityConfig) === false ) {
-            console.warn('[uBlock-Dynamic] cookieClickerAutoDenyStart: "off" refused — only advanced users can turn Seamless surfing off');
-            return { active: (await getAutoDenyState()).active === true };
-        }
         securityConfig[SEAMLESS_ENABLED_SETTING_KEY] = false;
         await saveSecurityConfig();
         await markCookiePromptAnswered().catch(reason => {
@@ -460,26 +455,14 @@ export async function handleWorryFreeLaunchPicker(request) {
 
     // (10.7.1, owner's decision) D6 toggle-off REMOVED for this entry point: the click ALWAYS opens the prompt,
     // also while a session runs, so the cookie-banner choice can be changed (a choice restarts the session with it).
-    // (11.0.0) Turning Seamless surfing off is the prompt's own fourth choice, for advanced users only.
+    // (11.0.0) Turning Seamless surfing off is the prompt's own fourth choice.
     return injectSeamlessPrompt(tabId, 'worryFreeLaunchPicker');
-}
-
-// Runs in the page (isolated world) — see injectSeamlessPrompt().
-function setPromptOfferOff(globalName, offer) {
-    self[globalName] = offer === true;
 }
 
 // (10.7.1) The ONE injection of the Seamless surfing prompt — used by the popup launch above and by the
 // once-after-update offer (background.js, maybeOfferSeamlessCookiePrompt()). `label` names the caller in the log.
 export async function injectSeamlessPrompt(tabId, label) {
     try {
-        // (11.0.0) Tell the prompt whether to offer "Turn Seamless surfing off" (advanced users only — the background
-        // re-checks when the answer arrives). Set in the prompt's own isolated world; the prompt reads and clears it.
-        await browser.scripting.executeScript({
-            func: setPromptOfferOff,
-            args: [ SEAMLESS_PROMPT_OFFER_OFF_GLOBAL, arePowerToolsShown(securityConfig) ],
-            target: { tabId },
-        });
         await browser.scripting.executeScript({
             files: [ '/js/scripting/worry-free-picker.js' ],
             target: { tabId },

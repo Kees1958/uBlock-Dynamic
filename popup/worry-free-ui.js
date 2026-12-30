@@ -61,7 +61,7 @@ function applyInactiveState() {
     labelEl.textContent = UI_NAMES.worryFreeMode;   // (10.5.0) derived — js/data/ui-names.js
 }
 
-// (11.0.0) An advanced user turned Seamless surfing off (js/data/seamless-switch.js): the line says so.
+// (11.0.0) The person turned Seamless surfing off (js/data/seamless-switch.js): the line says so.
 const OFF_LINE_WORD = 'off';
 function applyOffState() {
     const labelEl = qs$('#worryFreeLabel');

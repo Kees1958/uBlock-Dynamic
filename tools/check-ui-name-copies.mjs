@@ -48,7 +48,7 @@ const NOT_UI_STRING_RE = /^(?:\.{0,2}\/|\[uBlock-Dynamic\])|\.m?js$/;   // './x.
 const RETIRED_NAME_ALLOWLIST = Object.freeze({
     'js/data/ui-names.js': 'records the old name once, as history of the rename',
 });
-const SHIPPED_DIRS = [ 'js', 'dashboard', 'popup', 'picker', 'matrix', 'privacy', '_locales' ];
+const SHIPPED_DIRS = [ 'js', 'dashboard', 'popup', 'picker', 'matrix', 'privacy', 'welcome', '_locales' ];
 const SHIPPED_EXT_RE = /\.(js|html|css|json)$/;
 const DASHBOARD_HTML = 'dashboard/dashboard.html';
 const EXIT_PASS = 0, EXIT_FINDING = 1, EXIT_DID_NOT_RUN = 2;
@@ -101,6 +101,13 @@ async function main() {
             }
         }
     }
+
+    // 1b. (11.5.0) The Seamless surfing prompt's three modes = COOKIE_BANNER_CHOICES (the welcome page), same order.
+    const promptChoices = [ ...read('js/scripting/worry-free-picker.js').matchAll(/action: '([^']+)',\s*label: '([^']+)'/g) ]
+        .map(m => `${m[1]}=${m[2]}`).filter(c => c.startsWith('off=') === false);
+    const welcomeChoices = source.COOKIE_BANNER_CHOICES.map(c => `${c.action}=${c.label}`);
+    report(promptChoices.length !== 0 && promptChoices.join('|') === welcomeChoices.join('|'),
+        `cookie-banner choices: prompt = welcome page (${welcomeChoices.join(', ')})`);
 
     // 2. Retired names in shipped files.
     const files = SHIPPED_DIRS.flatMap(d => listFiles(d));

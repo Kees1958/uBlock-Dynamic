@@ -17,6 +17,7 @@
     "matrix/*.js",
     "popup/*.js",
     "privacy/*.js",
+    "welcome/*.js",
     // (10.7.2) uBD's block page — opened by the service worker via tabs.update (js/core/block-page.js), never imported.
     "blocked/*.js",
     "picker/*.js",
@@ -60,6 +61,7 @@
     "matrix/**/*.js",
     "popup/**/*.js",
     "privacy/**/*.js",
+    "welcome/**/*.js",
     "blocked/**/*.js",
     "picker/**/*.js",
     "tools/**/*.mjs"

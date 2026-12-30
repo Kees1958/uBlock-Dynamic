@@ -34,9 +34,7 @@ import {
 } from '../data/config.js';
 
 import { applySeamlessSwitch } from '../core/cookie-clicker-autodeny-manager.js';
-import { registerCookieClickerAutoDenyContentScripts } from '../core/scripting-manager.js';
-import { COOKIE_BANNER_ACTIONS, COOKIE_BANNER_SETTING_KEY } from '../data/cookie-banner-action.js';
-import { POWER_TOOLS_EXPANDED_SETTING_KEY, POWER_TOOLS_SETTING_KEY, arePowerToolsShown } from '../data/power-tools.js';
+import { ADVANCED_USER_ANSWER_KEY } from '../data/advanced-user-answer.js';
 import { SEAMLESS_ENABLED_SETTING_KEY } from '../data/seamless-switch.js';
 import { OMIT_BROWSER_SIGNALS_SETTING_KEY } from '../data/browser-handled-signals.js';
 
@@ -61,35 +59,13 @@ const SECURITY_STARTUP_ONLY_KEYS = new Set([
     'clearLocalStorageOnStart', 'clearServiceWorkersOnStart',
 ]);
 
-// (11.0.0) "I am an advanced user (unhide power tools)" (js/data/power-tools.js). Its own re-apply: switching it OFF sets
-// Seamless surfing to "accept, else decline" (owner's decisions; the pause it also ended was removed in 11.1.8); a running
-// session follows. The
-// context menu follows by itself: background.js rebuilds it when the stored securityConfig changes.
-const POWER_TOOLS_KEYS = new Set([ POWER_TOOLS_SETTING_KEY ]);
-// (11.1.8) The popup's "Show / Hide power tools" state — boolean, persisted only: the popup re-renders itself.
-const POPUP_STATE_KEYS = new Set([ POWER_TOOLS_EXPANDED_SETTING_KEY ]);
-// (11.0.0) Seamless surfing on/off (js/data/seamless-switch.js) — boolean; turning it off needs advanced mode.
+// (11.5.0) The kept answer to the removed "I am an advanced user" check box is a record (js/data/advanced-user-answer.js):
+// GUARD — no page can change it through this route.
+const READ_ONLY_KEYS = new Set([ ADVANCED_USER_ANSWER_KEY ]);
+// (11.0.0) Seamless surfing on/off (js/data/seamless-switch.js) — boolean.
 const SEAMLESS_SWITCH_KEYS = new Set([ SEAMLESS_ENABLED_SETTING_KEY ]);
 // (11.3.0) Saved as a boolean once the person ticks or unticks it; its null default (follow detection) is never sent.
 const BROWSER_SIGNALS_KEYS = new Set([ OMIT_BROWSER_SIGNALS_SETTING_KEY ]);
-
-async function applyPowerToolsChange(shown) {
-    if ( shown !== false ) { return; }
-    // (owner 2026-11-19) Simple mode = Seamless surfing always on, in "accept, else decline".
-    let changed = false;
-    if ( securityConfig[COOKIE_BANNER_SETTING_KEY] !== COOKIE_BANNER_ACTIONS.PREFER_ACCEPT ) {
-        securityConfig[COOKIE_BANNER_SETTING_KEY] = COOKIE_BANNER_ACTIONS.PREFER_ACCEPT;
-        changed = true;
-    }
-    if ( securityConfig[SEAMLESS_ENABLED_SETTING_KEY] !== true ) {
-        securityConfig[SEAMLESS_ENABLED_SETTING_KEY] = true;
-        changed = true;
-    }
-    if ( changed === false ) { return; }
-    await saveSecurityConfig();
-    await applySeamlessSwitch(true);                        // starts a session if none runs
-    await registerCookieClickerAutoDenyContentScripts();   // a running session switches mode now (no-op without one)
-}
 
 /******************************************************************************/
 
@@ -103,22 +79,20 @@ export async function handleSetSecurityConfig(request) {
         console.warn(`[uBlock-Dynamic] setSecurityConfig: unknown key '${key}' — ignored`);
         return;
     }
-    // Input validation (C6): a boolean key only takes a boolean (the Options checkboxes send booleans).
-    if ( (POWER_TOOLS_KEYS.has(key) || SEAMLESS_SWITCH_KEYS.has(key) || POPUP_STATE_KEYS.has(key) || BROWSER_SIGNALS_KEYS.has(key)) && typeof value !== 'boolean' ) {
-        console.warn(`[uBlock-Dynamic] setSecurityConfig: '${key}' must be a boolean — ignored`);
+    if ( READ_ONLY_KEYS.has(key) ) {
+        console.warn(`[uBlock-Dynamic] setSecurityConfig: '${key}' is a record, not a setting — ignored`);
         return;
     }
-    if ( SEAMLESS_SWITCH_KEYS.has(key) && value === false && arePowerToolsShown(securityConfig) === false ) {
-        console.warn(`[uBlock-Dynamic] setSecurityConfig: '${key}' off refused — only advanced users can turn Seamless surfing off`);
+    // Input validation (C6): a boolean key only takes a boolean (the Options checkboxes send booleans).
+    if ( (SEAMLESS_SWITCH_KEYS.has(key) || BROWSER_SIGNALS_KEYS.has(key)) && typeof value !== 'boolean' ) {
+        console.warn(`[uBlock-Dynamic] setSecurityConfig: '${key}' must be a boolean — ignored`);
         return;
     }
     securityConfig[key] = value;
     await saveSecurityConfig();
-    if ( POWER_TOOLS_KEYS.has(key) ) {
-        await applyPowerToolsChange(value);
-    } else if ( SEAMLESS_SWITCH_KEYS.has(key) ) {
+    if ( SEAMLESS_SWITCH_KEYS.has(key) ) {
         await applySeamlessSwitch(value);
-    } else if ( SECURITY_STARTUP_ONLY_KEYS.has(key) === false && POPUP_STATE_KEYS.has(key) === false ) {
+    } else if ( SECURITY_STARTUP_ONLY_KEYS.has(key) === false ) {
         console.warn(`[uBlock-Dynamic] setSecurityConfig: '${key}' has no re-apply route — saved only`);
     }
     return securityConfig;

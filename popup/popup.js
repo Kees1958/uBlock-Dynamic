@@ -30,11 +30,8 @@ import { openOrFocusPanel } from '../js/core/panel-window.js';
 
 /******************************************************************************/
 
-import { dom, qs$ } from '../js/ui/dom.js';
-import {
-    POPUP_POWER_TOOLS_TOGGLE_ID, POPUP_TOOL_IDS, POWER_TOOLS_EXPANDED_SETTING_KEY, POWER_TOOLS_TOGGLE_LABELS,
-} from '../js/data/power-tools.js';
-import { AD_CLEANER_NAME, DNR_TRACKING_FILTER_NAME } from '../js/data/ui-names.js';
+import { dom, qs$, qsa$ } from '../js/ui/dom.js';
+import { AD_CLEANER_NAME } from '../js/data/ui-names.js';
 import { applyUiNames } from '../js/ui/ui-names-apply.js';
 
 /******************************************************************************/
@@ -158,7 +155,6 @@ dom.on('#gotoCookieClicker', 'click', ( ) => {
 // filled in the popup — only the dashboard called applyUiNames() — so that power tool showed as an empty line.
 applyUiNames();
 qs$('#adCleanerLabel').textContent = AD_CLEANER_NAME;
-qs$('#dnrTrackingFilterLabel').textContent = DNR_TRACKING_FILTER_NAME;   // (11.0.0) renamed from "Dynamic DNR filtering"
 dom.on('#gotoAdCleaner', 'click', ev => {
     if ( ev.isTrusted !== true ) { return; }
     if ( browser.scripting === undefined ) { return; }
@@ -211,63 +207,15 @@ async function init() {
     // ESLint no-unused-vars). MODE_NONE (0) is mode-manager.js's own
     // "no filtering" value — see its MODE_NONE/MODE_BASIC definitions.
     renderState(response?.level === MODE_NONE);
-    powerToolsView.advanced = response?.powerTools === true;
-    powerToolsView.expanded = response?.powerToolsExpanded === true;
-    renderPowerTools();
+    enablePageTools(isHTTP);
     return true;
 }
 
-// ── Power tools (js/data/power-tools.js) ───────────────────────────────────
-// (11.0.0) "I am an advanced user (unhide power tools)" off: no power-tool line and no toggle line. (11.1.8) On: the
-// "Show / Hide power tools" line, and the power-tool lines only while it is open. A missing field (an older background)
-// reads as hidden — the same as the default for a new install. The view state lives here; the background keeps the
-// remembered `expanded` (setSecurityConfig), so the next popup opens the same way.
-const powerToolsView = {
-    advanced: false,   // "I am an advanced user" is on
-    expanded: false,   // the power tools are open
-    saving: false,     // GUARD (race): one save at a time — a second click while saving is ignored
-};
-
-function renderPowerTools() {
-    const open = powerToolsView.advanced && powerToolsView.expanded;
-    for ( const id of POPUP_TOOL_IDS.power ) {
-        const el = qs$(`#${id}`);
-        if ( el !== null ) { dom.cl.toggle(el, 'powerToolHidden', open === false); }
-    }
-    const toggle = qs$(`#${POPUP_POWER_TOOLS_TOGGLE_ID}`);
-    if ( toggle === null ) { return; }
-    dom.cl.toggle(toggle, 'powerToolHidden', powerToolsView.advanced === false);
-    toggle.setAttribute('aria-expanded', String(open));
-    qs$('#powerToolsToggleLabel').textContent = open ? POWER_TOOLS_TOGGLE_LABELS.hide : POWER_TOOLS_TOGGLE_LABELS.show;
+// (11.5.0) The icon band: tools that act on a web page start disabled in popup.html and are enabled on one.
+const NEEDS_PAGE_SELECTOR = '#toolBand [data-needs-page]';
+function enablePageTools(isWebPage) {
+    for ( const button of qsa$(NEEDS_PAGE_SELECTOR) ) { button.disabled = isWebPage === false; }
 }
-
-async function togglePowerTools() {
-    if ( powerToolsView.advanced === false || powerToolsView.saving ) { return; }
-    powerToolsView.saving = true;
-    const before = powerToolsView.expanded;
-    powerToolsView.expanded = before === false;
-    renderPowerTools();
-    try {
-        await sendMessage({ what: 'setSecurityConfig', key: POWER_TOOLS_EXPANDED_SETTING_KEY, value: powerToolsView.expanded });
-    } catch (reason) {
-        // Not remembered: show the state that is stored, so the next popup does not surprise.
-        console.warn('[uBlock-Dynamic] power tools state not saved:', reason);
-        powerToolsView.expanded = before;
-        renderPowerTools();
-    } finally {
-        powerToolsView.saving = false;
-    }
-}
-
-dom.on(`#${POPUP_POWER_TOOLS_TOGGLE_ID}`, 'click', ev => {
-    if ( ev.isTrusted !== true || ev.button !== 0 ) { return; }
-    togglePowerTools();
-});
-dom.on(`#${POPUP_POWER_TOOLS_TOGGLE_ID}`, 'keydown', ev => {
-    if ( ev.isTrusted !== true || (ev.key !== 'Enter' && ev.key !== ' ') ) { return; }
-    ev.preventDefault();
-    togglePowerTools();
-});
 
 export { renderState };
 const INIT_RETRY_MAX_ATTEMPTS = 20;

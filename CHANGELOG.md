@@ -4,6 +4,13 @@ Short, per-release summary of what changed — no implementation detail.
 Lives in the project's docs (since 10.1.4 it is no longer shipped inside the
 extension). The full technical account is CHANGELOG_HISTORY.md.
 
+## 11.5.0
+- **Icons in the popup.** Element, Clicker, Blocked, Fingerprint and Settings are five icons at the bottom of the popup now.
+- **Every tool for everyone.** The "I am an advanced user" option is gone. The popup and the right-click menu always show all
+  tools, and everyone can switch Seamless surfing off until the browser restarts. Your rules and choices stay as they are.
+- **Welcome page for new users.** It opens once, after installing. It shows the chosen language filters, asks what to do with
+  cookie banners, and tells that the browsing history is cleared at every browser start (and lets you keep it).
+
 ## 11.4.2
 - **Prepared: faster fixes for hide rules.** The Bad filter fixes list can now add, change and withdraw hide rules in a quick
   update, also a rule of another list that breaks a site. Until now that had to wait for a full release. Nothing changes on pages.

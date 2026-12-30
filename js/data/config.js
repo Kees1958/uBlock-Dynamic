@@ -46,7 +46,7 @@ import {
     sessionRead, sessionWrite,
 } from './ext.js';
 import { createLock } from '../util/async-lock.js';
-import { POWER_TOOLS_EXPANDED_SETTING_KEY, POWER_TOOLS_SETTING_KEY } from './power-tools.js';
+import { ADVANCED_USER_ANSWER_KEY } from './advanced-user-answer.js';
 import { SEAMLESS_ENABLED_SETTING_KEY } from './seamless-switch.js';
 import { PENDING_TRACKING_CHOICES_STORAGE_KEY, pickRetiredTrackingChoices } from './tracking-filters.js';
 import { OMIT_BROWSER_SIGNALS_SETTING_KEY, OMIT_BROWSER_SIGNALS_FOLLOW_DETECTION } from './browser-handled-signals.js';
@@ -104,12 +104,12 @@ export const securityConfig = {
     clearLocalStorageOnStart:   false,   // browsingData type: localStorage
     clearServiceWorkersOnStart: false,   // browsingData type: serviceWorkers
     // ── Seamless surfing (11.0.0, owner's decision) ─────────────────────────
-    // ALWAYS ON: started on install, on update and at every browser start (js/workflow/background.js). Only an
-    // advanced user can turn it off, from the Seamless surfing prompt (js/data/seamless-switch.js). Replaces
+    // ALWAYS ON: started on install, on update and at every browser start (js/workflow/background.js). The Seamless
+    // surfing prompt turns it off for one browser session (js/data/seamless-switch.js). Replaces
     // startWorryFreeOnBrowserStartup (the "Enable Seamless surfing on startup" option, removed): a saved value of that
     // key is not a known key any more and is dropped on load, so everyone updating starts with Seamless surfing on.
     [SEAMLESS_ENABLED_SETTING_KEY]: true,
-    // (11.2.2, owner's decision) Options tab, power tools: the Fingerprint inspector does not hook the signals the browser
+    // (11.2.2, owner's decision) Options tab: the Fingerprint inspector does not hook the signals the browser
     // protects itself (js/data/browser-handled-signals.js). (11.3.0) "Exclude fingerprinting signals in Inspector which
     // Brave already covers", always shown: null = follow detection (default), true / false = the person's choice. Replaces
     // 11.2.2's leaveSignalsToBrowser (default true for everyone, so never a real choice): unknown now, dropped on load.
@@ -122,12 +122,10 @@ export const securityConfig = {
     // js/data/cookie-banner-action.js only. (11.0.0) 'prefer-accept' | 'accept' | 'decline'; default and unknown value =
     // 'prefer-accept' (accept, else decline) — must equal DEFAULT_COOKIE_BANNER_ACTION there.
     seamlessCookieBannerAction: 'prefer-accept',
-    // (11.0.0) "I am an advanced user (unhide power tools)" — js/data/power-tools.js. OFF for a new install; an existing
-    // user's saved settings predate the key, so it is switched ON for them once (upgradePowerToolsDefault() below).
-    [POWER_TOOLS_SETTING_KEY]: false,
-    // (11.1.8) The popup's "Show / Hide power tools" line remembers its state here (js/data/power-tools.js). Closed by
-    // default; only read while "I am an advanced user" is on.
-    [POWER_TOOLS_EXPANDED_SETTING_KEY]: false,
+    // (11.5.0) The kept answer to the removed "I am an advanced user" check box — a record, not a setting
+    // (js/data/advanced-user-answer.js). null = never asked (a new install); a saved true / false stays as it is.
+    // powerToolsExpanded (the popup's "Show / Hide power tools" state) is REMOVED: unknown now, dropped on load.
+    [ADVANCED_USER_ANSWER_KEY]: null,
 };
 
 // (audit 10.6.4, owner's decision) securityAllowlist — the per-security-scriptlet hostname allowlists —
@@ -252,7 +250,7 @@ async function _loadRulesetConfig() {
     if ( savedSecurity ) {
         await saveRetiredTrackingChoices(savedSecurity);   // BEFORE assignKnownKeys drops the old keys
         assignKnownKeys(securityConfig, savedSecurity, 'securityConfig');
-        upgradePowerToolsDefault(savedSecurity);
+        recordEarlyUserAsAdvanced(savedSecurity);
     } else {
         localWrite('securityConfig', securityConfig);
     }
@@ -285,12 +283,11 @@ async function saveRetiredTrackingChoices(savedSecurity) {
     }
 }
 
-// (11.0.0, owner's decision) Existing users keep their power tools, as uBlock Origin's "I am an advanced user" did:
-// settings saved before 11.0.0 have no POWER_TOOLS_SETTING_KEY, so that user is switched ON — once, because the key is
-// written back. A new install has no saved settings and keeps the default (OFF); so does "Reset to defaults".
-function upgradePowerToolsDefault(savedSecurity) {
-    if ( Object.hasOwn(savedSecurity, POWER_TOOLS_SETTING_KEY) ) { return; }
-    securityConfig[POWER_TOOLS_SETTING_KEY] = true;
+// (11.0.0, owner's decision) Settings saved before 11.0.0 have no answer to "I am an advanced user": those users always had
+// every tool and count as advanced. Written back once, so it runs once. A new install has no saved settings: null.
+function recordEarlyUserAsAdvanced(savedSecurity) {
+    if ( Object.hasOwn(savedSecurity, ADVANCED_USER_ANSWER_KEY) ) { return; }
+    securityConfig[ADVANCED_USER_ANSWER_KEY] = true;
     localWrite('securityConfig', securityConfig);
 }
 

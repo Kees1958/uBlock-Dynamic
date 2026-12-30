@@ -14,7 +14,7 @@
 //
 // Public interface:
 //   applyCookieBannerBundle(tabId, pageUrl, bundlePath)
-//     -> { checked: false }                                       — not run (site OFF, no tab id, no scripting API)
+//     -> { checked: false }                                       — not run (site OFF, no tab id, no scripting API, uBD's own page)
 //      | { checked: true, matchedEntries, precedenceHit }         — ran; matchedEntries = the banners it handled
 //      | { checked: true, error }                                 — the injection failed (logged here)
 //
@@ -29,6 +29,7 @@ const LOG_PREFIX = '[uBlock-Dynamic] cookie banner apply:';
 // window.OneTrust, and read page globals such as `_sp_` to detect them) — the same world their registration uses
 // (js/core/scripting-manager.js). Injected without a world they ran ISOLATED, where those APIs and globals do not exist.
 const BUNDLE_WORLD = 'MAIN';
+const EXTENSION_PAGE_PREFIX = 'chrome-extension://';   // address of uBD's own pages (and of any other extension's)
 
 function hostnameOf(url) {
     try { return new URL(url).hostname; } catch { return ''; }   // benign: an unparsable URL has no hostname
@@ -54,6 +55,8 @@ function summarize(perFrame) {
 
 export async function applyCookieBannerBundle(tabId, pageUrl, bundlePath) {
     if ( typeof tabId !== 'number' || browser.scripting === undefined ) { return { checked: false }; }
+    // GUARD (11.5.0): the welcome page sends the same choice; there is no banner on uBD's own pages and Chrome refuses the injection.
+    if ( (pageUrl ?? '').startsWith(EXTENSION_PAGE_PREFIX) ) { return { checked: false }; }
     const hostname = hostnameOf(pageUrl ?? '');
     const siteModeAllows = hostname === '' || await getFilteringMode(hostname) !== MODE_NONE;
     if ( siteModeAllows === false ) { return { checked: false }; }

@@ -2,7 +2,7 @@
 // (11.2.2, owner's request 2026-11-30) The Fingerprint inspector is browser-agnostic: some browsers already protect
 // certain fingerprinting signals themselves. A switch in the inspector ("Hide what <browser> already protects") hides
 // those rows, so the list shows only what is left to act on. One table per browser, declared ONCE here.
-// (11.2.2, owner's follow-up) The choice lives in the Options tab, power tools section. (11.3.0, owner's request) The row
+// (11.2.2, owner's follow-up) The choice lives in the Options tab. (11.3.0, owner's request) The row
 // is ALWAYS shown, worded "Exclude fingerprinting signals in Inspector which Brave already covers": on the owner's Brave the
 // 11.2.2 detection said "not Brave", so the row never appeared. Untouched, it follows detection; once ticked or unticked,
 // the person's choice wins (resolveSkipBrowserKey). When it applies, the inspector's probe does not even hook those

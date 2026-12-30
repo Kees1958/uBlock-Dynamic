@@ -19,7 +19,7 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 
 console.log('=== jscpd: duplicate-code scan (informational) ===');
 
-const TARGETS = [ 'js', 'dashboard', 'matrix', 'popup', 'privacy', 'picker' ];
+const TARGETS = [ 'js', 'dashboard', 'matrix', 'popup', 'privacy', 'welcome', 'picker' ];
 
 try {
     execFileSync(

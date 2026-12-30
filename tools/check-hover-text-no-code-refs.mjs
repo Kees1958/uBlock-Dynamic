@@ -14,7 +14,7 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 // ── Settings ──────────────────────────────────────────────────────────────────
 const CONFIG = Object.freeze({
     // Where user-facing text lives (pages, their scripts, page-injected tools, user-facing label data).
-    DIRS: [ 'dashboard', 'popup', 'picker', 'matrix', 'privacy-inspector', 'inspector', 'js/scripting', 'js/ui' ],
+    DIRS: [ 'dashboard', 'popup', 'picker', 'matrix', 'welcome', 'privacy-inspector', 'inspector', 'js/scripting', 'js/ui' ],
     FILES: [ 'js/data/scriptlet-rule-labels.js', 'js/data/ui-names.js', 'js/data/retired-protections.js' ],
     EXTENSIONS: [ '.js', '.html' ],
     // A line that sets hover text (or a risk-badge reason shown as one).

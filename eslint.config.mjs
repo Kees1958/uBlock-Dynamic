@@ -177,6 +177,7 @@ export default [
             // below comes later in this array and overrides sourceType for
             // exactly those two files.
             'matrix/**/*.js',
+            'welcome/**/*.js',   // (11.5.0)
             'privacy/**/*.js',
         ],
         languageOptions: {

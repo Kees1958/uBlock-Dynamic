@@ -343,8 +343,7 @@ try {
     check('DPG in-page gate: the Cookie consent clicker does not start — it shows "Website requires user click, can\'t automate"',
         launched?.ok !== false && pickerLogs.length === 1 && noticeShown, `logs ${pickerLogs.length} notice=${noticeShown} launch=${JSON.stringify(launched)}`);
 
-    // 2. bbc.com — Seamless surfing OFF (advanced user), so only the cleaner can act
-    await send({ what: 'setSecurityConfig', key: 'advancedUser', value: true });
+    // 2. bbc.com — Seamless surfing OFF, so only the cleaner can act
     await send({ what: 'setSecurityConfig', key: 'seamlessSurfingEnabled', value: false });
     await sleep(SETTING_SETTLE_MS);
     await page.goto(`https://${HOSTS.BBC}/`, { waitUntil: 'load' });

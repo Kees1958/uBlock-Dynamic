@@ -193,7 +193,7 @@
     <h3 class="static-filters-heading">On startup</h3>
     <div class="static-filter-rows">
         <!-- (11.0.0, owner's decision) "Enable Seamless surfing on startup" REMOVED: Seamless surfing is always on
-             (js/data/seamless-switch.js); an advanced user turns it off from its own prompt. -->
+             (js/data/seamless-switch.js); its own prompt turns it off. -->
         <!-- (10.5.0) "Block sending (tracking) ping" REMOVED OUTRIGHT, owner's request — low value on
              its own (most tracking now goes through sendBeacon/fetch keepalive, which this never
              touched). blockPings' securityConfig/securityAllowlist keys, SECURITY_SCRIPTLETS entry and
@@ -243,14 +243,10 @@
         </div>
     </div>
 
-    <!-- ── 2. POWER TOOLS ── (11.0.0, owner's decision: above the "protections moved" notice) "I am an advanced user (unhide power
-         tools)" — js/data/power-tools.js. Saved by security.js like every [data-setting] checkbox of this tab. -->
-    <h3 class="static-filters-heading">Power tools</h3>
+    <!-- ── 2. FINGERPRINT INSPECTOR ── (11.5.0) was "Power tools" with the "I am an advanced user" check box, removed: every
+         user has every tool (popup icon band). The answers given are kept: js/data/advanced-user-answer.js. -->
+    <h3 class="static-filters-heading" data-ui-name="fingerprintInspector"></h3>
     <div class="static-filter-rows">
-        <div class="static-filter-row">
-            <input id="advancedUserToggle" type="checkbox" data-setting="advancedUser">
-            <label for="advancedUserToggle" class="static-filter-name" title="Adds a Show power tools line to the toolbar popup (Cosmetic element picker, Cookie consent clicker, DNR tracking filter and Fingerprint inspector) and puts these tools in the right-click menu. Rules you made with them keep working while they are hidden. Turning this off also turns Seamless surfing on, set to accept, else decline.">I am an advanced user (unhide power tools)</label>
-        </div>
         <!-- (11.2.2, owner's decision) Fingerprint inspector: leave the browser's own protected signals out. (11.3.0, owner's
              request) Always shown, worded by security.js from js/data/browser-handled-signals.js; untouched it shows what
              detection decided, ticked / unticked the person's choice wins. -->
@@ -260,7 +256,7 @@
         </div>
     </div>
 
-    <!-- ── 3. "Protections moved" notice ── (11.0.0) moved below Power tools, with at least two lines of space above it (settings.css). (10.3.0) The "Security enhancements" rows (payment handlers,
+    <!-- ── 3. "Protections moved" notice ── (11.0.0) moved below the Fingerprint inspector row, with at least two lines of space above it (settings.css). (10.3.0) The "Security enhancements" rows (payment handlers,
          Web Bundles, dialog scams), the "Very low" and "Low" website breakage risk groups and the
          editable "safer region" TLD list were REMOVED — the protections moved to the owner's 3P-Matrix
          extension. The "Security enhancements" heading that used to sit above this notice was removed in

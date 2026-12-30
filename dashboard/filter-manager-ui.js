@@ -5,6 +5,7 @@
 import { sendMessage } from '../js/data/ext.js';
 import { formatSandboxApplyNotice } from '../js/data/editor-annotations.js';
 import { dom, qs$ } from '../js/ui/dom.js';
+import { languageRowLabel, shownLanguageRows } from '../js/data/language-filter-label.js';
 import { loadRulesetDetailsMap } from '../js/data/ruleset-details-loader.js';
 import { TRACKING_FILTERS, TRACKING_FILTER_RULESET_IDS } from '../js/data/tracking-filters.js';
 import { checkImportFileSize } from '../js/util/input-limits.js';
@@ -236,14 +237,6 @@ const COUNTRY_OPTION_SEPARATOR = '|';   // dropdown value of a country: "<rulese
 
 function languageOptionValue(id, countryId) {
     return countryId ? `${id}${COUNTRY_OPTION_SEPARATOR}${countryId}` : id;
-}
-
-// (10.4.5, owner's decision) Rows are named by LANGUAGE ("German language"), without source names; a country row
-// that covers several languages (Bosnia and Herzegovina, Kosovo — `showCountry`) by the country's name.
-const LANGUAGE_LABEL_SUFFIX = ' language';
-function languageRowLabel(entry, country) {
-    if ( country ) { return country.showCountry === true || !country.language ? country.name : `${country.language}${LANGUAGE_LABEL_SUFFIX}`; }
-    return entry?.language ? `${entry.language}${LANGUAGE_LABEL_SUFFIX}` : (entry?.name ?? '');
 }
 
 // Every switch of the same ruleset shows the same (shared) state.
@@ -545,19 +538,10 @@ async function initRulesetToggles() {
         });
     }
 
-    // Render rows for any language filters already enabled (e.g. after reload). A combined filter shows its
-    // stored country rows; with none stored it shows one row under its own name.
+    // Render rows for any language filters already enabled (e.g. after reload) — js/data/language-filter-label.js.
     const storedCountries = await sendMessage({ what: MSG_GET_LANGUAGE_FILTER_COUNTRIES }) ?? {};
-    for ( const entry of languageEntries ) {
-        if ( enabledSet.has(entry.id) === false ) { continue; }
-        const countries = Array.isArray(entry.countries)
-            ? entry.countries.filter(c => (storedCountries[entry.id] ?? []).includes(c.id))
-            : [];
-        if ( countries.length === 0 ) {
-            renderLanguageFilterRow(entry.id, entry, true);
-            continue;
-        }
-        for ( const country of countries ) { renderLanguageFilterRow(entry.id, entry, true, country); }
+    for ( const { entry, country } of shownLanguageRows(languageEntries, enabledSet, storedCountries) ) {
+        renderLanguageFilterRow(entry.id, entry, true, country);
     }
     updateLanguageFiltersSummary();
 }

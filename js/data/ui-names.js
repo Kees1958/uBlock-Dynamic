@@ -32,6 +32,22 @@ export const DNR_TRACKING_FILTER_NAME = 'DNR tracking filter';
 // (11.1.0, owner) Sentence case like every other tool name (was "Fingerprint Inspector").
 export const FINGERPRINT_INSPECTOR_NAME = 'Fingerprint inspector';
 
+// (11.5.0) The Cosmetic element picker's name (was typed in the popup and in the right-click menu).
+/** @public read by the popup and the right-click menu */
+export const ELEMENT_PICKER_NAME = 'Cosmetic element picker';
+
+// (11.5.0) The three cookie-banner choices as the welcome page shows them, in the prompt's order. `action` = a
+// COOKIE_BANNER_ACTIONS value. The Seamless surfing prompt is a content script and keeps its own copy of action + label,
+// proven equal by tools/check-ui-name-copies.mjs.
+export const COOKIE_BANNER_CHOICES = Object.freeze([
+    Object.freeze({ action: 'prefer-accept', label: 'Accept, else decline',
+        explain: 'Accepts where uBlock Dynamic knows how to, declines everywhere else. Works best on most websites.' }),
+    Object.freeze({ action: 'accept',        label: 'Accept cookies',
+        explain: 'Websites work as intended.' }),
+    Object.freeze({ action: 'decline',       label: 'Decline cookies',
+        explain: 'The fewest cookies, but a few websites may not work.' }),
+]);
+
 // Dashboard tabs, in display order (owner, 10.5.0: Filter (block) lists first, Allow list after
 // Manage custom rules, "Privacy & Security" renamed to "Options").
 // `pane` is the internal key: it names the <section data-pane> and is the value stored under
@@ -64,4 +80,16 @@ export const UI_NAMES = Object.freeze({
     dnrTrackingFilterRules: `${DNR_TRACKING_FILTER_NAME} rules`,   // (11.0.0) Manage custom rules section
     fingerprintInspector: FINGERPRINT_INSPECTOR_NAME,   // (11.1.0) popup line
     cookieClickerRules: `${COOKIE_CLICKER_NAME} rules`,   // (11.1.0) Manage custom rules section (was "Cookie consent-clicker rules")
+    // (11.5.0) The popup's icon band: one short word under each icon …
+    bandPicker: 'Element',
+    bandCookieClicker: 'Clicker',
+    bandMatrix: 'Blocked',
+    bandInspector: 'Fingerprint',
+    bandSettings: 'Settings',
+    // … and the full name (hover text, read by screen readers).
+    pickerTitle: `${ELEMENT_PICKER_NAME}: hide something on this website`,
+    cookieClickerTitle: `${COOKIE_CLICKER_NAME}: click a cookie banner away for you on this website`,
+    matrixTitle: `${DNR_TRACKING_FILTER_NAME}: block or allow third-party domains on this website only`,
+    inspectorTitle: `${FINGERPRINT_INSPECTOR_NAME}: see and block fingerprinting on this website`,
+    settingsTitle: 'Settings dashboard',
 });

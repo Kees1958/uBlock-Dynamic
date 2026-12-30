@@ -808,11 +808,10 @@ await run('83. Cookie-notice sets — per mode, own library, saved clicker rules
     execFileSync(process.execPath, [ 'tools/test-cookie-notice-sets.mjs' ], { stdio: 'inherit', cwd: ROOT });
 });
 
-// (11.0.0) "I am an advanced user (unhide power tools)" — every popup line, context-menu item and dashboard tab
-// classified power/always (C25-style: a new, unclassified one fails), new install hidden / existing user shown,
-// unticking sets Seamless surfing to "accept, else decline".
-await run('84. Power tools option — classification, new/existing default, untick sets smart', () => {
-    execFileSync(process.execPath, [ 'tools/test-power-tools.mjs' ], { stdio: 'inherit', cwd: ROOT });
+// (11.5.0) Every tool for every user (popup icon band = right-click menu), the kept "advanced user" answer, the welcome page
+// for new installations only. Replaces the "I am an advanced user" option check.
+await run('84. Popup tools, kept advanced-user answer, welcome page', () => {
+    execFileSync(process.execPath, [ 'tools/test-popup-tools.mjs' ], { stdio: 'inherit', cwd: ROOT });
 });
 
 // (11.0.0) Ad leftover cleaner — page-script mirrors, build split, shipped data, the real page script in JSDOM (hides
@@ -821,8 +820,8 @@ await run('85. Ad leftover cleaner — data, page script lifecycle, launch and k
     execFileSync(process.execPath, [ 'tools/test-ad-cleaner.mjs' ], { stdio: 'inherit', cwd: ROOT });
 });
 
-// (11.0.0) Seamless surfing always on — the startup option removed; only advanced users can turn it off (prompt).
-await run('86. Seamless surfing always on — default, off only for advanced users, browser start / install, prompt', () => {
+// (11.0.0) Seamless surfing always on — the startup option removed; the prompt's Off lasts one browser session.
+await run('86. Seamless surfing always on — default, off for one session, browser start / install, prompt', () => {
     execFileSync(process.execPath, [ 'tools/test-seamless-always-on.mjs' ], { stdio: 'inherit', cwd: ROOT });
 });
 
