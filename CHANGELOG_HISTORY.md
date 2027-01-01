@@ -28,6 +28,9 @@ Source: 11.5.2. A full release (rulesets removed from the manifest).
 - **Proof.** Old and new build on the same recorded downloads, per language: identical network rules, hide rules and scriptlets.
 - The Spanish hand-off of AdGuard's generic sections to Portuguese is removed: both are in one filter.
 - Comments in `js/` and `dashboard/` name the new build files.
+- **Every row its own switch (owner: one filter for two languages is internal).** Switching off Portuguese leaves Spanish on; the shared
+  ruleset goes off with its last row. Also for the Nordic, Baltic, Balkan and Czech & Slovak rows, which shared one switch since 10.4.5. The
+  hover text "Part of the … filter" is gone.
 - **Popup:** "Inspector" under the fingerprint icon (was "Fingerprint").
 
 ## Next version — one filter build for uBlock Dynamic and Dynamic Ad Shield (owner 2027-01-01)

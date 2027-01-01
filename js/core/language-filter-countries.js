@@ -7,7 +7,7 @@
  * Lithuania), the Czech & Slovak filter (Czechia, Slovakia) the Nordic filter (Denmark, Iceland, Norway,
  * Sweden) and the Spanish & Portuguese filter (two languages). The country list itself comes from the build (ruleset-details.json `countries`); this
  * module only remembers which of them the person has added, so the dashboard can show exactly those rows.
- * The ruleset stays on while at least one of its countries is added (dashboard/filter-manager-ui.js).
+ * The ruleset is on while at least one of its rows is on (dashboard/filter-manager-ui.js); only rows that are on are stored.
  *
  * Data element (C41):
  *   Created — dashboard "add country", locale auto-enable on first install, the 10.4.5 migration

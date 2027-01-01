@@ -186,16 +186,19 @@ import { DOWNLOAD_URL_REVOKE_DELAY_MS } from '../js/data/timing-constants.js';
 // switch back — before, it was only logged and the switch showed "on" for a list that was not active.
 // Returns true when the list is now in the requested state.
 const elFilterListsStatus = qs$('#filterListsStatus');
-async function requestRulesetEnabled(id, enabled) {
+// The rulesets that are on, as this page knows them. INIT: initRulesetToggles(); kept current here; RELEASE: with the page.
+const rulesetsOn = new Set();
+async function requestRulesetEnabled(id, enabled, shownName) {
     const result = await sendMessage({ what: MSG_SET_RULESET_ENABLED, id, enabled });
     if ( result?.ok === false ) {
-        const name = (await loadRulesetDetails()).get(id)?.name ?? id;
+        const name = shownName ?? (await loadRulesetDetails()).get(id)?.name ?? id;
         elFilterListsStatus.textContent = `"${name}" could not be switched ${enabled ? 'on' : 'off'}: ${result.error}`;
         elFilterListsStatus.classList.add('error');
         elFilterListsStatus.hidden = false;
         return false;
     }
     elFilterListsStatus.hidden = true;   // a later success clears an earlier refusal
+    if ( enabled ) { rulesetsOn.add(id); } else { rulesetsOn.delete(id); }
     return true;
 }
 
@@ -228,10 +231,9 @@ const DEFAULT_FILTER_IDS = Object.freeze([
 /******************************************************************************/
 
 // ── Combined language filters (10.4.5, owner's decision) ───────────────────
-// A combined filter (Balkan, Baltic states — ruleset-details.json `countries`) is ONE stored ruleset shown as
-// separate countries. The dropdown lists every country; adding one turns the shared ruleset on and shows that
-// country's row; the ruleset stays on until the last of its countries is removed (×). A row's switch is the
-// shared ruleset's switch, so every row of the same filter always shows the same state.
+// A combined filter (Balkan, Baltic states, Spanish & Portuguese — ruleset-details.json `countries`) is ONE stored ruleset shown as
+// separate rows. (next version, owner 2027-01-01) That is internal: for the user every row is a language of its own, with its own
+// switch. The shared ruleset is on while at least one of its rows is on (applyLanguageRows()); rows that are on are stored.
 // Which countries were added lives in the service worker (js/core/language-filter-countries.js).
 const COUNTRY_OPTION_SEPARATOR = '|';   // dropdown value of a country: "<ruleset id>|<country id>"
 
@@ -239,17 +241,28 @@ function languageOptionValue(id, countryId) {
     return countryId ? `${id}${COUNTRY_OPTION_SEPARATOR}${countryId}` : id;
 }
 
-// Every switch of the same ruleset shows the same (shared) state.
-function syncLanguageRowSwitches(id, enabled) {
-    for ( const cb of document.querySelectorAll(`#languageFilterRows .ruleset-toggle[data-ruleset="${id}"]`) ) {
-        cb.checked = enabled;
-    }
+// The ids of the rows of one combined filter that are switched on (the DOM is the dashboard's view of the stored list).
+function switchedOnRowIds(id) {
+    return [ ...document.querySelectorAll(`#languageFilterRows .language-filter-row[data-ruleset="${id}"][data-country]`) ]
+        .filter(row => row.querySelector('.ruleset-toggle')?.checked === true)
+        .map(row => row.dataset.country);
 }
 
-// The country ids currently shown for one ruleset (the DOM is the dashboard's view of the stored list).
-function shownCountryIds(id) {
-    return [ ...document.querySelectorAll(`#languageFilterRows .language-filter-row[data-ruleset="${id}"]`) ]
-        .map(row => row.dataset.country).filter(Boolean);
+// Brings a combined filter in line with the rows that are on: the ruleset first (Chrome can refuse), then the stored rows.
+// Chrome is asked only when the ruleset's state changes: that takes about a second. False = refused, nothing stored.
+async function applyLanguageRows(id, rowIds, shownName) {
+    const on = rowIds.length > 0;
+    if ( on !== rulesetsOn.has(id) && await requestRulesetEnabled(id, on, shownName) === false ) { return false; }
+    await sendMessage({ what: MSG_SET_LANGUAGE_FILTER_COUNTRIES, rulesetId: id, countryIds: rowIds });
+    return true;
+}
+
+// Changes to language rows run one after another: two quick clicks on rows of the same filter would overwrite each other.
+// INIT: a settled promise. Holds only the last change; a failed one is logged and does not stop the next. RELEASE: with the page.
+let lastLanguageChange = Promise.resolve();
+function inTurn(change) {
+    lastLanguageChange = lastLanguageChange.then(change).catch(err => { console.error('[uBlock-Dynamic] language filter change failed:', err); });
+    return lastLanguageChange;
 }
 
 // Render one language filter row with a toggle and a remove (×) button. `country` is set for a country row of
@@ -266,12 +279,10 @@ function renderLanguageFilterRow(id, entry, enabled, country) {
 
     const nameSpan = document.createElement('span');
     nameSpan.className = 'static-filter-name';
-    nameSpan.textContent = languageRowLabel(entry, country) || id;
-    if ( country ) {
-        nameSpan.title = `Part of the ${entry?.name ?? id}: one filter for ${(entry?.countries ?? []).map(c => c.name).join(', ')}.`;
-    }
+    const label = languageRowLabel(entry, country) || id;
+    nameSpan.textContent = label;
 
-    // Toggle — the (shared) ruleset's own switch.
+    // Toggle — this row only; another row of the same combined filter keeps its own state.
     const toggleLabel = document.createElement('label');
     toggleLabel.className = 'static-filter-toggle';
     const cb = document.createElement('input');
@@ -279,13 +290,15 @@ function renderLanguageFilterRow(id, entry, enabled, country) {
     cb.className = 'ruleset-toggle';
     cb.dataset.ruleset = id;
     cb.checked = enabled;
-    cb.addEventListener('change', async () => {
+    cb.addEventListener('change', () => inTurn(async () => {
         cb.disabled = true;
-        if ( await requestRulesetEnabled(id, cb.checked) === false ) { cb.checked = !cb.checked; }
+        const done = country
+            ? await applyLanguageRows(id, switchedOnRowIds(id), label)
+            : await requestRulesetEnabled(id, cb.checked, label);
+        if ( done === false ) { cb.checked = !cb.checked; }
         cb.disabled = false;
-        syncLanguageRowSwitches(id, cb.checked);
         updateLanguageFiltersSummary();
-    });
+    }));
     const track = document.createElement('span');
     track.className = 'toggle-track';
     const thumb = document.createElement('span');
@@ -298,23 +311,13 @@ function renderLanguageFilterRow(id, entry, enabled, country) {
     removeBtn.className = 'language-filter-remove';
     removeBtn.title = country ? `Remove ${country.name}` : 'Remove this language filter';
     removeBtn.textContent = '×';
-    removeBtn.addEventListener('click', async () => {
+    removeBtn.addEventListener('click', () => inTurn(async () => {
         row.remove();
         const opt = qs$(`#languageFilterSelect option[value="${languageOptionValue(id, country?.id)}"]`);
         if ( opt ) { opt.disabled = false; }
-        if ( Array.isArray(entry?.countries) ) {
-            const left = shownCountryIds(id);
-            await sendMessage({ what: MSG_SET_LANGUAGE_FILTER_COUNTRIES, rulesetId: id, countryIds: left });
-            if ( left.length === 0 ) {
-                // Last country gone: the shared filter goes off, and a leftover group row (if any) goes too.
-                for ( const other of document.querySelectorAll(`#languageFilterRows .language-filter-row[data-ruleset="${id}"]`) ) { other.remove(); }
-                await requestRulesetEnabled(id, false);
-            }
-        } else {
-            await requestRulesetEnabled(id, false);
-        }
+        if ( country ) { await applyLanguageRows(id, switchedOnRowIds(id), label); } else { await requestRulesetEnabled(id, false, label); }
         updateLanguageFiltersSummary();
-    });
+    }));
 
     row.append(nameSpan, toggleLabel, removeBtn);
     container.appendChild(row);
@@ -463,6 +466,7 @@ function updateFilterGroupSummaries() {
 async function initRulesetToggles() {
     const enabled = await sendMessage({ what: MSG_GET_ENABLED_RULESETS });
     const enabledSet = new Set(Array.isArray(enabled) ? enabled : []);
+    for ( const id of enabledSet ) { rulesetsOn.add(id); }
 
     // Advertising and tracking filter rows (11.2.1: FILTER_GROUPS) — always visible, individually toggleable.
     const groupDetails = await loadRulesetDetails();
@@ -519,22 +523,24 @@ async function initRulesetToggles() {
             select.appendChild(opt);
         }
 
-        select.addEventListener('change', async () => {
+        select.addEventListener('change', () => {
             const [ id, countryId ] = select.value.split(COUNTRY_OPTION_SEPARATOR);
             if ( !id ) { return; }
             select.value = '';
-            const entry = details.get(id);
-            const country = (entry?.countries ?? []).find(c => c.id === countryId);
-            // (10.7.6) Switch the list on FIRST: when Chrome refuses, nothing else changes (no row, no stored country).
-            if ( await requestRulesetEnabled(id, true) === false ) { return; }
-            if ( country ) {
-                // A leftover group row (on without stored countries) is replaced by the country rows.
-                qs$(`#languageFilterRows .language-filter-row[data-ruleset="${id}"]:not([data-country])`)?.remove();
-                await sendMessage({ what: MSG_SET_LANGUAGE_FILTER_COUNTRIES, rulesetId: id, countryIds: [ ...shownCountryIds(id), country.id ] });
-            }
-            renderLanguageFilterRow(id, entry, true, country);
-            syncLanguageRowSwitches(id, true);
-            updateLanguageFiltersSummary();
+            inTurn(async () => {
+                const entry = details.get(id);
+                const country = (entry?.countries ?? []).find(c => c.id === countryId);
+                // (10.7.6) The list is switched on FIRST: when Chrome refuses, nothing else changes (no row, no stored row).
+                const label = languageRowLabel(entry, country);
+                if ( country ) {
+                    // A leftover group row (on without stored rows) is replaced by the language rows.
+                    const groupRow = qs$(`#languageFilterRows .language-filter-row[data-ruleset="${id}"]:not([data-country])`);
+                    if ( await applyLanguageRows(id, [ ...switchedOnRowIds(id), country.id ], label) === false ) { return; }
+                    groupRow?.remove();
+                } else if ( await requestRulesetEnabled(id, true, label) === false ) { return; }
+                renderLanguageFilterRow(id, entry, true, country);
+                updateLanguageFiltersSummary();
+            });
         });
     }
 
