@@ -1,18 +1,18 @@
 {
   "docs": {
-    "hash": "edaeb963e9adf10f1ab8ea97a5f0fc114622bb2e7082349b4478fe9a01f88496",
-    "version": "11.5.1",
+    "hash": "a19dba694e69f8b9961689fe336b394423f971857f2fc6a13ed3cccd89046838",
+    "version": "11.5.2",
     "files": 19
   },
   "tools": {
-    "hash": "eb8fb96848c2efa2fb2ea5ed20b816b2f991a2df6bf5b1903bb7d272782c86ac",
-    "version": "3.0.41",
+    "hash": "ef07865c03729e00ef7b5a93d92d705a51bfedee5ea81dfbee5cfd75d3a71b41",
+    "version": "3.0.42",
     "files": 191
   },
   "extension": {
-    "hash": "e2df51aab6349f0aacb9aad21ca937bccd46c2e4358ef00deac1c7b14790a052",
-    "version": "11.5.1",
-    "files": 749,
+    "hash": "98f99f5e3326745312bef7a689e2a178f6cffdc099360b4debb7df205edd0197",
+    "version": "11.5.2",
+    "files": 752,
     "shippedPermissions": {
       "permissions": [
         "alarms",
