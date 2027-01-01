@@ -195,7 +195,7 @@ export function parseQueryPruneValue(arg) {
         return out;
     }
     // Checked 2026-07-28 against the live upstream lists this project
-    // actually compiles from (tools/build-rulesets.mjs's own source
+    // actually compiles from (tools/build/run-full.mjs's own source
     // URLs): `$queryprune=` doesn't appear at all in AdGuard Base
     // (164152 lines), AdGuard TrackParam (3866 lines — the list most
     // likely to use a query-parameter modifier), AdGuard Antiadblock,

@@ -34,6 +34,8 @@ import { dnr } from '../data/ext-compat.js';
 import { localRead, localWrite } from '../data/ext.js';
 import { RULESET_COMPANIONS, TRACKING_ALLOW_COMPANIONS, UNSAFE_COMPANIONS_WITH_OWN_TOGGLE, UNSAFE_RULE_COMPANIONS } from '../data/ruleset-companions.js';
 import { TRACKING_FILTER_RULESET_IDS } from '../data/tracking-filters.js';
+import { convertRetiredLanguageChoices } from '../data/retired-language-filters.js';
+import { getLanguageFilterCountries, replaceLanguageFilterCountries } from './language-filter-countries.js';
 
 // ── PERSISTED OVERRIDES ──────────────────────────────────────────────────
 // Chrome's declarativeNetRequest.updateEnabledRulesets() state does NOT
@@ -58,7 +60,7 @@ const OVERRIDES_STORAGE_KEY = 'enabledRulesetOverrides';
 /******************************************************************************/
 
 // All static ruleset IDs declared in manifest.json rule_resources.
-// Must stay in sync with tools/build-rulesets.mjs FILTER_LISTS[].id.
+// Must stay in sync with tools/build/run-full.mjs FILTER_LISTS[].id.
 export const STATIC_RULESET_IDS = [
     // Core — enabled by default
     // (11.2.1) The five tracking filters (Kees1958, HaGeZi Light, Peter Lowe, AdGuard tracking servers, AdGuard
@@ -109,7 +111,6 @@ export const STATIC_RULESET_IDS = [
     // EasyList language filters — disabled by default
     'ruleset_easylist_italian',
     'ruleset_easylist_polish',
-    'ruleset_easylist_portuguese',
     'ruleset_easylist_latvian',
     // ruleset_easylist_lithuanian RETIRED (10.4.5) — merged into the Baltic states filter
     // (ruleset_easylist_latvian). (10.5.0) Its stored choice is no longer carried over.
@@ -121,7 +122,7 @@ export const STATIC_RULESET_IDS = [
     'ruleset_hungarian',
     'ruleset_english_outside_top1m',   // (10.7.0) English sites outside the CrUX top 1M — tools/build/english-outside-top-sites.mjs
     // Optional annoyance filters — enabled by default (v8.3.2); user-toggled in dashboard Filter lists tab.
-    // NOTE: ruleset file is a build-time output of tools/build-rulesets.mjs fetching
+    // NOTE: ruleset file is a build-time output of tools/build/run-full.mjs fetching
     //       AnnoyancesFilter/Popups/sections/antiadblock.txt — run the build before enabling.
     'ruleset_adguard_antiadblock',
     // Anti-Admiral (v8.3.2) — dedicated block against getadmiral.com's ad-recovery/
@@ -132,7 +133,7 @@ export const STATIC_RULESET_IDS = [
     // combined + deduplicated at build time from three independent open-source
     // sources (HaGeZi's ad-shield.txt, EasyList's easyprivacy_trackingservers_
     // admiral.txt, LanikSJ's getadmiral-domains.txt) — see
-    // tools/build-rulesets.mjs's buildAntiAdmiralRuleset() for the exact
+    // tools/build/run-full.mjs's buildAntiAdmiralRuleset() for the exact
     // fetch/normalize/dedup logic and each source's own format quirks.
     // Enabled by default: unlike general anti-adblock bypass (which can carry some
     // site-breakage risk from broader circumvention scriptlets), this is pure
@@ -140,30 +141,13 @@ export const STATIC_RULESET_IDS = [
     'ruleset_antiadmiral',
     // Badfilter quick-fixes (personal $badfilter list) — every rule this
     // list produces is an ALLOW override at BADFILTER_QUICKFIXES_PRIORITY
-    // (dnr-budgets.js), never a block rule — see tools/build-rulesets.mjs's
+    // (dnr-budgets.js), never a block rule — see tools/build/run-full.mjs's
     // FILTER_LISTS entry and parseBlockRule()'s own comment. Enabled by
     // default like every other bundled source; toggleable the same way.
     'ruleset_badfilter_quickfixes',
-    // AG Base country-TLD overflow rulesets — hidden (no entry in
-    // dashboard/filter-manager-ui.js's display-name map). Never toggled
-    // directly by the user; see RULESET_COMPANIONS (enabled/disabled
-    // together with their visible companion filter) and
-    // enableLocaleLanguageFilter() in js/workflow/background.js (the
-    // "other" bucket, which has no visible companion, is enabled directly
-    // by detected browser locale).
-    'ruleset_agbase_overflow_dutch',
-    'ruleset_agbase_overflow_german',
-    'ruleset_agbase_overflow_french',
-    'ruleset_agbase_overflow_spanish',
-    'ruleset_agbase_overflow_italian',
-    'ruleset_agbase_overflow_polish',
-    'ruleset_agbase_overflow_portuguese',
-    'ruleset_agbase_overflow_latvian',
-    'ruleset_agbase_overflow_czech_slovak',
-    'ruleset_agbase_overflow_bulgarian',
-    'ruleset_agbase_overflow_nordic',
+    // AdGuard Base's sites in Cyprus, Luxembourg and Malta — hidden: no filter of their own, switched on by the browser's language
+    // (enableLocaleLanguageFilter() in js/workflow/background.js). Every other country's part is inside its language filter.
     'ruleset_agbase_overflow_other',
-    'ruleset_agbase_overflow_hungarian',   // (10.4.5) companion of ruleset_hungarian
     // Unsafe-rule companions (10.2.0) — derived from js/data/ruleset-companions.js, never hand-listed: each is
     // toggled together with its parent through RULESET_COMPANIONS, so it must be a known id here
     // (setRulesetEnabled() filters companions against this array). The ones with their own toggle
@@ -202,8 +186,7 @@ export async function getEnabledRulesets() {
 
 // Enable or disable a single static ruleset by ID. Also enables/disables
 // any companion ruleset(s) registered for it in RULESET_COMPANIONS (e.g.
-// toggling the visible "AdGuard Dutch filter" also toggles its hidden
-// AG-Base-overflow companion) — see js/data/ruleset-companions.js.
+// the Dutch filter and its unsafe-rule companion) — see js/data/ruleset-companions.js.
 // Persists the user's choice (see OVERRIDES_STORAGE_KEY above) so it can be
 // reapplied on the next startup — Chrome's own DNR state does not survive
 // an extension version update.
@@ -212,15 +195,13 @@ export async function setRulesetEnabled(id, enabled) {
 
     // Collect id + companions, filtering out any companion id that isn't
     // actually a known static ruleset (defensive — e.g. if a build ran
-    // without countryOverflow and the *-overflow-* files don't exist,
+    // without that companion and its file doesn't exist,
     // updateEnabledRulesets() would otherwise throw for the whole batch).
     const companions = (RULESET_COMPANIONS[id] ?? []).filter(cid => STATIC_RULESET_IDS.includes(cid));
     const ids = [ id, ...companions ];
 
     // Single atomic call for id + all its companions together (C14 —
-    // atomic state transitions: a partial enable/disable across id and its
-    // companions would leave AG Base's overflow content out of sync with
-    // the visible filter it belongs to).
+    // atomic state transitions: never a filter without its companion).
     try {
         await dnr.updateEnabledRulesets({
             enableRulesetIds:  enabled ? ids : [],
@@ -247,6 +228,20 @@ export async function setRulesetEnabled(id, enabled) {
         console.error(`[uBlock-Dynamic] setRulesetEnabled(${id}, ${enabled}): failed to persist override:`, err);
     }
     return { ok: true };
+}
+
+/******************************************************************************/
+
+// (next version) Portuguese became a row of the Spanish & Portuguese filter: its stored choice moves there, with the rows that show
+// it. Rows first: were the browser closed in between, the old choice is still stored and the next start converts again.
+async function convertRetiredChoices(overrides) {
+    const converted = convertRetiredLanguageChoices(overrides, await getLanguageFilterCountries());
+    if ( converted === null ) { return overrides; }   // nothing to convert: no write
+    if ( await replaceLanguageFilterCountries(converted.countries) === false ) { return overrides; }   // logged there; retried at the next start
+    try { await localWrite(OVERRIDES_STORAGE_KEY, converted.overrides); } catch (err) {
+        console.error('[uBlock-Dynamic] convertRetiredChoices: failed to persist overrides:', err);
+    }
+    return converted.overrides;
 }
 
 /******************************************************************************/
@@ -279,6 +274,7 @@ export async function restoreEnabledRulesetsFromStorage() {
         console.error('[uBlock-Dynamic] restoreEnabledRulesetsFromStorage: failed to read overrides:', err);
         return;
     }
+    overrides = await convertRetiredChoices(overrides);   // before the prune: it would delete a retired filter's choice
     overrides = await pruneUnknownOverrides(overrides);
     const ids = Object.keys(overrides);
     if ( ids.length === 0 ) { return; }

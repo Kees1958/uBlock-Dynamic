@@ -195,11 +195,11 @@ snapshot (real, visited sites — not guessed TLDs; option C, 10.7.8). The
 [French filter (AdGuard & EasyList)] [ohmymag.*] -> ohmymag.com :: @@||amazon-adsystem.com/aax2/apstag.js$script,domain=maxisciences.com|gentside.*|ohmymag.*
 [French filter (AdGuard & EasyList)] [fmovies.*] -> fmovies.com, fmovies.do, fmovies.fi, fmovies.style, fmovies.today :: @@||bunnycdn.ru^$xmlhttprequest,domain=fmovies.*
 [French filter (AdGuard & EasyList)] [fmovies.*] -> fmovies.com, fmovies.do, fmovies.fi, fmovies.style, fmovies.today :: @@||cdnjs.cloudflare.com/ajax/libs/$xmlhttprequest,domain=fmovies.*
-[Spanish filter (AdGuard)] [anitube.*] -> anitube.biz, anitube.pro, anitube.vip, anitube.zip :: @@||cdn.anicdn.net/*.js$domain=anitube.*
-[Spanish filter (AdGuard)] [gnula.*] -> gnula.cc, gnula.life, gnula.one, gnula.study :: /edgeSystem*.js$domain=cuevana.*|cuevana2espanol.*|poseidonhd2.co|gnula.*|cuevana3.*|pelispedia.life|cuevana2.*
-[Spanish filter (AdGuard)] [cuevana3.*] -> cuevana3.autos, cuevana3.eu, cuevana3.fi, cuevana3.is, cuevana3.now :: /edgeSystem*.js$domain=cuevana.*|cuevana2espanol.*|poseidonhd2.co|gnula.*|cuevana3.*|pelispedia.life|cuevana2.*
-[Spanish filter (AdGuard)] [cuevana3.*] -> cuevana3.autos, cuevana3.eu, cuevana3.fi, cuevana3.is, cuevana3.now :: ||cloudfront.net^$domain=cuevana3.*|pelisplushd.net
-[Spanish filter (AdGuard)] [cuevana3.*] -> cuevana3.autos, cuevana3.eu, cuevana3.fi, cuevana3.is, cuevana3.now :: ||amazonaws.com^$domain=cuevana3.*|pelisplushd.net
+[Spanish & Portuguese filter (AdGuard & EasyList)] [anitube.*] -> anitube.biz, anitube.pro, anitube.vip, anitube.zip :: @@||cdn.anicdn.net/*.js$domain=anitube.*
+[Spanish & Portuguese filter (AdGuard & EasyList)] [gnula.*] -> gnula.cc, gnula.life, gnula.one, gnula.study :: /edgeSystem*.js$domain=cuevana.*|cuevana2espanol.*|poseidonhd2.co|gnula.*|cuevana3.*|pelispedia.life|cuevana2.*
+[Spanish & Portuguese filter (AdGuard & EasyList)] [cuevana3.*] -> cuevana3.autos, cuevana3.eu, cuevana3.fi, cuevana3.is, cuevana3.now :: /edgeSystem*.js$domain=cuevana.*|cuevana2espanol.*|poseidonhd2.co|gnula.*|cuevana3.*|pelispedia.life|cuevana2.*
+[Spanish & Portuguese filter (AdGuard & EasyList)] [cuevana3.*] -> cuevana3.autos, cuevana3.eu, cuevana3.fi, cuevana3.is, cuevana3.now :: ||cloudfront.net^$domain=cuevana3.*|pelisplushd.net
+[Spanish & Portuguese filter (AdGuard & EasyList)] [cuevana3.*] -> cuevana3.autos, cuevana3.eu, cuevana3.fi, cuevana3.is, cuevana3.now :: ||amazonaws.com^$domain=cuevana3.*|pelisplushd.net
 [Nordic filter (Dandelion Sprout)] [eurosport.*] -> eurosport.com.ar, eurosport.com.mt, eurosport.de, eurosport.dk, eurosport.es, eurosport.fr, eurosport.hu, eurosport.it, eurosport.nl, eurosport.no, eurosport.ro :: /_bm/abd$script,domain=eurosport.*
 [Nordic filter (Dandelion Sprout)] [eniro.*] -> eniro.se :: /entag.js$script,domain=eniro.*|proff.*
 [Nordic filter (Dandelion Sprout)] [proff.*] -> proff.dk, proff.no :: /entag.js$script,domain=eniro.*|proff.*

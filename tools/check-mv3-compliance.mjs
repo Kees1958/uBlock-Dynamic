@@ -31,7 +31,7 @@ import { scriptletDataOf, singleFileParts } from './build/scriptlet-split.mjs';
 import {
     SCRIPTLET_ENTITY_GLOBAL, SCRIPTLET_HEAVY_FILE_MARK, SCRIPTLET_LIBRARY_ENTITY_FILE, SCRIPTLET_LIBRARY_FILE, SCRIPTLET_RARE_FILE_MARK, SCRIPTLET_SINGLE_GLOBAL,
 } from '../js/data/scriptlet-library.js';
-import { RULESET_COMPANIONS } from '../js/data/ruleset-companions.js';
+import { FILTER_LISTS } from './build/filter-lists.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -105,9 +105,9 @@ const CHECK_CONFIG = Object.freeze({
     NON_ADGUARD_URL: 'https://raw.githubusercontent.com/easylist/antiadblockfilters/master/antiadblockfilters/antiadblock_french.txt',
     LOOKALIKE_URL:   'https://raw.githubusercontent.com/AdguardTeamFake/x/master/list.txt',
     // Shipped lists with AdGuard Team content that ruleset-details.json's url does not show: lists built by a custom
-    // fetch (no url recorded: AdGuard Base, the annoyances merge — which also carries the top-25 adult-site rules since 10.5.1) and a hand-off (Portuguese gets
-    // AdGuard Spanish's generic sections). Their non-AdGuard sources are still gated per source at download.
-    ADGUARD_DERIVED_LISTS: Object.freeze([ 'ruleset_adguard_base', 'ruleset_annoyances', 'ruleset_easylist_portuguese' ]),
+    // fetch (no url recorded: AdGuard Base, the annoyances merge — which also carries the top-25 adult-site rules since 10.5.1).
+    // Their non-AdGuard sources are still gated per source at download.
+    ADGUARD_DERIVED_LISTS: Object.freeze([ 'ruleset_adguard_base', 'ruleset_annoyances' ]),
     // Package scan: directories that are not part of the extension package.
     SKIP_DIRS: Object.freeze([ 'tools', 'node_modules', '.git', 'dist', 'test-fixtures' ]),
     SCAN_EXTENSIONS: Object.freeze([ '.js', '.mjs', '.html' ]),
@@ -239,9 +239,9 @@ function checkTrustGate() {
 
 // (2026-11-09) A language filter with an AdGuard Base country companion also receives AdGuard Base's anti-adblock
 // rules for its country sites (tools/build/antiadblock-country-split.mjs) — AdGuard Team content whatever its own
-// url shows. Derived from the same companion map the split reads, never hand-listed.
+// url shows. Derived from the same bucket table the split reads, never hand-listed.
 function receivesAdguardBaseCountryContent(id) {
-    return (RULESET_COMPANIONS[id] ?? []).some(c => c.startsWith('ruleset_agbase_overflow_'));
+    return FILTER_LISTS.some(l => (l.countryOverflow ?? []).some(bucket => bucket.into === id));
 }
 
 // ── 3. Shipped scriptlet data ─────────────────────────────────────────────────

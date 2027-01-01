@@ -6,7 +6,7 @@
 // build-state.mjs, and two data-file URLs. A replayed build is byte-identical
 // (tools/verify-build-unchanged.mjs).
 //
-// Public interface: BUILD_PHASES, STEP_OK, agBaseBelgianText, agBaseLanguageBucketText, agSpanishGenericText, buildNotices, buildState, droppedBadfilters, droppedGenericDomainQualifiers, droppedPlatformLines, droppedPolicyScriptlets, droppedUnsupportedListLines, droppedUnsupportedScriptletScopes, droppedWildcardDomains, expandedWildcardDomains, resetBuildAccumulators, setAgBaseBelgianText, setAgBaseLanguageBucketText, setAgSpanishGenericText, setTopSitesSet, topSitesSet
+// Public interface: BUILD_PHASES, STEP_OK, agBaseBelgianText, agBaseLanguageBucketText, buildNotices, buildState, droppedBadfilters, droppedGenericDomainQualifiers, droppedPlatformLines, droppedPolicyScriptlets, droppedUnsupportedListLines, droppedUnsupportedScriptletScopes, droppedWildcardDomains, expandedWildcardDomains, resetBuildAccumulators, setAgBaseBelgianText, setAgBaseLanguageBucketText, setTopSitesSet, topSitesSet
 // Dependencies: see the imports below (strictly acyclic; no module imports one that imports it).
 
 // Shared state populated as a side effect of ruleset_adguard_base's own
@@ -22,11 +22,6 @@
 // discipline as droppedBadfilters/droppedGenericDomainQualifiers.
 export let agBaseBelgianText = null;
 export let agBaseLanguageBucketText = new Map();
-// (10.0.7) Hand-off from ruleset_adguard_spanish's fetch to ruleset_easylist_portuguese (same
-// shared-variable-plus-splice shape as agBaseBelgianText, C21): AdGuard SpanishFilter's two generic
-// (non-country-specific) sections plus every line tagged with a Portuguese-speaking-country TLD.
-// Requires ruleset_adguard_spanish to be processed BEFORE ruleset_easylist_portuguese (array order).
-export let agSpanishGenericText = null;
 // (2026-11-09) Hand-offs to ruleset_english_outside_top1m (english-outside-top-sites.mjs), same shape as
 // agBaseBelgianText: AdGuard Base's and the anti-adblock list's rules for English/generic sites outside the CrUX top
 // 1M (string[] of rule lines). null = not handed over this build (that list failed or was kept from a previous
@@ -164,13 +159,11 @@ export function resetBuildAccumulators() {
     buildNotices = [];
     agBaseBelgianText = null;
     agBaseLanguageBucketText = new Map();
-    agSpanishGenericText = null;
     agBaseEnglishText = null;
     antiadblockEnglishText = null;
 }
 export function setAgBaseBelgianText(v)       { agBaseBelgianText = v; }
 export function setAgBaseLanguageBucketText(v) { agBaseLanguageBucketText = v; }
-export function setAgSpanishGenericText(v)     { agSpanishGenericText = v; }
 export function setAgBaseEnglishText(v)        { agBaseEnglishText = v; }
 export function setAntiadblockEnglishText(v)   { antiadblockEnglishText = v; }
 export function setTopSitesSet(v)              { topSitesSet = v; }

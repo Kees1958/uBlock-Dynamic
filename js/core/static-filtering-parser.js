@@ -1906,7 +1906,7 @@ export class AstFilterParser {
             ? `${before.slice(9, -1)}`
             : before;
         // Checked 2026-07-28 against the live upstream lists this project
-        // actually compiles from (tools/build-rulesets.mjs's own source
+        // actually compiles from (tools/build/run-full.mjs's own source
         // URLs — AdGuard Base: 164152 lines, AdGuard TrackParam: 3866
         // lines): 14 real `[$domain=/.../]` rules currently exist in
         // Base, none contain an over-escaped `\|`, and two correctly use

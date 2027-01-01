@@ -158,7 +158,7 @@ badfilter-quick-fixes source.
 [French filter (AdGuard & EasyList)] ||script.hentaicdn.com/cdn/*/core/js/arf-$badfilter
 [French filter (AdGuard & EasyList)] /redirect/cpa/*$popup,badfilter
 [French filter (AdGuard & EasyList)] ||svonm.com^$third-party,badfilter
-[Spanish filter (AdGuard)] @@||v.fwmrm.net/ad/g/1?*_html5_live$domain=atresplayer.com,badfilter
+[Spanish & Portuguese filter (AdGuard & EasyList)] @@||v.fwmrm.net/ad/g/1?*_html5_live$domain=atresplayer.com,badfilter
 [Polish filter (MajkiIT)] @@||adocean.pl^*/ad.js?id=$script,domain=tvn24.pl,badfilter
 [Nordic filter (Dandelion Sprout)] ||medlemskap.fagforbundet.no^$badfilter
 [Nordic filter (Dandelion Sprout)] @@||vg.no^$generichide,badfilter
@@ -172,5 +172,5 @@ badfilter-quick-fixes source.
 [AdGuard and EasyList anti-adblock (specific websites only)] /fuckadblock.min.js$badfilter
 [AdGuard and EasyList anti-adblock (specific websites only)] /doubleserve.js$badfilter
 [AdGuard and EasyList anti-adblock (specific websites only)] ||data.video.iqiyi.com/videos/other/*$xmlhttprequest,~third-party,badfilter
-[English language filter for websites outside top 1 Million] /^https?:\/\/.*\.(jpg|gif|png|php|svg|ico|js|txt|css)/$popup,domain=mixdrop.ag,badfilter
+[English language websites not in top 1 Million] /^https?:\/\/.*\.(jpg|gif|png|php|svg|ico|js|txt|css)/$popup,domain=mixdrop.ag,badfilter
 [Block Admiral and Ad-Shield anti-adblock (EasyList, HaGeZi, LanikSJ and uBlock Origin)] @@||succeedscene.com^$script,badfilter

@@ -4,8 +4,8 @@
  * Some small language filters are stored as ONE ruleset but shown in the dashboard as separate countries
  * (owner's decision): the Balkan filter (Albania, Bosnia and Herzegovina, Bulgaria, Croatia, Greece, Kosovo,
  * Montenegro, North Macedonia, Romania, Serbia, Slovenia), the Baltic states filter (Estonia, Finland, Latvia,
- * Lithuania), the Czech & Slovak filter (Czechia, Slovakia) and the Nordic filter (Denmark, Iceland, Norway,
- * Sweden). The country list itself comes from the build (ruleset-details.json `countries`); this
+ * Lithuania), the Czech & Slovak filter (Czechia, Slovakia) the Nordic filter (Denmark, Iceland, Norway,
+ * Sweden) and the Spanish & Portuguese filter (two languages). The country list itself comes from the build (ruleset-details.json `countries`); this
  * module only remembers which of them the person has added, so the dashboard can show exactly those rows.
  * The ruleset stays on while at least one of its countries is added (dashboard/filter-manager-ui.js).
  *

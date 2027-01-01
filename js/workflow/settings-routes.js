@@ -47,6 +47,7 @@ import { updateCompiledFilters } from '../core/compiled-filters.js';
 import { setRulesetEnabled, getEnabledRulesetOverrides, STATIC_RULESET_IDS } from '../core/static-rulesets.js';
 import { pickRetiredTrackingChoices } from '../data/tracking-filters.js';
 import { getLanguageFilterCountries, replaceLanguageFilterCountries } from '../core/language-filter-countries.js';
+import { convertRetiredLanguageChoices } from '../data/retired-language-filters.js';
 import { getMatrixBlockRules, deleteMatrixOverridesMatching, importMatrixOverrides } from '../core/matrix-block-rules.js';
 import { getWorryfreeDomains, setWorryfreeDomains, applyWorryfreeRules } from '../core/worryfree-manager.js';
 import { refreshImportedExemptDomains } from '../core/exempt-domains.js';
@@ -370,14 +371,20 @@ export async function handleImportAllSettings(request) {
     // persisted override itself all stay in sync, same as a user clicking the toggle by hand. Unknown
     // ids are silently skipped (setRulesetEnabled()'s own STATIC_RULESET_IDS guard).
     // (10.4.5) Country rows first (REPLACE), then the on/off choices.
-    if ( payload.languageFilterCountries && typeof payload.languageFilterCountries === 'object' ) {
-        applied.languageFilterCountries = await replaceLanguageFilterCountries(payload.languageFilterCountries);
+    // (next version) A backup from before Spanish & Portuguese became one filter is converted first
+    // (js/data/retired-language-filters.js); without rows of its own it is matched to the rows that are here.
+    function isMap(v) { return v !== null && typeof v === 'object'; }
+    const rowsInBackup = isMap(payload.languageFilterCountries);
+    const storedOverrides = isMap(payload.enabledRulesetOverrides) ? payload.enabledRulesetOverrides : {};
+    const storedRows = rowsInBackup ? payload.languageFilterCountries : await getLanguageFilterCountries();
+    const converted = convertRetiredLanguageChoices(storedOverrides, storedRows);
+    if ( rowsInBackup || converted !== null ) {
+        applied.languageFilterCountries = await replaceLanguageFilterCountries(converted?.countries ?? storedRows);
     }
     // (11.2.1) A backup made before 11.2.1 holds the tracking filters' on/off choices as old securityConfig keys
     // (dropped by pickKnownKeys above): an unticked one is restored as that list switched off — unless the backup also
     // names that list's own ruleset (a newer backup), which then decides.
-    const overridesInBackup = (payload.enabledRulesetOverrides && typeof payload.enabledRulesetOverrides === 'object')
-        ? payload.enabledRulesetOverrides : {};
+    const overridesInBackup = converted?.overrides ?? storedOverrides;
     for ( const rulesetId of Object.keys(pickRetiredTrackingChoices(payload.securityConfig)) ) {
         if ( Object.hasOwn(overridesInBackup, rulesetId) ) { continue; }
         const result = await setRulesetEnabled(rulesetId, false);
@@ -385,7 +392,7 @@ export async function handleImportAllSettings(request) {
         applied.enabledRulesetOverrides = true;
     }
     if ( payload.enabledRulesetOverrides && typeof payload.enabledRulesetOverrides === 'object' ) {
-        for ( const [ storedId, enabled ] of Object.entries(payload.enabledRulesetOverrides) ) {
+        for ( const [ storedId, enabled ] of Object.entries(overridesInBackup) ) {
             if ( typeof enabled !== 'boolean' ) { continue; }
             // (10.5.0) A retired id in an old backup (e.g. Lithuanian) is skipped like any unknown id — the
             // 10.4.5 carry-over to its successor was removed with the old conversion code.

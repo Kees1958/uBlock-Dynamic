@@ -7,7 +7,7 @@
  * object-key lookup, not code execution) against KNOWN_SCRIPTLET_NAMES —
  * every name in the full ~100-scriptlet @adguard/scriptlets library. Each
  * scriptlet's real, static function body lives in its own small file
- * (js/generated/custom-scriptlets/sN.js — see tools/build-rulesets.mjs's
+ * (js/generated/custom-scriptlets/sN.js — see tools/build/run-full.mjs's
  * buildCustomScriptletsDispatch()), never imported by this module or any
  * other: only SCRIPTLET_NAME_TO_FILE (a name -> file-path STRING map, in
  * the generated js/generated/custom-scriptlets-dispatch.mjs) is. This is

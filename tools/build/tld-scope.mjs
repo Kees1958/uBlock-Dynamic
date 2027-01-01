@@ -6,7 +6,7 @@
 // build-state.mjs, and two data-file URLs. A replayed build is byte-identical
 // (tools/verify-build-unchanged.mjs).
 //
-// Public interface: GENERIC_DOMAIN_QUALIFIER_RE, GEO_SCOPE, OUT_OF_SCOPE_CCTLDS, PORTUGUESE_SPEAKING_TLDS, extractAdultSiteRules, extractDomainScopedAdultRules, extractSpanishGenericAndLusophone, extractForeignRulesSections, filterGenericDomainQualifier, isTLDKept
+// Public interface: GENERIC_DOMAIN_QUALIFIER_RE, GEO_SCOPE, OUT_OF_SCOPE_CCTLDS, extractAdultSiteRules, extractDomainScopedAdultRules, extractForeignRulesSections, filterGenericDomainQualifier, isTLDKept
 // Dependencies: see the imports below (strictly acyclic; no module imports one that imports it).
 import { domainToASCII, domainToUnicode } from 'node:url';
 import { CONTINENTS, COUNTRY_DATA, TERRITORY_DATA } from './country-language-data.mjs';
@@ -630,39 +630,4 @@ export function extractDomainScopedAdultRules(text, allDomains, skipDomains = ne
         process.stdout.write(`(skipped ${skippedConflictCount} rule(s) for ${skipDomains.size} site(s) AdGuard already covers directly) `);
     }
     return matched;
-}
-
-/******************************************************************************/
-// Portuguese-speaking TLDs + AdGuard Spanish generic extraction (10.0.7)
-/******************************************************************************/
-
-// ALL Portuguese-speaking countries/territories, computed ONCE from the reference data (not hand-typed,
-// not just Brazil): ao, br, cv, gq, gw, mo, mz, pt, st, tl. LUSOPHONE_LANGUAGE_CODE is the data's code.
-const LUSOPHONE_LANGUAGE_CODE = 'pt';
-export const PORTUGUESE_SPEAKING_TLDS = Object.freeze([ ...new Set(
-    [ COUNTRY_DATA, TERRITORY_DATA ].flatMap(source => Object.values(source))
-        .flatMap(byTld => Object.entries(byTld))
-        .filter(([ , languages ]) => languages.includes(LUSOPHONE_LANGUAGE_CODE))
-        .map(([ tld ]) => tld)
-) ].sort());
-
-// A literal ".tld" that is NOT the start of a longer label (".br" must not match ".bravo"/".bread").
-const LUSOPHONE_TLD_RE = new RegExp(`\\.(${PORTUGUESE_SPEAKING_TLDS.join('|')})(?![a-z0-9-])`, 'i');
-
-// From AdGuard SpanishFilter's fetched sections ({ name: text }) pulls what the Portuguese filter also needs:
-// (a) the generic (non-country-specific) sections, listed in SPANISH_GENERIC_SECTIONS, in full, and
-// (b) any rule line in the other sections tagged with a Portuguese-speaking-country TLD.
-// Returns the de-duplicated text (comment/blank lines dropped).
-const SPANISH_GENERIC_SECTIONS = Object.freeze([ 'general_extensions', 'general_url' ]);
-export function extractSpanishGenericAndLusophone(sections) {
-    const out = new Set();
-    for ( const [ name, text ] of Object.entries(sections) ) {
-        const generic = SPANISH_GENERIC_SECTIONS.includes(name);
-        for ( const raw of text.split('\n') ) {
-            const line = raw.trim();
-            if ( line === '' || line.startsWith('!') || line.startsWith('[') ) { continue; }
-            if ( generic || LUSOPHONE_TLD_RE.test(line) ) { out.add(line); }
-        }
-    }
-    return [ ...out ].join('\n');
 }

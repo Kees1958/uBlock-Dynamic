@@ -138,7 +138,7 @@ mechanism's requirements. Added per
 confirmed small and standalone (no shared multi-hundred-line engine) and
 confirmed NOT to carry uBO's own `requiresTrust: true` registration flag.
 A build-time check (`buildCustomScriptletsDispatch()`,
-`tools/build-rulesets.mjs`) compares these names against `@adguard/scriptlets`
+`tools/build/run-full.mjs`) compares these names against `@adguard/scriptlets`
 on every build and always prefers the real library's version the moment it
 adds one of these names, flagging (never silently dropping) the now-redundant
 patch entry for manual removal — this already fired once, for `href-sanitizer`

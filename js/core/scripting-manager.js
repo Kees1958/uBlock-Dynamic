@@ -719,7 +719,7 @@ const COSMETIC_SPECIFIC_READER_JS = '/js/scripting/css-specific.js';
 // (init / clear-and-release — see the two loops inside
 // registerCosmeticContentScriptsImpl() that use these). Must exactly
 // match css-specific.js's own hardcoded `css.specific.${rulesetId}` read
-// — see that constant's twin in tools/build-rulesets.mjs's
+// — see that constant's twin in tools/build/run-full.mjs's
 // COSMETIC_SPECIFIC_CONFIG for the same value declared build-side, with
 // the same "must match exactly" warning.
 const COSMETIC_SPECIFIC_STORAGE_PREFIX = 'css.specific.';
@@ -777,7 +777,7 @@ async function registerCosmeticContentScriptsImpl(precomputedScope, bypassAlways
         }
     }
 
-    // Every entry SHOULD carry specificDataFile/loaderFile (build-rulesets.mjs
+    // Every entry SHOULD carry specificDataFile/loaderFile (run-full.mjs
     // always writes them now) — the `Boolean(...)` check stays as a real
     // guard, not decoration, against a stale/partial rulesets/ directory
     // (e.g. a build interrupted mid-run) rather than silently registering

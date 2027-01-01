@@ -147,7 +147,7 @@ export async function stepInit(ctx) {
         const ids = new Set([
             list.id,
             ...companionIdsOf(list.id),
-            ...(list.countryOverflow ?? []).flatMap(o => [ o.id, ...companionIdsOf(o.id) ]),
+            ...(list.countryOverflow ?? []).filter(o => o.into === undefined).flatMap(o => [ o.id, ...companionIdsOf(o.id) ]),
         ]);
         const prevResources = previousBuild.ruleResources.filter(r => ids.has(r.id));
         if ( prevResources.some(r => r.id === list.id) === false ) { return false; }
@@ -215,6 +215,15 @@ function dropUnsafeRulesWithWarning(ownerId, rules) {
 
 // Every companion ruleset id a list (or overflow bucket) declares: its unsafe companion and, for AdGuard Base, its
 // removeparam companion (js/data/ruleset-companions.js). One place, for the carry-over and the split alike.
+// `rules` plus those of `added` it does not hold yet (compared without their id), numbered after the highest id.
+function mergeRules(rules, added) {
+    function keyOf({ id, ...rule }) { return JSON.stringify(rule); }
+    const known = new Set(rules.map(keyOf));
+    let nextId = rules.reduce((max, r) => Math.max(max, r.id), 0);
+    const fresh = added.filter(r => { const k = keyOf(r); return known.has(k) ? false : known.add(k); });
+    return rules.concat(fresh.map(r => ({ ...r, id: ++nextId })));
+}
+
 function unsafeCompanionOf(id) { return UNSAFE_RULE_COMPANIONS[id] ?? WORLD_UNSAFE_COMPANIONS[id]; }
 function companionIdsOf(id) {
     return [ unsafeCompanionOf(id), REMOVEPARAM_COMPANIONS[id] ].filter(c => c !== undefined);
@@ -262,15 +271,20 @@ function splitUnsafeRules(list, rules) {
 // 9.7.5) — proven byte-identical in output and console by a replayed build.
 export async function stepCompileLists(ctx) {
     const { rulesetDir, legacyCosmeticFixtureDir, ruleResources, rulesetDetails, allScriptletRules, allScriptletExceptions, usedScriptletNames, allCosmeticFiles, failedListIds, carryOverPreviousBuild } = ctx;
+    // (next version) AdGuard Base's rules per language filter (countryOverflow … into): filled when Base is compiled, taken by that
+    // filter's own turn later in this loop (array order). language filter id -> [ { dnrRules, cosmeticMap } ]. RELEASE: taken = deleted.
+    const overflowInto = new Map();
+    const overflowSourceOf = new Map(FILTER_LISTS.flatMap(l => (l.countryOverflow ?? []).filter(o => o.into !== undefined).map(o => [ o.into, l.id ])));
     for ( const list of FILTER_LISTS ) {
-        if ( list.derivedFrom !== undefined && failedListIds.has(list.derivedFrom) ) {
+        const sourceId = list.derivedFrom ?? overflowSourceOf.get(list.id);
+        if ( sourceId !== undefined && failedListIds.has(sourceId) ) {
             // Its text comes from a list that was just carried over — carry
             // this one over too instead of rebuilding it from nothing.
-            if ( await carryOverPreviousBuild(list, `its source list ${list.derivedFrom} could not be downloaded`) ) {
+            if ( await carryOverPreviousBuild(list, `its source list ${sourceId} could not be downloaded`) ) {
                 console.log(`${list.name}: kept previous build (source list failed).`);
                 continue;
             }
-            console.error(`\nERROR: ${list.name}: its source list ${list.derivedFrom} failed and there is no previous build of this list to keep — cannot continue.`);
+            console.error(`\nERROR: ${list.name}: its source list ${sourceId} failed and there is no previous build of this list to keep — cannot continue.`);
             process.exit(1);
         }
         process.stdout.write(`Fetching ${list.name}… `);
@@ -424,6 +438,7 @@ export async function stepCompileLists(ctx) {
                 const bucket = extraction.extractedByBucket.get(overflow.id);
                 overflowOutputs.push({
                     id:          overflow.id,
+                    into:        overflow.into,
                     name:        overflow.name,
                     locales:     overflow.locales ?? [],
                     sourceUrl:   Array.isArray(list.url) ? list.url.join(' + ') : list.url,
@@ -484,6 +499,15 @@ export async function stepCompileLists(ctx) {
             console.log(`  popularity filter (CrUX top-1M): dropped ${before.css - cosmeticMap.size} of ${before.css} hide-rule sites, `
                 + `${before.sl - scriptletRules.length} of ${before.sl} scriptlet rules, ${before.dnr - dnrRules.length} of ${before.dnr} network rules`);
         }
+
+        // (next version) This language's part of AdGuard Base joins the filter — after the popularity limit, like before the merge.
+        for ( const part of overflowInto.get(list.id) ?? [] ) {
+            const before = dnrRules.length;
+            dnrRules = mergeRules(dnrRules, part.dnrRules);
+            for ( const [ hostname, selectors ] of part.cosmeticMap ) { cosmeticMap.set(hostname, new Set([ ...(cosmeticMap.get(hostname) ?? []), ...selectors ])); }
+            process.stdout.write(`(+ ${dnrRules.length - before} rules and ${part.cosmeticMap.size} hide-rule sites from ${overflowSourceOf.get(list.id)}) `);
+        }
+        overflowInto.delete(list.id);
 
         const blockCount    = dnrRules.filter(r => r.action.type === 'block').length;
         const allowCount    = dnrRules.filter(r => r.action.type === 'allow').length;
@@ -643,6 +667,10 @@ export async function stepCompileLists(ctx) {
         // keeps them out of the visible filter list (see
         // dashboard/filter-manager-ui.js's hardcoded name map).
         for ( const overflow of overflowOutputs ) {
+            if ( overflow.into !== undefined ) {
+                overflowInto.set(overflow.into, [ ...(overflowInto.get(overflow.into) ?? []), overflow ]);
+                continue;
+            }
             if ( overflow.dnrRules.length === 0 && overflow.cosmeticMap.size === 0 ) {
                 console.log(`  ${overflow.id}: nothing extracted, skipping`);
                 continue;
@@ -720,6 +748,8 @@ export async function stepCompileLists(ctx) {
             }
         }
     }
+    // GUARD: a part nobody took means its language filter comes before its source in FILTER_LISTS, or does not exist.
+    if ( overflowInto.size !== 0 ) { throw new Error(`no language filter took the rules meant for ${[ ...overflowInto.keys() ].join(', ')}`); }
     setTopSitesSet(null); // GUARD: release — nothing after this point needs it
     releasePrivacyBadgerNeededHosts(); // (11.0.0) GUARD: release — its consumer (the tracker-exception list) ran in the loop above
     return STEP_OK;

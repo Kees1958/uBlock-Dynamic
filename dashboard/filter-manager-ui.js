@@ -364,7 +364,7 @@ async function updateLanguageFiltersSummary() {
 /******************************************************************************/
 
 // ruleset-details.json is a build-time-generated, bundled extension file
-// (tools/build-rulesets.mjs writes it fresh every build — domainCount/
+// (tools/build/run-full.mjs writes it fresh every build — domainCount/
 // paramCount/ruleCount are real numbers from what was actually shipped,
 // not estimated). Fetch-and-cache moved to js/data/ruleset-details-
 // loader.js (10.0.5) — the Matrix panel needs the same data (ruleset id

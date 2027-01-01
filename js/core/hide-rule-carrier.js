@@ -6,7 +6,7 @@
 // carrier holds only the DIFFERENCE with that file, per site: a changed site's complete current rules.
 //   full release  — the normal file holds everything; the carrier says "no differences" (it is always there, so the reviewed
 //                   package shows the mechanism).
-//   fast update   — tools/build-safe-filters.mjs keeps the published normal file and writes the difference here. It is always
+//   fast update   — tools/build/run-safe.mjs keeps the published normal file and writes the difference here. It is always
 //                   the difference with the last FULL release, so a skipped fast update is no loss.
 // No sync is needed: Chrome replaces a package as a whole. `of` names the normal file (its version stamp) the difference
 // belongs to; if it is not the shipped one, the carrier is ignored.

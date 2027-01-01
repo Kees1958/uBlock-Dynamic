@@ -36,7 +36,7 @@ const SECTION_TO_RULESET = Object.freeze({
     Catalan:    'ruleset_adguard_spanish',
     Italian:    'ruleset_easylist_italian',
     Polish:     'ruleset_easylist_polish',
-    Portuguese: 'ruleset_easylist_portuguese',
+    Portuguese: 'ruleset_adguard_spanish',
     Hungarian:  'ruleset_hungarian',
     Czech:      'ruleset_easylist_czech_slovak',
     Slovak:     'ruleset_easylist_czech_slovak',

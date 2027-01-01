@@ -22,13 +22,11 @@
 
 import { fetchList } from './fetch-helpers.mjs';
 import { splitRulesBySite } from './site-split.mjs';
-import { RULESET_COMPANIONS } from '../../js/data/ruleset-companions.js';
 
 // ── CONFIG ────────────────────────────────────────────────────────────────────
 export const ANTIADBLOCK_SPLIT_CONFIG = Object.freeze({
     SOURCE_URL: 'https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/BaseFilter/sections/antiadblock.txt',
     BASE_LIST_ID: 'ruleset_adguard_base',
-    OVERFLOW_ID_PREFIX: 'ruleset_agbase_overflow_',
     ENTITY_SUFFIX: '.*',
     GENERAL_KEY: '',   // internal key for the anti-adblock list's share
 });
@@ -65,19 +63,10 @@ async function tldToLanguageListMap() {
     if ( base === undefined || !Array.isArray(base.countryOverflow) ) {
         throw new Error('antiadblock split: AdGuard Base countryOverflow config not found');
     }
-    // overflow bucket id -> the visible language filter it belongs to (ruleset-companions.js)
-    const bucketToList = new Map();
-    for ( const [ listId, companions ] of Object.entries(RULESET_COMPANIONS) ) {
-        if ( listId.startsWith(ANTIADBLOCK_SPLIT_CONFIG.OVERFLOW_ID_PREFIX) ) { continue; }
-        for ( const id of companions ) {
-            if ( id.startsWith(ANTIADBLOCK_SPLIT_CONFIG.OVERFLOW_ID_PREFIX) ) { bucketToList.set(id, listId); }
-        }
-    }
     const tldToListId = new Map();
     for ( const bucket of base.countryOverflow ) {
-        const listId = bucketToList.get(bucket.id);
-        if ( listId === undefined ) { continue; }   // e.g. the "other" bucket: no language filter -> general
-        for ( const tld of bucket.tlds ) { tldToListId.set(tld, listId); }
+        if ( bucket.into === undefined ) { continue; }   // the "other" bucket: no language filter -> general
+        for ( const tld of bucket.tlds ) { tldToListId.set(tld, bucket.into); }
     }
     return tldToListId;
 }

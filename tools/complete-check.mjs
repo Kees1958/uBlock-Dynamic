@@ -1006,6 +1006,11 @@ await run('114. Filter build switches — words, refusals, own scope, world lang
     execFileSync(process.execPath, [ 'tools/test-build-options.mjs' ], { stdio: 'inherit', cwd: ROOT });
 });
 
+// ── (next version) One filter per language: AdGuard Base's country parts inside it, Spanish & Portuguese together, saved choices converted.
+await run('115. Language bundling — table, saved choices, shipped build (next version)', () => {
+    execFileSync(process.execPath, [ 'tools/test-language-bundling.mjs' ], { stdio: 'inherit', cwd: ROOT });
+});
+
 // ── Summary ───────────────────────────────────────────────────────────
 console.log(`\n${'═'.repeat(70)}\nSUMMARY\n${'═'.repeat(70)}`);
 for ( const r of results ) {

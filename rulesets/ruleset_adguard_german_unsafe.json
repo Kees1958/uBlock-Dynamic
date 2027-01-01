@@ -375,5 +375,51 @@
       "urlFilter": "||imasdk.googleapis.com/pal/sdkloader/pal.js",
       "isUrlFilterCaseSensitive": false
     }
+  },
+  {
+    "id": 1999942,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/google-ima.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "20min.ch"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1999964,
+    "priority": 10000,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "deviceAdInsertionTypeOverride"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "/getplaybackresources?",
+      "initiatorDomains": [
+        "amazon.de"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest"
+      ],
+      "isUrlFilterCaseSensitive": false
+    }
   }
 ]

@@ -525,7 +525,7 @@ export function parseNetworkFilter(parser, details = {}) {
             // line caused it.
             // Fix: since none of these five can be represented as a DNR
             // resourceType, do nothing here — same treatment
-            // build-rulesets.mjs already gives these same five names in
+            // run-full.mjs already gives these same five names in
             // its own option-parser's ignore-list. The rule then falls
             // through to defaultResourceTypes exactly as if the option
             // had never been written, instead of corrupting

@@ -13,10 +13,10 @@ import { buildAntiAdmiralSourceText } from './anti-admiral.mjs';
 import { SCOPES, buildOptions } from './build-options.mjs';
 import { worldLanguageLists } from './world-languages.mjs';
 import { ANTIADBLOCK_SPLIT_CONFIG, antiadblockGeneralText } from './antiadblock-country-split.mjs';
-import { agBaseBelgianText, agSpanishGenericText, setAgBaseBelgianText, setAgBaseLanguageBucketText, setAgSpanishGenericText, setAgBaseEnglishText, setAntiadblockEnglishText } from './build-state.mjs';
+import { agBaseBelgianText, setAgBaseBelgianText, setAgBaseLanguageBucketText, setAgBaseEnglishText, setAntiadblockEnglishText } from './build-state.mjs';
 import { englishOutsideTopSitesText, splitAntiadblockEnglish, splitBaseEnglish } from './english-outside-top-sites.mjs';
 import { fetchList } from './fetch-helpers.mjs';
-import { extractAdultSiteRules, extractForeignRulesSections, extractSpanishGenericAndLusophone } from './tld-scope.mjs';
+import { extractAdultSiteRules, extractForeignRulesSections } from './tld-scope.mjs';
 import { AGBASE_GENERAL_URL_SOURCE, buildTop25AdultSiteRulesText, topAdultSiteDomains } from './adult-site-rules.mjs';
 import { ADGUARD_TRACKING_SERVERS_SOURCE, PETERLOWE_SOURCE, buildWorryFreeLists } from './worry-free-extra-lists.mjs';
 import { buildSelectedHageziLightText } from './hagezi-light-selection.mjs';
@@ -42,7 +42,7 @@ const PORTUGUESE_SECTION_FILES = Object.freeze([ 'adservers', 'adservers_popup',
 // (10.4.6) The Japanese and Korean filters were removed (owner's decision after the Chrome Web Store "remotely hosted
 // code" rejection); Japan and South Korea are out of the geographic scope again (tld-scope.mjs GEO_SCOPE).
 
-// EasyList Italian: same 7-file selection as ruleset_easylist_portuguese (same upstream project
+// EasyList Italian: same 7-file selection as for Portuguese (same upstream project
 // structure — easylist/easylistitaly mirrors easylist/easylistportuguese file-for-file).
 const ITALIAN_SECTIONS_BASE_URL = 'https://raw.githubusercontent.com/easylist/easylistitaly/master/easylistitaly/easylistitaly_';
 const ITALIAN_SECTION_FILES = Object.freeze([ 'adservers', 'adservers_popup', 'general_block', 'thirdparty', 'thirdparty_popup', 'specific_block', 'specific_block_popup' ]);
@@ -93,6 +93,11 @@ const NORDIC_COUNTRIES = countryTable([
     { id: 'is', name: 'Iceland', language: 'Icelandic',  locales: [ 'is' ],             tlds: [ 'is' ] },
     { id: 'no', name: 'Norway',  language: 'Norwegian',  locales: [ 'no', 'nb', 'nn' ], tlds: [ 'no' ] },
     { id: 'se', name: 'Sweden',  language: 'Swedish',    locales: [ 'sv' ],             tlds: [ 'se' ] },
+]);
+// (next version) Two languages in one filter: a row is a language here, not a country.
+const SPANISH_PORTUGUESE_ROWS = countryTable([
+    { id: 'es', name: 'Spanish',    language: 'Spanish',    locales: [ 'es' ], tlds: [ 'es' ] },
+    { id: 'pt', name: 'Portuguese', language: 'Portuguese', locales: [ 'pt' ], tlds: [ 'pt' ] },
 ]);
 // Derived, never hand-kept: the group's AdGuard Base overflow TLDs and the visible filter's locales.
 function tldsOfCountries(countries) { return Object.freeze(countries.flatMap(c => c.tlds)); }
@@ -425,47 +430,26 @@ export const FILTER_LISTS = [
         // labeled subsection can be moved together even though individual
         // .be hostnames scattered through the rest of AG Base still can't
         // be split the same way.
+        // (next version, owner 2027-01-01) `into`: the bucket's rules become part of that language filter (one filter = two
+        // rulesets, the filter and its unsafe companion). Its id is then only a routing key inside the build. A bucket without
+        // `into` is a hidden ruleset of its own, as all were before.
         countryOverflow: [
-            { tlds: [ 'nl' ],             id: 'ruleset_agbase_overflow_dutch',
-              name: 'AdGuard Base — Dutch overflow (hidden; auto-enabled with AdGuard Dutch)',
-              locales: [] },
-            { tlds: [ 'de', 'at', 'ch' ], id: 'ruleset_agbase_overflow_german',
-              name: 'AdGuard Base — German overflow (hidden; auto-enabled with AdGuard German)',
-              locales: [] },
-            { tlds: [ 'fr' ],             id: 'ruleset_agbase_overflow_french',
-              name: 'AdGuard Base — French overflow (hidden; auto-enabled with AdGuard French)',
-              locales: [] },
-            { tlds: [ 'es' ],             id: 'ruleset_agbase_overflow_spanish',
-              name: 'AdGuard Base — Spanish overflow (hidden; auto-enabled with AdGuard Spanish)',
-              locales: [] },
-            { tlds: [ 'it' ],             id: 'ruleset_agbase_overflow_italian',
-              name: 'AdGuard Base — Italian overflow (hidden; auto-enabled with EasyList Italian)',
-              locales: [] },
-            { tlds: [ 'pl' ],             id: 'ruleset_agbase_overflow_polish',
-              name: 'AdGuard Base — Polish overflow (hidden; auto-enabled with EasyList Polish)',
-              locales: [] },
-            { tlds: [ 'pt' ],             id: 'ruleset_agbase_overflow_portuguese',
-              name: 'AdGuard Base — Portuguese overflow (hidden; auto-enabled with EasyList Portuguese)',
-              locales: [] },
+            { tlds: [ 'nl' ],             id: 'ruleset_agbase_overflow_dutch', into: 'ruleset_adguard_dutch' },
+            { tlds: [ 'de', 'at', 'ch' ], id: 'ruleset_agbase_overflow_german', into: 'ruleset_adguard_german' },
+            { tlds: [ 'fr' ],             id: 'ruleset_agbase_overflow_french', into: 'ruleset_adguard_french' },
+            { tlds: [ 'es' ],             id: 'ruleset_agbase_overflow_spanish', into: 'ruleset_adguard_spanish' },
+            { tlds: [ 'it' ],             id: 'ruleset_agbase_overflow_italian', into: 'ruleset_easylist_italian' },
+            { tlds: [ 'pl' ],             id: 'ruleset_agbase_overflow_polish', into: 'ruleset_easylist_polish' },
+            { tlds: [ 'pt' ],             id: 'ruleset_agbase_overflow_portuguese', into: 'ruleset_adguard_spanish' },
             // (10.4.5) Baltic states filter's AdGuard Base part (id kept from the Latvian filter — storage key).
-            { tlds: tldsOfCountries(BALTIC_STATES_COUNTRIES), id: 'ruleset_agbase_overflow_latvian',
-              name: 'AdGuard Base — Baltic states overflow (hidden; auto-enabled with Baltic states filter)',
-              locales: [] },
-            { tlds: tldsOfCountries(CZECH_SLOVAK_COUNTRIES), id: 'ruleset_agbase_overflow_czech_slovak',
-              name: 'AdGuard Base — Czech & Slovak overflow (hidden; auto-enabled with EasyList Czech & Slovak)',
-              locales: [] },
+            { tlds: tldsOfCountries(BALTIC_STATES_COUNTRIES), id: 'ruleset_agbase_overflow_latvian', into: 'ruleset_easylist_latvian' },
+            { tlds: tldsOfCountries(CZECH_SLOVAK_COUNTRIES), id: 'ruleset_agbase_overflow_czech_slovak', into: 'ruleset_easylist_czech_slovak' },
             // (10.4.5) Balkan filter's AdGuard Base part (id kept from the Bulgarian filter — storage key).
             // Montenegro's .me is NOT listed: it is used worldwide as a generic TLD, so its sites stay in Base.
-            { tlds: tldsOfCountries(BALKAN_COUNTRIES), id: 'ruleset_agbase_overflow_bulgarian',
-              name: 'AdGuard Base — Balkan overflow (hidden; auto-enabled with Balkan filter)',
-              locales: [] },
-            { tlds: tldsOfCountries(NORDIC_COUNTRIES), id: 'ruleset_agbase_overflow_nordic',
-              name: 'AdGuard Base — Nordic overflow (hidden; auto-enabled with Nordic Filters)',
-              locales: [] },
+            { tlds: tldsOfCountries(BALKAN_COUNTRIES), id: 'ruleset_agbase_overflow_bulgarian', into: 'ruleset_easylist_bulgarian' },
+            { tlds: tldsOfCountries(NORDIC_COUNTRIES), id: 'ruleset_agbase_overflow_nordic', into: 'ruleset_easylist_nordic' },
             // (10.4.5) Hungarian filter's AdGuard Base part.
-            { tlds: [ 'hu' ],             id: 'ruleset_agbase_overflow_hungarian',
-              name: 'AdGuard Base — Hungarian overflow (hidden; auto-enabled with Hungarian filter)',
-              locales: [] },
+            { tlds: [ 'hu' ],             id: 'ruleset_agbase_overflow_hungarian', into: 'ruleset_hungarian' },
             // Extended-EU countries with no dedicated filter of their own —
             // auto-enabled only via detected browser locale, no visible
             // companion filter to piggyback on (see enableLocaleLanguageFilter()
@@ -584,34 +568,27 @@ export const FILTER_LISTS = [
         // (10.2.0) unsafe rules -> ruleset_adguard_french_removeparam (js/data/ruleset-companions.js)
     },
     {
+        // (next version, owner 2027-01-01) Spanish AND Portuguese: the two lists shared 267 rules. One stored filter, shown as two rows
+        // (SPANISH_PORTUGUESE_ROWS). The id stays (storage key); js/data/retired-language-filters.js converts the choices made for
+        // ruleset_easylist_portuguese.
+        // antiadblockfilters/antiadblock_spanish.txt exists but is EMPTY — not added (10.0.6): an empty file fails the whole list.
+        // 10.0.7: AdGuard's real SpanishFilter/sections/ files, the same 7 AdGuard Base itself uses, and EasyList Portuguese's 7
+        // relevant sub-files. `url` is for display (rulesetDetails' sourceUrl).
         id:      'ruleset_adguard_spanish',
-        name:    'Spanish filter (AdGuard)',
-        // (10.4.5) dashboard label: "Spanish language" (owner's decision: languages, no source names).
-        language: 'Spanish',
-        // antiadblockfilters/antiadblock_spanish.txt exists as a file but
-        // is genuinely EMPTY (0 bytes, confirmed via live fetch, not a
-        // transient error) — NOT added (10.0.6). Adding an empty-file URL
-        // to the array would fail this list's ENTIRE build (Promise.all
-        // rejects on any one empty/failed fetch) and silently fall back
-        // to stale carried-over content for everything, not just a no-op.
-        // 10.0.7: rebuilt from AdGuard's REAL SpanishFilter/sections/ files (the old build used a single
-        // stale mirror). Same 7 inclusions AdGuard Base itself uses; general_elemhide and replace are
-        // excluded for the same reasons as there. `url` kept for display (rulesetDetails' sourceUrl).
+        name:    'Spanish & Portuguese filter (AdGuard & EasyList)',
         url:     'https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/filters/filter_9_Spanish/filter.txt',
         customFetch: async () => {
-            const sections = {};
             const parts = [];
-            for ( const file of SPANISH_SECTION_FILES ) {
-                sections[file] = await fetchList(`${SPANISH_SECTIONS_BASE_URL}${file}.txt`);
-                parts.push(`!------------------ ${file} ------------------!`, sections[file]);
+            for ( const [ baseUrl, files ] of [ [ SPANISH_SECTIONS_BASE_URL, SPANISH_SECTION_FILES ], [ PORTUGUESE_SECTIONS_BASE_URL, PORTUGUESE_SECTION_FILES ] ] ) {
+                for ( const file of files ) {
+                    parts.push(`!------------------ ${file} ------------------!`, await fetchList(`${baseUrl}${file}.txt`));
+                }
             }
-            // Hand-off to ruleset_easylist_portuguese (MUST run after this entry — array order):
-            // the generic sections + every Portuguese-speaking-country-TLD line.
-            setAgSpanishGenericText(extractSpanishGenericAndLusophone(sections));
             return parts.join('\n');
         },
         category: 'language-filter',
-        locales: ['es'],
+        countries: SPANISH_PORTUGUESE_ROWS,
+        locales: localesOfCountries(SPANISH_PORTUGUESE_ROWS),
         enabled: false,
     },
     // ── EasyList language filters ───────────────────────────────────────────
@@ -624,7 +601,7 @@ export const FILTER_LISTS = [
         // genuinely EMPTY (0 bytes, confirmed via live fetch) — NOT added
         // (10.0.6). See ruleset_adguard_spanish's identical comment for why.
         // 10.0.7: rebuilt from EasyList Italian's REAL 7 relevant sub-files, same selection as
-        // ruleset_easylist_portuguese — the old build used only easylistitaly_adservers.txt alone
+        // for Portuguese — the old build used only easylistitaly_adservers.txt alone
         // (the same single-stale-file bug Spanish/Portuguese had before their own 10.0.7 rebuild).
         url:     'https://raw.githubusercontent.com/easylist/easylistitaly/master/easylistitaly/easylistitaly_adservers.txt',
         customFetch: async () => {
@@ -652,30 +629,6 @@ export const FILTER_LISTS = [
         enabled: false,
     },
     {
-        id:      'ruleset_easylist_portuguese',
-        name:    'Portuguese filter (EasyList & AdGuard)',
-        // (10.4.5) dashboard label: "Portuguese language" (owner's decision: languages, no source names).
-        language: 'Portuguese',
-        // No matching antiadblockfilters file found — not added (10.0.6).
-        // 10.0.7: rebuilt from EasyList Portuguese's REAL 7 relevant sub-files (the old build used one
-        // near-empty mirror file), then appends AdGuard Spanish's generic + Portuguese-speaking-TLD
-        // content (agSpanishGenericText, a side effect of ruleset_adguard_spanish's fetch above).
-        url:     'https://raw.githubusercontent.com/easylist/easylistportuguese/master/easylistportuguese/easylistportuguese_general_block.txt',
-        customFetch: async () => {
-            const parts = [];
-            for ( const file of PORTUGUESE_SECTION_FILES ) {
-                parts.push(`!------------------ ${file} ------------------!`, await fetchList(`${PORTUGUESE_SECTIONS_BASE_URL}${file}.txt`));
-            }
-            if ( agSpanishGenericText ) {
-                parts.push('!------------------ AdGuard Spanish generic + Portuguese-speaking TLDs ------------------!', agSpanishGenericText);
-            }
-            return parts.join('\n');
-        },
-        category: 'language-filter',
-        locales: ['pt'],
-        enabled: false,
-    },
-    {
         // (10.4.5) Became the BALTIC STATES filter (owner's decision): Estonia, Finland, Latvia, Lithuania in one
         // stored ruleset, shown as separate countries (BALTIC_STATES_COUNTRIES). The id stays (storage key); the
         // retired ruleset_easylist_lithuanian (10.4.5) lives on here; its stored choice is no longer carried over (10.5.0).
@@ -699,7 +652,7 @@ export const FILTER_LISTS = [
     {
         // (10.4.5, explicit request) hufilter (github.com/hufilter/hufilter, CC BY 4.0), its AdGuard-syntax build
         // without annoyances/cookie banners/self-promotion (those are not ad blocking), plus AdGuard Base's
-        // Hungarian section and .hu site rules through its hidden companion ruleset_agbase_overflow_hungarian.
+        // Hungarian section and .hu site rules (countryOverflow … `into`).
         id:      'ruleset_hungarian',
         name:    'Hungarian filter (hufilter & AdGuard)',
         // (10.4.5) dashboard label: "Hungarian language" (owner's decision: languages, no source names).

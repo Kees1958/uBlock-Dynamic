@@ -679,7 +679,7 @@ just the files the extension loads.
   10.3.0 entry.)
 - **Unsafe rules only in declared companions (10.2.0).** `js/data/ruleset-companions.js`
   `UNSAFE_RULE_COMPANIONS` names the companion of every list AdGuard curates (10.2.1, owner's rule: AdGuard
-  controls its own lists — AdGuard Base `_removeparam`, its 13 hidden overflow buckets, its adult-site rules,
+  controls its own lists — AdGuard Base `_removeparam`, its hidden overflow bucket (Cyprus, Luxembourg, Malta), its adult-site rules,
   AdGuard anti-adblock, the AdGuard language filters), the EasyList country filters and the quick-fixes list
   (`_removeparam` for French, `_unsafe` for the others — declared even while empty). Deliberately none for
   AdGuard tracking servers (only plain `||domain^` lines are kept) or the annoyances list (AdGuard + EasyList

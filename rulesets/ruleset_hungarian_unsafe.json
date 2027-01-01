@@ -1,1 +1,44 @@
-[]
+[
+  {
+    "id": 1989392,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "novekedes.hu"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||gemhu.adocean.pl/files/js/ado.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1989397,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "divany.hu",
+        "totalbike.hu",
+        "totalcar.hu"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||ad.adverticum.net/g3.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  }
+]

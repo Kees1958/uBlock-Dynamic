@@ -26,7 +26,7 @@
  * inlined as a local nested function, because
  * chrome.scripting.executeScript's `func` only serializes the ONE
  * referenced top-level function's own source text — see
- * tools/build-rulesets.mjs's buildCustomScriptletsDispatch() header for
+ * tools/build/run-full.mjs's buildCustomScriptletsDispatch() header for
  * why every entry in this project's dispatch must be fully
  * self-contained.
  *
@@ -34,7 +34,7 @@
  * the AdGuard scriptlet with the same name (its reason is written at the entry). It is applied once, where the AdGuard
  * package is read (tools/build/scriptlet-corelibs.mjs applyProjectReplacements()), so every consumer gets it.
  *
- * buildUboPatchScriptletsDispatch() (tools/build-rulesets.mjs) merges
+ * buildUboPatchScriptletsDispatch() (tools/build/run-full.mjs) merges
  * these into the same generated dispatch file as @adguard/scriptlets,
  * with @adguard/scriptlets always taking priority for any name it also
  * defines — see that function's own header for the redundancy check

@@ -377,7 +377,7 @@ export const STATIC_IMPORTANT_PRIORITY_OFFSET = 3;
 // third-party block + per-TLD allow rules override it — NOT a TLD
 // blacklist enumeration; confirmed by reading that project's own
 // rule-builder.js before building this, not assumed from its feature
-// name). See tools/build-rulesets.mjs's buildWorryFreeExtraBlocklist-
+// name). See tools/build/run-full.mjs's buildWorryFreeExtraBlocklist-
 // SourceText() for the TLD-safe-list content itself.
 //
 // RE-SPACED (v9.6.0) — every item below now gets its own 10-wide window
@@ -479,7 +479,7 @@ export const WORRY_FREE_DOWNLOAD_HEADER_BLOCK_RULE_ID = 13_000_021;
 // capture/clipboard-read; Bluetooth/Serial/HID/USB/local-network). These block
 // rules cover the WEBSITE (main_frame) and every frame (sub_frame), first- or
 // third-party, outside the safe-region TLD list — judged by the real top-level
-// domain of the page/frame (tools/build-rulesets.mjs safeRegionTldUrlFilter()).
+// domain of the page/frame (tools/build/run-full.mjs safeRegionTldUrlFilter()).
 // No domainType restriction (CHANGELOG bug #5): SCP must also restrict a
 // site's own first-party permission requests. (9.6.8 briefly restricted them to
 // third-party frames; reverted in 9.6.9.)

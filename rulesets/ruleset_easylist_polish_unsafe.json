@@ -63,5 +63,1054 @@
       "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3.js",
       "isUrlFilterCaseSensitive": false
     }
+  },
+  {
+    "id": 1998559,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop-1s.mp4"
+      }
+    },
+    "condition": {
+      "resourceTypes": [
+        "media"
+      ],
+      "urlFilter": "||tkchopin.pl/cams/video_file/*.mp4",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998610,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/google-ima.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "wpolsce24.tv"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998618,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/google-ima.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "halorzeszow.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998620,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/google-ima.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "radiopogoda.pl",
+        "zloteprzeboje.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998623,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/google-ima.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "gazetaolsztynska.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998631,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/google-ima.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "swiatgwiazd.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998640,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/google-ima.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "aleklasa.pl",
+        "biznesinfo.pl",
+        "domekiogrodek.pl",
+        "goniec.pl",
+        "goracetematy.pl",
+        "lelum.pl",
+        "pacjenci.pl",
+        "portalparentingowy.pl",
+        "rolnikinfo.pl",
+        "rynek-kolejowy.pl",
+        "smakosze.pl",
+        "swiatzwierzat.pl",
+        "turysci.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998643,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/google-ima.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "slowopodlasia.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998664,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "senda.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||googletagmanager.com/gtag/js?id=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998669,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/google-ima.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "tarnowska.tv"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998670,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/google-ima.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "kanalsportowy.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998748,
+    "priority": 10003,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "claudia.pl",
+        "elle.pl",
+        "focus.pl",
+        "glamour.pl",
+        "kobieta.pl",
+        "mojegotowanie.pl",
+        "przyslijprzepis.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998749,
+    "priority": 10003,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "national-geographic.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998754,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/google-ima.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "meczyki.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998787,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "synonimy.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||smartadserver.com/config.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998788,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "synonimy.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||stats.g.doubleclick.net/dc.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998790,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "filmozercy.com"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998798,
+    "priority": 10003,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "urlFilter": "||trojmiasto.pl/adxmlrpc/json.php",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998799,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/google-ima.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "trojmiasto.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998811,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/google-ima.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "eska.pl",
+        "eskarock.pl",
+        "mediateka.pl",
+        "mjakmama24.pl",
+        "muratordom.pl",
+        "poradnikzdrowie.pl",
+        "radioplus.pl",
+        "radiosupernova.pl",
+        "se.pl",
+        "urzadzamy.pl",
+        "vibefm.pl",
+        "voxfm.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998845,
+    "priority": 10003,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/google-ima.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "benchmark.pl",
+        "dobreprogramy.pl",
+        "genialne.pl",
+        "jastrzabpost.pl",
+        "money.pl",
+        "o2.pl",
+        "polygamia.pl",
+        "pysznosci.pl",
+        "videostar.pl",
+        "wp.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998846,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "videostar.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||wp.hit.gemius.pl/gplayer.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998847,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "pilot.wp.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||googletagmanager.com/gtm.js?id=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998848,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "abczdrowie.pl",
+        "autocentrum.pl",
+        "autokult.pl",
+        "fotoblogia.pl",
+        "gadzetomania.pl",
+        "komorkomania.pl",
+        "money.pl",
+        "o2.pl",
+        "parenting.pl",
+        "pudelek.pl",
+        "videostar.pl",
+        "wp.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||hit.gemius.pl/xgemius.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998849,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "abczdrowie.pl",
+        "autocentrum.pl",
+        "autokult.pl",
+        "fotoblogia.pl",
+        "gadzetomania.pl",
+        "komorkomania.pl",
+        "money.pl",
+        "o2.pl",
+        "parenting.pl",
+        "pudelek.pl",
+        "videostar.pl",
+        "wp.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||static.criteo.net/js/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998850,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "abczdrowie.pl",
+        "autocentrum.pl",
+        "autokult.pl",
+        "fotoblogia.pl",
+        "gadzetomania.pl",
+        "komorkomania.pl",
+        "money.pl",
+        "o2.pl",
+        "parenting.pl",
+        "pudelek.pl",
+        "videostar.pl",
+        "wp.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||connect.facebook.net/*/fbevents.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998851,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "abczdrowie.pl",
+        "autocentrum.pl",
+        "autokult.pl",
+        "fotoblogia.pl",
+        "gadzetomania.pl",
+        "komorkomania.pl",
+        "money.pl",
+        "o2.pl",
+        "parenting.pl",
+        "pudelek.pl",
+        "wp.pl"
+      ],
+      "excludedInitiatorDomains": [
+        "pilot.wp.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||googletagmanager.com/gtm.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998857,
+    "priority": 10003,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "legia.net"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||get.optad360.io/*/plugin.min.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998858,
+    "priority": 10003,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "legia.net"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||lib.wtg-ads.com/lib.min.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998859,
+    "priority": 10003,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "legia.net"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||lib.wtg-ads.com/publisher/legia.net/standard.publisher.config.min.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998907,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "swipeto.pl",
+        "tvp.info",
+        "tvp.pl",
+        "tvpparlament.pl"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest"
+      ],
+      "urlFilter": "||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998908,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "swipeto.pl",
+        "tvp.info",
+        "tvp.pl",
+        "tvpparlament.pl"
+      ],
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest"
+      ],
+      "urlFilter": "||hit.gemius.pl/gplayer.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998909,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "swipeto.pl",
+        "tvp.info",
+        "tvp.pl",
+        "tvpparlament.pl"
+      ],
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest"
+      ],
+      "urlFilter": "||hit.gemius.pl/gstream.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998920,
+    "priority": 10003,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/google-ima.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "tvp.info",
+        "tvp.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998924,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop-1s.mp4"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "dobreprogramy.pl",
+        "money.pl",
+        "o2.pl",
+        "pudelek.pl",
+        "wp.pl"
+      ],
+      "resourceTypes": [
+        "media"
+      ],
+      "urlFilter": "||oas.wpcdn.pl/*.mp4",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998925,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop-1s.mp4"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "abczdrowie.pl",
+        "autocentrum.pl",
+        "autokult.pl",
+        "fotoblogia.pl",
+        "gadzetomania.pl",
+        "genialne.pl",
+        "komorkomania.pl",
+        "money.pl",
+        "o2.pl",
+        "parenting.pl",
+        "polygamia.pl",
+        "pudelek.pl",
+        "pysznosci.pl",
+        "videostar.pl",
+        "wp.pl"
+      ],
+      "resourceTypes": [
+        "media"
+      ],
+      "urlFilter": "||v.wpimg.pl^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998926,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop-1s.mp4"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "ttv.pl"
+      ],
+      "urlFilter": "||mdsglvod-a.akamaihd.net/vod/2.0/progressive/*/x.mp4",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998928,
+    "priority": 10003,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/google-ima.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "tokfm.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998933,
+    "priority": 10003,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/google-ima.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "filmweb.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998944,
+    "priority": 10003,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "shinden.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||smartadserver.com/ac",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998945,
+    "priority": 10003,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "shinden.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||ced-ns.sascdn.com/diff/templates/js/sas/sas-browser.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998946,
+    "priority": 10003,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "shinden.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||ced-ns.sascdn.com/diff/templates/js/overslide/sas-overslide-*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998951,
+    "priority": 10003,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/google-ima.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "radiozet.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998955,
+    "priority": 10003,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop-1s.mp4"
+      }
+    },
+    "condition": {
+      "resourceTypes": [
+        "media"
+      ],
+      "urlFilter": "||adv.wp.pl/rm/box/*.mp4",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998967,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop-1s.mp4"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "player.pl"
+      ],
+      "resourceTypes": [
+        "media"
+      ],
+      "urlFilter": "||redcdn.pl/*/tvn-adserver/*.mp4",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998973,
+    "priority": 10003,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/google-ima.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "player.pl",
+        "tvn24.pl",
+        "vod.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1998974,
+    "priority": 10003,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/google-ima.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "elevensports.pl",
+        "geekweek.pl",
+        "polsatboxgo.pl",
+        "polsatnews.pl",
+        "polsatsport.pl",
+        "redcdn.pl",
+        "redefine.pl",
+        "twojapogoda.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3.js",
+      "isUrlFilterCaseSensitive": false
+    }
   }
 ]

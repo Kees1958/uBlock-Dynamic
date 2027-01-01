@@ -1744,5 +1744,1831 @@
       ],
       "domainType": "thirdParty"
     }
+  },
+  {
+    "id": 1994834,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "downdetector.cz",
+        "downdetector.sk"
+      ],
+      "urlFilter": "||static.ziffdavis.com/sitenotice/*/settings.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994835,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "downdetector.cz",
+        "downdetector.sk"
+      ],
+      "urlFilter": "||static.ziffdavis.com/sitenotice/evidon-sitenotice-bundle.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994836,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "nova.cz"
+      ],
+      "urlFilter": "||static.cz.prg.cmestatic.com/static/shared/app/videojs/plugins/ads/videojs.ads.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994837,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "nova.cz"
+      ],
+      "urlFilter": "||static.cz.prg.cmestatic.com/static/shared/app/videojs/plugins/ads/ads.integration.*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994838,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "google.cz",
+        "google.sk"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ],
+      "urlFilter": "http://adsense.google.",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994839,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "google.cz",
+        "google.sk"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ],
+      "urlFilter": "http://adwords.google.",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994840,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "google.cz",
+        "google.sk"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ],
+      "urlFilter": "http://google.*/adsense",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994841,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "google.cz",
+        "google.sk"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ],
+      "urlFilter": "http://google.*/adwords",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994842,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "google.cz",
+        "google.sk"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ],
+      "urlFilter": "http://www.google.*/adsense",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994843,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "google.cz",
+        "google.sk"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ],
+      "urlFilter": "http://www.google.*/adwords",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994844,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "google.cz",
+        "google.sk"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ],
+      "urlFilter": "https://adsense.google.",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994845,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "google.cz",
+        "google.sk"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ],
+      "urlFilter": "https://adwords.google.",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994846,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "google.cz",
+        "google.sk"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ],
+      "urlFilter": "https://www.google.*/adsense",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994847,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "google.cz",
+        "google.sk"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ],
+      "urlFilter": "https://www.google.*/adwords",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994848,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "google.sk"
+      ],
+      "urlFilter": "||googleadservices.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994849,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "fxstreet.cz",
+        "heureka.cz"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||html-load.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994850,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "super-games.cz"
+      ],
+      "regexFilter": "\\/t[a-f0-9v]{10,13}\\.js$",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994851,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "domainType": "thirdParty",
+      "initiatorDomains": [
+        "bunkr.sk"
+      ],
+      "excludedRequestDomains": [
+        "addtoany.com",
+        "alicdn.com",
+        "amazonaws.com",
+        "aoneroom.com",
+        "appboycdn.com",
+        "awswaf.com",
+        "azurewebsites.net",
+        "b-cdn.net",
+        "bigbrain.gg",
+        "blogger.com",
+        "bootstrapcdn.com",
+        "bunnycdn.ru",
+        "bytecdntp.com",
+        "cackle.me",
+        "capo6play.com",
+        "cdn-apple.com",
+        "cdn.ampproject.org",
+        "cdn.staticfile.org",
+        "cdnhop.com",
+        "chatango.com",
+        "clarity.ms",
+        "cleverpush.com",
+        "cloudflare.com",
+        "cloudflare.net",
+        "cloudflareinsights.com",
+        "cloudfront.net",
+        "code.iconify.design",
+        "connatix.com",
+        "cookielaw.org",
+        "cxense.com",
+        "disqus.com",
+        "disquscdn.com",
+        "dmca.com",
+        "doodcdn.io",
+        "dotmetrics.net",
+        "ebacdn.com",
+        "facebook.net",
+        "faselhdcdn.com",
+        "fastcomments.com",
+        "fastly-insights.com",
+        "fastly.net",
+        "fastlylb.net",
+        "fbcdn.net",
+        "fluidplayer.com",
+        "fontawesome.com",
+        "github.io",
+        "google-analytics.com",
+        "google.com",
+        "googleapis.com",
+        "googleoptimize.com",
+        "googletagmanager.com",
+        "goonbox.cr",
+        "gstatic.com",
+        "hcaptcha.com",
+        "highcharts.com",
+        "hwcdn.net",
+        "idcdn.de",
+        "ilfcdn.li",
+        "imgsmail.ru",
+        "inmobi.com",
+        "instagram.com",
+        "intensedebate.com",
+        "jpg5.su",
+        "jpg6.su",
+        "jquery.com",
+        "jscdnservices.com",
+        "jsdelivr.net",
+        "jwpcdn.com",
+        "jwplatform.com",
+        "jwplayer.com",
+        "k5a.io",
+        "ko-fi.com",
+        "libs.baidu.com",
+        "linkvertise.com",
+        "lulustream.com",
+        "media-imdb.com",
+        "mega.co.nz",
+        "mega.nz",
+        "nocookie.net",
+        "onesignal.com",
+        "onetrust.com",
+        "online-metrix.net",
+        "outbrain.com",
+        "permutive.app",
+        "plyr.io",
+        "polyfill-fastly.io",
+        "primis.tech",
+        "privacy-mgmt.com",
+        "quantserve.com",
+        "rabbitstream.net",
+        "recaptcha.net",
+        "rsc.cdn77.org",
+        "scorecardresearch.com",
+        "sharecast.ws",
+        "sharethis.com",
+        "shrink.pe",
+        "speedcurve.com",
+        "spot.im",
+        "static.bigbrain.gg",
+        "statically.io",
+        "tailwindcss.com",
+        "teads-xo.com",
+        "tinypass.com",
+        "tolstoycomments.com",
+        "trustpilot.com",
+        "tvableon.me",
+        "twimg.com",
+        "twitter.com",
+        "ulogin.ru",
+        "unpkg.com",
+        "userapi.com",
+        "utteranc.es",
+        "viafoura.net",
+        "vidazoo.com",
+        "vixcloud.co",
+        "vk.com",
+        "vuukle.com",
+        "waust.at",
+        "wknd.ai",
+        "workers.dev",
+        "wp.com",
+        "wpmucdn.com",
+        "wsimg.com",
+        "x.com",
+        "yastatic.net",
+        "youtube.com",
+        "ytimg.com",
+        "zdassets.com",
+        "zencdn.net"
+      ],
+      "resourceTypes": [
+        "script"
+      ]
+    }
+  },
+  {
+    "id": 1994852,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "xnxx.co.cz"
+      ],
+      "urlFilter": "/vast.php?",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994853,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "oxtorrent.sk"
+      ],
+      "urlFilter": "||cloudfront.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994854,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "oxtorrent.sk"
+      ],
+      "urlFilter": "||s3.amazonaws.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994855,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "myonlineradio.sk"
+      ],
+      "urlFilter": "/inside-banner.mini.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994856,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "openads.aira.cz",
+        "adactive.cz",
+        "i-reklama.sk",
+        "serve.affiliate.heurekashopping.sk"
+      ]
+    }
+  },
+  {
+    "id": 1994857,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "admaster.cz",
+        "vvbox.cz",
+        "bannery.hledejceny.cz",
+        "c.mfstatic.cz",
+        "measure.mf.cz"
+      ],
+      "domainType": "thirdParty"
+    }
+  },
+  {
+    "id": 1994858,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||titulky.com/myban",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994859,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||seznam.cz/*/v2/xhr|",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994860,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||cdn.telekomunikace.cz/banners",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994861,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "domainType": "firstParty",
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||warforum.xyz/ads.js?",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994862,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "resourceTypes": [
+        "image"
+      ],
+      "urlFilter": "||armyweb.cz/data/presentation/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994863,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||1gr.cz/u/idn4/reklama",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994864,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "titulky.com"
+      ],
+      "urlFilter": "||vlm-ads.aimatch.com/vlm/jserver/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994865,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||titulky.com/mybanalter/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994866,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||sector.sk/default-*.aspx",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994867,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||sector.sk/scripts/trixam.min.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994868,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||svetserialu.*/assets/js/popads.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994869,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||svetserialu.*/assets/js/ads.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994871,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||horoskopy.cz/*/html/adform_sync.html",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994872,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "denik.cz"
+      ],
+      "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994873,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||stream.cz/*/v*/vast",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994874,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||storage.googleapis.com/pravda-ad-script/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994875,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||titulky.com/myban/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994876,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||titulky.com/mybanal/ads-section.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994877,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "titulky.com"
+      ],
+      "urlFilter": "||titulky.com/ads/*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994878,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "titulky.com"
+      ],
+      "urlFilter": "||titulky.com/exitpop*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994879,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||lexusclub.cz/aaa.php",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994880,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||storage.googleapis.com/adf-pmmm/impublishertag.repeater.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994881,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||fontech.startitup.sk/wp-content/themes/fontech/js/ads_adform.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994882,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "playzone.cz"
+      ],
+      "resourceTypes": [
+        "image",
+        "xmlhttprequest"
+      ],
+      "urlFilter": "||cz.mrezadosa.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994883,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "||datashare.spravazeleznic.cz/szdc-apps/theme-szdc/js/cms_ads.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994884,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||nextech.sk/files/photo/*top.jpg",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994885,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||nextech.sk/files/photo/*left.jpg",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994886,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||nextech.sk/files/photo/*right.jpg",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994887,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "nikee.net"
+      ],
+      "urlFilter": "||alza.cz^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994888,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "domainType": "firstParty",
+      "initiatorDomains": [
+        "digimanie.cz",
+        "relaxuj.cz",
+        "svethardware.cz",
+        "svetmobilne.cz"
+      ],
+      "urlFilter": "/_js/pubfig.min.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994889,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||static.primacdn.cz/sas/sas/sasspa.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994890,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||static.primacdn.cz/sas/ads/templates/creatives.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994891,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "iprima.cz"
+      ],
+      "urlFilter": "||prima-vod-prep.ssl.cdn.cra.cz/vod_prima/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994892,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "iprima.cz"
+      ],
+      "resourceTypes": [
+        "media"
+      ],
+      "urlFilter": "||cdn.dopc.cz^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994894,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||static.freevideo.cz/static/prbn/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994895,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||sbazar.cz/*/static/js/ssp.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994896,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||svetapple.sk/*/ecophone-banner.jpg",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994897,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||sport.cz/*/static/js/ssp.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994898,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "forum24.cz",
+        "garaz.cz",
+        "nasezahrada.com",
+        "novinky.cz",
+        "prozeny.cz",
+        "seznam.cz",
+        "seznamzpravy.cz",
+        "sport.cz",
+        "super.cz"
+      ],
+      "urlFilter": "/cwl.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994899,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "seznam.cz"
+      ],
+      "urlFilter": "||h.imedia.cz/js/cmp2/scmp.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994900,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||seznam.cz/*/v2/vast?",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994901,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||seznam.cz/*/static/js/ssp.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994902,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||najserialy.io/sk?s=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994903,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||drevostavitel.cz/img/prevleceni",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994904,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "play.joj.sk"
+      ],
+      "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994905,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||stream.cz/*/vast?",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994906,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||garaz.cz/*/static/js/ssp.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994907,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "penize.cz"
+      ],
+      "urlFilter": "||static-css.pencdn.cz/javascript/www/mafra/*/mafra-pcz-nojq.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994908,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "divoch.cz"
+      ],
+      "urlFilter": "||affil.invia.cz/direct/core/tool_dynamic-banner/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994909,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "zive.cz"
+      ],
+      "urlFilter": "||cdn.cpex.cz/logos/cnc.png",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994910,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "zive.cz"
+      ],
+      "urlFilter": "||cdn.cpex.cz/cmp/v*/cpex-cmp.min.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994912,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "cms.nova.cz"
+      ],
+      "urlFilter": "||static.ads-twitter.com/uwt.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994914,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||kurzy.cz/*/adv_async.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994915,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||s.kurzy.cz/*/s_back.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994916,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||img.kurzy.cz/*/*/*;ad=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994917,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||sledujserialy.io/theme/json/episode.ad.etarget.php?adlink=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994918,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "letemsvetemapplem.eu",
+        "samsungmagazine.eu"
+      ],
+      "urlFilter": "/amalker/pos/mag_ads.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994919,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||letemsvetemapplem.eu/*/alzafeed_*.php",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994920,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||diit.cz/sites/default/files/_diit_branding/branding.jpg",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994921,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "refi-reklama.razitko.cz"
+      ],
+      "urlFilter": "||refi-reklama.razitko.cz^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994923,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "toyota-club.eu"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994925,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "club-opel.com"
+      ],
+      "urlFilter": "||google-analytics.com/analytics.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994926,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "art-reklama.razitko.cz"
+      ],
+      "urlFilter": "||art-reklama.razitko.cz^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994928,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "centrum.cz"
+      ],
+      "urlFilter": "||cz.mrezadosa.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994929,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||photos.iboys.com/live/ads/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994930,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||sector.sk/default-ad.aspx",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994931,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||sector.sk/default-ad2.aspx",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994932,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||s.aimg.sk/zive_symfony/build/article-adblock*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994933,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "televizeseznam.cz"
+      ],
+      "urlFilter": "||imedia.cz^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994935,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "antiyoutuber.cz"
+      ],
+      "urlFilter": "||1gr.cz/*/js/uni/paticka.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994936,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "expres.cz"
+      ],
+      "urlFilter": "||1gr.cz/*/js/uni/paticka.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994937,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "idnes.cz"
+      ],
+      "urlFilter": "||1gr.cz/*/js/uni/paticka.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994938,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||bombuj.tv/adblock/fuckadblock2.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994939,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "||auto.cz/js/base-cz/advert.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994940,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "||auto.cz/auto/skins/*/js/advertisment.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994941,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "sport.cz"
+      ],
+      "urlFilter": "||c.imedia.cz/context?url=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994942,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "nova.cz"
+      ],
+      "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994943,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "nova.cz"
+      ],
+      "urlFilter": "||pubads.g.doubleclick.net/gampad/ads?*=xml_vast*nova.cz",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994944,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "idos.idnes.cz"
+      ],
+      "urlFilter": "||cz.mrezadosa.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994945,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "idnes.cz"
+      ],
+      "urlFilter": "||1gr.cz/reklama/banner.js?clickthru=advert|",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994946,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||data.idnes.cz/nocache/dpp/dacan/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994947,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||eurozpravy.cz/etarget.php?",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994948,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||img.motorkari.cz/upload/files/banery^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994949,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "||zive.cz/client.scripts/advertisment.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994950,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "resourceTypes": [
+        "media"
+      ],
+      "urlFilter": "||prima-vod-prep.ssl.cdn.cra.cz/vod_prima^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994951,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "||static.cz.prg.cmestatic.com/static/cz/shared/js/advert.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994952,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "||img.blesk.cz/js/base-cz/advert.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994953,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "||img.blesk.cz/static/data/blesk/reklama/advertisment.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994954,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "iprima.cz"
+      ],
+      "urlFilter": "||iprima.cz/*/*tagid=*&keywords=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994955,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "warforum.xyz"
+      ],
+      "urlFilter": "fastshare.cloud/top*?utm_source=*&utm_medium=*&utm_campaign=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994956,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "sme.sk"
+      ],
+      "urlFilter": "||cdn.tinypass.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994957,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||extra.cz/*/*pripad",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994958,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||mobilmania.cz/rsshubpager.ashx",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994959,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "excludedInitiatorDomains": [
+        "hcplzen.cz"
+      ],
+      "resourceTypes": [
+        "sub_frame",
+        "stylesheet",
+        "script",
+        "image",
+        "font",
+        "xmlhttprequest",
+        "ping",
+        "media",
+        "websocket",
+        "other"
+      ],
+      "urlFilter": ".cz/ads/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994960,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "mobilmania.cz"
+      ],
+      "urlFilter": "||googletagmanager.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994961,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "mobilmania.cz"
+      ],
+      "urlFilter": "||mfstatic.cz/js/advantage.min.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994962,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "||stream.cz/static/js/stream/issuedetector/advert.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994963,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||egrensis.cz/images/banner/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994964,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "forum.iphone.cz"
+      ],
+      "urlFilter": "||forum.iphone.cz/julek/west-coast-2.jpg",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994965,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||mobilmania.cz/client.scripts/controls.google.tracker.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994966,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||mobilmania.cz/client.scripts/tracking.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994967,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||www2.ebm.cz/include/bannery/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1994968,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "bannery.navratdoreality.cz",
+        "report.seznamzpravy.cz"
+      ]
+    }
+  },
+  {
+    "id": 1994969,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "rsz.sk"
+      ],
+      "domainType": "thirdParty"
+    }
   }
 ]

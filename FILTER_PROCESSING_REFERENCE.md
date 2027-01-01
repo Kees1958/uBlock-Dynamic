@@ -235,16 +235,18 @@ list in this document is unaffected.
       Bulgaria, Croatia, Greece, Kosovo, Montenegro, North Macedonia, Romania, Serbia, Slovenia. Sources: BG Adblock,
       AdGuard Bulgarian, Dandelion Sprout's Serbo-Croatian List, Macedonian adBlock Filters, ROad-Block (light);
       AdGuard Base's Albanian, Bosnian, Bulgarian, Croatian, Greek, Macedonian, Montenegrin, Romanian, Serbian and
-      Slovenian sections and its `.al .ba .bg .hr .gr .mk .ro .rs .si` site rules go to its hidden bucket
-      `ruleset_agbase_overflow_bulgarian` (`.me` stays in Base: used worldwide).
+      Slovenian sections and its `.al .ba .bg .hr .gr .mk .ro .rs .si` site rules go into it
+      (`.me` stays in Base: used worldwide).
     - **Baltic states filter** (id `ruleset_easylist_latvian`, kept): Estonia, Finland, Latvia, Lithuania. Sources:
       Latvian List, EasyList Lithuania, Finnish EasyList addition; AdGuard Base's Estonian, Finnish, Latvian and
-      Lithuanian sections and `.ee .fi .lv .lt` site rules in `ruleset_agbase_overflow_latvian`. The former
+      Lithuanian sections and `.ee .fi .lv .lt` site rules. The former
       `ruleset_easylist_lithuanian` (+ its bucket) is retired. (Until 10.5.0 a stored "on" choice was moved
       here; that carry-over was removed with the old conversion code — the stored choice is now pruned.)
     - **Hungarian filter** (`ruleset_hungarian`, new): hufilter's AdGuard-syntax sections (without annoyances,
-      cookie banners, self-promotion) + AdGuard Base's Hungarian section and `.hu` site rules
-      (`ruleset_agbase_overflow_hungarian`).
+      cookie banners, self-promotion) + AdGuard Base's Hungarian section and `.hu` site rules.
+    - (next version) **Spanish & Portuguese** is one filter (id `ruleset_adguard_spanish`, kept) shown as two rows; stored choices for
+      the former `ruleset_easylist_portuguese` are converted (`js/data/retired-language-filters.js`). AdGuard Base's rules for a
+      language's countries are compiled INTO that language filter (`countryOverflow` … `into`), no longer into a hidden ruleset.
     - **Czech & Slovak** shown as Czechia, Slovakia; **Nordic** as Denmark, Iceland, Norway, Sweden — Sweden's `.se`
       rules and AdGuard's Swedish section moved into the Nordic bucket. The hidden "other EU" bucket keeps only
       Cyprus, Luxembourg, Malta.
