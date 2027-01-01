@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// tools/test-language-bundling.mjs — (next version) one filter per language, Spanish & Portuguese together:
+// tools/test-language-bundling.mjs — (11.5.2) one filter per language, Spanish & Portuguese together:
 //   1. table: every AdGuard Base bucket goes into an existing language filter that is compiled AFTER AdGuard Base;
 //   2. conversion of saved choices (js/data/retired-language-filters.js): every combination of the old switches, twice = no change;
 //   3. shipped build: no bucket of its own except "other", no retired filter, the two rows declared.

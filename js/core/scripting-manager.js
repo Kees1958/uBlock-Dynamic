@@ -808,7 +808,7 @@ async function registerCosmeticContentScriptsImpl(precomputedScope, bypassAlways
     // re-fetch/re-write data that hasn't actually changed since last time.
     const registry = await localRead(COSMETIC_SPECIFIC_REGISTRY_KEY).catch(catchExpected('read cosmetic registry', [])) ?? {};
     const nextRegistry = { ...registry };
-    // (11.4.2; next version: of every list) A fast update carries changed hide rules in a rule file (hide-rule-carrier.js):
+    // (11.4.2; 11.5.2: of every list) A fast update carries changed hide rules in a rule file (hide-rule-carrier.js):
     // merged here, once, into what goes to storage. The page script reads storage as always.
     const carrier = await readShippedHideRuleCarrier();
     for ( const entry of wantedEntries ) {

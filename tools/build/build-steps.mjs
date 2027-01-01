@@ -271,7 +271,7 @@ function splitUnsafeRules(list, rules) {
 // 9.7.5) — proven byte-identical in output and console by a replayed build.
 export async function stepCompileLists(ctx) {
     const { rulesetDir, legacyCosmeticFixtureDir, ruleResources, rulesetDetails, allScriptletRules, allScriptletExceptions, usedScriptletNames, allCosmeticFiles, failedListIds, carryOverPreviousBuild } = ctx;
-    // (next version) AdGuard Base's rules per language filter (countryOverflow … into): filled when Base is compiled, taken by that
+    // (11.5.2) AdGuard Base's rules per language filter (countryOverflow … into): filled when Base is compiled, taken by that
     // filter's own turn later in this loop (array order). language filter id -> [ { dnrRules, cosmeticMap } ]. RELEASE: taken = deleted.
     const overflowInto = new Map();
     const overflowSourceOf = new Map(FILTER_LISTS.flatMap(l => (l.countryOverflow ?? []).filter(o => o.into !== undefined).map(o => [ o.into, l.id ])));
@@ -500,7 +500,7 @@ export async function stepCompileLists(ctx) {
                 + `${before.sl - scriptletRules.length} of ${before.sl} scriptlet rules, ${before.dnr - dnrRules.length} of ${before.dnr} network rules`);
         }
 
-        // (next version) This language's part of AdGuard Base joins the filter — after the popularity limit, like before the merge.
+        // (11.5.2) This language's part of AdGuard Base joins the filter — after the popularity limit, like before the merge.
         for ( const part of overflowInto.get(list.id) ?? [] ) {
             const before = dnrRules.length;
             dnrRules = mergeRules(dnrRules, part.dnrRules);

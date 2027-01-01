@@ -53,6 +53,9 @@ p {
 section > p {
     margin-bottom: 0.5em;
 }
+section > ul:not(:last-child) {
+    margin-bottom: 0.5em;
+}
 ul {
     margin: 0;
     padding-inline-start: 1.2em;

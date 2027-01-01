@@ -1,5 +1,5 @@
 // ── hide-rule-carrier.js ─────────────────────────────────────────────────────
-// (11.4.2, owner 2026-12-29; next version, owner 2027-01-01: for EVERY filter list) How a fast (skip-review) update can change HIDE
+// (11.4.2, owner 2026-12-29; 11.5.2, owner 2027-01-01: for EVERY filter list) How a fast (skip-review) update can change HIDE
 // rules. Same idea as js/core/builtin-exemption-carriers.js and popunder-carriers.js (C21): data CARRIED in a rule file.
 //
 // Why: hide rules live in <id>-cosmetic-specific.json, which is not a rule file, so changing it needs a full review. The

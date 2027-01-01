@@ -1,5 +1,5 @@
 // ── tools/build/world-languages.mjs ───────────────────────────────────────────────────
-// (next version, owner's decision 2027-01-01) The language filters that only the WORLD scope has (build-options.mjs): Dynamic Ad
+// (11.5.2, owner's decision 2027-01-01) The language filters that only the WORLD scope has (build-options.mjs): Dynamic Ad
 // Shield. uBlock Dynamic (WEST) never builds them. Each becomes two rulesets, like every other language filter: the filter and
 // its unsafe-rule companion.
 //

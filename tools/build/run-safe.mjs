@@ -31,7 +31,7 @@
          cannot ship (and must not overwrite) — abort, change nothing.
       3. Run the REAL, full build (tools/build/run-full.mjs), unmodified — lists feed each other (AdGuard
          Base's side effects feed later lists), so skipping lists mid-run could silently corrupt output.
-      3b. (11.4.2; next version: of every list, or only the named ones) Put the changed hide rules into the Bad filter fixes rule
+      3b. (11.4.2; 11.5.2: of every list, or only the named ones) Put the changed hide rules into the Bad filter fixes rule
          file (js/core/hide-rule-carrier.js), which is therefore always among the rulesets to ship.
       4. Choose the rulesets to ship: every baseline rule_resources entry (or only the named ids) that is
          not an unsafe-rule companion and whose new file has only safe rules.
@@ -190,7 +190,7 @@ function main() {
     execFileSync(process.execPath, [ path.join(ROOT, 'tools', 'build', 'run-full.mjs') ], { cwd: ROOT, stdio: 'inherit' });
     const postBuildRulesets = snapshotRulesetsDir(ROOT);
 
-    // 3b — (11.4.2; next version: every list) changed hide rules go into the Bad filter fixes rule file, as the difference with the
+    // 3b — (11.4.2; 11.5.2: every list) changed hide rules go into the Bad filter fixes rule file, as the difference with the
     // published normal files (which step 5 puts back)
     let carried;
     try {

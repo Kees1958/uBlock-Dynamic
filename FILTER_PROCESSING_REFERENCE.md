@@ -244,7 +244,7 @@ list in this document is unaffected.
       here; that carry-over was removed with the old conversion code — the stored choice is now pruned.)
     - **Hungarian filter** (`ruleset_hungarian`, new): hufilter's AdGuard-syntax sections (without annoyances,
       cookie banners, self-promotion) + AdGuard Base's Hungarian section and `.hu` site rules.
-    - (next version) **Spanish & Portuguese** is one filter (id `ruleset_adguard_spanish`, kept) shown as two rows; stored choices for
+    - (11.5.2) **Spanish & Portuguese** is one filter (id `ruleset_adguard_spanish`, kept) shown as two rows; stored choices for
       the former `ruleset_easylist_portuguese` are converted (`js/data/retired-language-filters.js`). AdGuard Base's rules for a
       language's countries are compiled INTO that language filter (`countryOverflow` … `into`), no longer into a hidden ruleset.
     - **Czech & Slovak** shown as Czechia, Slovakia; **Nordic** as Denmark, Iceland, Norway, Sweden — Sweden's `.se`

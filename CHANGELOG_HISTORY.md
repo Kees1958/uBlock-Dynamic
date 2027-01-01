@@ -17,8 +17,20 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
-## Next version — fast update for the hide rules of every list (owner 2027-01-01)
-Source: 11.5.2. Extends 11.4.2 (Bad filter fixes only). Needs one full release; the updates after it can be fast.
+## 11.5.2 — fake audio repaired; welcome page points to the Options tab (owner 2027-01-01)
+Second 11.5.2 test package: it replaces the one of earlier the same day (c77e166, DPG consent gate only). Not in the store.
+- **Fake audio** (`js/scripting/fake-signal.js`). Seen once in six test runs: the faked fingerprint equalled the real one. Not reproduced
+  again (150 seeds in Chrome 159, 5 full runs). A possible cause is proven: equally large plus and minus changes can cancel out in a sum (3 of
+  4,000 simulated seeds). Now all changes of one seed go one way and differ in size (0 of 4,000). **Also found and repaired:** an
+  analyser's frequency data was never changed (150 of 150: the change was lost in rounding) and its time data had no fake at all.
+  Silence stays silent. Test: `tools/test-fake-signals.mjs` part 6.
+- **Welcome page:** part 3 explains what is cleared at browser start (history: on; the rest: off) and opens the Options tab; was a check
+  box for the history only. "Add or change languages" always opens the filter tab.
+
+**tools 3.0.43:** the filter build, `carry-hide-rules.mjs`, `verify-safe-update.mjs` and the tests of the sections below.
+
+## 11.5.2 — fast update for the hide rules of every list (owner 2027-01-01)
+Extends 11.4.2 (Bad filter fixes only). Needs one full release; the updates after it can be fast.
 - **What.** A fast (skip-review) update carries, per list, the sites whose hide rules changed since the last full release. One carrier for
   all lists, in the Bad filter fixes rule file (`js/core/hide-rule-carrier.js`, `tools/build/carry-hide-rules.mjs`); a full release
   ships it empty. Still not carried: scriptlets, redirects and removeparam rules (owner 2026-12-25: first see how Google reacts).
@@ -27,8 +39,8 @@ Source: 11.5.2. Extends 11.4.2 (Bad filter fixes only). Needs one full release; 
 - **Tested** with real data: 906 changed sites in 6 lists, `verify-safe-update.mjs` passes, and in Chrome 159 the stored hide rules equal those of
   a full build except for the reported sites. Not known: whether Google accepts such an update without review.
 
-## Next version — one filter per language (owner 2027-01-01)
-Source: 11.5.2. A full release (rulesets removed from the manifest).
+## 11.5.2 — one filter per language (owner 2027-01-01)
+A full release (rulesets removed from the manifest).
 - **What.** AdGuard Base's rules for a language's countries are part of that language filter; they were 12 hidden companion rulesets plus
   their 12 unsafe companions. Spanish and Portuguese are one filter shown as two rows. 70 → 44 rulesets.
 - **Why.** Dynamic Ad Shield needs the room for its languages (100 declared, 50 on at once), and the two extensions stay alike.
@@ -43,8 +55,8 @@ Source: 11.5.2. A full release (rulesets removed from the manifest).
   hover text "Part of the … filter" is gone.
 - **Popup:** "Inspector" under the fingerprint icon (was "Fingerprint").
 
-## Next version — one filter build for uBlock Dynamic and Dynamic Ad Shield (owner 2027-01-01)
-Source: 11.5.2. Tools only; the extension is unchanged.
+## 11.5.2 — one filter build for uBlock Dynamic and Dynamic Ad Shield (owner 2027-01-01)
+Tools only; the extension is unchanged.
 - **What.** `tools/build-filters.mjs` with the words SAFE / FULL and WEST / WORLD replaces `tools/build-rulesets.mjs` and
   `tools/build-safe-filters.mjs`, which became `tools/build/run-full.mjs` and `run-safe.mjs`. Details: ARCHITECTURE.md, "One filter build".
 - **Why.** uBlock Dynamic keeps its languages, Dynamic Ad Shield gets all: one module, one setting, no second build to maintain.

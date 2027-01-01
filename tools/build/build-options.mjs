@@ -1,5 +1,5 @@
 // ── tools/build/build-options.mjs ─────────────────────────────────────────────────────
-// (next version) The two switches of the filter build, and the one place they are read and checked:
+// (11.5.2) The two switches of the filter build, and the one place they are read and checked:
 //   RULES  SAFE   only rulesets Chrome accepts without a full review (block and allow rules); needs --baseline
 //          FULL   everything: also hide rules, scriptlets, redirects, generated files
 //   SCOPE  WEST   Europe, the Americas, Australia and New Zealand, with the language filters for them

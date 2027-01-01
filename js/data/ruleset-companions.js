@@ -14,7 +14,7 @@
  * Enabling a key here also enables every ruleset id in its value array;
  * disabling the key disables them too, without the dashboard needing to know these hidden rulesets exist.
  *
- * (next version) AdGuard Base's rules for one country's sites are part of that language filter itself (the build puts them there:
+ * (11.5.2) AdGuard Base's rules for one country's sites are part of that language filter itself (the build puts them there:
  * `countryOverflow` … `into`, tools/build/filter-lists.mjs). Until then each was a hidden companion ruleset of its own. Only
  * ruleset_agbase_overflow_other is left: countries without a filter of their own, switched on by the browser's language.
  */

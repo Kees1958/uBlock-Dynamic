@@ -232,7 +232,7 @@ export async function setRulesetEnabled(id, enabled) {
 
 /******************************************************************************/
 
-// (next version) Portuguese became a row of the Spanish & Portuguese filter: its stored choice moves there, with the rows that show
+// (11.5.2) Portuguese became a row of the Spanish & Portuguese filter: its stored choice moves there, with the rows that show
 // it. Rows first: were the browser closed in between, the old choice is still stored and the next start converts again.
 async function convertRetiredChoices(overrides) {
     const converted = convertRetiredLanguageChoices(overrides, await getLanguageFilterCountries());

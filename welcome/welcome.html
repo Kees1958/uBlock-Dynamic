@@ -36,12 +36,20 @@
     </section>
 
     <section>
-        <h2>3. Privacy</h2>
-        <label class="choice">
-            <input id="clearHistory" type="checkbox">
-            <span><strong>Clear my browsing history every time the browser starts</strong>
-            <small>Your cookies, passwords and sign-ins stay. Untick this if you want to keep your history.</small></span>
-        </label>
+        <!-- (11.5.2, owner 2027-01-01) Explains and points to the Options tab; was one check box for the history only. -->
+        <h2>3. Privacy: what is cleared when the browser starts</h2>
+        <p><strong>Your browsing history is cleared every time you start the browser.</strong> This is already on. Do you want to keep your
+            history? Then switch it off on the <span data-tab-label="security"></span> tab of the settings.</p>
+        <p>On that tab you can also choose to clear more. All of this is off until you tick it:</p>
+        <ul>
+            <li><strong>List of downloaded files:</strong> only the list, the files themselves stay.</li>
+            <li><strong>What you typed</strong> in search boxes and forms.</li>
+            <li><strong>Cache:</strong> saved pictures and parts of pages. Websites may open a little slower the first time.</li>
+            <li><strong>Cookies:</strong> you will have to sign in again on every website.</li>
+            <li><strong>Data of websites:</strong> what websites keep on your computer, such as a shopping cart.</li>
+        </ul>
+        <p>Your saved passwords are never touched.</p>
+        <button id="openOptions" class="linkButton" type="button"><span>Open the <span data-tab-label="security"></span> tab</span></button>
     </section>
 
     <section>

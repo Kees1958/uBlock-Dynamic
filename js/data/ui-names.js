@@ -84,7 +84,7 @@ export const UI_NAMES = Object.freeze({
     bandPicker: 'Element',
     bandCookieClicker: 'Clicker',
     bandMatrix: 'DNR rules',   // (11.5.2, owner) was 'Blocked'
-    bandInspector: 'Inspector',   // (next version, owner) was 'Fingerprint'
+    bandInspector: 'Inspector',   // (11.5.2, owner) was 'Fingerprint'
     bandSettings: 'Settings',
     // … and the full name (hover text, read by screen readers).
     pickerTitle: `${ELEMENT_PICKER_NAME}: hide something on this website`,

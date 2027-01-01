@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// tools/build-filters.mjs — (next version, owner's decision 2027-01-01) the ONE command that builds the filters, shared by uBlock
+// tools/build-filters.mjs — (11.5.2, owner's decision 2027-01-01) the ONE command that builds the filters, shared by uBlock
 // Dynamic and Dynamic Ad Shield. Run from the repo root:
 //
 //   node tools/build-filters.mjs FULL                          everything, for a normal release

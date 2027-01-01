@@ -1,5 +1,5 @@
 // ── tools/build/carry-hide-rules.mjs ──────────────────────────────────────────────────
-// (11.4.2; next version: for every filter list) The fast (skip-review) update's step for hide rules: writes into the Bad filter fixes
+// (11.4.2; 11.5.2: for every filter list) The fast (skip-review) update's step for hide rules: writes into the Bad filter fixes
 // rule file what changed in each list's hide rules since the published normal files (js/core/hide-rule-carrier.js). Those are still
 // the ones of the last FULL release, so the difference is always complete, whatever fast updates came between.
 // Public interface: carryHideRuleChanges(freshDir, publishedDir, listIds) — { summary, dataFiles }; throws when it cannot be done

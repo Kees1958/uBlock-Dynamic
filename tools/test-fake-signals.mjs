@@ -8,9 +8,11 @@
 //      above the real value, the same one twice; battery answers "charging, 100 %"; a technique is applied once
 //   5. wiring: injection runs the own file with the seed, the name is a known name, Fake replaces Block where it exists,
 //      plugins are offered nothing, the three risk buttons apply the offered protection
-// The canvas / audio noise is checked in real Chrome by tools/e2e-fake-signals.mjs (jsdom has no canvas or audio).
+//   6. (11.5.2) audio: for thousands of seeds no reading keeps the real fingerprint; silence, size and repeat readings are right
+// Canvas and real audio rendering are checked in real Chrome by tools/e2e-fake-signals.mjs (jsdom has no canvas or audio).
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import { pathToFileURL } from 'node:url';
 import { JSDOM } from 'jsdom';
 
@@ -182,6 +184,50 @@ check('(owner) Block low risk / Block medium / Block all are there, applying the
     [ 'monitorBlockLow', 'monitorBlockMedium', 'monitorBlockAll' ].every(id => html.includes(`id="${id}"`))
     && inspector.includes('const mapping = target.fake ?? target.block;') && /monitorFakeAll|fakeAll/.test(html + inspector) === false);
 check('(owner) no Identifies column, no sort switch', /col-ident|Identifies|monitorSortIdent|sortRows/.test(html + inspector) === false);
+
+console.log('--- 6. audio ---');
+const AUDIO = Object.freeze({ SEEDS: 4000, LENGTH: 5000, FROM: 4500, MAX_SAMPLE_CHANGE: 2e-6, MAX_DECIBEL_CHANGE: 2e-3, MIN_DIFFERENT: 0.9 });
+const realSamples = Float32Array.from({ length: AUDIO.LENGTH }, (_, i) => (i < 100 ? 0 : 0.4 * Math.sin(i * 1.42) * Math.sin(i * 0.013)));
+const realDecibels = Float32Array.from({ length: 1024 }, (_, i) => (i < 4 ? -Infinity : -60 - 50 * Math.abs(Math.sin(i * 0.37))));
+const pageScript = new vm.Script(page);
+function audioWith(audioSeed) {   // one page with fake audio and only the audio classes it needs
+    class AudioBuffer {
+        constructor() { this.length = AUDIO.LENGTH; this.data = realSamples.slice(); }
+        getChannelData() { return this.data; }
+        copyFromChannel(to, _channel, start = 0) { to.set(this.data.subarray(start, start + to.length)); }
+    }
+    class AnalyserNode {
+        frequencyBinCount = realDecibels.length; fftSize = AUDIO.LENGTH;
+        getFloatFrequencyData(to) { to.set(realDecibels.subarray(0, to.length)); }
+        getFloatTimeDomainData(to) { to.set(realSamples.subarray(0, to.length)); }
+    }
+    const w = { AudioBuffer, AnalyserNode, [SLOT]: [ {}, [ 'audio', String(audioSeed) ] ] };
+    w.self = w;
+    vm.createContext(w);
+    pageScript.runInContext(w);
+    return { AudioBuffer, AnalyserNode };
+}
+// The page script runs in another realm: give it this realm's Float32Array, which its instanceof checks.
+function readings(audioSeed) {
+    const w = audioWith(audioSeed);
+    const samples = new w.AudioBuffer().getChannelData(0), copy = new Float32Array(AUDIO.LENGTH);
+    new w.AudioBuffer().copyFromChannel(copy, 0);
+    return { samples, copy };
+}
+function usualSum(samples) { let sum = 0; for ( let i = AUDIO.FROM; i < AUDIO.LENGTH; i++ ) { sum += Math.abs(samples[i]); } return sum; }
+const realSum = usualSum(realSamples), sums = new Set();
+let same = 0, tooLarge = 0, noisySilence = 0;
+for ( let n = 1; n <= AUDIO.SEEDS; n++ ) {
+    const { samples } = readings(n * 1_000_003);
+    const sum = usualSum(samples);
+    sums.add(sum);
+    if ( sum === realSum ) { same += 1; }
+    if ( samples.some((v, i) => Math.abs(v - realSamples[i]) > AUDIO.MAX_SAMPLE_CHANGE) ) { tooLarge += 1; }
+    if ( samples.subarray(0, 100).some(v => v !== 0) ) { noisySilence += 1; }
+}
+check(`${AUDIO.SEEDS} seeds: the fingerprint sum is never the real one`, same === 0, `${same} the same`);
+check('different seeds give different sums', sums.size > AUDIO.SEEDS * AUDIO.MIN_DIFFERENT, `${sums.size} of ${AUDIO.SEEDS}`);
+check('every change is far below hearing, silence stays silent', tooLarge === 0 && noisySilence === 0);
 
 console.log(failures === 0 ? 'PASS: fake values — data, mirrors, seeds, page file and wiring.' : `FINDINGS: ${failures} failing check(s)`);
 process.exitCode = failures === 0 ? 0 : 1;

@@ -53,9 +53,14 @@
     // Bound: canvases bigger than this are returned untouched (fingerprint canvases are small; a photo editor's
     // large readback is not slowed down).
     const CANVAS_MAX_PIXELS = 1_000_000;
-    // Audio: one sample in AUDIO_SAMPLE_SHARE gets ±AUDIO_NOISE (far below hearing: 16-bit audio's step is 3e-5).
+    // Audio: one value in AUDIO_SAMPLE_SHARE becomes a little larger, or for another seed a little smaller, in size. (11.5.2) One
+    // direction per seed: with a plus or minus per sample the changes cancelled out in about 1 of 7 fingerprints (a sum over 500
+    // samples), which then was the real value. Each change is half to all of the amount below. Silence (0) stays silence.
     const AUDIO_SAMPLE_SHARE = 16;
-    const AUDIO_NOISE = 1e-7;
+    const AUDIO_NOISE = 1e-6;              // samples run from -1 to 1; -120 dB, far below hearing (16-bit audio's step is 3e-5)
+    const AUDIO_DECIBEL_NOISE = 1e-3;      // frequency data is in decibels, around -100: a smaller change is lost in rounding
+    const AUDIO_NOISE_STEPS = 1024;        // different sizes of a change
+    const AUDIO_DIRECTION_HASH_INPUT = 0xA0D10;   // any fixed number outside the sample positions' use; the seed decides
     const AUDIO_MAX_SAMPLES = 2_000_000;   // bound per call
     // CPU cores / memory: common answers; the fake is one of these, chosen by the seed, never above the real value.
     const CPU_CORE_BUCKETS = [ 4, 8 ];
@@ -179,12 +184,14 @@
     }
 
     // ── Audio ────────────────────────────────────────────────────────────────
-    function noiseSamples(samples, offset) {
-        const count = Math.min(samples.length, AUDIO_MAX_SAMPLES);
+    function noiseSamples(samples, offset, amount, length = samples.length) {
+        const count = Math.min(length, samples.length, AUDIO_MAX_SAMPLES);
+        const direction = mix(AUDIO_DIRECTION_HASH_INPUT) & 1 ? amount : -amount;
         for ( let i = 0; i < count; i++ ) {
             const h = mix(offset + i);
-            if ( h % AUDIO_SAMPLE_SHARE !== 0 ) { continue; }
-            samples[i] += (h >>> SIGN_BIT_SHIFT) & 1 ? AUDIO_NOISE : -AUDIO_NOISE;
+            if ( h % AUDIO_SAMPLE_SHARE !== 0 || Number.isFinite(samples[i]) === false ) { continue; }
+            const size = (1 + (h >>> CHANNEL_BITS_SHIFT) % AUDIO_NOISE_STEPS / AUDIO_NOISE_STEPS) / 2;
+            samples[i] += Math.sign(samples[i]) * direction * size;
         }
     }
     function applyAudio() {
@@ -195,7 +202,7 @@
             const channel = Number(argList[0]) || 0;
             let channels = noised.get(thisArg);
             if ( channels === undefined ) { channels = new Set(); noised.set(thisArg, channels); }
-            if ( channels.has(channel) === false ) { channels.add(channel); noiseSamples(samples, 0); }
+            if ( channels.has(channel) === false ) { channels.add(channel); noiseSamples(samples, 0, AUDIO_NOISE); }
             return samples;
         });
         wrapMethod(self.AudioBuffer?.prototype, 'copyFromChannel', original => (target, thisArg, argList) => {
@@ -204,15 +211,22 @@
             const channels = noised.get(thisArg);
             // Already noised through getChannelData -> the copy carries that noise; else noise the copy the same way.
             if ( channels?.has(Number(argList[1]) || 0) !== true && destination instanceof Float32Array ) {
-                noiseSamples(destination, Number(startInChannel) || 0);
+                const start = Number(startInChannel) || 0;
+                noiseSamples(destination, start, AUDIO_NOISE, Math.max(0, thisArg.length - start));   // only what was copied
             }
             return result;
         });
-        wrapMethod(self.AnalyserNode?.prototype, 'getFloatFrequencyData', original => (target, thisArg, argList) => {
-            const result = Reflect.apply(original, thisArg, argList);
-            if ( argList[0] instanceof Float32Array ) { noiseSamples(argList[0], 0); }
-            return result;
-        });
+        // [ method, size of the change, how many values the method writes ]
+        for ( const [ name, amount, lengthOf ] of [
+            [ 'getFloatFrequencyData',  AUDIO_DECIBEL_NOISE, node => node.frequencyBinCount ],
+            [ 'getFloatTimeDomainData', AUDIO_NOISE,         node => node.fftSize ],
+        ] ) {
+            wrapMethod(self.AnalyserNode?.prototype, name, original => (target, thisArg, argList) => {
+                const result = Reflect.apply(original, thisArg, argList);
+                if ( argList[0] instanceof Float32Array ) { noiseSamples(argList[0], 0, amount, lengthOf(thisArg)); }
+                return result;
+            });
+        }
     }
 
     // ── CPU cores, memory, battery ───────────────────────────────────────────

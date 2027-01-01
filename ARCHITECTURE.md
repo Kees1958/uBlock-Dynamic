@@ -585,7 +585,7 @@ Constants, page globals and WHICH FILE RUNS WHERE: `js/data/scriptlet-library.js
   on all 52,398 probed hostnames.
 - A changed library or data file is page code, never a `rule_resources` file: it always needs a normal release.
 
-## Hide rules in a fast (skip-review) update (11.4.2; next version: every list)
+## Hide rules in a fast (skip-review) update (11.4.2; 11.5.2: every list)
 
 Hide rules are not rule files, so they need a full review. A fast update carries the DIFFERENCE with the last full release inside the Bad
 filter fixes rule file, for every list: one inert allow rule (method CONNECT, reserved domain) with a `_metadata` field, per list and per
@@ -626,7 +626,7 @@ entry in that script's `NAMESPACE_TO_PERMISSION` (or
 registration apply to every site, and there is no narrower set that would
 still be a general-purpose blocker.
 
-## One filter build for uBlock Dynamic and Dynamic Ad Shield (next version, owner 2027-01-01)
+## One filter build for uBlock Dynamic and Dynamic Ad Shield (11.5.2, owner 2027-01-01)
 
 `node tools/build-filters.mjs [FULL | SAFE --baseline <last-published-extension.zip>] [WEST | WORLD]`
 

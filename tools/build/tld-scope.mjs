@@ -13,7 +13,7 @@ import { CONTINENTS, COUNTRY_DATA, TERRITORY_DATA } from './country-language-dat
 import { SCOPES, buildOptions } from './build-options.mjs';
 
 /******************************************************************************/
-// (next version) Two scopes (build-options.mjs): WEST = GEO_SCOPE below; WORLD = every country and script, nothing is dropped.
+// (11.5.2) Two scopes (build-options.mjs): WEST = GEO_SCOPE below; WORLD = every country and script, nothing is dropped.
 // GEOGRAPHIC SCOPE (10.4.5, owner's decision — re-installs a jurisdiction limit that 10.0.7 removed).
 // In scope:
 //   - Europe: the EU, the extended zone (EFTA, UK, the micro-states) and the other European countries

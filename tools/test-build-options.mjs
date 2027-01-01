@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// tools/test-build-options.mjs — (next version) the shared filter build's switches and its two scopes:
+// tools/test-build-options.mjs — (11.5.2) the shared filter build's switches and its two scopes:
 //   1. words on the command line: defaults, any order and case, and every wrong combination refused;
 //   2. this extension keeps its own scope: no world language in FILTER_LISTS, a Russian and a Japanese site still out;
 //   3. the world table: unique ids, a companion each, only AdGuard's own lists judged as AdGuard, script-address rules left out.

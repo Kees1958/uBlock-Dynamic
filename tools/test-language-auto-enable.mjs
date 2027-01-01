@@ -90,7 +90,7 @@ try {
     await check('2: official languages only — the US is English (no filter), Puerto Rico gets Spanish', async () => {
         assert.deepEqual(pick([ 'en-US' ], 'America/New_York'), {});
         assert.deepEqual(pick([ 'en-US' ], 'America/Puerto_Rico'), { [ID.SPANISH]: [ 'es' ] });
-        assert.deepEqual(pick([ 'pt-BR' ]), { [ID.SPANISH]: [ 'pt' ] });   // (next version) one filter, two rows
+        assert.deepEqual(pick([ 'pt-BR' ]), { [ID.SPANISH]: [ 'pt' ] });   // (11.5.2) one filter, two rows
     });
     // (10.7.0) The English filter for sites outside the top 1M: ONLY when the FIRST browser language is English, and
     // never through the ordinary rule above (it declares `firstLanguage`, not `locales`).

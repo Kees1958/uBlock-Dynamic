@@ -371,7 +371,7 @@ export async function handleImportAllSettings(request) {
     // persisted override itself all stay in sync, same as a user clicking the toggle by hand. Unknown
     // ids are silently skipped (setRulesetEnabled()'s own STATIC_RULESET_IDS guard).
     // (10.4.5) Country rows first (REPLACE), then the on/off choices.
-    // (next version) A backup from before Spanish & Portuguese became one filter is converted first
+    // (11.5.2) A backup from before Spanish & Portuguese became one filter is converted first
     // (js/data/retired-language-filters.js); without rows of its own it is matched to the rows that are here.
     function isMap(v) { return v !== null && typeof v === 'object'; }
     const rowsInBackup = isMap(payload.languageFilterCountries);

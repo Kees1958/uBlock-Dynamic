@@ -94,7 +94,7 @@ const NORDIC_COUNTRIES = countryTable([
     { id: 'no', name: 'Norway',  language: 'Norwegian',  locales: [ 'no', 'nb', 'nn' ], tlds: [ 'no' ] },
     { id: 'se', name: 'Sweden',  language: 'Swedish',    locales: [ 'sv' ],             tlds: [ 'se' ] },
 ]);
-// (next version) Two languages in one filter: a row is a language here, not a country.
+// (11.5.2) Two languages in one filter: a row is a language here, not a country.
 const SPANISH_PORTUGUESE_ROWS = countryTable([
     { id: 'es', name: 'Spanish',    language: 'Spanish',    locales: [ 'es' ], tlds: [ 'es' ] },
     { id: 'pt', name: 'Portuguese', language: 'Portuguese', locales: [ 'pt' ], tlds: [ 'pt' ] },
@@ -430,7 +430,7 @@ export const FILTER_LISTS = [
         // labeled subsection can be moved together even though individual
         // .be hostnames scattered through the rest of AG Base still can't
         // be split the same way.
-        // (next version, owner 2027-01-01) `into`: the bucket's rules become part of that language filter (one filter = two
+        // (11.5.2, owner 2027-01-01) `into`: the bucket's rules become part of that language filter (one filter = two
         // rulesets, the filter and its unsafe companion). Its id is then only a routing key inside the build. A bucket without
         // `into` is a hidden ruleset of its own, as all were before.
         countryOverflow: [
@@ -568,7 +568,7 @@ export const FILTER_LISTS = [
         // (10.2.0) unsafe rules -> ruleset_adguard_french_removeparam (js/data/ruleset-companions.js)
     },
     {
-        // (next version, owner 2027-01-01) Spanish AND Portuguese: the two lists shared 267 rules. One stored filter, shown as two rows
+        // (11.5.2, owner 2027-01-01) Spanish AND Portuguese: the two lists shared 267 rules. One stored filter, shown as two rows
         // (SPANISH_PORTUGUESE_ROWS). The id stays (storage key); js/data/retired-language-filters.js converts the choices made for
         // ruleset_easylist_portuguese.
         // antiadblockfilters/antiadblock_spanish.txt exists but is EMPTY — not added (10.0.6): an empty file fails the whole list.
@@ -832,6 +832,6 @@ export const FILTER_LISTS = [
     // header rulesets) and ruleset_suspicious_hosting (Kees1958 Suspicious websites + HaGeZi DynDNS, the
     // "Block suspicious 3P-requests" domain list) were REMOVED with the Privacy & Security extra protections,
     // which moved to 3P-Matrix. tools/build/suspicious-hosting.mjs went with them.
-    // (next version) The language filters of the WORLD scope (world-languages.mjs); none in WEST.
+    // (11.5.2) The language filters of the WORLD scope (world-languages.mjs); none in WEST.
     ...(buildOptions.scope === SCOPES.WORLD ? worldLanguageLists() : []),
 ];

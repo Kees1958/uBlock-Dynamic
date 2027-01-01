@@ -1,5 +1,5 @@
 // ── tools/build/npm-package.mjs ───────────────────────────────────────────────────────
-// (next version) Reading one file out of an npm package: the registry's own sha512 is checked, then a minimal gzip + tar reader
+// (11.5.2) Reading one file out of an npm package: the registry's own sha512 is checked, then a minimal gzip + tar reader
 // (Node's zlib only). Moved here from scriptlet-corelibs.mjs, because the Korean filter list is published as a package too.
 //
 // Public interface: fetchLatestPackageMeta(name), fetchPackageTarball(name, meta), readPackageFile(tgz, file, label)

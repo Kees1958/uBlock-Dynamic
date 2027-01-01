@@ -1001,13 +1001,13 @@ await run('113. Hide rules in a fast (skip-review) update — difference, merge,
     execFileSync(process.execPath, [ 'tools/test-hide-rule-carrier.mjs' ], { stdio: 'inherit', cwd: ROOT });
 });
 
-// ── (next version) Shared filter build: the switches SAFE/FULL and WEST/WORLD, and that this extension keeps its own scope.
-await run('114. Filter build switches — words, refusals, own scope, world languages (next version)', () => {
+// ── (11.5.2) Shared filter build: the switches SAFE/FULL and WEST/WORLD, and that this extension keeps its own scope.
+await run('114. Filter build switches — words, refusals, own scope, world languages (11.5.2)', () => {
     execFileSync(process.execPath, [ 'tools/test-build-options.mjs' ], { stdio: 'inherit', cwd: ROOT });
 });
 
-// ── (next version) One filter per language: AdGuard Base's country parts inside it, Spanish & Portuguese together, saved choices converted.
-await run('115. Language bundling — table, saved choices, shipped build (next version)', () => {
+// ── (11.5.2) One filter per language: AdGuard Base's country parts inside it, Spanish & Portuguese together, saved choices converted.
+await run('115. Language bundling — table, saved choices, shipped build (11.5.2)', () => {
     execFileSync(process.execPath, [ 'tools/test-language-bundling.mjs' ], { stdio: 'inherit', cwd: ROOT });
 });
 

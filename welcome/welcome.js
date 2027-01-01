@@ -1,24 +1,27 @@
 // ── welcome.js ───────────────────────────────────────────────────────────────
 // (11.5.0, owner's decision 2026-12-29) The welcome page's behaviour. It shows what uBD chose (language filter, cookie
-// banners, clearing the history) and saves a change at once, through the same messages the popup, the prompt and the
-// Options tab use — no setting of its own.
+// banners) and saves a change at once, through the same messages the popup and the prompt use — no setting of its own.
+// (11.5.2, owner) What is cleared at browser start is explained here and chosen on the Options tab.
 //   Cookie banners: a choice here, or Done, answers the question the Seamless surfing prompt would otherwise ask once on
 //   a website (js/core/seamless-cookie-prompt.js). Closing the tab without Done leaves that question open.
 //
 // State owned: `state` (below), for the life of the page. Resources: one visibilitychange listener, released on pagehide.
 // ─────────────────────────────────────────────────────────────────────────────
-import { browser, runtime, sendMessage } from '../js/data/ext.js';
+import { browser, localWrite, runtime, sendMessage } from '../js/data/ext.js';
 import { dom, qs$ } from '../js/ui/dom.js';
 import { languageShortName, shownLanguageRows } from '../js/data/language-filter-label.js';
 import {
     MSG_COOKIE_CLICKER_AUTODENY_GET, MSG_COOKIE_CLICKER_AUTODENY_START, MSG_GET_ENABLED_RULESETS,
     MSG_GET_LANGUAGE_FILTER_COUNTRIES, MSG_SEAMLESS_COOKIE_PROMPT_DISMISS,
 } from '../js/data/message-types.js';
-import { COOKIE_BANNER_CHOICES } from '../js/data/ui-names.js';
+import { COOKIE_BANNER_CHOICES, tabLabel } from '../js/data/ui-names.js';
 import { loadRulesetDetailsMap } from '../js/data/ruleset-details-loader.js';
 
 // ── Settings (one place) ──
-const HISTORY_SETTING_KEY = 'deleteHistoryOnStart';   // securityConfig key (js/data/config.js)
+// Settings tabs this page opens (js/data/ui-names.js DASHBOARD_TABS panes), through the key dashboard/dashboard.js reads.
+const ACTIVE_PANE_KEY = 'dashboard.activePane';
+const LANGUAGES_PANE = 'filterlists';
+const OPTIONS_PANE = 'security';
 const LANGUAGE_CATEGORY = 'language-filter';          // ruleset-details.json category
 const COOKIE_RADIO_NAME = 'cookieBannerAction';
 const TEXT = Object.freeze({
@@ -108,21 +111,15 @@ function renderCookieChoices(current) {
 }
 
 /******************************************************************************/
-// 3. Privacy
-
-function renderHistory(config) {
-    const input = qs$('#clearHistory');
-    input.checked = config?.[HISTORY_SETTING_KEY] === true;
-    input.addEventListener('change', ( ) => {
-        const value = input.checked;
-        save({ what: 'setSecurityConfig', key: HISTORY_SETTING_KEY, value }, ( ) => { input.checked = value === false; });
-    });
-}
-
-/******************************************************************************/
 // Buttons
 
-dom.on('#changeLanguages', 'click', ( ) => { runtime.openOptionsPage(); });
+async function openSettings(pane) {
+    // A failed write only means that the settings open on another tab.
+    await localWrite(ACTIVE_PANE_KEY, pane).catch(reason => { console.error('[uBlock-Dynamic] welcome page: settings tab:', reason); });
+    runtime.openOptionsPage();
+}
+dom.on('#changeLanguages', 'click', ( ) => { openSettings(LANGUAGES_PANE); });
+dom.on('#openOptions', 'click', ( ) => { openSettings(OPTIONS_PANE); });
 
 dom.on('#done', 'click', async ( ) => {
     if ( state.closing ) { return; }
@@ -138,12 +135,9 @@ dom.on('#done', 'click', async ( ) => {
 /******************************************************************************/
 
 async function init() {
-    const [ session, config ] = await Promise.all([
-        sendMessage({ what: MSG_COOKIE_CLICKER_AUTODENY_GET }),
-        sendMessage({ what: 'getSecurityConfig' }),
-    ]);
+    for ( const el of document.querySelectorAll('[data-tab-label]') ) { el.textContent = tabLabel(el.dataset.tabLabel); }
+    const session = await sendMessage({ what: MSG_COOKIE_CLICKER_AUTODENY_GET });
     renderCookieChoices(session?.cookieBannerAction);
-    renderHistory(config);
     await renderLanguages();
     document.addEventListener('visibilitychange', onVisible);
     self.addEventListener('pagehide', ( ) => { document.removeEventListener('visibilitychange', onVisible); }, { once: true });

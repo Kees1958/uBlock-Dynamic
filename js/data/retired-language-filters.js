@@ -1,5 +1,5 @@
 // ── retired-language-filters.js ──────────────────────────────────────────────
-// (next version, owner's decision 2027-01-01) A language filter that became a ROW of another one: Portuguese is now part of the Spanish &
+// (11.5.2, owner's decision 2027-01-01) A language filter that became a ROW of another one: Portuguese is now part of the Spanish &
 // Portuguese filter. Converts the choices stored before, in the extension's storage and in a settings backup.
 //
 // Two stored things describe a language filter (js/core/static-rulesets.js, js/core/language-filter-countries.js):

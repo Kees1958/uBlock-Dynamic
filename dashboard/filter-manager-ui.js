@@ -232,7 +232,7 @@ const DEFAULT_FILTER_IDS = Object.freeze([
 
 // ── Combined language filters (10.4.5, owner's decision) ───────────────────
 // A combined filter (Balkan, Baltic states, Spanish & Portuguese — ruleset-details.json `countries`) is ONE stored ruleset shown as
-// separate rows. (next version, owner 2027-01-01) That is internal: for the user every row is a language of its own, with its own
+// separate rows. (11.5.2, owner 2027-01-01) That is internal: for the user every row is a language of its own, with its own
 // switch. The shared ruleset is on while at least one of its rows is on (applyLanguageRows()); rows that are on are stored.
 // Which countries were added lives in the service worker (js/core/language-filter-countries.js).
 const COUNTRY_OPTION_SEPARATOR = '|';   // dropdown value of a country: "<ruleset id>|<country id>"

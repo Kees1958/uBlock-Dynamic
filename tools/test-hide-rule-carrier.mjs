@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // ── tools/test-hide-rule-carrier.mjs ──────────────────────────────────────────────────
-// Hide rules in a fast (skip-review) update, every filter list (11.4.2, next version; js/core/hide-rule-carrier.js):
+// Hide rules in a fast (skip-review) update, every filter list (11.4.2, 11.5.2; js/core/hide-rule-carrier.js):
 //   1. difference and merge: any published file + its difference = the new file (random tables), withdrawn and new sites included;
 //   2. the carrier: inert, plain ASCII without "<", refuses damaged, foreign or too much data;
 //   3. the fast update's build step (tools/build/carry-hide-rules.mjs) in a temporary folder: two lists, three updates in a row, one

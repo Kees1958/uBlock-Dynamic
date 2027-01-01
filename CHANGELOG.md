@@ -10,6 +10,13 @@ extension). The full technical account is CHANGELOG_HISTORY.md.
 - **uBD never presses "Akkoord" on DPG's page any more when you chose Decline cookies.**
 - **"DNR rules"** is the new word under the funnel icon in the popup (was "Blocked").
 - **Shorter name in the filter lists:** "English language websites not in top 1 Million".
+- **"Inspector"** is the new word under the fingerprint icon in the popup (was "Fingerprint").
+- **Language filters take less room.** Each language is one filter now, and Spanish and Portuguese share one, without the 267 double rules.
+  You still choose each language separately. Your choices are kept.
+- **Every language has its own switch.** Switching off Danish also switched off Swedish, for example. That no longer happens.
+- **Fake audio values repaired.** The fake could turn out equal to the real value, and two kinds of audio readings were not faked at all.
+- **Welcome page for new users:** it explains what is cleared when the browser starts and opens the Options tab, where you choose.
+- **Prepared: faster updates for the hide rules of every list.** The next quick updates can bring them too.
 
 ## 11.5.1
 - **All filter lists refreshed** (full update, 1 January 2027).
