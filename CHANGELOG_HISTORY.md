@@ -17,6 +17,11 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
+## 11.5.1 — full filter update (2027-01-01)
+Source: 11.5.0. All filter lists, tracker data and AdGuard scriptlets 3.0.2 refreshed; no code change in the extension.
+
+**tools 3.0.41:** `test-settings-known-keys.mjs` follows the two-step restore of 11.5.0; refreshed regex verdicts and scriptlet lock.
+
 ## 11.5.0 — popup icon band, every tool for everyone, welcome page (owner 2026-12-29)
 Source: 11.4.2. Filter lists not refreshed.
 - **Why.** With Dynamic Ad Shield coming as the simple sister extension, uBD is the version for people who want the tools: the

@@ -4,7 +4,7 @@ Short, per-release summary of what changed — no implementation detail.
 Lives in the project's docs (since 10.1.4 it is no longer shipped inside the
 extension). The full technical account is CHANGELOG_HISTORY.md.
 
-## Next version
+## 11.5.1
 - **All filter lists refreshed** (full update, 1 January 2027).
 - **Tracker data refreshed:** DuckDuckGo Tracker Radar, Disconnect and Ghostery, used by the DNR tracking filter window.
 - **AdGuard's scriptlet library updated to 3.0.2.** Only its Google Publisher Tag stand-in changed.
