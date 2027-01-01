@@ -3,9 +3,9 @@
 
     uBlock-Stripped-Dynamic — SAFE filter update (Chrome Web Store skip-review)
     Run from the repo root:
-        node tools/build-safe-filters.mjs --baseline <last-published-extension.zip> [<listId> ...]
+        node tools/build-filters.mjs SAFE --baseline <last-published-extension.zip> [<listId> ...]
     Example (every safe filter list at once — the normal case):
-        node tools/build-safe-filters.mjs --baseline dist/uBlock-Stripped-Dynamic-10.2.0-extension.zip
+        node tools/build-filters.mjs SAFE --baseline dist/uBlock-Stripped-Dynamic-10.2.0-extension.zip
 
     WHAT A "SAFE filter update" IS IN THIS PROJECT (owner's rule, 10.2.0) — read this before asking for one,
     or before answering a request for one:
@@ -29,7 +29,7 @@
       2. GUARD: the working tree's code must BE the published code. Every baseline file outside the build's
          output folders must be identical here; otherwise there is unreleased work, which a SAFE update
          cannot ship (and must not overwrite) — abort, change nothing.
-      3. Run the REAL, full build (tools/build-rulesets.mjs), unmodified — lists feed each other (AdGuard
+      3. Run the REAL, full build (tools/build/run-full.mjs), unmodified — lists feed each other (AdGuard
          Base's side effects feed later lists), so skipping lists mid-run could silently corrupt output.
       3b. (11.4.2) Put the changed hide rules of the Bad filter fixes list into its rule file (js/core/hide-rule-carrier.js).
       4. Choose the rulesets to ship: every baseline rule_resources entry (or only the named ids) that is
@@ -53,17 +53,17 @@ import fs   from 'fs';
 import os   from 'os';
 import path from 'path';
 import { execFileSync } from 'child_process';
-import { fileURLToPath } from 'url';
-import { isSafeRule } from './build/safe-update-rules.mjs';
-import { findLeftOutFiles, describeLeftOutFile, formatLeftOutReport } from './build/safe-update-report.mjs';
-import { ALL_UNSAFE_COMPANION_PAIRS } from '../js/data/ruleset-companions.js';
-import { NEVER_SHIP } from './build/release-files.mjs';
-import { isStripped, strippedText } from './build/strip-page-scripts.mjs';
-import { carryHideRuleChanges } from './build/carry-hide-rules.mjs';
-import { QUICKFIXES_RULESET_ID } from '../js/core/builtin-exemption-carriers.js';
+import { ROOT } from './build-paths.mjs';
+import { buildOptions } from './build-options.mjs';
+import { isSafeRule } from './safe-update-rules.mjs';
+import { findLeftOutFiles, describeLeftOutFile, formatLeftOutReport } from './safe-update-report.mjs';
+import { ALL_UNSAFE_COMPANION_PAIRS } from '../../js/data/ruleset-companions.js';
+import { NEVER_SHIP } from './release-files.mjs';
+import { isStripped, strippedText } from './strip-page-scripts.mjs';
+import { carryHideRuleChanges } from './carry-hide-rules.mjs';
+import { QUICKFIXES_RULESET_ID } from '../../js/core/builtin-exemption-carriers.js';
 
 // ── Configuration (the only place these live) ───────────────────────────────
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MANIFEST_FILE   = 'manifest.json';
 const RULESETS_DIR    = 'rulesets';
 // Folders the real build rewrites. Their baseline files may differ in the working tree before the build
@@ -164,19 +164,9 @@ function restoreBaselineBytes(baseDir, baseFiles, keep) {
 }
 
 // ── Main ────────────────────────────────────────────────────────────────────
-function parseArgs(argv) {
-    const ids = [];
-    let baseline = null;
-    for ( let i = 0; i < argv.length; i++ ) {
-        if ( argv[i] === '--baseline' ) { baseline = argv[++i] ?? null; continue; }
-        ids.push(argv[i]);
-    }
-    return { baseline, requestedIds: new Set(ids) };
-}
-
 function main() {
-    const { baseline, requestedIds } = parseArgs(process.argv.slice(2));
-    if ( !baseline ) { fail('usage: node tools/build-safe-filters.mjs --baseline <last-published-extension.zip> [<listId> ...]'); }
+    const { baseline } = buildOptions;                       // never null in a SAFE run (build-options.mjs)
+    const requestedIds = new Set(buildOptions.rulesetIds);
     if ( !fs.existsSync(baseline) ) { fail(`baseline not found: ${baseline}`); }
 
     // 1 — the reference
@@ -196,7 +186,7 @@ function main() {
     // 3 — the real build
     const preBuildRulesets = snapshotRulesetsDir(baseDir);
     console.log('\nRunning the real build (fetches everything, exactly as normal)...\n');
-    execFileSync(process.execPath, [ path.join(ROOT, 'tools', 'build-rulesets.mjs') ], { cwd: ROOT, stdio: 'inherit' });
+    execFileSync(process.execPath, [ path.join(ROOT, 'tools', 'build', 'run-full.mjs') ], { cwd: ROOT, stdio: 'inherit' });
     const postBuildRulesets = snapshotRulesetsDir(ROOT);
 
     // 3b — (11.4.2) the Bad filter fixes list's changed hide rules go into its rule file, as the difference with the published

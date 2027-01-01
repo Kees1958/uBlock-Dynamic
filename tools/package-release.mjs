@@ -211,7 +211,7 @@ const DOCS_EXTRA_FILES = [
 // nothing read used to sit here — removed in 9.7.3 as dead code.)
 
 // NEVER_SHIP (files/folders never staged into ANY release zip) lives in ./build/release-files.mjs — shared with
-// tools/build-safe-filters.mjs, which must not delete those files from the working tree either.
+// tools/build/run-safe.mjs, which must not delete those files from the working tree either.
 
 // Where dist output goes.
 const DIST_DIR = path.join(ROOT, 'dist');
@@ -233,7 +233,7 @@ const ARTIFACTS = [ 'extension', 'tools', 'docs' ];
 // The ledger's path relative to ROOT, as it appears in the docs file set.
 const STATE_FILE_REL = path.join('tools', 'package-release-state.json');
 
-// SAFE filter update (10.2.0): tools/build-safe-filters.mjs writes this marker (the last published extension
+// SAFE filter update (10.2.0): tools/build/run-safe.mjs writes this marker (the last published extension
 // zip it built against). When present, the extension zip is verified against that baseline with
 // tools/verify-safe-update.mjs right after it is built — a package that does not qualify for skip-review fails
 // the release instead of being uploaded by mistake. The marker is consumed (deleted) by a successful run.
@@ -300,7 +300,7 @@ async function guardClearStaging() {
 }
 
 // PACKAGING-time guard (item 1 — "SAFE-FILTERS" scriptlet exceptions):
-// build-rulesets.mjs writes tools/scriptlet-wildcard-report.json every
+// run-full.mjs writes tools/scriptlet-wildcard-report.json every
 // run — empty when no wildcard (`#@#//scriptlet()`, all-scriptlets-on-
 // this-hostname) exceptions are active, non-empty otherwise. A wildcard
 // exception is a deliberate stopgap (see badfilter-quick-fixes.txt's own
@@ -316,7 +316,7 @@ async function guardScriptletWildcardExceptions() {
     try {
         report = JSON.parse(await fs.readFile(reportPath, 'utf8'));
     } catch {
-        // Report missing entirely (e.g. build-rulesets.mjs hasn't been run
+        // Report missing entirely (e.g. run-full.mjs hasn't been run
         // yet this session) — nothing to guard against; not this script's
         // job to run the filter build itself.
         return;

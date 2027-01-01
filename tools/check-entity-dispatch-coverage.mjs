@@ -38,7 +38,7 @@ const isMainModule = process.argv[1] !== undefined &&
 const RULESETS_DIR = path.join(ROOT, 'rulesets');
 
 // The exact substring the scriptlet dispatch fix emits when (and only
-// when) it generated the entity-aware branch — see build-rulesets.mjs's
+// when) it generated the entity-aware branch — see run-full.mjs's
 // buildScriptletFile(). A file with an entity key but without this
 // substring means the entity-aware branch was not generated for it.
 const SCRIPTLET_ENTITY_MARKER = '.slice(0,j)+".*"';

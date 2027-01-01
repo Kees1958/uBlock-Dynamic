@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // check-cosmetic-specific-format-equivalence.mjs — proves the NEW compact
 // storage-backed cosmetic format (buildCosmeticSpecificData(), tools/
-// build-rulesets.mjs) produces the SAME lookup results as the OLD
+// run-full.mjs) produces the SAME lookup results as the OLD
 // embedded-blob format (buildCosmeticFile(), still the live path) for
 // every real hostname in the actual shipped data — except the one known,
 // deliberately-accepted difference: bare-TLD-keyed entries (e.g. "no",
@@ -33,7 +33,7 @@
 //
 // Usage: node tools/check-cosmetic-specific-format-equivalence.mjs
 // (requires test-fixtures/legacy-cosmetic/ to exist — run
-// `node tools/build-rulesets.mjs` first if it's missing or stale)
+// `node tools/build-filters.mjs FULL` first if it's missing or stale)
 
 import fs from 'fs';
 import path from 'path';
@@ -46,7 +46,7 @@ const LEGACY_FIXTURE_DIR = path.join(ROOT, 'test-fixtures', 'legacy-cosmetic');
 /******************************************************************************/
 // Use the REAL new-format generator — imported from its build module, so
 // this test can never drift from the actual generator code (was: sliced
-// out of tools/build-rulesets.mjs's source text; that stopped being
+// out of tools/build/run-full.mjs's source text; that stopped being
 // possible when the build script was split into tools/build/ modules, and
 // a real import is strictly better: no text markers to keep in sync).
 /******************************************************************************/
@@ -235,7 +235,7 @@ section('Differential test — every ruleset with cosmetic data');
 
 // GUARD — clear, actionable failure instead of a raw ENOENT stack trace.
 // test-fixtures/legacy-cosmetic/ is deliberately NOT shipped in any zip
-// (see tools/build-rulesets.mjs's build() and CHANGELOG.md's 7.7.10
+// (see tools/build/run-full.mjs's build() and CHANGELOG.md's 7.7.10
 // entry) — it only exists after a real build has run in this checkout.
 // A fresh clone/extraction with no build yet is the expected, common case
 // this guard is for, not a corrupted install.
@@ -243,11 +243,11 @@ if ( !fs.existsSync(LEGACY_FIXTURE_DIR) ) {
     console.log(`\nSKIPPED: ${LEGACY_FIXTURE_DIR} does not exist.`);
     console.log('This is expected on a fresh checkout/extraction — the legacy-cosmetic');
     console.log('test fixture is a build artifact, not something any zip ships (see');
-    console.log("tools/build-rulesets.mjs's build() and CHANGELOG.md's 7.7.10 entry).");
+    console.log("tools/build/run-full.mjs's build() and CHANGELOG.md's 7.7.10 entry).");
     console.log('Run `node tools/build-legacy-cosmetic-fixture.mjs` first, then re-run');
     console.log('this check — it derives the fixture offline from the already-shipped');
     console.log('rulesets/*-cosmetic-specific.json files, no live upstream fetch needed.');
-    console.log('(Only run the full `node tools/build-rulesets.mjs` when you actually');
+    console.log('(Only run the full `node tools/build-filters.mjs FULL` when you actually');
     console.log('intend to refresh the shipped filter-list rulesets themselves.)');
     process.exit(1);
 }

@@ -1,7 +1,7 @@
 // ── tools/build/scriptlet-corelibs.mjs ────────────────────────────────────────────────
 // AG corelibs fetch and trim.
 //
-// Moved VERBATIM out of tools/build-rulesets.mjs (phase 2 module split, 9.8.x);
+// Moved VERBATIM out of tools/build/run-full.mjs (phase 2 module split, 9.8.x);
 // the only edits are import/export lines, the setter calls listed in
 // build-state.mjs, and two data-file URLs. A replayed build is byte-identical
 // (tools/verify-build-unchanged.mjs).
@@ -12,9 +12,7 @@
 import { corelibsCreditFields } from './third-party-credits.mjs';
 import path from 'path';
 import fs from 'fs/promises';
-import crypto from 'crypto';
-import { withRetry, fetchWithTimeout } from '../lib/fetch-with-retry.mjs';
-import zlib from 'zlib';
+import { fetchLatestPackageMeta, fetchPackageTarball, readPackageFile } from './npm-package.mjs';
 import { ROOT } from './build-paths.mjs';
 import { buildNotices } from './build-state.mjs';
 import { UBO_PATCH_SCRIPTLETS } from '../../js/resources/ubo-patch-scriptlets-source.mjs';
@@ -53,7 +51,8 @@ import { UBO_PATCH_SCRIPTLETS } from '../../js/resources/ubo-patch-scriptlets-so
 //   - the SAME version with DIFFERENT content is refused outright (a
 //     republished/tampered release — npm versions are immutable, so this
 //     should never legitimately happen).
-const AG_SCRIPTLETS_LATEST_URL = 'https://registry.npmjs.org/@adguard/scriptlets/latest';
+const AG_SCRIPTLETS_PACKAGE = '@adguard/scriptlets';
+const AG_SCRIPTLETS_CORELIBS_FILE = 'dist/scriptlets.corelibs.json';
 const AG_SCRIPTLETS_LOCK_PATH = path.join(ROOT, 'tools', 'adguard-scriptlets.lock.json');
 
 async function readAgScriptletsLock() {
@@ -69,39 +68,18 @@ async function readAgScriptletsLock() {
     return null;
 }
 
-function verifyTarballIntegrity(tgzBuffer, integrity) {
-    const m = /^sha512-(.+)$/.exec(integrity ?? '');
-    if ( m === null ) { throw new Error(`registry gave no sha512 integrity for @adguard/scriptlets (${integrity})`); }
-    const actual = crypto.createHash('sha512').update(tgzBuffer).digest('base64');
-    if ( actual !== m[1] ) {
-        throw new Error('@adguard/scriptlets tarball does not match the registry\'s sha512 integrity — refusing to use it');
-    }
-}
-
 // Exported (10.6.0) so tools/build/custom-scriptlets-dispatch.mjs's one real caller (stepScriptletAssets, via
 // buildTrimmedCorelibs's own `full` return value) stays the only normal path, while still letting a one-off
 // regeneration of JUST the custom-scriptlets dispatch — without re-deriving/rewriting the unrelated trimmed
 // js/resources/ag-scriptlets-corelibs.json intermediate buildTrimmedCorelibs() also writes — call this directly.
 export async function fetchCorelibsFromNpm() {
     const lock = await readAgScriptletsLock();
-    const meta = await withRetry('npm registry lookup for @adguard/scriptlets', async signal => {
-        const m = await (await fetchWithTimeout(AG_SCRIPTLETS_LATEST_URL, signal)).json();
-        if ( typeof m?.version !== 'string' || typeof m?.dist?.tarball !== 'string' ) {
-            throw new Error('unexpected registry response shape');
-        }
-        return m;
-    });
+    const meta = await fetchLatestPackageMeta(AG_SCRIPTLETS_PACKAGE);
     if ( lock !== null && lock.version === meta.version && lock.integrity !== meta.dist.integrity ) {
         throw new Error(`@adguard/scriptlets@${meta.version}: registry integrity differs from the recorded one for the SAME version — refusing (republished or tampered release)`);
     }
-    // Download + integrity check form ONE retried attempt: a corrupted or
-    // truncated download is retried, not just a failed connection.
-    const tgz = await withRetry(`@adguard/scriptlets@${meta.version} tarball`, async signal => {
-        const buf = Buffer.from(await (await fetchWithTimeout(meta.dist.tarball, signal)).arrayBuffer());
-        verifyTarballIntegrity(buf, meta.dist.integrity);
-        return buf;
-    });
-    const corelibs = extractCorelibsFromTarball(tgz, meta.version);
+    const tgz = await fetchPackageTarball(AG_SCRIPTLETS_PACKAGE, meta);   // verified against meta.dist.integrity
+    const corelibs = JSON.parse(readPackageFile(tgz, AG_SCRIPTLETS_CORELIBS_FILE, `${AG_SCRIPTLETS_PACKAGE}@${meta.version}`));
     const names = corelibs.scriptlets.map(sc => sc.names[0]).sort();
     if ( lock === null || lock.version !== meta.version ) {
         const known = new Set(lock?.scriptletNames ?? []);
@@ -210,29 +188,6 @@ export function applyProjectReplacements(corelibs, projectScriptlets = UBO_PATCH
         return { names: [ ...agEntry.names ], scriptlet: replacement.scriptlet.toString() };
     });
     return { ...corelibs, scriptlets };
-}
-
-function extractCorelibsFromTarball(tgz, version) {
-    const tar = zlib.gunzipSync(tgz);
-
-    // Minimal POSIX ustar reader — just enough to find one named entry in
-    // an npm package tarball (always laid out as package/<path>).
-    const targetName = 'package/dist/scriptlets.corelibs.json';
-    let offset = 0;
-    while ( offset + 512 <= tar.length ) {
-        const header = tar.subarray(offset, offset + 512);
-        if ( header.every(b => b === 0) ) { break; }  // end-of-archive marker
-        const name = header.subarray(0, 100).toString('utf8').replace(/\0.*$/, '');
-        const sizeOctal = header.subarray(124, 136).toString('utf8').replace(/\0.*$/, '').trim();
-        const size = parseInt(sizeOctal, 8) || 0;
-        const contentStart = offset + 512;
-        if ( name === targetName ) {
-            const content = tar.subarray(contentStart, contentStart + size);
-            return JSON.parse(content.toString('utf8'));
-        }
-        offset = contentStart + Math.ceil(size / 512) * 512;
-    }
-    throw new Error(`${targetName} not found in @adguard/scriptlets@${version} tarball`);
 }
 
 // Project-own scriptlets (10.1.8): the hand-written entries of js/resources/ubo-patch-scriptlets-source.mjs

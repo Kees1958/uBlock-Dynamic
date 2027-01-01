@@ -5,8 +5,8 @@
 // of complete-check.mjs) WITHOUT touching the network and WITHOUT touching
 // anything under rulesets/ or manifest.json.
 //
-// WHY THIS FILE EXISTS (separate from tools/build-rulesets.mjs):
-// build-rulesets.mjs has exactly one job — refresh rulesets/*.json and
+// WHY THIS FILE EXISTS (separate from tools/build/run-full.mjs):
+// run-full.mjs has exactly one job — refresh rulesets/*.json and
 // manifest.json's rule_resources from LIVE upstream filter lists, i.e.
 // produce the artifact Chrome's "safe filter-list update" mechanism ships.
 // That live refetch must only ever run when a ruleset update is actually
@@ -16,7 +16,7 @@
 // already-shipped rulesets/*-cosmetic-specific.json files are themselves
 // a complete, lossless serialization of the same cosmeticMap the legacy
 // format is built from (hostnames + selectorLists + selectors — see
-// buildCosmeticSpecificData() in build-rulesets.mjs). So this script
+// buildCosmeticSpecificData() in run-full.mjs). So this script
 // reconstructs cosmeticMap from disk, then feeds it through the REAL
 // buildCosmeticFile() generator (imported, not reimplemented — this
 // project's own standing rule against parallel hand-written copies that
@@ -35,7 +35,7 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 // Reuse the REAL buildCosmeticFile() generator — imported from its build
 // module (tools/build/cosmetic-data.mjs), so this script can never silently
 // drift from the actual generator. (Was: extracted by source-slicing
-// build-rulesets.mjs's text; not possible after the build was split into
+// run-full.mjs's text; not possible after the build was split into
 // modules, and a real import is strictly better — no text markers to keep
 // in sync.)
 /******************************************************************************/
@@ -86,7 +86,7 @@ async function main() {
         cosmeticFiles = JSON.parse(await fs.readFile(cosmeticFilesPath, 'utf8'));
     } catch (reason) {
         console.error(`Could not read ${cosmeticFilesPath}: ${reason}`);
-        console.error('Nothing to derive the fixture from — run `node tools/build-rulesets.mjs` at least once first (live refetch, deliberate) to establish the shipped storage-backed data.');
+        console.error('Nothing to derive the fixture from — run `node tools/build-filters.mjs FULL` at least once first (live refetch, deliberate) to establish the shipped storage-backed data.');
         process.exitCode = 1;
         return;
     }
@@ -96,7 +96,7 @@ async function main() {
     // GUARD: init — ensure the fixture directory exists.
     await fs.mkdir(fixtureDir, { recursive: true });
     // GUARD: clear/release — wipe any stale fixture files from a prior run
-    // before writing this run's, same discipline as build-rulesets.mjs's
+    // before writing this run's, same discipline as run-full.mjs's
     // own build() function (see its GUARD comments) so a ruleset removed
     // or renamed since the last shipped update never leaves an orphaned,
     // no-longer-generated fixture file behind.

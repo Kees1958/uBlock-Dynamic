@@ -1,7 +1,7 @@
 // tools/check-json-syntax.mjs — every .json file in the tree parses
 // cleanly, except rulesets/ and _metadata/ (large, pre-existing,
 // machine-generated — not hand-edited, and rulesets/'s own build script
-// (tools/build-rulesets.mjs) validates its own output at generation
+// (tools/build/run-full.mjs) validates its own output at generation
 // time). Ported from tools/self-test.mjs's check [2/6] (see CHANGELOG —
 // self-test.mjs retired once complete-check.mjs, the tool it was
 // explicitly a stopgap substitute for, was actually available and its

@@ -1,7 +1,7 @@
 // ── tools/build/tld-scope.mjs ─────────────────────────────────────────────────────────
 // TLD scoping: geographic scope (one gate for every list), wildcard-domain expansion, Foreign-rules filter, adult-site domain list.
 //
-// Moved VERBATIM out of tools/build-rulesets.mjs (phase 2 module split, 9.8.x);
+// Moved VERBATIM out of tools/build/run-full.mjs (phase 2 module split, 9.8.x);
 // the only edits are import/export lines, the setter calls listed in
 // build-state.mjs, and two data-file URLs. A replayed build is byte-identical
 // (tools/verify-build-unchanged.mjs).
@@ -10,8 +10,10 @@
 // Dependencies: see the imports below (strictly acyclic; no module imports one that imports it).
 import { domainToASCII, domainToUnicode } from 'node:url';
 import { CONTINENTS, COUNTRY_DATA, TERRITORY_DATA } from './country-language-data.mjs';
+import { SCOPES, buildOptions } from './build-options.mjs';
 
 /******************************************************************************/
+// (next version) Two scopes (build-options.mjs): WEST = GEO_SCOPE below; WORLD = every country and script, nothing is dropped.
 // GEOGRAPHIC SCOPE (10.4.5, owner's decision — re-installs a jurisdiction limit that 10.0.7 removed).
 // In scope:
 //   - Europe: the EU, the extended zone (EFTA, UK, the micro-states) and the other European countries
@@ -125,6 +127,7 @@ function buildOutOfScopeCcTlds() {
 }
 // Every country-code TLD outside the scope (pure data, computed once at load).
 export const OUT_OF_SCOPE_CCTLDS = Object.freeze(buildOutOfScopeCcTlds());
+const isWorldScope = buildOptions.scope === SCOPES.WORLD;
 
 // Non-Latin ccTLD (both its Unicode and its punycode form) -> country code; load-time guard: every country exists.
 const IDN_CCTLD_TO_COUNTRY = (( ) => {
@@ -142,6 +145,7 @@ const IDN_CCTLD_TO_COUNTRY = (( ) => {
 // its last label (a non-Latin ccTLD mapped to its country first) is not an out-of-scope country code.
 export function isTLDKept(hostname) {
     if ( typeof hostname !== 'string' || hostname === '' ) { return false; }
+    if ( isWorldScope ) { return true; }
     const h = hostname.toLowerCase().replace(/\.$/, '');
     // Punycode or raw non-ASCII: judge the script on the Unicode form ("*" is a wildcard, not part of a name).
     if ( h.includes('xn--') || /[^\x00-\x7f]/.test(h) ) {
@@ -280,6 +284,9 @@ const LANGUAGE_TO_DESTINATION = {
 };
 
 
+// A language that is not in the table: dropped in WEST; in WORLD part of AdGuard Base itself, as AdGuard ships it.
+const OTHER_LANGUAGES_DESTINATION = isWorldScope ? 'MAIN' : null;
+
 // Matches the wide language-header format only (~65-71 char total width).
 // Deliberately does NOT match the shorter nested dividers used inside a
 // language's own rules (e.g. "!---- JS rules ----", ~19 chars) — those stay
@@ -324,7 +331,7 @@ export function extractForeignRulesSections(text) {
             const m = LANGUAGE_HEADER_RE.exec(line);
             if ( m ) {
                 currentLanguage = m[1].trim();
-                destination = LANGUAGE_TO_DESTINATION[currentLanguage] ?? null;
+                destination = LANGUAGE_TO_DESTINATION[currentLanguage] ?? OTHER_LANGUAGES_DESTINATION;
             }
         }
         // Before the first language header (file-level preamble/commentary,

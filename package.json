@@ -13,7 +13,7 @@
     "node": ">=18"
   },
   "scripts": {
-    "build": "node tools/build-rulesets.mjs",
+    "build": "node tools/build-filters.mjs FULL",
     "update:tracker-radar": "node tools/build-tracker-radar.mjs",
     "update:needed-trackers": "node tools/build-needed-trackers.mjs",
     "build:legacy-cosmetic-fixture": "node tools/build-legacy-cosmetic-fixture.mjs",

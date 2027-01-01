@@ -3,7 +3,7 @@
 // (388 -> 225 KB), and these scripts load in every page and frame. The repo and the tools/docs zips keep the commented source.
 // terser with comment removal ONLY (no renaming, no compression: the code is the same and stays readable for the Chrome Web
 // Store review); terser is pinned exactly in package.json, so the same source always gives the same output.
-// (11.4.2) One place for tools/package-release.mjs (writes the package) and tools/build-safe-filters.mjs (compares the working
+// (11.4.2) One place for tools/package-release.mjs (writes the package) and tools/build/run-safe.mjs (compares the working
 // tree with a published package): until then the latter compared commented with stripped files and refused every fast update.
 //
 // Public interface:

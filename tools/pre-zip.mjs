@@ -20,6 +20,8 @@
 // script is meant to gate a zip step (in CI, or a person's own habit of
 // "always run this before zipping"), not just report status.
 //
+// Owner's rule (2027-01-01): this whole gate runs only on request. Normally only the tests for what was changed are run.
+//
 // Usage: node tools/pre-zip.mjs   (or: npm run prezip)
 
 import { execFileSync } from 'child_process';
@@ -65,8 +67,8 @@ if ( !installOk ) {
     process.exit(1);
 }
 
-const buildOk = step('2. Rebuild rulesets/ (node tools/build-rulesets.mjs)', () => {
-    execFileSync(process.execPath, [ 'tools/build-rulesets.mjs' ], { stdio: 'inherit', cwd: ROOT });
+const buildOk = step('2. Rebuild rulesets/ (node tools/build-filters.mjs FULL)', () => {
+    execFileSync(process.execPath, [ 'tools/build-filters.mjs', 'FULL' ], { stdio: 'inherit', cwd: ROOT });
 });
 
 if ( !buildOk ) {

@@ -6,11 +6,11 @@
 // Usage:
 //   node tools/verify-safe-update.mjs <previous-extension.zip> <new-extension.zip>
 //
-// Why this exists: tools/build-safe-filters.mjs BUILDS a safe-only update, but
+// Why this exists: tools/build/run-safe.mjs BUILDS a safe-only update, but
 // until 10.1.4 nothing checked the finished package, and the brief
 // CHANGELOG.md that shipped inside the extension silently disqualified every
 // release anyway. This is the missing last step. The rules it enforces are
-// the ones listed in build-safe-filters.mjs's header (Chrome's skip-review
+// the ones listed in run-safe.mjs's header (Chrome's skip-review
 // criteria), applied to the two real zips:
 //   1. No file added or removed anywhere in the package.
 //   2. manifest.json differs ONLY in its "version" (which must change).

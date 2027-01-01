@@ -3,7 +3,7 @@
 // ANY release zip. Moved here from tools/package-release.mjs so every tool that needs the fact reads the same list:
 //   - tools/package-release.mjs   — leaves them out of every zip (listAllFiles) and refuses an extension zip that
 //                                   contains one (guardNoLeakedFiles);
-//   - tools/build-safe-filters.mjs — does not delete them from the working tree when a SAFE update removes build
+//   - tools/build/run-safe.mjs — does not delete them from the working tree when a SAFE update removes build
 //                                   files the published package lacks (a never-shipped file is never in that package).
 // Matched by basename, at any depth.
 //
@@ -39,7 +39,7 @@ export const NEVER_SHIP = Object.freeze([
     // version; only this specific, confirmed-safe-to-drop subfolder is
     // excluded.
     'generated_indexed_rulesets',
-    // tools/build-rulesets.mjs's own build-time diagnostic report (every
+    // tools/build/run-full.mjs's own build-time diagnostic report (every
     // $badfilter line dropped from a regular filter list this run, for
     // manual review — see that script's own comment). Regenerated fresh
     // on every build run, meant to be read by whoever ran the build, not

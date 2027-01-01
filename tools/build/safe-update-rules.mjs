@@ -1,6 +1,6 @@
 // tools/build/safe-update-rules.mjs
 // Single source of truth for what Chrome Web Store skip-review calls a
-// "safe" rule. Imported by tools/build-safe-filters.mjs (which BUILDS a
+// "safe" rule. Imported by tools/build/run-safe.mjs (which BUILDS a
 // safe-only update) and tools/verify-safe-update.mjs (which PROVES a built
 // package pair qualifies), so the two can never disagree.
 //

@@ -7,7 +7,7 @@ implements it, and which module the build actually calls to make it
 happen.
 
 Everything described here runs **once, at build time, on a developer's
-own machine** (`node tools/build-rulesets.mjs`), before packaging. **It
+own machine** (`node tools/build-filters.mjs FULL`), before packaging. **It
 never runs in the user's browser.** At runtime, the extension only reads
 the already-compiled JSON files this process produces — the one runtime
 exception, and the only one, is noted in §3.
@@ -25,7 +25,7 @@ and forces manual review for that update.
 
 Before any list-specific treatment, every fetched filter list passes
 through the same shared parsing/compilation step
-(`tools/build-rulesets.mjs`'s `parseList()`, called once per list from
+(`tools/build/run-full.mjs`'s `parseList()`, called once per list from
 `build()`).
 
 | What | Detail |
@@ -55,7 +55,7 @@ Two lists opt out of parts of this: `ruleset_kees1958_tracking` sets
 `skipCosmetic: true` (it has no cosmetic content at all, so cosmetic/
 scriptlet parsing is skipped outright — see §2.9).
 
-**Call chain for this shared step:** `node tools/build-rulesets.mjs` →
+**Call chain for this shared step:** `node tools/build-filters.mjs FULL` →
 `build()` → `parseList()` → (`parseBlockRule()` → `parseOptions()` /
 `patternToUrlFilter()`) + `parseCosmeticRules()` + `parseScriptletRules()`
 → (later) `buildScriptletFile()`.
@@ -72,8 +72,8 @@ scriptlet parsing is skipped outright — see §2.9).
   exactly as Kees1958 publishes it.
 - **b) When:** build time only.
 - **c) Safe/unsafe:** 100% safe (`block` rules only).
-- **d) Modules:** `tools/build/kees1958-source.mjs` (fetch + transform, 10.2.0), `tools/build-rulesets.mjs` (compile).
-- **e) Build calls:** `build-rulesets.mjs`'s `build()` → `customFetch: buildKees1958SourceText()` (live download, every
+- **d) Modules:** `tools/build/kees1958-source.mjs` (fetch + transform, 10.2.0), `tools/build/run-full.mjs` (compile).
+- **e) Build calls:** `run-full.mjs`'s `build()` → `customFetch: buildKees1958SourceText()` (live download, every
   "||domain^…" line → "||domain^$third-party", at least 300 domains or the list is kept from the previous build) →
   `parseList()`. Until 10.1.9 a separate manual pre-step (`build-adtracking-sources.mjs`, removed in 10.2.1) wrote
   `tools/data/kees1958-only-source.txt` and a "full update" silently reused it.
@@ -114,7 +114,7 @@ Grouped together — all three get identical treatment via the same function.
   dashboard label is unchanged.
 - **b) When:** build time only.
 - **c) Safe/unsafe:** 100% safe.
-- **d) Module:** `tools/build-rulesets.mjs` — `buildWorryFreeLists()` (renamed this release from `buildSingleSourceBlocklistText`; pure rename, same logic).
+- **d) Module:** `tools/build/run-full.mjs` — `buildWorryFreeLists()` (renamed this release from `buildSingleSourceBlocklistText`; pure rename, same logic).
 - **e) Build calls:** `build()` → `customFetch: () => buildWorryFreeLists(SOURCE)` → `fetchList()`/`fetchHostsFormatList()` → `worryFreeInScope()`/`isTLDKept()` per domain → `parseList()`.
 
 ### 2.4 Badfilter quick fixes (`ruleset_badfilter_quickfixes`)
@@ -134,7 +134,7 @@ Grouped together — all three get identical treatment via the same function.
   `js/generated/exempt-domains-generated.mjs` — adding an exemption to this list is now a SAFE (skip-review)
   update. (10.3.0: `$saferegions` is RETIRED here too — a `@@domain$saferegions` line in this list now
   compiles to nothing and is reported in `dropped-unsupported-list-lines.txt`, same as every other channel.)
-- **d) Module:** `tools/build-rulesets.mjs` — the `convertBadfilterToAllow` branch in `parseBlockRule()`; carriers in `stepCompileLists()` (`emitExemptionCarriers`).
+- **d) Module:** `tools/build/run-full.mjs` — the `convertBadfilterToAllow` branch in `parseBlockRule()`; carriers in `stepCompileLists()` (`emitExemptionCarriers`).
 - **e) Build calls:** `build()` → direct `url` fetch → `parseList()` (with `convertBadfilterToAllow: true` passed through) → `parseBlockRule()`.
 
 ### 2.5 AdGuard Base filter (`ruleset_adguard_base`)
@@ -266,7 +266,7 @@ list in this document is unaffected.
     into a new hidden companion ruleset.
 - **b) When:** build time only.
 - **c) Safe/unsafe:** 100% safe (`block`/`allow` only).
-- **d) Modules:** `tools/build-rulesets.mjs` —
+- **d) Modules:** `tools/build/run-full.mjs` —
   `AGBASE_COUNTRY_BLACKLIST`/`isAgBaseBlacklistedTld()`/`agBaseTldKeep()`,
   `extractTldFromDomainRegex()`/`filterGenericDomainQualifier()`,
   `extractNetworkTargetHostname()`, `extractForeignRulesSections()`,
@@ -297,7 +297,7 @@ list in this document is unaffected.
   it targets. Nothing else beyond §1's universal processing.
 - **b) When:** build time only.
 - **c) Safe/unsafe:** 100% safe.
-- **d) Module:** `tools/build-rulesets.mjs` — `customFetch: async () =>
+- **d) Module:** `tools/build/run-full.mjs` — `customFetch: async () =>
   agBaseBelgianText`.
 - **e) Build calls:** `build()` → `parseList()`. Visible, opt-in
   (disabled by default) — unlike the hidden overflow buckets, no
@@ -355,7 +355,7 @@ document).
   the others `<id>_unsafe` — declared even while empty, enabled together with the parent (RULESET_COMPANIONS). The
   main file is always safe-only, so its refresh is a SAFE update. At 10.2.0: French 1, Japanese 1, Korean 4 unsafe
   (redirect) rules — Japanese and Korean used to keep them in the MAIN file, which blocked every SAFE refresh.
-- **d) Modules:** `tools/build-rulesets.mjs` (plain `parseList()`), plus `splitUnsafeRules()` in `build-steps.mjs`.
+- **d) Modules:** `tools/build/run-full.mjs` (plain `parseList()`), plus `splitUnsafeRules()` in `build-steps.mjs`.
 - **e) Build calls:** `build()` → direct `url` fetch → `parseList()` → unsafe rules filtered into the companion file.
 
 ### 2.7 Kees1958 most-used tracking parameters (`ruleset_kees1958_tracking`)
@@ -368,7 +368,7 @@ document).
 - **c) Safe/unsafe:** **unsafe** — every rule is `redirect`-action by
   nature of what `$removeparam` compiles to. This is the one list where
   that's simply unavoidable, not something split out or dropped.
-- **d) Module:** `tools/build-rulesets.mjs` — plain `parseList()`.
+- **d) Module:** `tools/build/run-full.mjs` — plain `parseList()`.
 - **e) Build calls:** `build()` → direct `url` fetch → `parseList()`.
 
 ### 2.8 AdGuard and EasyList anti-adblock (`ruleset_adguard_antiadblock`) — reworked 10.6.5 / 10.7.0
@@ -438,7 +438,7 @@ A normal, always-on **default** filter list (Filter (block) lists tab, enabled o
 - **a) Dropped/enriched:** only the exact simple shape `||domain^` is taken (that is 100% of the upstream file's rules; the `[Adblock Plus]` header and `!` comments are skipped). Then (10.5.5) only the entries the selection keeps (see **Source** below). Then the **geographic scope** that applies to every list (see `GEOGRAPHIC_SCOPE.md`): every generic TLD is kept (`.com`, `.net`, `.org`, `.xyz`, `.top` …, plus the country codes used as generic: `.io`, `.tv`, `.cc` …); only country codes outside the scope are dropped (1,118 of 26,623 in 10.5.5). The surviving domains are merged by the shared coalescing step into `requestDomains` rules of at most 4,000 domains each (7 rules in 10.5.5). (Until 10.0.7 a fixed list of about 15 generic TLDs was used here — retired.)
 - **b) When:** build time only.
 - **c) Safe/unsafe:** 100% safe (`block` rules only).
-- **d) Module:** `tools/build-rulesets.mjs` — `buildWorryFreeLists()`, reused (not forked) from §2.3 even though this list is *not* Worry-free-gated: no suppression rule, no `worryFree*Enabled` setting, default `STATIC_FILTER_LIST_PRIORITY`, toggled through `STATIC_RULESET_IDS`/`setRulesetEnabled()` like `ruleset_antiadmiral`. (The function's name still says "WorryFree" for historical reasons.)
+- **d) Module:** `tools/build/run-full.mjs` — `buildWorryFreeLists()`, reused (not forked) from §2.3 even though this list is *not* Worry-free-gated: no suppression rule, no `worryFree*Enabled` setting, default `STATIC_FILTER_LIST_PRIORITY`, toggled through `STATIC_RULESET_IDS`/`setRulesetEnabled()` like `ruleset_antiadmiral`. (The function's name still says "WorryFree" for historical reasons.)
 - **e) Build calls:** `build()` → `customFetch: buildSelectedHageziLightText` (10.5.5, `tools/build/hagezi-light-selection.mjs`) → `buildWorryFreeLists(HAGEZI_LIGHT_SOURCE)` → selection → `fetchList()` → `worryFreeInScope()` per domain → `parseList()` (`skipCosmetic: true`) → hostname coalescing (`CHUNK_SIZE = 4000`).
 - **Source (10.5.5):** HaGeZi's own `adblock/light.txt` again, narrowed by `hagezi-light-selection.mjs`: an entry ships when DuckDuckGo Tracker Radar lists it or a parent (9 regions, no cutoff), it or a parent is a CrUX top-100,000 site, it is on one of the top-25 adult sites, or it or a subdomain was a third-party request on ≥ 50 pages in the newest 3 HTTP Archive snapshots ('.' is the only label boundary). 79,665 entries → 26,623 kept → 25,505 in scope → 7 rules. Shown as "HaGeZi's Multi light (known trackers & top sites)". (10.5.2–10.5.4: Chris Buijs' TOP-N version — HaGeZi light ∩ Tranco top 250,000 — 33,598 in scope, 9 rules.)
 - **History:** first shipped in 8.4.5 inside the (since retired, 9.1.7) Worry-free "extra blocklist"; restored in 9.7.3 as a standalone default list. Licence: GPL-3.0 — see `THIRD_PARTY_LICENSES.md`.
@@ -554,18 +554,18 @@ is actually active. That suppression logic lives in
 | Kees1958 (main) | Safe | None (crossref removed); downloaded by the main build since 10.2.0 | `tools/build/kees1958-source.mjs` |
 | ~~Disconnect~~ | — | REMOVED 10.7.1 | — |
 | AdGuard tracking-server exceptions (hidden, 10.7.1) | Safe | Only `@@` rules hitting the three tracker lists; geographic scope + CrUX top-1M | `tools/build/tracking-allowlist-source.mjs` |
-| AdGuard tracking servers | Safe | TLD gating on network rules | `build-rulesets.mjs` (`buildWorryFreeLists`) |
-| EasyList adservers | Safe | TLD gating; adult_adservers.txt only | `build-rulesets.mjs` (`buildWorryFreeLists`) |
-| Peter Lowe's list | Safe | TLD gating | `build-rulesets.mjs` (`buildWorryFreeLists`) |
+| AdGuard tracking servers | Safe | TLD gating on network rules | `run-full.mjs` (`buildWorryFreeLists`) |
+| EasyList adservers | Safe | TLD gating; adult_adservers.txt only | `run-full.mjs` (`buildWorryFreeLists`) |
+| Peter Lowe's list | Safe | TLD gating | `run-full.mjs` (`buildWorryFreeLists`) |
 | AdGuard and EasyList annoyances | **Not safe** (scriptlets + hide rules) | Six lists merged; top-1M + `KEEP_TLDS` for every TLD; host-anchored network rules only; session-gated at runtime | `tools/build/annoyances-sources.mjs` |
-| Badfilter quick fixes | Safe (+ `_unsafe` companion) | `$badfilter` → `allow` (unique); `$worryfree` → carrier allow rule (10.2.0; `$saferegions` RETIRED 10.3.0) | `build-rulesets.mjs` (`parseBlockRule`) |
-| AdGuard Base | Safe | Blacklist TLD model (cosmetic+scriptlet+network), foreign.txt language routing, generic-$domain= handling, popularity filter removed, 5 sections excluded | `build-rulesets.mjs` (see §2.5) |
-| **AdGuard Belgian** *(new)* | Safe | Sourced from AG Base's own foreign.txt "Belgian" subsection; opt-in, locale-auto-enabled for BE region | `build-rulesets.mjs` (see §2.5a) |
-| Language filters (all 14) | Safe (+ unsafe-rule companion each, 10.2.0) | None (opt-in only) | `build-rulesets.mjs` (`splitUnsafeRules`) |
-| **Kees1958 tracking params** | **Unsafe** | Pure `$removeparam` list by design | `build-rulesets.mjs` |
-| AdGuard anti-adblock | Safe | None | `build-rulesets.mjs` |
+| Badfilter quick fixes | Safe (+ `_unsafe` companion) | `$badfilter` → `allow` (unique); `$worryfree` → carrier allow rule (10.2.0; `$saferegions` RETIRED 10.3.0) | `run-full.mjs` (`parseBlockRule`) |
+| AdGuard Base | Safe | Blacklist TLD model (cosmetic+scriptlet+network), foreign.txt language routing, generic-$domain= handling, popularity filter removed, 5 sections excluded | `run-full.mjs` (see §2.5) |
+| **AdGuard Belgian** *(new)* | Safe | Sourced from AG Base's own foreign.txt "Belgian" subsection; opt-in, locale-auto-enabled for BE region | `run-full.mjs` (see §2.5a) |
+| Language filters (all 14) | Safe (+ unsafe-rule companion each, 10.2.0) | None (opt-in only) | `run-full.mjs` (`splitUnsafeRules`) |
+| **Kees1958 tracking params** | **Unsafe** | Pure `$removeparam` list by design | `run-full.mjs` |
+| AdGuard anti-adblock | Safe | None | `run-full.mjs` |
 | Anti-Admiral (Admiral and Ad-Shield) | Safe; unsafe in `_unsafe` companion (11.1.3) | 3-source merge + dedup, uAssets keyword rules and whole Admiral/Ad-Shield sections | `tools/build/anti-admiral.mjs` (`buildAntiAdmiralSourceText`) |
-| **HaGeZi's Multi light** *(9.7.3)* | Safe | Selection (Tracker Radar, top sites, adult top 25, HTTP Archive — 10.5.5) + geographic scope; always-on default, not Worry-free-gated | `build-rulesets.mjs` (`buildSelectedHageziLightText`) |
+| **HaGeZi's Multi light** *(9.7.3)* | Safe | Selection (Tracker Radar, top sites, adult top 25, HTTP Archive — 10.5.5) + geographic scope; always-on default, not Worry-free-gated | `run-full.mjs` (`buildSelectedHageziLightText`) |
 | ~~AdGuard Base — adult-site rules (hidden)~~ | — | REMOVED 10.5.1: its rules ship in the annoyances list (§2.5b) | — |
 | Worry-free 3P-block / TLD-allow | Safe | Synthetic, code-generated | `js/core/worry-free-extra-manager.js`-gated at runtime |
 | **Worry-free download-block** | **Unsafe** | `modifyHeaders` CSP sandbox | Same as above |

@@ -1,7 +1,7 @@
 // ── tools/build/filter-lists.mjs ──────────────────────────────────────────────────────
 // FILTER_LISTS — the declared list of every upstream filter list the build compiles, with its customFetch hooks.
 //
-// Moved VERBATIM out of tools/build-rulesets.mjs (phase 2 module split, 9.8.x);
+// Moved VERBATIM out of tools/build/run-full.mjs (phase 2 module split, 9.8.x);
 // the only edits are import/export lines, the setter calls listed in
 // build-state.mjs, and two data-file URLs. A replayed build is byte-identical
 // (tools/verify-build-unchanged.mjs).
@@ -10,6 +10,8 @@
 // Dependencies: see the imports below (strictly acyclic; no module imports one that imports it).
 import { WORRY_FREE_EXTRA_LISTS_PRIORITY, WORRY_FREE_EXTRA_LISTS_ALLOWLIST_PRIORITY, WORRY_FREE_ADGUARD_REMOVEPARAM_PRIORITY, BADFILTER_QUICKFIXES_PRIORITY } from '../../js/core/dnr-budgets.js';
 import { buildAntiAdmiralSourceText } from './anti-admiral.mjs';
+import { SCOPES, buildOptions } from './build-options.mjs';
+import { worldLanguageLists } from './world-languages.mjs';
 import { ANTIADBLOCK_SPLIT_CONFIG, antiadblockGeneralText } from './antiadblock-country-split.mjs';
 import { agBaseBelgianText, agSpanishGenericText, setAgBaseBelgianText, setAgBaseLanguageBucketText, setAgSpanishGenericText, setAgBaseEnglishText, setAntiadblockEnglishText } from './build-state.mjs';
 import { englishOutsideTopSitesText, splitAntiadblockEnglish, splitBaseEnglish } from './english-outside-top-sites.mjs';
@@ -877,4 +879,6 @@ export const FILTER_LISTS = [
     // header rulesets) and ruleset_suspicious_hosting (Kees1958 Suspicious websites + HaGeZi DynDNS, the
     // "Block suspicious 3P-requests" domain list) were REMOVED with the Privacy & Security extra protections,
     // which moved to 3P-Matrix. tools/build/suspicious-hosting.mjs went with them.
+    // (next version) The language filters of the WORLD scope (world-languages.mjs); none in WEST.
+    ...(buildOptions.scope === SCOPES.WORLD ? worldLanguageLists() : []),
 ];

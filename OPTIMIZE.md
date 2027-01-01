@@ -445,7 +445,7 @@ the check failed, then reverting. Shipped in v9.5.1.
 **Context:** a prior session removed a CrUX top-1M popularity filter
 that trimmed AdGuard Base's cosmetic-specific "core" hostname list down
 to only globally-popular sites (`fetchTopSitesSet()` /
-`filterCosmeticMapByPopularity()` in `tools/build-rulesets.mjs` — code
+`filterCosmeticMapByPopularity()` in `tools/build/run-full.mjs` — code
 still present, but no `FILTER_LISTS` entry currently sets
 `popularityFilter: true`, so it never runs). Removal reason at the
 time: combined with the old `KEEP_TLDS` allowlist, it was
@@ -510,5 +510,5 @@ removed, for negligible measured benefit.
 | 3.2 | P3 | `background.js` — `handleImportCustomRules()` | Was: N full read-modify-writes instead of 1 | ✅ Implemented |
 | 3.3 | P3 | `filter-manager.js` — `importCosmeticFiltersBulk()` | Was: 2N full corpus scans + index rebuilds | ✅ Implemented |
 | 3.4 | P3 | `scripting-manager.js` — 3 registration functions | Was: 2N native `browser.scripting` calls instead of 2 | ✅ Implemented |
-| 3.5 | P3 | `build-rulesets.mjs` — CrUX top-1M cosmetic filter | 34% file-size cut, ~0.7ms parse saving, real coverage cost | ❌ Considered, rejected |
+| 3.5 | P3 | `run-full.mjs` — CrUX top-1M cosmetic filter | 34% file-size cut, ~0.7ms parse saving, real coverage cost | ❌ Considered, rejected |
 

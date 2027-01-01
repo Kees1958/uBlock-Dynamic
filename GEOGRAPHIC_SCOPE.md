@@ -7,6 +7,9 @@ of scope, and their site list loses every out-of-scope site.
 - **Source of truth:** `GEO_SCOPE` in `tools/build/tld-scope.mjs`. This document describes it; the code decides.
 - **Model:** a blacklist. Generic TLDs (`com`, `net`, `org`, `xyz` …) are always kept. A country code is out of
   scope only when it is listed or derived as out of scope below.
+- **Two scopes (next version):** the filter build is shared with Dynamic Ad Shield. This document describes `WEST`, uBlock Dynamic's scope.
+  `WORLD` drops no country and adds 13 language filters (`tools/build/world-languages.mjs`). Chosen in
+  `tools/filter-build.config.json`, or for one run on the command line (ARCHITECTURE.md, "One filter build").
 - **Status:** since 10.4.9 (.su, the overseas-territory category and the explicit lists are new in 10.4.9).
 
 ## In scope

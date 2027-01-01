@@ -106,7 +106,7 @@ export async function openRegexSupport(root) {
 }
 
 // RELEASE guard: write new verdicts (sorted, so the file diffs cleanly), close Chrome, remove the probe
-// extension. Safe to call more than once and on the error path (build-rulesets.mjs).
+// extension. Safe to call more than once and on the error path (run-full.mjs).
 export async function closeRegexSupport() {
     if ( regexChecker.phase === PHASES.IDLE || regexChecker.phase === PHASES.CLOSED ) { return null; }
     await releaseBrowser();

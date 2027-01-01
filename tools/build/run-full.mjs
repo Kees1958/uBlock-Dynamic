@@ -2,7 +2,7 @@
 /*******************************************************************************
 
     uBol-stripped — Static ruleset build script
-    Run from the repo root: node tools/build-rulesets.mjs
+    Started by tools/build-filters.mjs (FULL), and by run-safe.mjs; options: build-options.mjs
 
     Outputs per run:
       rulesets/ruleset_<id>.json          — DNR network + removeparam rules
@@ -32,10 +32,10 @@
 
 *******************************************************************************/
 
-import { BUILD_PHASES, STEP_OK, buildNotices, buildState } from './build/build-state.mjs';
-import { checkAdCleaner, checkCleanOrphans, checkCookieNotices, checkInit, checkLists, checkScriptletAssets, checkScriptletExceptions, checkScriptletPrecompile, checkWriteCookieNotices, checkWriteRegistries, checkWriteReports, checkWriteScriptletFiles } from './build/build-step-checks.mjs';
-import { closeRegexSupport } from './build/regex-support.mjs';
-import { stepAdCleaner, stepCleanOrphans, stepCompileLists, stepCookieNotices, stepInit, stepScriptletAssets, stepScriptletExceptions, stepScriptletPrecompile, stepWriteCookieNotices, stepWriteRegistries, stepWriteReports, stepWriteScriptletFiles } from './build/build-steps.mjs';
+import { BUILD_PHASES, STEP_OK, buildNotices, buildState } from './build-state.mjs';
+import { checkAdCleaner, checkCleanOrphans, checkCookieNotices, checkInit, checkLists, checkScriptletAssets, checkScriptletExceptions, checkScriptletPrecompile, checkWriteCookieNotices, checkWriteRegistries, checkWriteReports, checkWriteScriptletFiles } from './build-step-checks.mjs';
+import { closeRegexSupport } from './regex-support.mjs';
+import { stepAdCleaner, stepCleanOrphans, stepCompileLists, stepCookieNotices, stepInit, stepScriptletAssets, stepScriptletExceptions, stepScriptletPrecompile, stepWriteCookieNotices, stepWriteRegistries, stepWriteReports, stepWriteScriptletFiles } from './build-steps.mjs';
 
 /*******************************************************************************
 

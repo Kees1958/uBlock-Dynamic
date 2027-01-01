@@ -15,7 +15,7 @@
  *      chrome.scripting.executeScript() as self-contained IIFEs (see
  *      ARCHITECTURE.md's C15 exception note). No import/export; page-global
  *      scope (self, document, location, etc.).
- *   3. Node.js — tools/build-rulesets.mjs (build-time only, never shipped).
+ *   3. Node.js — tools/build/run-full.mjs (build-time only, never shipped).
  *
  * Deliberately excluded: lib/ (vendored third-party code, not ours to
  * lint), rulesets/ (generated build output).

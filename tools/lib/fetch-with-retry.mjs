@@ -1,7 +1,7 @@
 /*******************************************************************************
 
     uBlock-Stripped-Dynamic — shared download helper for the build scripts
-    (tools/build-rulesets.mjs, tools/build-tracker-radar.mjs,
+    (tools/build/run-full.mjs, tools/build-tracker-radar.mjs,
     and the source modules under tools/build/)
 
     Why this exists (tools audit after 9.7.5, item 2): none of the ~10
@@ -25,7 +25,7 @@
         fetch() with the given signal; throws on a non-2xx status.
 
     What happens after a final failure is the CALLER's policy, not this
-    module's (build-rulesets.mjs carries the previous build of that list
+    module's (run-full.mjs carries the previous build of that list
     over and warns at the end; see its own comments).
 
 *******************************************************************************/

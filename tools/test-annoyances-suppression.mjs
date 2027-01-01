@@ -23,7 +23,7 @@ function didNotRun(reason) {
     process.exit(1);
 }
 if ( !fs.existsSync(RULESET_FILE) ) {
-    didNotRun('rulesets/ruleset_annoyances.json is missing — build the rulesets first (tools/build-rulesets.mjs)');
+    didNotRun('rulesets/ruleset_annoyances.json is missing — build the rulesets first (tools/build/run-full.mjs)');
 }
 const shippedRules = JSON.parse(fs.readFileSync(RULESET_FILE, 'utf8'));
 

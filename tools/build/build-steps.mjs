@@ -1,7 +1,7 @@
 // ── tools/build/build-steps.mjs ───────────────────────────────────────────────────────
 // The nine build steps (INIT ... REPORTS). Each step's header lists what it reads from and writes to ctx.
 //
-// Moved VERBATIM out of tools/build-rulesets.mjs (phase 2 module split, 9.8.x);
+// Moved VERBATIM out of tools/build/run-full.mjs (phase 2 module split, 9.8.x);
 // the only edits are import/export lines, the setter calls listed in
 // build-state.mjs, and two data-file URLs. A replayed build is byte-identical
 // (tools/verify-build-unchanged.mjs).
@@ -47,6 +47,7 @@ import { extractPopunderLines } from '../../js/util/popunder-parser.js';
 import { QUICK_FIX_DATES_CONFIG, findOldFixes } from './quick-fix-dates.mjs';
 import { REMOVEPARAM_COMPANIONS, UNSAFE_RULE_COMPANIONS } from '../../js/data/ruleset-companions.js';
 import { isSafeRule } from './safe-update-rules.mjs';
+import { WORLD_UNSAFE_COMPANIONS } from './world-languages.mjs';
 import { REGEX_SUPPORT_CONFIG, closeRegexSupport, filterSupportedRegexRules, noteShippedRegexRules, openRegexSupport } from './regex-support.mjs';
 import { SITE_MODE_OPTIONS } from '../../js/util/site-mode-parser.js';
 
@@ -214,8 +215,9 @@ function dropUnsafeRulesWithWarning(ownerId, rules) {
 
 // Every companion ruleset id a list (or overflow bucket) declares: its unsafe companion and, for AdGuard Base, its
 // removeparam companion (js/data/ruleset-companions.js). One place, for the carry-over and the split alike.
+function unsafeCompanionOf(id) { return UNSAFE_RULE_COMPANIONS[id] ?? WORLD_UNSAFE_COMPANIONS[id]; }
 function companionIdsOf(id) {
-    return [ UNSAFE_RULE_COMPANIONS[id], REMOVEPARAM_COMPANIONS[id] ].filter(c => c !== undefined);
+    return [ unsafeCompanionOf(id), REMOVEPARAM_COMPANIONS[id] ].filter(c => c !== undefined);
 }
 
 // A $removeparam rule: a redirect that only strips query parameters.
@@ -236,7 +238,7 @@ async function writeCosmeticSpecificFiles(rulesetDir, id, specificData) {
 }
 
 function splitUnsafeRules(list, rules) {
-    const unsafeId = UNSAFE_RULE_COMPANIONS[list.id] ?? null;
+    const unsafeId = unsafeCompanionOf(list.id) ?? null;
     const removeparamId = REMOVEPARAM_COMPANIONS[list.id] ?? null;
     const unsafe = rules.filter(r => !isSafeRule(r));
     const toRemoveparam = removeparamId === null ? [] : unsafe.filter(isRemoveparamRule)
@@ -394,7 +396,7 @@ export async function stepCompileLists(ctx) {
             dnrRules = dnrRules.concat(popunderCarriers);
 
             // (11.4.2) Hide-rule carrier: a full build ships it without differences, tied to the normal hide-rule file of this
-            // build; tools/build-safe-filters.mjs fills it for a fast update. Same GUARD as above.
+            // build; tools/build/run-safe.mjs fills it for a fast update. Same GUARD as above.
             if ( dnrRules.some(isHideRuleCarrier) ) { throw new Error(`${list.id}: a compiled rule has the hide-rule-carrier signature — change it in js/core/hide-rule-carrier.js`); }
             const carrierId = dnrRules.reduce((max, r) => Math.max(max, r.id), 0) + 1;
             dnrRules = dnrRules.concat(buildHideRuleCarrier(carrierId, carriedListHideData[COSMETIC_SPECIFIC_CONFIG.VERSION_FIELD], {}));

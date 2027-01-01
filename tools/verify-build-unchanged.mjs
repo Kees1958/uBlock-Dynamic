@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // tools/verify-build-unchanged.mjs — proves that a change to the BUILD
-// SCRIPTS (e.g. restructuring tools/build-rulesets.mjs) changes nothing in
+// SCRIPTS (e.g. restructuring tools/build/run-full.mjs) changes nothing in
 // what they produce. Deliberately STANDALONE, not a complete-check step: it
 // needs a recording of every upstream download (tens of MB, never shipped),
 // and it only makes sense around a build-script change.
@@ -30,7 +30,7 @@ import { listFiles } from './lib/walk.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const PRELOAD = path.join(ROOT, 'tools', 'lib', 'fetch-record-replay.mjs');
-const BUILD_SCRIPT = path.join(ROOT, 'tools', 'build-rulesets.mjs');
+const BUILD_SCRIPT = path.join(ROOT, 'tools', 'build', 'run-full.mjs');
 // Snapshot everything the build could write — the whole tree, except the
 // build scripts themselves (they are what is being changed) and the
 // recording's own directory.

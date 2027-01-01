@@ -2,7 +2,7 @@
 // check-safe-update-report.mjs — the SAFE-update build says what it leaves out (step 53 of tools/complete-check.mjs).
 //
 // Real functions of tools/build/safe-update-report.mjs over a real generated scriptlet file (built with the real
-// encoder/renderer), plus the way tools/build-safe-filters.mjs wires them in.
+// encoder/renderer), plus the way tools/build/run-safe.mjs wires them in.
 
 import fs from 'fs';
 import path from 'path';
@@ -67,7 +67,7 @@ function run() {
     expect(report.includes('NOT INCLUDED') && report.includes(id), 'report has a heading and the list id');
 
     // 4. Wiring: the SAFE build collects the report BEFORE it reverts the files, and prints it.
-    const safeSource = fs.readFileSync(path.join(ROOT, 'tools', 'build-safe-filters.mjs'), 'utf8');
+    const safeSource = fs.readFileSync(path.join(ROOT, 'tools', 'build', 'run-safe.mjs'), 'utf8');
     const collectAt = safeSource.indexOf('findLeftOutFiles(');
     // (10.2.0) the revert is restoreBaselineBytes() — the CALL in main(), not the function definition.
     const revertAt = safeSource.indexOf('= restoreBaselineBytes(');

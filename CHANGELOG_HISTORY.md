@@ -17,6 +17,15 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
+## Next version — one filter build for uBlock Dynamic and Dynamic Ad Shield (owner 2027-01-01)
+Source: 11.5.2. Tools only; the extension is unchanged.
+- **What.** `tools/build-filters.mjs` with the words SAFE / FULL and WEST / WORLD replaces `tools/build-rulesets.mjs` and
+  `tools/build-safe-filters.mjs`, which became `tools/build/run-full.mjs` and `run-safe.mjs`. Details: ARCHITECTURE.md, "One filter build".
+- **Why.** uBlock Dynamic keeps its languages, Dynamic Ad Shield gets all: one module, one setting, no second build to maintain.
+- **Proof.** Old and new build on the same recorded downloads: every filter file, the manifest and all reports identical.
+- **Known leftover:** comments in `js/` and `dashboard/` still name the two old files. Changing them now would make the next SAFE update
+  impossible (the code must be the published code); do it in the next full release.
+
 ## 11.5.2 — DPG Media's consent gate answered: "Alles weigeren" or "Akkoord" (owner 2027-01-01)
 Source: 11.5.1. Test version until the owner has seen it work on the live sites (not reachable from the build environment).
 - **Why.** The gate cancels every click with isTrusted false (one capture listener on its shadow root, read 2026-12-04), so the built-in

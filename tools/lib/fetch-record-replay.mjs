@@ -3,13 +3,13 @@
     uBlock-Stripped-Dynamic — fetch record/replay for build verification
 
     Purpose (phase 2 of the tools rework): prove that restructuring
-    tools/build-rulesets.mjs changes NOTHING in its output. Upstream filter
+    tools/build/run-full.mjs changes NOTHING in its output. Upstream filter
     lists change constantly, so two live builds a minute apart can differ;
     comparing outputs is only meaningful when both runs read identical input.
 
     Loaded as a preload, never imported by the build itself:
-        FETCH_RR_MODE=record FETCH_RR_DIR=/path node --import ./tools/lib/fetch-record-replay.mjs tools/build-rulesets.mjs
-        FETCH_RR_MODE=replay FETCH_RR_DIR=/path node --import ./tools/lib/fetch-record-replay.mjs tools/build-rulesets.mjs
+        FETCH_RR_MODE=record FETCH_RR_DIR=/path node --import ./tools/lib/fetch-record-replay.mjs tools/build-filters.mjs FULL
+        FETCH_RR_MODE=replay FETCH_RR_DIR=/path node --import ./tools/lib/fetch-record-replay.mjs tools/build-filters.mjs FULL
 
     record — performs every real fetch and saves status, content-type and
              the exact body bytes, keyed by URL.

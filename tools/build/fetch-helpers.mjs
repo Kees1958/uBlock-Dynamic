@@ -1,7 +1,7 @@
 // ── tools/build/fetch-helpers.mjs ─────────────────────────────────────────────────────
 // fetchList() — the one download helper, with validation that the response looks like a filter list.
 //
-// Moved VERBATIM out of tools/build-rulesets.mjs (phase 2 module split, 9.8.x);
+// Moved VERBATIM out of tools/build/run-full.mjs (phase 2 module split, 9.8.x);
 // the only edits are import/export lines, the setter calls listed in
 // build-state.mjs, and two data-file URLs. A replayed build is byte-identical
 // (tools/verify-build-unchanged.mjs).
