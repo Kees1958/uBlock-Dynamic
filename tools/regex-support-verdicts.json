@@ -436,6 +436,10 @@
       "reason": "memoryLimitExceeded",
       "chrome": "Chrome/153.0.8010.12"
     },
+    "ci:^https:\\/\\/[a-z0-9][a-z0-9][a-z0-9][a-z0-9][a-z0-9]+\\.[a-z]+\\.[a-z]+\\/": {
+      "supported": true,
+      "chrome": "Chrome/159.0.8154.112"
+    },
     "ci:^https:\\/\\/[a-z0-9][a-z0-9][a-z0-9][a-z0-9][a-z0-9]\\.[a-z]+\\.[a-z]+\\/.+\\.js": {
       "supported": true,
       "chrome": "Chrome/158.0.8127.107"
@@ -848,6 +852,10 @@
       "reason": "memoryLimitExceeded",
       "chrome": "Chrome/153.0.8010.12"
     },
+    "ci:^https?:\\/\\/pahe\\.ink\\/[0-9a-f]{10}\\/[0-9a-f]{8}-[bp]": {
+      "supported": true,
+      "chrome": "Chrome/159.0.8154.112"
+    },
     "ci:^https?:\\/\\/picturelol\\.com\\/[a-z\\d]+\\.(js)$": {
       "supported": true,
       "chrome": "Chrome/153.0.8010.12"
@@ -1138,6 +1146,10 @@
       "supported": true,
       "chrome": "Chrome/153.0.8010.12"
     },
+    "cs:\\.com\\/[a-z0-9]+\\/": {
+      "supported": true,
+      "chrome": "Chrome/159.0.8154.112"
+    },
     "cs:\\.goplay\\.su\\/[a-z][0-9A-Za-z][0-9A-Za-z][0-9A-Za-z][0-9A-Za-z][0-9A-Za-z][0-9A-Za-z][0-9A-Za-z][0-9A-Za-z][0-9A-Za-z][0-9A-Za-z]+\\/[0-9][0-9][0-9][0-9]?[0-9]?[0-9]?$": {
       "supported": true,
       "chrome": "Chrome/153.0.8010.12"
@@ -1145,6 +1157,14 @@
     "cs:\\.goplay\\.su\\/[a-z][0-9A-Za-z]{10,}\\/\\d{3,6}$": {
       "supported": true,
       "chrome": "Chrome/153.0.8010.12"
+    },
+    "cs:\\/([a-z0-9]{2,6}|s)\\/[a-z]{4}\\/[a-z0-9]{6}\\.js$": {
+      "supported": true,
+      "chrome": "Chrome/159.0.8154.112"
+    },
+    "cs:\\/[0-9a-z]{2,6}\\/[a-z]{4}\\/[0-9a-z]{6}\\.js$": {
+      "supported": true,
+      "chrome": "Chrome/159.0.8154.112"
     },
     "cs:\\/[A-Z]{1,3}\\/[-0-9a-z]{5,}\\.com\\/(?:[0-9a-f]{2}\\/){3}[0-9a-f]{32}\\.js$": {
       "supported": false,
@@ -1211,9 +1231,18 @@
       "reason": "memoryLimitExceeded",
       "chrome": "Chrome/153.0.8010.12"
     },
+    "cs:^https:\\/\\/[0-9a-z-]{4,}\\.(?:com|org)\\/\\d{1,2}\\/[0-9a-f]{32}(?:\\?[a-z]+=\\d+)?$": {
+      "supported": false,
+      "reason": "memoryLimitExceeded",
+      "chrome": "Chrome/159.0.8154.112"
+    },
     "cs:^https:\\/\\/[0-9a-z-]{4,}\\.(com|org)\\/\\d{1,2}\\/[0-9a-f]{23,}$": {
       "supported": true,
       "chrome": "Chrome/153.0.8010.12"
+    },
+    "cs:^https:\\/\\/[0-9a-z-]{4,}\\.(com|org)\\/\\d{1,2}\\/[0-9a-f]{23,}\\b": {
+      "supported": true,
+      "chrome": "Chrome/159.0.8154.112"
     },
     "cs:^https:\\/\\/[0-9a-z]*\\.?[0-9a-z]+\\.[cr][ef][ds]t?\\/[a-z][0-9A-Za-z][0-9A-Za-z][0-9A-Za-z][0-9A-Za-z][0-9A-Za-z][0-9A-Za-z][0-9A-Za-z][0-9A-Za-z][0-9A-Za-z][0-9A-Za-z][0-9A-Za-z]?[0-9A-Za-z]?[0-9A-Za-z]?[0-9A-Za-z]?[0-9A-Za-z]?[0-9A-Za-z]?[0-9A-Za-z]?[0-9A-Za-z]?[0-9A-Za-z]?[0-9A-Za-z]?[0-9A-Za-z]?[0-9A-Za-z]?[0-9A-Za-z]?[0-9A-Za-z]?[0-9A-Za-z]?[0-9A-Za-z]?[0-9A-Za-z]?\\/[0-9][0-9][0-9][0-9][0-9][0-9]$": {
       "supported": false,
@@ -1232,6 +1261,10 @@
     "cs:^https:\\/\\/[0-9a-z]+\\.[0-9a-z]+\\.rest\\/[a-z][0-9A-Za-z]{10,23}\\/(\\d{6}|[A-Za-z]{5})$": {
       "supported": true,
       "chrome": "Chrome/153.0.8010.12"
+    },
+    "cs:^https:\\/\\/[0-9a-z]{6,12}\\.de(?:\\/[a-z]{2,10}){1,3}$": {
+      "supported": true,
+      "chrome": "Chrome/159.0.8154.112"
     },
     "cs:^https:\\/\\/[0-9a-z]{6,12}\\.in(?:\\/[a-z]{2,10}){1,3}$": {
       "supported": true,
@@ -1313,9 +1346,17 @@
       "supported": true,
       "chrome": "Chrome/153.0.8010.12"
     },
+    "cs:^https:\\/\\/[a-z]{3,6}\\.[a-z]+\\.[a-z]{2,5}\\/[0-9a-z]{3,6}\\/\\w[3,6]\\/[0-9a-z]{3,6}\\/.+\\.js$": {
+      "supported": true,
+      "chrome": "Chrome/159.0.8154.112"
+    },
     "cs:^https:\\/\\/[a-z]{3,6}\\.[a-z]+\\.[a-z]{2,5}\\/[a-z0-9]{3,6}\\/[a-z0-9]{3,6}\\/[a-z0-9]{3,6}\\/.+\\.js$": {
       "supported": true,
       "chrome": "Chrome/153.0.8010.12"
+    },
+    "cs:^https:\\/\\/[a-z]{3,6}\\.[a-z]+\\.[a-z]{2,5}\\/[a-z0-9]{3,6}\\/\\w{3,6}\\/[a-z0-9]{3,6}\\/.+\\.js$": {
+      "supported": true,
+      "chrome": "Chrome/159.0.8154.112"
     },
     "cs:^https:\\/\\/[a-z]{3,}\\.[a-z]{7,}\\.[a-z]{2,4}\\/([^\\/]+\\/)+[-_a-zA-Z0-9]{11,}$": {
       "supported": true,

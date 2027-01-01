@@ -277,6 +277,20 @@
     },
     "condition": {
       "initiatorDomains": [
+        "tavovaikas.lt"
+      ],
+      "urlFilter": "||html-load.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 17,
+    "priority": 10003,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
         "befa.lt"
       ],
       "resourceTypes": [
@@ -287,7 +301,7 @@
     }
   },
   {
-    "id": 17,
+    "id": 18,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -312,7 +326,7 @@
     }
   },
   {
-    "id": 18,
+    "id": 19,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -330,7 +344,7 @@
     }
   },
   {
-    "id": 19,
+    "id": 20,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -348,7 +362,7 @@
     }
   },
   {
-    "id": 20,
+    "id": 21,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -366,7 +380,7 @@
     }
   },
   {
-    "id": 21,
+    "id": 22,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -384,7 +398,7 @@
     }
   },
   {
-    "id": 22,
+    "id": 23,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -523,6 +537,7 @@
         "yastatic.net",
         "youtube.com",
         "ytimg.com",
+        "zdassets.com",
         "zencdn.net"
       ],
       "resourceTypes": [
@@ -531,7 +546,7 @@
     }
   },
   {
-    "id": 23,
+    "id": 24,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -545,7 +560,7 @@
     }
   },
   {
-    "id": 24,
+    "id": 25,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -559,7 +574,7 @@
     }
   },
   {
-    "id": 25,
+    "id": 26,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -576,7 +591,7 @@
     }
   },
   {
-    "id": 26,
+    "id": 27,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -593,7 +608,7 @@
     }
   },
   {
-    "id": 27,
+    "id": 28,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -606,7 +621,7 @@
     }
   },
   {
-    "id": 28,
+    "id": 29,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -617,7 +632,7 @@
     }
   },
   {
-    "id": 29,
+    "id": 30,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -634,7 +649,7 @@
     }
   },
   {
-    "id": 30,
+    "id": 31,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -648,7 +663,7 @@
     }
   },
   {
-    "id": 31,
+    "id": 32,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -663,7 +678,7 @@
     }
   },
   {
-    "id": 32,
+    "id": 33,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -680,7 +695,7 @@
     }
   },
   {
-    "id": 33,
+    "id": 34,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -691,7 +706,7 @@
     }
   },
   {
-    "id": 34,
+    "id": 35,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -702,7 +717,7 @@
     }
   },
   {
-    "id": 35,
+    "id": 36,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -716,7 +731,7 @@
     }
   },
   {
-    "id": 36,
+    "id": 37,
     "priority": 10003,
     "action": {
       "type": "block"
@@ -905,7 +920,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||krepsinis.net/catheter/detector.js^",
+      "urlFilter": "||jonavoszinios.lt/catheter/detector.js^",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -916,7 +931,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||tv3.lt/uploads/image/top-7bet/",
+      "urlFilter": "||krepsinis.net/catheter/detector.js^",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -927,10 +942,7 @@
       "type": "block"
     },
     "condition": {
-      "resourceTypes": [
-        "image"
-      ],
-      "urlFilter": "||lrvalstybe.lt/storage^*200x200",
+      "urlFilter": "||tv3.lt/uploads/image/top-7bet/",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -944,7 +956,7 @@
       "resourceTypes": [
         "image"
       ],
-      "urlFilter": "||lrvalstybe.lt/storage^*790x100",
+      "urlFilter": "||lrvalstybe.lt/storage^*200x200",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -958,7 +970,7 @@
       "resourceTypes": [
         "image"
       ],
-      "urlFilter": "||lrvalstybe.lt/storage^*125x125",
+      "urlFilter": "||lrvalstybe.lt/storage^*790x100",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -972,7 +984,7 @@
       "resourceTypes": [
         "image"
       ],
-      "urlFilter": "||lrvalstybe.lt/storage^*1200x100",
+      "urlFilter": "||lrvalstybe.lt/storage^*125x125",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -983,7 +995,10 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||lrvalstybe.lt/storage/*/arvikta_baneris.gif",
+      "resourceTypes": [
+        "image"
+      ],
+      "urlFilter": "||lrvalstybe.lt/storage^*1200x100",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -994,7 +1009,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||alio.lt/infoblock.html",
+      "urlFilter": "||lrvalstybe.lt/storage/*/arvikta_baneris.gif",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -1005,7 +1020,7 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||diena.lt/sites/default/files/vilniausdiena/vartotoju%20zona/eisvinas/kd_prenumerata_optimize.gif",
+      "urlFilter": "||alio.lt/infoblock.html",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -1016,12 +1031,23 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||dmnews.lt/euroleague/output.php",
+      "urlFilter": "||diena.lt/sites/default/files/vilniausdiena/vartotoju%20zona/eisvinas/kd_prenumerata_optimize.gif",
       "isUrlFilterCaseSensitive": false
     }
   },
   {
     "id": 63,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||dmnews.lt/euroleague/output.php",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 64,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1032,7 +1058,7 @@
     }
   },
   {
-    "id": 64,
+    "id": 65,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1046,7 +1072,7 @@
     }
   },
   {
-    "id": 65,
+    "id": 66,
     "priority": 10003,
     "action": {
       "type": "block"
@@ -1060,7 +1086,7 @@
     }
   },
   {
-    "id": 66,
+    "id": 67,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1071,7 +1097,7 @@
     }
   },
   {
-    "id": 67,
+    "id": 68,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1082,7 +1108,7 @@
     }
   },
   {
-    "id": 68,
+    "id": 69,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1099,7 +1125,7 @@
     }
   },
   {
-    "id": 69,
+    "id": 70,
     "priority": 10003,
     "action": {
       "type": "block"
@@ -1113,7 +1139,7 @@
     }
   },
   {
-    "id": 70,
+    "id": 71,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1124,7 +1150,7 @@
     }
   },
   {
-    "id": 71,
+    "id": 72,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1135,7 +1161,7 @@
     }
   },
   {
-    "id": 72,
+    "id": 73,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1146,7 +1172,7 @@
     }
   },
   {
-    "id": 73,
+    "id": 74,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1157,7 +1183,7 @@
     }
   },
   {
-    "id": 74,
+    "id": 75,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1171,7 +1197,7 @@
     }
   },
   {
-    "id": 75,
+    "id": 76,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1185,7 +1211,7 @@
     }
   },
   {
-    "id": 76,
+    "id": 77,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1199,7 +1225,7 @@
     }
   },
   {
-    "id": 78,
+    "id": 79,
     "priority": 10000,
     "action": {
       "type": "block"

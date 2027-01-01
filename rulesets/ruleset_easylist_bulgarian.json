@@ -11189,6 +11189,20 @@
     }
   },
   {
+    "id": 1172190,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "resourceTypes": [
+        "image"
+      ],
+      "urlFilter": "||incomod-media.ro/*banner",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 447631,
     "priority": 10000,
     "action": {
@@ -11274,6 +11288,98 @@
     },
     "condition": {
       "regexFilter": "sitefilme\\.com\\/.*.js\\?\\d+",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1504135,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||dej24.ro/wp-content/uploads/*/banner",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1367889,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "resourceTypes": [
+        "image"
+      ],
+      "urlFilter": "||dej24.ro/*.gif",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1710728,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "resourceTypes": [
+        "image"
+      ],
+      "urlFilter": "||dejeanul.ro/*.gif",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 795067,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||sp-ao.shortpixel.ai/*.infodej.ro*webp",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 85384,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "resourceTypes": [
+        "image"
+      ],
+      "urlFilter": "||sighet-online.ro/*.gif",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1073726,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "resourceTypes": [
+        "image"
+      ],
+      "urlFilter": "||argestv.ro/wp-content/uploads/202*/walti-promo*.png",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1705692,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "resourceTypes": [
+        "image"
+      ],
+      "urlFilter": "||ziartopdearges.com/wp-content/uploads/2026/10/walti-promo*.png",
       "isUrlFilterCaseSensitive": false
     }
   },

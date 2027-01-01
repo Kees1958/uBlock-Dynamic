@@ -1,5 +1,5 @@
-Dropped [$domain=...] generic cosmetic/scriptlet lines — 2026-12-11
-7 total. Every one dropped regardless of TLD — this
+Dropped [$domain=...] generic cosmetic/scriptlet lines — 2027-01-01
+8 total. Every one dropped regardless of TLD — this
 codebase's cosmetic/scriptlet dispatch is a static hostname lookup table with
 no path for a regex-scoped rule to attach to. "wouldKeep" reflects the TLD
 check alone (would this survive the country-code blacklist if a dispatch
@@ -12,3 +12,4 @@ mechanism existed) — informational only.
 [wouldKeep=true] [no static dispatch path for regex-scoped generic rules] [$domain=/7tv\d+\.com$/]##.a-d-block
 [wouldKeep=true] [no static dispatch path for regex-scoped generic rules] [$domain=/7tv\d+\.com$/]##.player_tv_pop
 [wouldKeep=true] [no static dispatch path for regex-scoped generic rules] [$domain=/7tv\d+\.com$/]##body .set_height_250
+[wouldKeep=false] [no static dispatch path for regex-scoped generic rules] [$domain=/gmt\d+\.site/]##.spu-container

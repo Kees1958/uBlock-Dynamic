@@ -2228,6 +2228,31 @@
     }
   },
   {
+    "id": 990401,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||sexosintabues30.com/wp-content/plugins/adblock-content-notice/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1195234,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "libertaddigital.com"
+      ],
+      "urlFilter": "||staticld.com/rt/ldads.min.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 530364,
     "priority": 10000,
     "action": {
@@ -6159,6 +6184,17 @@
       "resourceTypes": [
         "script"
       ]
+    }
+  },
+  {
+    "id": 1231315,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||dai.grupogodo.com/md/adloader.js",
+      "isUrlFilterCaseSensitive": false
     }
   },
   {
@@ -12132,13 +12168,15 @@
     }
   },
   {
-    "id": 1248748,
+    "id": 559300,
     "priority": 10000,
     "action": {
       "type": "block"
     },
     "condition": {
       "requestDomains": [
+        "fond-appointment.com",
+        "latgw.fun",
         "antiadblockguard.com",
         "adstag0102.xyz",
         "otzads.net",

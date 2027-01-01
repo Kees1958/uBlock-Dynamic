@@ -5064,6 +5064,20 @@
     }
   },
   {
+    "id": 782257,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "hagelandactueel.be"
+      ],
+      "urlFilter": "||storage.pubble.cloud/assets/static/js/pubble/pubble.serve.min.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 1663213,
     "priority": 10000,
     "action": {

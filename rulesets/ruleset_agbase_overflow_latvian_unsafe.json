@@ -1,25 +1,5 @@
 [
   {
-    "id": 37,
-    "priority": 10001,
-    "action": {
-      "type": "redirect",
-      "redirect": {
-        "extensionPath": "/web_accessible_resources/noop-1s.mp4"
-      }
-    },
-    "condition": {
-      "initiatorDomains": [
-        "ruutu.fi"
-      ],
-      "resourceTypes": [
-        "media"
-      ],
-      "urlFilter": "||nelonenmedia-pmd-ads-*.nm-stream.nelonenmedia.fi/*.mp4",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
     "id": 52,
     "priority": 10001,
     "action": {
@@ -40,7 +20,7 @@
     }
   },
   {
-    "id": 77,
+    "id": 78,
     "priority": 10000,
     "action": {
       "type": "redirect",

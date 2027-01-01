@@ -1,6 +1,6 @@
 [
   {
-    "id": 1701,
+    "id": 1708,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -17,7 +17,7 @@
     }
   },
   {
-    "id": 1702,
+    "id": 1709,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -37,7 +37,7 @@
     }
   },
   {
-    "id": 1703,
+    "id": 1710,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -57,7 +57,7 @@
     }
   },
   {
-    "id": 1704,
+    "id": 1711,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -77,7 +77,7 @@
     }
   },
   {
-    "id": 1705,
+    "id": 1712,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -94,7 +94,7 @@
     }
   },
   {
-    "id": 1706,
+    "id": 1713,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -114,7 +114,7 @@
     }
   },
   {
-    "id": 1707,
+    "id": 1714,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -131,7 +131,7 @@
     }
   },
   {
-    "id": 1708,
+    "id": 1715,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -148,7 +148,7 @@
     }
   },
   {
-    "id": 1709,
+    "id": 1716,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -165,7 +165,7 @@
     }
   },
   {
-    "id": 1710,
+    "id": 1717,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -182,7 +182,7 @@
     }
   },
   {
-    "id": 1711,
+    "id": 1718,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -202,7 +202,7 @@
     }
   },
   {
-    "id": 1712,
+    "id": 1719,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -222,7 +222,7 @@
     }
   },
   {
-    "id": 1713,
+    "id": 1720,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -242,7 +242,7 @@
     }
   },
   {
-    "id": 1714,
+    "id": 1721,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -262,7 +262,7 @@
     }
   },
   {
-    "id": 1715,
+    "id": 1722,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -282,7 +282,7 @@
     }
   },
   {
-    "id": 1716,
+    "id": 1723,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -303,7 +303,7 @@
     }
   },
   {
-    "id": 1717,
+    "id": 1724,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -324,7 +324,7 @@
     }
   },
   {
-    "id": 1718,
+    "id": 1725,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -344,7 +344,7 @@
     }
   },
   {
-    "id": 1719,
+    "id": 1726,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -364,7 +364,7 @@
     }
   },
   {
-    "id": 1720,
+    "id": 1727,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -384,7 +384,7 @@
     }
   },
   {
-    "id": 1721,
+    "id": 1728,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -404,7 +404,7 @@
     }
   },
   {
-    "id": 1722,
+    "id": 1729,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -424,7 +424,7 @@
     }
   },
   {
-    "id": 1723,
+    "id": 1730,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -444,7 +444,7 @@
     }
   },
   {
-    "id": 1724,
+    "id": 1731,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -464,7 +464,7 @@
     }
   },
   {
-    "id": 1725,
+    "id": 1732,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -485,7 +485,7 @@
     }
   },
   {
-    "id": 1726,
+    "id": 1733,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -505,7 +505,7 @@
     }
   },
   {
-    "id": 1727,
+    "id": 1734,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -525,7 +525,7 @@
     }
   },
   {
-    "id": 1728,
+    "id": 1735,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -546,7 +546,7 @@
     }
   },
   {
-    "id": 1729,
+    "id": 1736,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -566,7 +566,7 @@
     }
   },
   {
-    "id": 1730,
+    "id": 1737,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -586,7 +586,7 @@
     }
   },
   {
-    "id": 1731,
+    "id": 1738,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -606,7 +606,7 @@
     }
   },
   {
-    "id": 1732,
+    "id": 1739,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -628,7 +628,7 @@
     }
   },
   {
-    "id": 1733,
+    "id": 1740,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -648,7 +648,7 @@
     }
   },
   {
-    "id": 1734,
+    "id": 1741,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -668,7 +668,7 @@
     }
   },
   {
-    "id": 1735,
+    "id": 1742,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -688,7 +688,7 @@
     }
   },
   {
-    "id": 1736,
+    "id": 1743,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -708,7 +708,7 @@
     }
   },
   {
-    "id": 1737,
+    "id": 1744,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -728,7 +728,7 @@
     }
   },
   {
-    "id": 1738,
+    "id": 1745,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -748,7 +748,7 @@
     }
   },
   {
-    "id": 1739,
+    "id": 1746,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -768,7 +768,7 @@
     }
   },
   {
-    "id": 1740,
+    "id": 1747,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -788,7 +788,7 @@
     }
   },
   {
-    "id": 1741,
+    "id": 1748,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -808,7 +808,7 @@
     }
   },
   {
-    "id": 1743,
+    "id": 1750,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -828,7 +828,7 @@
     }
   },
   {
-    "id": 1744,
+    "id": 1751,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -848,7 +848,7 @@
     }
   },
   {
-    "id": 1809,
+    "id": 1816,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -870,7 +870,7 @@
     }
   },
   {
-    "id": 1819,
+    "id": 1826,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -890,7 +890,7 @@
     }
   },
   {
-    "id": 1820,
+    "id": 1827,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -910,7 +910,7 @@
     }
   },
   {
-    "id": 1821,
+    "id": 1828,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -932,7 +932,7 @@
     }
   },
   {
-    "id": 1822,
+    "id": 1829,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -949,7 +949,41 @@
     }
   },
   {
-    "id": 1831,
+    "id": 1839,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "resourceTypes": [
+        "xmlhttprequest"
+      ],
+      "urlFilter": "||ads.rapt-c-1.net/abd/abd.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1840,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "resourceTypes": [
+        "xmlhttprequest"
+      ],
+      "urlFilter": "||ads.rapt-c-0.net/abd/abd.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1841,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -966,7 +1000,7 @@
     }
   },
   {
-    "id": 1848,
+    "id": 1859,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -983,7 +1017,7 @@
     }
   },
   {
-    "id": 1870,
+    "id": 1882,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1000,7 +1034,7 @@
     }
   },
   {
-    "id": 1900,
+    "id": 1912,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1020,7 +1054,7 @@
     }
   },
   {
-    "id": 1901,
+    "id": 1913,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1040,7 +1074,7 @@
     }
   },
   {
-    "id": 1902,
+    "id": 1914,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1060,7 +1094,7 @@
     }
   },
   {
-    "id": 1903,
+    "id": 1915,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1080,7 +1114,7 @@
     }
   },
   {
-    "id": 1904,
+    "id": 1916,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1100,7 +1134,7 @@
     }
   },
   {
-    "id": 1905,
+    "id": 1917,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1120,7 +1154,7 @@
     }
   },
   {
-    "id": 1906,
+    "id": 1918,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1140,7 +1174,7 @@
     }
   },
   {
-    "id": 2108,
+    "id": 2146,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1161,7 +1195,7 @@
     }
   },
   {
-    "id": 2254,
+    "id": 2292,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -1181,7 +1215,7 @@
     }
   },
   {
-    "id": 2458,
+    "id": 2497,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1201,7 +1235,7 @@
     }
   },
   {
-    "id": 2497,
+    "id": 2536,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1219,7 +1253,7 @@
     }
   },
   {
-    "id": 2531,
+    "id": 2570,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1236,7 +1270,7 @@
     }
   },
   {
-    "id": 2597,
+    "id": 2636,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1256,7 +1290,7 @@
     }
   },
   {
-    "id": 2666,
+    "id": 2705,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -1276,7 +1310,7 @@
     }
   },
   {
-    "id": 2678,
+    "id": 2717,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1293,7 +1327,7 @@
     }
   },
   {
-    "id": 2749,
+    "id": 2788,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1310,7 +1344,7 @@
     }
   },
   {
-    "id": 2867,
+    "id": 2906,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1331,7 +1365,7 @@
     }
   },
   {
-    "id": 2911,
+    "id": 2950,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1345,7 +1379,7 @@
     }
   },
   {
-    "id": 2971,
+    "id": 3010,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -1368,7 +1402,7 @@
     }
   },
   {
-    "id": 3034,
+    "id": 3073,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -1388,7 +1422,7 @@
     }
   },
   {
-    "id": 3169,
+    "id": 3208,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1415,7 +1449,7 @@
     }
   },
   {
-    "id": 3170,
+    "id": 3209,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1432,7 +1466,7 @@
     }
   },
   {
-    "id": 3171,
+    "id": 3210,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1449,7 +1483,7 @@
     }
   },
   {
-    "id": 3172,
+    "id": 3211,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1466,7 +1500,7 @@
     }
   },
   {
-    "id": 3173,
+    "id": 3212,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1483,7 +1517,7 @@
     }
   },
   {
-    "id": 3174,
+    "id": 3213,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1500,7 +1534,7 @@
     }
   },
   {
-    "id": 3175,
+    "id": 3214,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1517,7 +1551,7 @@
     }
   },
   {
-    "id": 3281,
+    "id": 3321,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1537,7 +1571,7 @@
     }
   },
   {
-    "id": 3541,
+    "id": 3581,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1554,7 +1588,7 @@
     }
   },
   {
-    "id": 3563,
+    "id": 3603,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -1574,7 +1608,7 @@
     }
   },
   {
-    "id": 3838,
+    "id": 3878,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1591,7 +1625,7 @@
     }
   },
   {
-    "id": 3938,
+    "id": 3978,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1608,7 +1642,7 @@
     }
   },
   {
-    "id": 3954,
+    "id": 3994,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1625,7 +1659,7 @@
     }
   },
   {
-    "id": 3999,
+    "id": 4039,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1642,7 +1676,7 @@
     }
   },
   {
-    "id": 4190,
+    "id": 4230,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1664,7 +1698,7 @@
     }
   },
   {
-    "id": 4227,
+    "id": 4267,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1681,7 +1715,7 @@
     }
   },
   {
-    "id": 4270,
+    "id": 4310,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1701,7 +1735,7 @@
     }
   },
   {
-    "id": 4273,
+    "id": 4313,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1718,7 +1752,7 @@
     }
   },
   {
-    "id": 4310,
+    "id": 4350,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1739,7 +1773,7 @@
     }
   },
   {
-    "id": 4316,
+    "id": 4356,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1753,7 +1787,7 @@
     }
   },
   {
-    "id": 4317,
+    "id": 4357,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1767,7 +1801,7 @@
     }
   },
   {
-    "id": 5242,
+    "id": 5282,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -1784,7 +1818,7 @@
     }
   },
   {
-    "id": 5473,
+    "id": 5513,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1823,7 +1857,7 @@
     }
   },
   {
-    "id": 5595,
+    "id": 5636,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1840,7 +1874,7 @@
     }
   },
   {
-    "id": 5620,
+    "id": 5662,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1860,7 +1894,7 @@
     }
   },
   {
-    "id": 5662,
+    "id": 5705,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1878,7 +1912,7 @@
     }
   },
   {
-    "id": 5864,
+    "id": 5909,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1897,7 +1931,7 @@
     }
   },
   {
-    "id": 5985,
+    "id": 6030,
     "priority": 10000,
     "action": {
       "type": "redirect",
@@ -1918,7 +1952,7 @@
     }
   },
   {
-    "id": 5986,
+    "id": 6031,
     "priority": 10000,
     "action": {
       "type": "redirect",
@@ -1939,7 +1973,7 @@
     }
   },
   {
-    "id": 5989,
+    "id": 6034,
     "priority": 10000,
     "action": {
       "type": "redirect",
@@ -1960,7 +1994,7 @@
     }
   },
   {
-    "id": 5992,
+    "id": 6037,
     "priority": 10000,
     "action": {
       "type": "redirect",
@@ -1982,7 +2016,7 @@
     }
   },
   {
-    "id": 5993,
+    "id": 6038,
     "priority": 10000,
     "action": {
       "type": "redirect",
@@ -2003,7 +2037,7 @@
     }
   },
   {
-    "id": 5997,
+    "id": 6042,
     "priority": 10000,
     "action": {
       "type": "redirect",

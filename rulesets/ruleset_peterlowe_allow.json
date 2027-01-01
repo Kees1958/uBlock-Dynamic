@@ -1,5 +1,19 @@
 [
   {
+    "id": 137000,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "heraldo.es"
+      ],
+      "urlFilter": "||googletagmanager.com/gtm.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 1620025,
     "priority": 8002,
     "action": {

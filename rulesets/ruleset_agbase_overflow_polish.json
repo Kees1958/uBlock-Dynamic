@@ -247,6 +247,21 @@
     },
     "condition": {
       "initiatorDomains": [
+        "chamsko.pl",
+        "przegladsportowy.onet.pl"
+      ],
+      "urlFilter": "||html-load.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 17,
+    "priority": 10003,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
         "gry-online.pl",
         "notebookcheck.pl"
       ],
@@ -258,7 +273,7 @@
     }
   },
   {
-    "id": 17,
+    "id": 18,
     "priority": 10003,
     "action": {
       "type": "block"
@@ -284,7 +299,7 @@
     }
   },
   {
-    "id": 18,
+    "id": 19,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -305,20 +320,6 @@
     }
   },
   {
-    "id": 19,
-    "priority": 10000,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "poradyiwskazowki.pl"
-      ],
-      "urlFilter": "||html-load.com^",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
     "id": 20,
     "priority": 10000,
     "action": {
@@ -326,10 +327,7 @@
     },
     "condition": {
       "initiatorDomains": [
-        "dziennik.pl"
-      ],
-      "resourceTypes": [
-        "script"
+        "poradyiwskazowki.pl"
       ],
       "urlFilter": "||html-load.com^",
       "isUrlFilterCaseSensitive": false
@@ -348,12 +346,29 @@
       "resourceTypes": [
         "script"
       ],
-      "urlFilter": "||content-loader.com^",
+      "urlFilter": "||html-load.com^",
       "isUrlFilterCaseSensitive": false
     }
   },
   {
     "id": 22,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "dziennik.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||content-loader.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 23,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -380,7 +395,7 @@
     }
   },
   {
-    "id": 23,
+    "id": 24,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -399,7 +414,7 @@
     }
   },
   {
-    "id": 24,
+    "id": 25,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -418,7 +433,7 @@
     }
   },
   {
-    "id": 25,
+    "id": 26,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -437,7 +452,7 @@
     }
   },
   {
-    "id": 26,
+    "id": 27,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -456,7 +471,7 @@
     }
   },
   {
-    "id": 27,
+    "id": 28,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -470,7 +485,7 @@
     }
   },
   {
-    "id": 28,
+    "id": 29,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -484,7 +499,7 @@
     }
   },
   {
-    "id": 29,
+    "id": 30,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -502,7 +517,7 @@
     }
   },
   {
-    "id": 30,
+    "id": 31,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -525,7 +540,7 @@
     }
   },
   {
-    "id": 31,
+    "id": 32,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -536,7 +551,7 @@
     }
   },
   {
-    "id": 32,
+    "id": 33,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -547,7 +562,7 @@
     }
   },
   {
-    "id": 33,
+    "id": 34,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -558,7 +573,7 @@
     }
   },
   {
-    "id": 34,
+    "id": 35,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -569,7 +584,7 @@
     }
   },
   {
-    "id": 35,
+    "id": 36,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -580,7 +595,7 @@
     }
   },
   {
-    "id": 36,
+    "id": 37,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -591,7 +606,7 @@
     }
   },
   {
-    "id": 37,
+    "id": 38,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -605,7 +620,7 @@
     }
   },
   {
-    "id": 39,
+    "id": 40,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -616,7 +631,7 @@
     }
   },
   {
-    "id": 40,
+    "id": 41,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -627,7 +642,7 @@
     }
   },
   {
-    "id": 41,
+    "id": 42,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -638,7 +653,7 @@
     }
   },
   {
-    "id": 42,
+    "id": 43,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -649,7 +664,7 @@
     }
   },
   {
-    "id": 43,
+    "id": 44,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -660,7 +675,7 @@
     }
   },
   {
-    "id": 44,
+    "id": 45,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -675,7 +690,7 @@
     }
   },
   {
-    "id": 45,
+    "id": 46,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -686,7 +701,7 @@
     }
   },
   {
-    "id": 46,
+    "id": 47,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -697,7 +712,7 @@
     }
   },
   {
-    "id": 47,
+    "id": 48,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -708,7 +723,7 @@
     }
   },
   {
-    "id": 48,
+    "id": 49,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -719,7 +734,7 @@
     }
   },
   {
-    "id": 49,
+    "id": 50,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -733,7 +748,7 @@
     }
   },
   {
-    "id": 50,
+    "id": 51,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -744,7 +759,7 @@
     }
   },
   {
-    "id": 51,
+    "id": 52,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -755,7 +770,7 @@
     }
   },
   {
-    "id": 52,
+    "id": 53,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -766,7 +781,7 @@
     }
   },
   {
-    "id": 53,
+    "id": 54,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -777,7 +792,7 @@
     }
   },
   {
-    "id": 54,
+    "id": 55,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -788,7 +803,7 @@
     }
   },
   {
-    "id": 55,
+    "id": 56,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -799,7 +814,7 @@
     }
   },
   {
-    "id": 56,
+    "id": 57,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -810,7 +825,7 @@
     }
   },
   {
-    "id": 57,
+    "id": 58,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -821,7 +836,7 @@
     }
   },
   {
-    "id": 58,
+    "id": 59,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -832,7 +847,7 @@
     }
   },
   {
-    "id": 59,
+    "id": 60,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -843,7 +858,7 @@
     }
   },
   {
-    "id": 60,
+    "id": 61,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -854,7 +869,7 @@
     }
   },
   {
-    "id": 61,
+    "id": 62,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -865,7 +880,7 @@
     }
   },
   {
-    "id": 62,
+    "id": 63,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -876,7 +891,7 @@
     }
   },
   {
-    "id": 63,
+    "id": 64,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -887,7 +902,7 @@
     }
   },
   {
-    "id": 64,
+    "id": 65,
     "priority": 10003,
     "action": {
       "type": "block"
@@ -901,7 +916,7 @@
     }
   },
   {
-    "id": 65,
+    "id": 66,
     "priority": 10003,
     "action": {
       "type": "block"
@@ -915,7 +930,7 @@
     }
   },
   {
-    "id": 66,
+    "id": 67,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -926,7 +941,7 @@
     }
   },
   {
-    "id": 67,
+    "id": 68,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -937,7 +952,7 @@
     }
   },
   {
-    "id": 68,
+    "id": 69,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -948,7 +963,7 @@
     }
   },
   {
-    "id": 69,
+    "id": 70,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -974,7 +989,7 @@
     }
   },
   {
-    "id": 70,
+    "id": 71,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -985,7 +1000,7 @@
     }
   },
   {
-    "id": 71,
+    "id": 72,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -996,7 +1011,7 @@
     }
   },
   {
-    "id": 72,
+    "id": 73,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1007,7 +1022,7 @@
     }
   },
   {
-    "id": 73,
+    "id": 74,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1018,7 +1033,7 @@
     }
   },
   {
-    "id": 74,
+    "id": 75,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1029,7 +1044,7 @@
     }
   },
   {
-    "id": 75,
+    "id": 76,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1040,7 +1055,7 @@
     }
   },
   {
-    "id": 76,
+    "id": 77,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1051,7 +1066,7 @@
     }
   },
   {
-    "id": 77,
+    "id": 78,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1071,30 +1086,13 @@
     }
   },
   {
-    "id": 78,
-    "priority": 10000,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||niestatystyczny.pl/wp-content/cache/autoptimize/js/autoptimize_single_2343f262534a03ee11866211f8a8792f.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
     "id": 79,
     "priority": 10000,
     "action": {
       "type": "block"
     },
     "condition": {
-      "initiatorDomains": [
-        "jagodowe.pl",
-        "sad24.pl",
-        "warzywa.pl",
-        "wrp.pl"
-      ],
-      "urlFilter": "/templates/site/js/ads.js",
+      "urlFilter": "||niestatystyczny.pl/wp-content/cache/autoptimize/js/autoptimize_single_2343f262534a03ee11866211f8a8792f.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -1111,7 +1109,7 @@
         "warzywa.pl",
         "wrp.pl"
       ],
-      "urlFilter": "||user.com/widget.js",
+      "urlFilter": "/templates/site/js/ads.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -1122,12 +1120,29 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||forumrowerowe.org/vendor/scripts/app/js/adblockdetectaction.js",
+      "initiatorDomains": [
+        "jagodowe.pl",
+        "sad24.pl",
+        "warzywa.pl",
+        "wrp.pl"
+      ],
+      "urlFilter": "||user.com/widget.js",
       "isUrlFilterCaseSensitive": false
     }
   },
   {
     "id": 82,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||forumrowerowe.org/vendor/scripts/app/js/adblockdetectaction.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 83,
     "priority": 10003,
     "action": {
       "type": "block"
@@ -1141,7 +1156,7 @@
     }
   },
   {
-    "id": 83,
+    "id": 84,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1152,7 +1167,7 @@
     }
   },
   {
-    "id": 84,
+    "id": 85,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1163,7 +1178,7 @@
     }
   },
   {
-    "id": 85,
+    "id": 86,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1174,7 +1189,7 @@
     }
   },
   {
-    "id": 86,
+    "id": 87,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1192,7 +1207,7 @@
     }
   },
   {
-    "id": 87,
+    "id": 88,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1203,7 +1218,7 @@
     }
   },
   {
-    "id": 88,
+    "id": 89,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1214,7 +1229,7 @@
     }
   },
   {
-    "id": 90,
+    "id": 91,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1225,7 +1240,7 @@
     }
   },
   {
-    "id": 91,
+    "id": 92,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1236,7 +1251,7 @@
     }
   },
   {
-    "id": 92,
+    "id": 93,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1247,7 +1262,7 @@
     }
   },
   {
-    "id": 93,
+    "id": 94,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1258,7 +1273,7 @@
     }
   },
   {
-    "id": 94,
+    "id": 95,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1269,7 +1284,7 @@
     }
   },
   {
-    "id": 95,
+    "id": 96,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1280,7 +1295,7 @@
     }
   },
   {
-    "id": 96,
+    "id": 97,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1291,7 +1306,7 @@
     }
   },
   {
-    "id": 98,
+    "id": 99,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1302,7 +1317,7 @@
     }
   },
   {
-    "id": 100,
+    "id": 101,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1313,7 +1328,7 @@
     }
   },
   {
-    "id": 101,
+    "id": 102,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1327,7 +1342,7 @@
     }
   },
   {
-    "id": 103,
+    "id": 104,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1338,7 +1353,7 @@
     }
   },
   {
-    "id": 104,
+    "id": 105,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1349,7 +1364,7 @@
     }
   },
   {
-    "id": 105,
+    "id": 106,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1360,7 +1375,7 @@
     }
   },
   {
-    "id": 106,
+    "id": 107,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1377,7 +1392,7 @@
     }
   },
   {
-    "id": 107,
+    "id": 108,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1388,7 +1403,7 @@
     }
   },
   {
-    "id": 108,
+    "id": 109,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1399,7 +1414,7 @@
     }
   },
   {
-    "id": 109,
+    "id": 110,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1413,7 +1428,7 @@
     }
   },
   {
-    "id": 111,
+    "id": 112,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1436,7 +1451,7 @@
     }
   },
   {
-    "id": 112,
+    "id": 113,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1447,7 +1462,7 @@
     }
   },
   {
-    "id": 113,
+    "id": 114,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1458,7 +1473,7 @@
     }
   },
   {
-    "id": 114,
+    "id": 115,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1469,7 +1484,7 @@
     }
   },
   {
-    "id": 115,
+    "id": 116,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1480,7 +1495,7 @@
     }
   },
   {
-    "id": 116,
+    "id": 117,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1494,7 +1509,7 @@
     }
   },
   {
-    "id": 117,
+    "id": 118,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1511,7 +1526,7 @@
     }
   },
   {
-    "id": 118,
+    "id": 119,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1522,7 +1537,7 @@
     }
   },
   {
-    "id": 120,
+    "id": 121,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1539,7 +1554,7 @@
     }
   },
   {
-    "id": 121,
+    "id": 122,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1553,7 +1568,7 @@
     }
   },
   {
-    "id": 122,
+    "id": 123,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1564,7 +1579,7 @@
     }
   },
   {
-    "id": 124,
+    "id": 125,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1578,7 +1593,7 @@
     }
   },
   {
-    "id": 125,
+    "id": 126,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1592,7 +1607,7 @@
     }
   },
   {
-    "id": 126,
+    "id": 127,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1609,7 +1624,7 @@
     }
   },
   {
-    "id": 127,
+    "id": 128,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1620,7 +1635,7 @@
     }
   },
   {
-    "id": 128,
+    "id": 129,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1634,7 +1649,7 @@
     }
   },
   {
-    "id": 129,
+    "id": 130,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1645,7 +1660,7 @@
     }
   },
   {
-    "id": 130,
+    "id": 131,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1656,7 +1671,7 @@
     }
   },
   {
-    "id": 131,
+    "id": 132,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1667,7 +1682,7 @@
     }
   },
   {
-    "id": 132,
+    "id": 133,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1678,7 +1693,7 @@
     }
   },
   {
-    "id": 133,
+    "id": 134,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1692,7 +1707,7 @@
     }
   },
   {
-    "id": 134,
+    "id": 135,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1703,7 +1718,7 @@
     }
   },
   {
-    "id": 135,
+    "id": 136,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1714,7 +1729,7 @@
     }
   },
   {
-    "id": 136,
+    "id": 137,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1725,7 +1740,7 @@
     }
   },
   {
-    "id": 137,
+    "id": 138,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1736,7 +1751,7 @@
     }
   },
   {
-    "id": 138,
+    "id": 139,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1747,7 +1762,7 @@
     }
   },
   {
-    "id": 139,
+    "id": 140,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1758,7 +1773,7 @@
     }
   },
   {
-    "id": 140,
+    "id": 141,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1769,7 +1784,7 @@
     }
   },
   {
-    "id": 141,
+    "id": 142,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1783,7 +1798,7 @@
     }
   },
   {
-    "id": 142,
+    "id": 143,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1794,7 +1809,7 @@
     }
   },
   {
-    "id": 143,
+    "id": 144,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1806,7 +1821,7 @@
     }
   },
   {
-    "id": 145,
+    "id": 146,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1823,7 +1838,7 @@
     }
   },
   {
-    "id": 146,
+    "id": 147,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1834,7 +1849,7 @@
     }
   },
   {
-    "id": 147,
+    "id": 148,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1845,7 +1860,7 @@
     }
   },
   {
-    "id": 148,
+    "id": 149,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1856,7 +1871,7 @@
     }
   },
   {
-    "id": 151,
+    "id": 152,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1867,7 +1882,7 @@
     }
   },
   {
-    "id": 152,
+    "id": 153,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1878,7 +1893,7 @@
     }
   },
   {
-    "id": 153,
+    "id": 154,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1892,7 +1907,7 @@
     }
   },
   {
-    "id": 154,
+    "id": 155,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1903,7 +1918,7 @@
     }
   },
   {
-    "id": 155,
+    "id": 156,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1914,7 +1929,7 @@
     }
   },
   {
-    "id": 156,
+    "id": 157,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1925,7 +1940,7 @@
     }
   },
   {
-    "id": 157,
+    "id": 158,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1936,7 +1951,7 @@
     }
   },
   {
-    "id": 158,
+    "id": 159,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1947,7 +1962,7 @@
     }
   },
   {
-    "id": 159,
+    "id": 160,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1958,7 +1973,7 @@
     }
   },
   {
-    "id": 160,
+    "id": 161,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1969,27 +1984,13 @@
     }
   },
   {
-    "id": 161,
+    "id": 162,
     "priority": 10000,
     "action": {
       "type": "block"
     },
     "condition": {
       "urlFilter": "||isbnews.pl/img/advert/",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 162,
-    "priority": 10002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "rmfmaxxx.pl"
-      ],
-      "urlFilter": "||googleads.github.io/videojs-ima/node_modules/video.js/dist/video-js.min.css",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -2003,7 +2004,7 @@
       "initiatorDomains": [
         "rmfmaxxx.pl"
       ],
-      "urlFilter": "||googleads.github.io/videojs-ima/node_modules/video.js/dist/video.min.js",
+      "urlFilter": "||googleads.github.io/videojs-ima/node_modules/video.js/dist/video-js.min.css",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -2017,7 +2018,7 @@
       "initiatorDomains": [
         "rmfmaxxx.pl"
       ],
-      "urlFilter": "||googleads.github.io/videojs-ima/dist/videojs.ima.js",
+      "urlFilter": "||googleads.github.io/videojs-ima/node_modules/video.js/dist/video.min.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -2031,12 +2032,26 @@
       "initiatorDomains": [
         "rmfmaxxx.pl"
       ],
-      "urlFilter": "||googleads.github.io/videojs-ima/node_modules/videojs-contrib-ads/dist/videojs.ads.min.js",
+      "urlFilter": "||googleads.github.io/videojs-ima/dist/videojs.ima.js",
       "isUrlFilterCaseSensitive": false
     }
   },
   {
     "id": 166,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "rmfmaxxx.pl"
+      ],
+      "urlFilter": "||googleads.github.io/videojs-ima/node_modules/videojs-contrib-ads/dist/videojs.ads.min.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 167,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2050,7 +2065,7 @@
     }
   },
   {
-    "id": 167,
+    "id": 168,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2064,7 +2079,7 @@
     }
   },
   {
-    "id": 168,
+    "id": 169,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2075,7 +2090,7 @@
     }
   },
   {
-    "id": 169,
+    "id": 170,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2086,7 +2101,7 @@
     }
   },
   {
-    "id": 170,
+    "id": 171,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2097,7 +2112,7 @@
     }
   },
   {
-    "id": 171,
+    "id": 172,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2111,7 +2126,7 @@
     }
   },
   {
-    "id": 172,
+    "id": 173,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2125,7 +2140,7 @@
     }
   },
   {
-    "id": 173,
+    "id": 174,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2136,7 +2151,7 @@
     }
   },
   {
-    "id": 174,
+    "id": 175,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2147,7 +2162,7 @@
     }
   },
   {
-    "id": 175,
+    "id": 176,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2158,7 +2173,7 @@
     }
   },
   {
-    "id": 176,
+    "id": 177,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2172,7 +2187,7 @@
     }
   },
   {
-    "id": 177,
+    "id": 178,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2183,7 +2198,7 @@
     }
   },
   {
-    "id": 178,
+    "id": 179,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2194,7 +2209,7 @@
     }
   },
   {
-    "id": 179,
+    "id": 180,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2205,7 +2220,7 @@
     }
   },
   {
-    "id": 180,
+    "id": 181,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2216,7 +2231,7 @@
     }
   },
   {
-    "id": 181,
+    "id": 182,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2227,7 +2242,7 @@
     }
   },
   {
-    "id": 182,
+    "id": 183,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2238,7 +2253,7 @@
     }
   },
   {
-    "id": 183,
+    "id": 184,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2249,7 +2264,7 @@
     }
   },
   {
-    "id": 184,
+    "id": 185,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2260,7 +2275,7 @@
     }
   },
   {
-    "id": 185,
+    "id": 186,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2271,7 +2286,7 @@
     }
   },
   {
-    "id": 186,
+    "id": 187,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2285,7 +2300,7 @@
     }
   },
   {
-    "id": 187,
+    "id": 188,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2296,7 +2311,7 @@
     }
   },
   {
-    "id": 188,
+    "id": 189,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2307,7 +2322,7 @@
     }
   },
   {
-    "id": 189,
+    "id": 190,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2318,7 +2333,7 @@
     }
   },
   {
-    "id": 190,
+    "id": 191,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2335,7 +2350,7 @@
     }
   },
   {
-    "id": 191,
+    "id": 192,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2346,7 +2361,7 @@
     }
   },
   {
-    "id": 192,
+    "id": 193,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2357,7 +2372,7 @@
     }
   },
   {
-    "id": 193,
+    "id": 194,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2368,7 +2383,7 @@
     }
   },
   {
-    "id": 194,
+    "id": 195,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2379,7 +2394,7 @@
     }
   },
   {
-    "id": 195,
+    "id": 196,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2390,7 +2405,7 @@
     }
   },
   {
-    "id": 196,
+    "id": 197,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2404,7 +2419,7 @@
     }
   },
   {
-    "id": 197,
+    "id": 198,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2418,7 +2433,7 @@
     }
   },
   {
-    "id": 198,
+    "id": 199,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2429,7 +2444,7 @@
     }
   },
   {
-    "id": 199,
+    "id": 200,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2440,7 +2455,7 @@
     }
   },
   {
-    "id": 200,
+    "id": 201,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -2454,7 +2469,7 @@
     }
   },
   {
-    "id": 201,
+    "id": 202,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2465,7 +2480,7 @@
     }
   },
   {
-    "id": 202,
+    "id": 203,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2476,7 +2491,7 @@
     }
   },
   {
-    "id": 203,
+    "id": 204,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2487,7 +2502,7 @@
     }
   },
   {
-    "id": 204,
+    "id": 205,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2498,7 +2513,7 @@
     }
   },
   {
-    "id": 205,
+    "id": 206,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2509,7 +2524,7 @@
     }
   },
   {
-    "id": 206,
+    "id": 207,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2520,7 +2535,7 @@
     }
   },
   {
-    "id": 207,
+    "id": 208,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2531,7 +2546,7 @@
     }
   },
   {
-    "id": 208,
+    "id": 209,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2542,7 +2557,7 @@
     }
   },
   {
-    "id": 209,
+    "id": 210,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2553,7 +2568,7 @@
     }
   },
   {
-    "id": 210,
+    "id": 211,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2564,7 +2579,7 @@
     }
   },
   {
-    "id": 211,
+    "id": 212,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2575,7 +2590,7 @@
     }
   },
   {
-    "id": 212,
+    "id": 213,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2586,7 +2601,7 @@
     }
   },
   {
-    "id": 213,
+    "id": 214,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2597,7 +2612,7 @@
     }
   },
   {
-    "id": 214,
+    "id": 215,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -2608,7 +2623,7 @@
     }
   },
   {
-    "id": 215,
+    "id": 216,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -2622,7 +2637,7 @@
     }
   },
   {
-    "id": 216,
+    "id": 217,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -2636,7 +2651,7 @@
     }
   },
   {
-    "id": 217,
+    "id": 218,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2647,7 +2662,7 @@
     }
   },
   {
-    "id": 218,
+    "id": 219,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -2658,7 +2673,7 @@
     }
   },
   {
-    "id": 219,
+    "id": 220,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2669,7 +2684,7 @@
     }
   },
   {
-    "id": 220,
+    "id": 221,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2680,7 +2695,7 @@
     }
   },
   {
-    "id": 221,
+    "id": 222,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2691,7 +2706,7 @@
     }
   },
   {
-    "id": 222,
+    "id": 223,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2705,7 +2720,7 @@
     }
   },
   {
-    "id": 223,
+    "id": 224,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2716,7 +2731,7 @@
     }
   },
   {
-    "id": 224,
+    "id": 225,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2727,7 +2742,7 @@
     }
   },
   {
-    "id": 225,
+    "id": 226,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2738,7 +2753,7 @@
     }
   },
   {
-    "id": 226,
+    "id": 227,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2749,7 +2764,7 @@
     }
   },
   {
-    "id": 227,
+    "id": 228,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2760,7 +2775,7 @@
     }
   },
   {
-    "id": 230,
+    "id": 231,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2771,7 +2786,7 @@
     }
   },
   {
-    "id": 231,
+    "id": 232,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2782,7 +2797,7 @@
     }
   },
   {
-    "id": 232,
+    "id": 233,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2793,7 +2808,7 @@
     }
   },
   {
-    "id": 233,
+    "id": 234,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2804,7 +2819,7 @@
     }
   },
   {
-    "id": 235,
+    "id": 236,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2818,7 +2833,7 @@
     }
   },
   {
-    "id": 236,
+    "id": 237,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2829,7 +2844,7 @@
     }
   },
   {
-    "id": 237,
+    "id": 238,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2840,7 +2855,7 @@
     }
   },
   {
-    "id": 238,
+    "id": 239,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2851,7 +2866,7 @@
     }
   },
   {
-    "id": 239,
+    "id": 240,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2865,7 +2880,7 @@
     }
   },
   {
-    "id": 240,
+    "id": 241,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2876,7 +2891,7 @@
     }
   },
   {
-    "id": 241,
+    "id": 242,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -2890,7 +2905,7 @@
     }
   },
   {
-    "id": 242,
+    "id": 243,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2901,7 +2916,7 @@
     }
   },
   {
-    "id": 243,
+    "id": 244,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -2915,7 +2930,7 @@
     }
   },
   {
-    "id": 244,
+    "id": 245,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -2926,7 +2941,7 @@
     }
   },
   {
-    "id": 245,
+    "id": 246,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -2940,7 +2955,7 @@
     }
   },
   {
-    "id": 246,
+    "id": 247,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2954,7 +2969,7 @@
     }
   },
   {
-    "id": 247,
+    "id": 248,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2968,7 +2983,7 @@
     }
   },
   {
-    "id": 248,
+    "id": 249,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2982,7 +2997,7 @@
     }
   },
   {
-    "id": 249,
+    "id": 250,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -2990,20 +3005,6 @@
     "condition": {
       "domainType": "firstParty",
       "urlFilter": "||skmedix.pl/*/*.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 250,
-    "priority": 10002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "skmedix.pl"
-      ],
-      "urlFilter": "||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -3017,12 +3018,26 @@
       "initiatorDomains": [
         "skmedix.pl"
       ],
-      "urlFilter": "||pagead2.googlesyndication.com/pagead/js/r*/show_ads_impl_with_ama_fy2019.js",
+      "urlFilter": "||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
       "isUrlFilterCaseSensitive": false
     }
   },
   {
     "id": 252,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "skmedix.pl"
+      ],
+      "urlFilter": "||pagead2.googlesyndication.com/pagead/js/r*/show_ads_impl_with_ama_fy2019.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 253,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3038,7 +3053,7 @@
     }
   },
   {
-    "id": 253,
+    "id": 254,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3052,7 +3067,7 @@
     }
   },
   {
-    "id": 254,
+    "id": 255,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -3063,7 +3078,7 @@
     }
   },
   {
-    "id": 255,
+    "id": 256,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -3074,7 +3089,7 @@
     }
   },
   {
-    "id": 256,
+    "id": 257,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3088,7 +3103,7 @@
     }
   },
   {
-    "id": 257,
+    "id": 258,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3099,7 +3114,7 @@
     }
   },
   {
-    "id": 258,
+    "id": 259,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -3113,7 +3128,7 @@
     }
   },
   {
-    "id": 259,
+    "id": 260,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -3127,7 +3142,7 @@
     }
   },
   {
-    "id": 260,
+    "id": 261,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -3141,7 +3156,7 @@
     }
   },
   {
-    "id": 261,
+    "id": 262,
     "priority": 10003,
     "action": {
       "type": "block"
@@ -3155,7 +3170,7 @@
     }
   },
   {
-    "id": 262,
+    "id": 263,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3166,7 +3181,7 @@
     }
   },
   {
-    "id": 263,
+    "id": 264,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -3177,7 +3192,7 @@
     }
   },
   {
-    "id": 264,
+    "id": 265,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -3192,7 +3207,7 @@
     }
   },
   {
-    "id": 265,
+    "id": 266,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -3203,7 +3218,7 @@
     }
   },
   {
-    "id": 266,
+    "id": 267,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3217,7 +3232,7 @@
     }
   },
   {
-    "id": 267,
+    "id": 268,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3228,7 +3243,7 @@
     }
   },
   {
-    "id": 270,
+    "id": 271,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -3239,7 +3254,7 @@
     }
   },
   {
-    "id": 272,
+    "id": 273,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -3250,7 +3265,7 @@
     }
   },
   {
-    "id": 273,
+    "id": 274,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -3264,7 +3279,7 @@
     }
   },
   {
-    "id": 274,
+    "id": 275,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3278,7 +3293,7 @@
     }
   },
   {
-    "id": 275,
+    "id": 276,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3289,7 +3304,7 @@
     }
   },
   {
-    "id": 276,
+    "id": 277,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -3300,7 +3315,7 @@
     }
   },
   {
-    "id": 277,
+    "id": 278,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -3311,7 +3326,7 @@
     }
   },
   {
-    "id": 278,
+    "id": 279,
     "priority": 10003,
     "action": {
       "type": "block"
@@ -3322,7 +3337,7 @@
     }
   },
   {
-    "id": 281,
+    "id": 282,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3333,7 +3348,7 @@
     }
   },
   {
-    "id": 282,
+    "id": 283,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -3347,7 +3362,7 @@
     }
   },
   {
-    "id": 283,
+    "id": 284,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3366,7 +3381,7 @@
     }
   },
   {
-    "id": 284,
+    "id": 285,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -3377,7 +3392,7 @@
     }
   },
   {
-    "id": 285,
+    "id": 286,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -3388,7 +3403,7 @@
     }
   },
   {
-    "id": 286,
+    "id": 287,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -3399,7 +3414,7 @@
     }
   },
   {
-    "id": 287,
+    "id": 288,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -3413,7 +3428,7 @@
     }
   },
   {
-    "id": 288,
+    "id": 289,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -3424,32 +3439,13 @@
     }
   },
   {
-    "id": 289,
+    "id": 290,
     "priority": 10000,
     "action": {
       "type": "block"
     },
     "condition": {
       "urlFilter": "||warsztat.pl/includes/ajax.php?request=banerajax&",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 290,
-    "priority": 10002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "eska.pl",
-        "eskarock.pl",
-        "radiosupernova.pl",
-        "se.pl",
-        "vibefm.pl",
-        "voxfm.pl"
-      ],
-      "urlFilter": "/media/*/js/adblock_detector.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -3468,12 +3464,31 @@
         "vibefm.pl",
         "voxfm.pl"
       ],
+      "urlFilter": "/media/*/js/adblock_detector.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 292,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "eska.pl",
+        "eskarock.pl",
+        "radiosupernova.pl",
+        "se.pl",
+        "vibefm.pl",
+        "voxfm.pl"
+      ],
       "urlFilter": "/media/*/zpr_footer/js/pageear.js",
       "isUrlFilterCaseSensitive": false
     }
   },
   {
-    "id": 293,
+    "id": 294,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3487,7 +3502,7 @@
     }
   },
   {
-    "id": 294,
+    "id": 295,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3498,7 +3513,7 @@
     }
   },
   {
-    "id": 295,
+    "id": 296,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -3514,7 +3529,7 @@
     }
   },
   {
-    "id": 296,
+    "id": 297,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -3528,27 +3543,13 @@
     }
   },
   {
-    "id": 297,
+    "id": 298,
     "priority": 10002,
     "action": {
       "type": "allow"
     },
     "condition": {
       "urlFilter": "||soisk-me.pl/modules/*/js/advertisement.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 298,
-    "priority": 10000,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "jbzd.com.pl"
-      ],
-      "urlFilter": "||video.onnetwork.tv^",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -3562,12 +3563,26 @@
       "initiatorDomains": [
         "jbzd.com.pl"
       ],
-      "urlFilter": "||taboola.com^",
+      "urlFilter": "||video.onnetwork.tv^",
       "isUrlFilterCaseSensitive": false
     }
   },
   {
     "id": 300,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "jbzd.com.pl"
+      ],
+      "urlFilter": "||taboola.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 301,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -3581,7 +3596,7 @@
     }
   },
   {
-    "id": 301,
+    "id": 302,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3592,7 +3607,7 @@
     }
   },
   {
-    "id": 302,
+    "id": 303,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3603,7 +3618,7 @@
     }
   },
   {
-    "id": 303,
+    "id": 304,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3617,7 +3632,7 @@
     }
   },
   {
-    "id": 304,
+    "id": 305,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -3631,7 +3646,7 @@
     }
   },
   {
-    "id": 305,
+    "id": 306,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -3645,7 +3660,7 @@
     }
   },
   {
-    "id": 306,
+    "id": 307,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -3656,7 +3671,7 @@
     }
   },
   {
-    "id": 307,
+    "id": 308,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3670,7 +3685,7 @@
     }
   },
   {
-    "id": 308,
+    "id": 309,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3681,7 +3696,7 @@
     }
   },
   {
-    "id": 309,
+    "id": 310,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3692,7 +3707,7 @@
     }
   },
   {
-    "id": 310,
+    "id": 311,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3703,7 +3718,7 @@
     }
   },
   {
-    "id": 311,
+    "id": 312,
     "priority": 10003,
     "action": {
       "type": "block"
@@ -3714,7 +3729,7 @@
     }
   },
   {
-    "id": 312,
+    "id": 313,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3731,7 +3746,7 @@
     }
   },
   {
-    "id": 313,
+    "id": 314,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -3742,7 +3757,7 @@
     }
   },
   {
-    "id": 314,
+    "id": 315,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3756,7 +3771,7 @@
     }
   },
   {
-    "id": 315,
+    "id": 316,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3770,7 +3785,7 @@
     }
   },
   {
-    "id": 316,
+    "id": 317,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3781,7 +3796,7 @@
     }
   },
   {
-    "id": 317,
+    "id": 318,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3796,7 +3811,7 @@
     }
   },
   {
-    "id": 318,
+    "id": 319,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3845,7 +3860,7 @@
     }
   },
   {
-    "id": 319,
+    "id": 320,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3860,7 +3875,7 @@
     }
   },
   {
-    "id": 320,
+    "id": 321,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3874,7 +3889,7 @@
     }
   },
   {
-    "id": 321,
+    "id": 322,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3889,7 +3904,7 @@
     }
   },
   {
-    "id": 322,
+    "id": 323,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3904,7 +3919,7 @@
     }
   },
   {
-    "id": 323,
+    "id": 324,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3915,7 +3930,7 @@
     }
   },
   {
-    "id": 324,
+    "id": 325,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3929,7 +3944,7 @@
     }
   },
   {
-    "id": 325,
+    "id": 326,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -3947,7 +3962,7 @@
     }
   },
   {
-    "id": 326,
+    "id": 327,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -3958,7 +3973,7 @@
     }
   },
   {
-    "id": 334,
+    "id": 335,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -3969,7 +3984,7 @@
     }
   },
   {
-    "id": 335,
+    "id": 336,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -3980,7 +3995,7 @@
     }
   },
   {
-    "id": 336,
+    "id": 337,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -3994,7 +4009,7 @@
     }
   },
   {
-    "id": 337,
+    "id": 338,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -4005,7 +4020,7 @@
     }
   },
   {
-    "id": 338,
+    "id": 339,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -4022,7 +4037,7 @@
     }
   },
   {
-    "id": 342,
+    "id": 343,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4036,7 +4051,7 @@
     }
   },
   {
-    "id": 343,
+    "id": 344,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4050,7 +4065,7 @@
     }
   },
   {
-    "id": 344,
+    "id": 345,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4064,7 +4079,7 @@
     }
   },
   {
-    "id": 345,
+    "id": 346,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -4078,7 +4093,7 @@
     }
   },
   {
-    "id": 346,
+    "id": 347,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4092,7 +4107,7 @@
     }
   },
   {
-    "id": 347,
+    "id": 348,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -4103,7 +4118,7 @@
     }
   },
   {
-    "id": 348,
+    "id": 349,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4114,7 +4129,7 @@
     }
   },
   {
-    "id": 349,
+    "id": 350,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -4125,7 +4140,7 @@
     }
   },
   {
-    "id": 350,
+    "id": 351,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -4135,23 +4150,6 @@
         "font"
       ],
       "urlFilter": "||szukajka.tv/static/fonts/",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 351,
-    "priority": 10002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "szukajka.tv"
-      ],
-      "resourceTypes": [
-        "sub_frame"
-      ],
-      "urlFilter": "||cda.pl/video/",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -4168,7 +4166,7 @@
       "resourceTypes": [
         "sub_frame"
       ],
-      "urlFilter": "||szukajka.tv/link/",
+      "urlFilter": "||cda.pl/video/",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -4179,7 +4177,13 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "||s-pt.ppstatic.pl/o/js/pp-ads/ads.js",
+      "initiatorDomains": [
+        "szukajka.tv"
+      ],
+      "resourceTypes": [
+        "sub_frame"
+      ],
+      "urlFilter": "||szukajka.tv/link/",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -4190,7 +4194,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "||ppstatic.pl/lib/*/js/ads/*/reklama.js",
+      "urlFilter": "||s-pt.ppstatic.pl/o/js/pp-ads/ads.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -4201,7 +4205,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "||towideo.pl/assets/ads_configs/sas_vod.js",
+      "urlFilter": "||ppstatic.pl/lib/*/js/ads/*/reklama.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -4212,7 +4216,7 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "||towideo.pl/assets/ads_configs/sasplugindata.js",
+      "urlFilter": "||towideo.pl/assets/ads_configs/sas_vod.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -4223,12 +4227,23 @@
       "type": "allow"
     },
     "condition": {
-      "urlFilter": "||towideo.pl/assets/ads_configs/sas_ad_config_vod.js",
+      "urlFilter": "||towideo.pl/assets/ads_configs/sasplugindata.js",
       "isUrlFilterCaseSensitive": false
     }
   },
   {
     "id": 358,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "||towideo.pl/assets/ads_configs/sas_ad_config_vod.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 359,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -4242,7 +4257,7 @@
     }
   },
   {
-    "id": 359,
+    "id": 360,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4253,7 +4268,7 @@
     }
   },
   {
-    "id": 360,
+    "id": 361,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4264,7 +4279,7 @@
     }
   },
   {
-    "id": 361,
+    "id": 362,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4279,7 +4294,7 @@
     }
   },
   {
-    "id": 362,
+    "id": 363,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -4293,7 +4308,7 @@
     }
   },
   {
-    "id": 363,
+    "id": 364,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -4304,7 +4319,7 @@
     }
   },
   {
-    "id": 364,
+    "id": 365,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4315,7 +4330,7 @@
     }
   },
   {
-    "id": 365,
+    "id": 366,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -4326,7 +4341,7 @@
     }
   },
   {
-    "id": 366,
+    "id": 367,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -4340,7 +4355,7 @@
     }
   },
   {
-    "id": 367,
+    "id": 368,
     "priority": 10003,
     "action": {
       "type": "block"
@@ -4354,7 +4369,7 @@
     }
   },
   {
-    "id": 368,
+    "id": 369,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -4368,7 +4383,7 @@
     }
   },
   {
-    "id": 369,
+    "id": 370,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -4382,7 +4397,7 @@
     }
   },
   {
-    "id": 370,
+    "id": 371,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4393,7 +4408,7 @@
     }
   },
   {
-    "id": 371,
+    "id": 372,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -4410,7 +4425,7 @@
     }
   },
   {
-    "id": 372,
+    "id": 373,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4424,7 +4439,7 @@
     }
   },
   {
-    "id": 373,
+    "id": 374,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -4439,7 +4454,7 @@
     }
   },
   {
-    "id": 374,
+    "id": 375,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4450,7 +4465,7 @@
     }
   },
   {
-    "id": 375,
+    "id": 376,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4461,7 +4476,7 @@
     }
   },
   {
-    "id": 376,
+    "id": 377,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4472,7 +4487,7 @@
     }
   },
   {
-    "id": 377,
+    "id": 378,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4483,7 +4498,7 @@
     }
   },
   {
-    "id": 378,
+    "id": 379,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4494,7 +4509,7 @@
     }
   },
   {
-    "id": 379,
+    "id": 380,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4508,7 +4523,7 @@
     }
   },
   {
-    "id": 380,
+    "id": 381,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -4519,7 +4534,7 @@
     }
   },
   {
-    "id": 381,
+    "id": 382,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -4534,7 +4549,7 @@
     }
   },
   {
-    "id": 382,
+    "id": 383,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -4548,7 +4563,7 @@
     }
   },
   {
-    "id": 383,
+    "id": 384,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -4562,7 +4577,7 @@
     }
   },
   {
-    "id": 384,
+    "id": 385,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4573,7 +4588,7 @@
     }
   },
   {
-    "id": 385,
+    "id": 386,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4584,7 +4599,7 @@
     }
   },
   {
-    "id": 386,
+    "id": 387,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4595,7 +4610,7 @@
     }
   },
   {
-    "id": 387,
+    "id": 388,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4606,7 +4621,7 @@
     }
   },
   {
-    "id": 388,
+    "id": 389,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4617,7 +4632,7 @@
     }
   },
   {
-    "id": 389,
+    "id": 390,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -4628,7 +4643,7 @@
     }
   },
   {
-    "id": 390,
+    "id": 391,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4639,7 +4654,7 @@
     }
   },
   {
-    "id": 391,
+    "id": 392,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4654,7 +4669,7 @@
     }
   },
   {
-    "id": 392,
+    "id": 393,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -4668,7 +4683,7 @@
     }
   },
   {
-    "id": 396,
+    "id": 397,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4682,7 +4697,7 @@
     }
   },
   {
-    "id": 397,
+    "id": 398,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4693,7 +4708,7 @@
     }
   },
   {
-    "id": 398,
+    "id": 399,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -4711,7 +4726,7 @@
     }
   },
   {
-    "id": 399,
+    "id": 400,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -4724,24 +4739,6 @@
         "image"
       ],
       "urlFilter": "||myao.adocean.pl^",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 400,
-    "priority": 10002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "tvp.pl"
-      ],
-      "resourceTypes": [
-        "other",
-        "xmlhttprequest"
-      ],
-      "urlFilter": "||myao.adocean.pl/_*/ad.xml",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -4759,7 +4756,7 @@
         "other",
         "xmlhttprequest"
       ],
-      "urlFilter": "||myao.adocean.pl/*ad.*?",
+      "urlFilter": "||myao.adocean.pl/_*/ad.xml",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -4777,12 +4774,30 @@
         "other",
         "xmlhttprequest"
       ],
-      "urlFilter": "||secure.adnxs.com/ptv?id=*&cb=*&pubclick=",
+      "urlFilter": "||myao.adocean.pl/*ad.*?",
       "isUrlFilterCaseSensitive": false
     }
   },
   {
     "id": 403,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "tvp.pl"
+      ],
+      "resourceTypes": [
+        "other",
+        "xmlhttprequest"
+      ],
+      "urlFilter": "||secure.adnxs.com/ptv?id=*&cb=*&pubclick=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 404,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -4799,7 +4814,7 @@
     }
   },
   {
-    "id": 404,
+    "id": 405,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -4813,7 +4828,7 @@
     }
   },
   {
-    "id": 405,
+    "id": 406,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -4827,7 +4842,7 @@
     }
   },
   {
-    "id": 407,
+    "id": 408,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -4838,7 +4853,7 @@
     }
   },
   {
-    "id": 408,
+    "id": 409,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4849,7 +4864,7 @@
     }
   },
   {
-    "id": 409,
+    "id": 410,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4863,7 +4878,7 @@
     }
   },
   {
-    "id": 413,
+    "id": 414,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -4874,7 +4889,7 @@
     }
   },
   {
-    "id": 415,
+    "id": 416,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -4885,7 +4900,7 @@
     }
   },
   {
-    "id": 416,
+    "id": 417,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -4899,7 +4914,7 @@
     }
   },
   {
-    "id": 417,
+    "id": 418,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4910,7 +4925,7 @@
     }
   },
   {
-    "id": 418,
+    "id": 419,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4929,27 +4944,13 @@
     }
   },
   {
-    "id": 420,
-    "priority": 10000,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||fwcdn.pl/el/kk/player/032020/672.html",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
     "id": 421,
     "priority": 10000,
     "action": {
       "type": "block"
     },
     "condition": {
-      "initiatorDomains": [
-        "filmweb.pl"
-      ],
-      "urlFilter": "||fwcdn.pl/front/assets/fastaticbanner-*.",
+      "urlFilter": "||fwcdn.pl/el/kk/player/032020/672.html",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -4963,12 +4964,26 @@
       "initiatorDomains": [
         "filmweb.pl"
       ],
-      "urlFilter": "||fwcdn.pl/front/assets/welcomescreen.*.js",
+      "urlFilter": "||fwcdn.pl/front/assets/fastaticbanner-*.",
       "isUrlFilterCaseSensitive": false
     }
   },
   {
     "id": 423,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "filmweb.pl"
+      ],
+      "urlFilter": "||fwcdn.pl/front/assets/welcomescreen.*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 424,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4985,7 +5000,7 @@
     }
   },
   {
-    "id": 424,
+    "id": 425,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -4996,7 +5011,7 @@
     }
   },
   {
-    "id": 425,
+    "id": 426,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -5007,7 +5022,7 @@
     }
   },
   {
-    "id": 426,
+    "id": 427,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -5018,7 +5033,7 @@
     }
   },
   {
-    "id": 427,
+    "id": 428,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -5029,7 +5044,7 @@
     }
   },
   {
-    "id": 428,
+    "id": 429,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -5040,7 +5055,7 @@
     }
   },
   {
-    "id": 429,
+    "id": 430,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -5051,7 +5066,7 @@
     }
   },
   {
-    "id": 430,
+    "id": 431,
     "priority": 10003,
     "action": {
       "type": "block"
@@ -5065,7 +5080,7 @@
     }
   },
   {
-    "id": 434,
+    "id": 435,
     "priority": 10003,
     "action": {
       "type": "block"
@@ -5079,7 +5094,7 @@
     }
   },
   {
-    "id": 435,
+    "id": 436,
     "priority": 10003,
     "action": {
       "type": "block"
@@ -5093,7 +5108,7 @@
     }
   },
   {
-    "id": 436,
+    "id": 437,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -5104,7 +5119,7 @@
     }
   },
   {
-    "id": 437,
+    "id": 438,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -5115,7 +5130,7 @@
     }
   },
   {
-    "id": 439,
+    "id": 440,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -5126,7 +5141,7 @@
     }
   },
   {
-    "id": 440,
+    "id": 441,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -5137,27 +5152,13 @@
     }
   },
   {
-    "id": 441,
+    "id": 442,
     "priority": 10000,
     "action": {
       "type": "block"
     },
     "condition": {
       "urlFilter": "||gfx.radiozet.pl/design/radiozet/javascript/lib/radiosponsor.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 443,
-    "priority": 10002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "miniminiplus.pl"
-      ],
-      "urlFilter": "||tvn.adocean.pl/ad.xml",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -5171,12 +5172,26 @@
       "initiatorDomains": [
         "miniminiplus.pl"
       ],
-      "urlFilter": "||tvn.adocean.pl^*/ad.xml",
+      "urlFilter": "||tvn.adocean.pl/ad.xml",
       "isUrlFilterCaseSensitive": false
     }
   },
   {
     "id": 445,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "miniminiplus.pl"
+      ],
+      "urlFilter": "||tvn.adocean.pl^*/ad.xml",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 446,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -5187,7 +5202,7 @@
     }
   },
   {
-    "id": 446,
+    "id": 447,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -5201,7 +5216,7 @@
     }
   },
   {
-    "id": 447,
+    "id": 448,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -5212,7 +5227,7 @@
     }
   },
   {
-    "id": 448,
+    "id": 449,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -5223,7 +5238,7 @@
     }
   },
   {
-    "id": 449,
+    "id": 450,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -5237,7 +5252,7 @@
     }
   },
   {
-    "id": 450,
+    "id": 451,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -5253,7 +5268,7 @@
     }
   },
   {
-    "id": 451,
+    "id": 452,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -5271,7 +5286,7 @@
     }
   },
   {
-    "id": 452,
+    "id": 453,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -5291,7 +5306,7 @@
     }
   },
   {
-    "id": 453,
+    "id": 454,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -5305,7 +5320,7 @@
     }
   },
   {
-    "id": 455,
+    "id": 456,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -5316,23 +5331,6 @@
         "tvn24.pl"
       ],
       "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 456,
-    "priority": 10002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "get.x-link.pl",
-        "player.pl",
-        "tvn24.pl",
-        "vod.pl"
-      ],
-      "urlFilter": "||cdntvn.pl/*/assets/*advert*.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -5349,12 +5347,29 @@
         "tvn24.pl",
         "vod.pl"
       ],
-      "urlFilter": "||cdntvn.pl/*/static/ad*.js",
+      "urlFilter": "||cdntvn.pl/*/assets/*advert*.js",
       "isUrlFilterCaseSensitive": false
     }
   },
   {
     "id": 458,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "get.x-link.pl",
+        "player.pl",
+        "tvn24.pl",
+        "vod.pl"
+      ],
+      "urlFilter": "||cdntvn.pl/*/static/ad*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 459,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -5368,7 +5383,7 @@
     }
   },
   {
-    "id": 459,
+    "id": 460,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -5383,7 +5398,7 @@
     }
   },
   {
-    "id": 462,
+    "id": 463,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -5397,7 +5412,7 @@
     }
   },
   {
-    "id": 463,
+    "id": 464,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -5413,7 +5428,7 @@
     }
   },
   {
-    "id": 464,
+    "id": 465,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -5434,27 +5449,13 @@
     }
   },
   {
-    "id": 465,
-    "priority": 10002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "urlFilter": "||polvod.pl/advertisement.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
     "id": 466,
     "priority": 10002,
     "action": {
       "type": "allow"
     },
     "condition": {
-      "initiatorDomains": [
-        "tvnturbo.pl"
-      ],
-      "urlFilter": "||cdntvn.pl/adscript.js?_=",
+      "urlFilter": "||polvod.pl/advertisement.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -5468,7 +5469,7 @@
       "initiatorDomains": [
         "tvnturbo.pl"
       ],
-      "urlFilter": "||cdn.behavioralengine.com/scripts/btest/advertisement.js",
+      "urlFilter": "||cdntvn.pl/adscript.js?_=",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -5482,12 +5483,26 @@
       "initiatorDomains": [
         "tvnturbo.pl"
       ],
-      "urlFilter": "||s.tvn.pl/tools/_ads/advert.js",
+      "urlFilter": "||cdn.behavioralengine.com/scripts/btest/advertisement.js",
       "isUrlFilterCaseSensitive": false
     }
   },
   {
     "id": 469,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "tvnturbo.pl"
+      ],
+      "urlFilter": "||s.tvn.pl/tools/_ads/advert.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 470,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -5505,7 +5520,7 @@
     }
   },
   {
-    "id": 470,
+    "id": 471,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -5516,7 +5531,7 @@
     }
   },
   {
-    "id": 471,
+    "id": 472,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -5530,7 +5545,7 @@
     }
   },
   {
-    "id": 472,
+    "id": 473,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -5541,7 +5556,7 @@
     }
   },
   {
-    "id": 473,
+    "id": 474,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -5556,7 +5571,7 @@
     }
   },
   {
-    "id": 474,
+    "id": 475,
     "priority": 10000,
     "action": {
       "type": "block"

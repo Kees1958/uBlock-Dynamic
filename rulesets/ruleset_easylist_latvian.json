@@ -8656,6 +8656,20 @@
     }
   },
   {
+    "id": 1095508,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "hintaseuranta.fi"
+      ],
+      "urlFilter": "||claspo.io^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 275958,
     "priority": 10000,
     "action": {
@@ -8923,6 +8937,20 @@
         "sub_frame"
       ],
       "urlFilter": "||hintaseuranta.fi/*/tripsteri_boxes/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 935479,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "resourceTypes": [
+        "xmlhttprequest"
+      ],
+      "urlFilter": "||hintaseuranta.fi/data/deals/banner",
       "isUrlFilterCaseSensitive": false
     }
   },

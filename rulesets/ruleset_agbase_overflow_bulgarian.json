@@ -681,6 +681,7 @@
         "yastatic.net",
         "youtube.com",
         "ytimg.com",
+        "zdassets.com",
         "zencdn.net"
       ],
       "resourceTypes": [
@@ -744,6 +745,40 @@
     },
     "condition": {
       "initiatorDomains": [
+        "kaa.al"
+      ],
+      "resourceTypes": [
+        "sub_frame"
+      ],
+      "urlFilter": "/300x250*.html|",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 35,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "kaa.al"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "/_nuxt/*.js?",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 36,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
         "myradioonline.ro"
       ],
       "urlFilter": "/inside-banner.mini.js",
@@ -751,7 +786,7 @@
     }
   },
   {
-    "id": 35,
+    "id": 37,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -764,7 +799,7 @@
     }
   },
   {
-    "id": 36,
+    "id": 38,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -779,7 +814,18 @@
     }
   },
   {
-    "id": 37,
+    "id": 39,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||cdn.jsdelivr.net/gh/ponk445/ad-blockguard@main/dist/blockguard.min.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 40,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -790,7 +836,7 @@
     }
   },
   {
-    "id": 38,
+    "id": 41,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -801,7 +847,7 @@
     }
   },
   {
-    "id": 39,
+    "id": 42,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -812,7 +858,7 @@
     }
   },
   {
-    "id": 40,
+    "id": 43,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -826,7 +872,7 @@
     }
   },
   {
-    "id": 41,
+    "id": 44,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -837,7 +883,7 @@
     }
   },
   {
-    "id": 42,
+    "id": 45,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -848,7 +894,7 @@
     }
   },
   {
-    "id": 43,
+    "id": 46,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -859,7 +905,7 @@
     }
   },
   {
-    "id": 44,
+    "id": 47,
     "priority": 10003,
     "action": {
       "type": "block"
@@ -875,7 +921,7 @@
     }
   },
   {
-    "id": 45,
+    "id": 48,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -886,7 +932,7 @@
     }
   },
   {
-    "id": 46,
+    "id": 49,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -902,7 +948,7 @@
     }
   },
   {
-    "id": 47,
+    "id": 50,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -913,7 +959,7 @@
     }
   },
   {
-    "id": 48,
+    "id": 51,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -924,7 +970,7 @@
     }
   },
   {
-    "id": 49,
+    "id": 52,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -935,7 +981,19 @@
     }
   },
   {
-    "id": 50,
+    "id": 53,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "domainType": "thirdParty",
+      "urlFilter": "||katalozi.njuskalo.hr/embed/v*/catalogue-widget.js^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 54,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -946,7 +1004,21 @@
     }
   },
   {
-    "id": 51,
+    "id": 55,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "24sata.hr"
+      ],
+      "urlFilter": "||24sata.hr/static/modules/ads/consent.min.mjs",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 56,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -957,7 +1029,7 @@
     }
   },
   {
-    "id": 52,
+    "id": 57,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -971,7 +1043,7 @@
     }
   },
   {
-    "id": 53,
+    "id": 58,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -982,7 +1054,7 @@
     }
   },
   {
-    "id": 54,
+    "id": 59,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -993,7 +1065,7 @@
     }
   },
   {
-    "id": 55,
+    "id": 60,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1004,7 +1076,7 @@
     }
   },
   {
-    "id": 56,
+    "id": 61,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1015,7 +1087,7 @@
     }
   },
   {
-    "id": 57,
+    "id": 62,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1026,7 +1098,7 @@
     }
   },
   {
-    "id": 58,
+    "id": 63,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1037,7 +1109,7 @@
     }
   },
   {
-    "id": 59,
+    "id": 64,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1048,7 +1120,7 @@
     }
   },
   {
-    "id": 60,
+    "id": 65,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1059,7 +1131,7 @@
     }
   },
   {
-    "id": 61,
+    "id": 66,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1070,7 +1142,7 @@
     }
   },
   {
-    "id": 62,
+    "id": 67,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1084,7 +1156,7 @@
     }
   },
   {
-    "id": 63,
+    "id": 68,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1095,7 +1167,7 @@
     }
   },
   {
-    "id": 64,
+    "id": 69,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1106,7 +1178,7 @@
     }
   },
   {
-    "id": 65,
+    "id": 70,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1117,7 +1189,7 @@
     }
   },
   {
-    "id": 66,
+    "id": 71,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1131,7 +1203,7 @@
     }
   },
   {
-    "id": 67,
+    "id": 72,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1142,7 +1214,7 @@
     }
   },
   {
-    "id": 68,
+    "id": 73,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1153,7 +1225,7 @@
     }
   },
   {
-    "id": 69,
+    "id": 74,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1164,7 +1236,7 @@
     }
   },
   {
-    "id": 70,
+    "id": 75,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1175,7 +1247,7 @@
     }
   },
   {
-    "id": 71,
+    "id": 76,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1189,7 +1261,7 @@
     }
   },
   {
-    "id": 72,
+    "id": 77,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1200,7 +1272,7 @@
     }
   },
   {
-    "id": 73,
+    "id": 78,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1211,7 +1283,7 @@
     }
   },
   {
-    "id": 74,
+    "id": 79,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1222,83 +1294,13 @@
     }
   },
   {
-    "id": 75,
+    "id": 80,
     "priority": 10000,
     "action": {
       "type": "block"
     },
     "condition": {
       "urlFilter": "||lexigram.gr/lex/abusers.php",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 77,
-    "priority": 10002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "sportday.gr"
-      ],
-      "urlFilter": "||player.ex.co/config",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 78,
-    "priority": 10002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "sportday.gr"
-      ],
-      "urlFilter": "||player.ex.co/player/",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 79,
-    "priority": 10002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "sportday.gr"
-      ],
-      "urlFilter": "||cdn.ex.co/player/*.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 80,
-    "priority": 10002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "sportday.gr"
-      ],
-      "urlFilter": "||cdn.ex.co/transformations/production/",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 81,
-    "priority": 10002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "sport24.gr"
-      ],
-      "urlFilter": "||player.ex.co/config",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -1310,6 +1312,76 @@
     },
     "condition": {
       "initiatorDomains": [
+        "sportday.gr"
+      ],
+      "urlFilter": "||player.ex.co/config",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 83,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "sportday.gr"
+      ],
+      "urlFilter": "||player.ex.co/player/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 84,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "sportday.gr"
+      ],
+      "urlFilter": "||cdn.ex.co/player/*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 85,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "sportday.gr"
+      ],
+      "urlFilter": "||cdn.ex.co/transformations/production/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 86,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "sport24.gr"
+      ],
+      "urlFilter": "||player.ex.co/config",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 87,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
         "sport24.gr"
       ],
       "urlFilter": "||player.ex.co/player/",
@@ -1317,7 +1389,7 @@
     }
   },
   {
-    "id": 83,
+    "id": 88,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1331,7 +1403,7 @@
     }
   },
   {
-    "id": 84,
+    "id": 89,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1345,7 +1417,7 @@
     }
   },
   {
-    "id": 85,
+    "id": 90,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1356,7 +1428,7 @@
     }
   },
   {
-    "id": 86,
+    "id": 91,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1367,7 +1439,7 @@
     }
   },
   {
-    "id": 87,
+    "id": 92,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1381,7 +1453,7 @@
     }
   },
   {
-    "id": 88,
+    "id": 93,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1392,7 +1464,7 @@
     }
   },
   {
-    "id": 89,
+    "id": 94,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1406,7 +1478,7 @@
     }
   },
   {
-    "id": 90,
+    "id": 95,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1417,7 +1489,7 @@
     }
   },
   {
-    "id": 91,
+    "id": 96,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1431,7 +1503,7 @@
     }
   },
   {
-    "id": 92,
+    "id": 97,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1442,7 +1514,7 @@
     }
   },
   {
-    "id": 93,
+    "id": 98,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1453,7 +1525,7 @@
     }
   },
   {
-    "id": 94,
+    "id": 99,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1464,7 +1536,7 @@
     }
   },
   {
-    "id": 95,
+    "id": 100,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1475,7 +1547,7 @@
     }
   },
   {
-    "id": 96,
+    "id": 101,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1486,7 +1558,7 @@
     }
   },
   {
-    "id": 97,
+    "id": 102,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1497,7 +1569,7 @@
     }
   },
   {
-    "id": 98,
+    "id": 103,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1508,7 +1580,7 @@
     }
   },
   {
-    "id": 99,
+    "id": 104,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1522,7 +1594,7 @@
     }
   },
   {
-    "id": 100,
+    "id": 105,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1536,7 +1608,7 @@
     }
   },
   {
-    "id": 101,
+    "id": 106,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1547,7 +1619,7 @@
     }
   },
   {
-    "id": 102,
+    "id": 107,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1558,7 +1630,7 @@
     }
   },
   {
-    "id": 103,
+    "id": 108,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1569,7 +1641,7 @@
     }
   },
   {
-    "id": 104,
+    "id": 109,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1583,7 +1655,7 @@
     }
   },
   {
-    "id": 105,
+    "id": 110,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1594,7 +1666,7 @@
     }
   },
   {
-    "id": 106,
+    "id": 111,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1605,7 +1677,7 @@
     }
   },
   {
-    "id": 107,
+    "id": 112,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1616,7 +1688,7 @@
     }
   },
   {
-    "id": 108,
+    "id": 113,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1627,7 +1699,7 @@
     }
   },
   {
-    "id": 109,
+    "id": 114,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1641,7 +1713,7 @@
     }
   },
   {
-    "id": 110,
+    "id": 115,
     "priority": 10003,
     "action": {
       "type": "block"
@@ -1655,7 +1727,7 @@
     }
   },
   {
-    "id": 111,
+    "id": 116,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1669,7 +1741,7 @@
     }
   },
   {
-    "id": 112,
+    "id": 117,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1683,7 +1755,7 @@
     }
   },
   {
-    "id": 114,
+    "id": 119,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1697,7 +1769,7 @@
     }
   },
   {
-    "id": 115,
+    "id": 120,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1711,7 +1783,7 @@
     }
   },
   {
-    "id": 116,
+    "id": 121,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1725,7 +1797,7 @@
     }
   },
   {
-    "id": 117,
+    "id": 122,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1737,7 +1809,7 @@
     }
   },
   {
-    "id": 118,
+    "id": 123,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1751,7 +1823,7 @@
     }
   },
   {
-    "id": 119,
+    "id": 124,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1765,7 +1837,7 @@
     }
   },
   {
-    "id": 120,
+    "id": 125,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1779,7 +1851,7 @@
     }
   },
   {
-    "id": 121,
+    "id": 126,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1793,7 +1865,7 @@
     }
   },
   {
-    "id": 122,
+    "id": 127,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1804,7 +1876,7 @@
     }
   },
   {
-    "id": 123,
+    "id": 128,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1815,7 +1887,7 @@
     }
   },
   {
-    "id": 124,
+    "id": 129,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1826,7 +1898,7 @@
     }
   },
   {
-    "id": 125,
+    "id": 130,
     "priority": 10003,
     "action": {
       "type": "block"
@@ -1840,7 +1912,7 @@
     }
   },
   {
-    "id": 126,
+    "id": 131,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1854,7 +1926,7 @@
     }
   },
   {
-    "id": 127,
+    "id": 132,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1868,7 +1940,7 @@
     }
   },
   {
-    "id": 128,
+    "id": 133,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1879,7 +1951,7 @@
     }
   },
   {
-    "id": 129,
+    "id": 134,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1890,7 +1962,7 @@
     }
   },
   {
-    "id": 130,
+    "id": 135,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1904,7 +1976,7 @@
     }
   },
   {
-    "id": 131,
+    "id": 136,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1915,7 +1987,7 @@
     }
   },
   {
-    "id": 132,
+    "id": 137,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1926,7 +1998,7 @@
     }
   },
   {
-    "id": 133,
+    "id": 138,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1940,7 +2012,7 @@
     }
   },
   {
-    "id": 134,
+    "id": 139,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1951,7 +2023,7 @@
     }
   },
   {
-    "id": 135,
+    "id": 140,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1962,7 +2034,7 @@
     }
   },
   {
-    "id": 136,
+    "id": 141,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1973,7 +2045,7 @@
     }
   },
   {
-    "id": 137,
+    "id": 142,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1987,7 +2059,7 @@
     }
   },
   {
-    "id": 138,
+    "id": 143,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1998,7 +2070,7 @@
     }
   },
   {
-    "id": 139,
+    "id": 144,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -2012,7 +2084,7 @@
     }
   },
   {
-    "id": 140,
+    "id": 145,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -2026,7 +2098,7 @@
     }
   },
   {
-    "id": 141,
+    "id": 146,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -2051,7 +2123,7 @@
     }
   },
   {
-    "id": 142,
+    "id": 147,
     "priority": 10000,
     "action": {
       "type": "block"

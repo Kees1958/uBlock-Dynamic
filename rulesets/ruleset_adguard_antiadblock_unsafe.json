@@ -325,6 +325,24 @@
     }
   },
   {
+    "id": 1617026,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "domainType": "thirdParty",
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||ssl.p.jwpcdn.com/player/v/*/googima.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 1837371,
     "priority": 10001,
     "action": {

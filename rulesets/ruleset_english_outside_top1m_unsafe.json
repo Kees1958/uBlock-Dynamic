@@ -733,26 +733,6 @@
     }
   },
   {
-    "id": 1378025,
-    "priority": 10001,
-    "action": {
-      "type": "redirect",
-      "redirect": {
-        "extensionPath": "/web_accessible_resources/noop.js"
-      }
-    },
-    "condition": {
-      "initiatorDomains": [
-        "itscybertech.com"
-      ],
-      "resourceTypes": [
-        "script"
-      ],
-      "urlFilter": "||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
     "id": 411438,
     "priority": 10001,
     "action": {
@@ -1116,7 +1096,7 @@
     }
   },
   {
-    "id": 317604,
+    "id": 303887,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -1134,6 +1114,7 @@
         "benjaminreducecommunity.com",
         "bethshouldercan.com",
         "brittanyaheadnew.com",
+        "brittanytotalunder.com",
         "brittneystandardwestern.com",
         "charlessheimprove.com",
         "charlestoughrace.com",
@@ -1163,7 +1144,6 @@
         "johntryopen.com",
         "jonathansociallike.com",
         "josephseveralconcern.com",
-        "juliaeachsomeone.com",
         "kathleenmemberhistory.com",
         "kellywhatcould.com",
         "kennethofficialitem.com",

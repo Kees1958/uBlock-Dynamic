@@ -233,14 +233,8 @@
     },
     "condition": {
       "initiatorDomains": [
-        "looopings.nl",
-        "notebookcheck.nl",
-        "weerplaza.nl",
-        "wielerrevue.nl",
-        "zeilen.nl"
-      ],
-      "resourceTypes": [
-        "script"
+        "weeronline.nl",
+        "wielerflits.nl"
       ],
       "urlFilter": "||html-load.com^",
       "isUrlFilterCaseSensitive": false
@@ -248,13 +242,17 @@
   },
   {
     "id": 16,
-    "priority": 10000,
+    "priority": 10003,
     "action": {
       "type": "block"
     },
     "condition": {
       "initiatorDomains": [
-        "notebookcheck.nl"
+        "looopings.nl",
+        "notebookcheck.nl",
+        "weerplaza.nl",
+        "wielerrevue.nl",
+        "zeilen.nl"
       ],
       "resourceTypes": [
         "script"
@@ -271,7 +269,10 @@
     },
     "condition": {
       "initiatorDomains": [
-        "tipsenweetjes.nl"
+        "notebookcheck.nl"
+      ],
+      "resourceTypes": [
+        "script"
       ],
       "urlFilter": "||html-load.com^",
       "isUrlFilterCaseSensitive": false
@@ -279,6 +280,20 @@
   },
   {
     "id": 18,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "tipsenweetjes.nl"
+      ],
+      "urlFilter": "||html-load.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 19,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -298,7 +313,7 @@
     }
   },
   {
-    "id": 19,
+    "id": 20,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -312,7 +327,7 @@
     }
   },
   {
-    "id": 20,
+    "id": 21,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -326,7 +341,7 @@
     }
   },
   {
-    "id": 21,
+    "id": 22,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -343,7 +358,7 @@
     }
   },
   {
-    "id": 22,
+    "id": 23,
     "priority": 10003,
     "action": {
       "type": "block"
@@ -357,7 +372,7 @@
     }
   },
   {
-    "id": 23,
+    "id": 24,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -371,7 +386,7 @@
     }
   },
   {
-    "id": 24,
+    "id": 25,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -385,7 +400,7 @@
     }
   },
   {
-    "id": 25,
+    "id": 26,
     "priority": 10000,
     "action": {
       "type": "block"

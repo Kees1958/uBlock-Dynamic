@@ -102,6 +102,7 @@
         "sites": [
           "betten-abc.de",
           "bonappetit.com",
+          "chess.com",
           "de.mammotion.com",
           "deezer.com",
           "healthline.com",
@@ -284,6 +285,14 @@
         ]
       },
       {
+        "name": "disable-newtab-links",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-disable-newtab-links.js",
+        "sites": [
+          "myupload.us",
+          "primevid.click"
+        ]
+      },
+      {
         "name": "google-ima3-dai",
         "file": "rulesets/ruleset_adguard_base-scriptlet-rare-google-ima3-dai.js",
         "sites": [
@@ -305,6 +314,7 @@
           "bing.com",
           "cgmagonline.com",
           "faroutmagazine.co.uk",
+          "filecrypt.click",
           "gizchina.com",
           "microsoftstart.msn.com",
           "msn.com",
@@ -336,6 +346,7 @@
         "sites": [
           "cnn.com",
           "m.youtube.com",
+          "netflix.com",
           "patient.info",
           "tiktok.com",
           "youtube.com"
@@ -347,6 +358,7 @@
         "sites": [
           "facebook.com",
           "facebookwkhpilnemxj7asaniu7vnjjbiltxjqhye3mhbshg7kx5tfyd.onion",
+          "pinterest.com",
           "youtube.com"
         ]
       },
@@ -533,6 +545,7 @@
           "xhtotal.com",
           "xhtree.com",
           "xhvid.com",
+          "xhwebsite.com",
           "xhwebsite2.com",
           "xhwide1.com",
           "xhwide2.com",
@@ -625,6 +638,7 @@
           "xhtotal.com",
           "xhtree.com",
           "xhvid.com",
+          "xhwebsite.com",
           "xhwebsite2.com",
           "xhwide1.com",
           "xhwide2.com",
@@ -639,6 +653,7 @@
         "sites": [
           "analust.com",
           "azmovies.to",
+          "boyfriend.tv",
           "claudelog.com",
           "fibwatch.art",
           "mirchi9.com",
@@ -821,6 +836,7 @@
           "bhadohimusic.in.net",
           "bleachmyeyes.com",
           "bzmh.org",
+          "cum.st",
           "edukaroo.com",
           "emojipedia.org",
           "ernax.pro",
@@ -837,6 +853,13 @@
           "watchapne.biz",
           "watchporn.to",
           "willow.arlen.icu"
+        ]
+      },
+      {
+        "name": "trusted-set-session-storage-item",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-rare-trusted-set-session-storage-item.js",
+        "sites": [
+          "filecrypt.click"
         ]
       },
       {
@@ -919,13 +942,6 @@
         ]
       },
       {
-        "name": "json-prune-fetch-response",
-        "file": "rulesets/ruleset_adguard_base-scriptlet-heavy-json-prune-fetch-response.js",
-        "keys": [
-          "pinterest.*"
-        ]
-      },
-      {
         "name": "json-prune-xhr-response",
         "file": "rulesets/ruleset_adguard_base-scriptlet-heavy-json-prune-xhr-response.js",
         "keys": [
@@ -940,6 +956,17 @@
           "klmanga.*",
           "manga1000.*",
           "netcine.*"
+        ]
+      },
+      {
+        "name": "prevent-xhr",
+        "file": "rulesets/ruleset_adguard_base-scriptlet-heavy-prevent-xhr.js",
+        "keys": [
+          "xhamster13.*",
+          "xhamster16.*",
+          "xhamster17.*",
+          "xhamster18.*",
+          "xhamster3.*"
         ]
       },
       {
@@ -1157,6 +1184,13 @@
         ]
       },
       {
+        "name": "trusted-set-constant",
+        "file": "rulesets/ruleset_adguard_german-scriptlet-rare-trusted-set-constant.js",
+        "sites": [
+          "filstalwelle.de"
+        ]
+      },
+      {
         "name": "trusted-set-local-storage-item",
         "file": "rulesets/ruleset_adguard_german-scriptlet-rare-trusted-set-local-storage-item.js",
         "sites": [
@@ -1314,10 +1348,12 @@
           "receitasoncaseiras.online",
           "sabornutritivo.com",
           "subsbr.net",
+          "subtituladas.com",
           "terra.com.br",
           "vejaideias.com.br",
           "ver-peliculas-online.com",
           "ver-peliculas-online.org",
+          "verpeliculasonline.net",
           "verpeliculasonline.org"
         ]
       },
@@ -1358,6 +1394,13 @@
         "file": "rulesets/ruleset_adguard_spanish-scriptlet-rare-prevent-constructor.js",
         "sites": [
           "nexustc18.com"
+        ]
+      },
+      {
+        "name": "prevent-innerHTML",
+        "file": "rulesets/ruleset_adguard_spanish-scriptlet-rare-prevent-innerHTML.js",
+        "sites": [
+          "enlacito.com"
         ]
       },
       {
@@ -1415,6 +1458,13 @@
         ]
       },
       {
+        "name": "trusted-replace-fetch-response",
+        "file": "rulesets/ruleset_adguard_spanish-scriptlet-rare-trusted-replace-fetch-response.js",
+        "sites": [
+          "minhatela.xyz"
+        ]
+      },
+      {
         "name": "trusted-replace-xhr-response",
         "file": "rulesets/ruleset_adguard_spanish-scriptlet-rare-trusted-replace-xhr-response.js",
         "sites": [
@@ -1446,6 +1496,7 @@
         "sites": [
           "play.mercadolibre.cl",
           "play.mercadolibre.com.ar",
+          "play.mercadolibre.com.mx",
           "play.mercadolivre.com.br",
           "vix.com"
         ]
@@ -1619,6 +1670,7 @@
         "sites": [
           "play.mercadolibre.cl",
           "play.mercadolibre.com.ar",
+          "play.mercadolibre.com.mx",
           "play.mercadolivre.com.br",
           "vix.com"
         ]
@@ -1877,7 +1929,6 @@
         "name": "trusted-set-attr",
         "file": "rulesets/ruleset_adguard_antiadblock-scriptlet-rare-trusted-set-attr.js",
         "sites": [
-          "decrypt.day",
           "superpsx.com",
           "tempmail.ninja"
         ]
@@ -1886,14 +1937,9 @@
         "name": "trusted-set-constant",
         "file": "rulesets/ruleset_adguard_antiadblock-scriptlet-rare-trusted-set-constant.js",
         "sites": [
-          "aii.sh",
           "choralia.net",
-          "clksz.com",
-          "fcportables.com",
           "jsfiddle.net",
-          "lnbzi.com",
           "royalroad.com",
-          "srnky.com",
           "startpage.com"
         ]
       },
@@ -2042,6 +2088,13 @@
         ]
       },
       {
+        "name": "set-session-storage-item",
+        "file": "rulesets/ruleset_english_outside_top1m-scriptlet-rare-set-session-storage-item.js",
+        "sites": [
+          "way2movies.vip"
+        ]
+      },
+      {
         "name": "spoof-css",
         "file": "rulesets/ruleset_english_outside_top1m-scriptlet-rare-spoof-css.js",
         "sites": [
@@ -2068,10 +2121,19 @@
         ]
       },
       {
+        "name": "trusted-json-set",
+        "file": "rulesets/ruleset_english_outside_top1m-scriptlet-rare-trusted-json-set.js",
+        "sites": [
+          "seen.st"
+        ]
+      },
+      {
         "name": "trusted-replace-fetch-response",
         "file": "rulesets/ruleset_english_outside_top1m-scriptlet-rare-trusted-replace-fetch-response.js",
         "sites": [
-          "vidhigh-play.com"
+          "vidhigh-embed.com",
+          "vidhigh-play.com",
+          "vidhigh-player.com"
         ]
       },
       {
@@ -2095,9 +2157,7 @@
         "name": "trusted-set-constant",
         "file": "rulesets/ruleset_english_outside_top1m-scriptlet-rare-trusted-set-constant.js",
         "sites": [
-          "fast-down.com",
-          "idlixku.com",
-          "linegee.net"
+          "idlixku.com"
         ]
       },
       {

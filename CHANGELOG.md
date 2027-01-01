@@ -4,6 +4,11 @@ Short, per-release summary of what changed — no implementation detail.
 Lives in the project's docs (since 10.1.4 it is no longer shipped inside the
 extension). The full technical account is CHANGELOG_HISTORY.md.
 
+## Next version
+- **All filter lists refreshed** (full update, 1 January 2027).
+- **Tracker data refreshed:** DuckDuckGo Tracker Radar, Disconnect and Ghostery, used by the DNR tracking filter window.
+- **AdGuard's scriptlet library updated to 3.0.2.** Only its Google Publisher Tag stand-in changed.
+
 ## 11.5.0
 - **Icons in the popup.** Element, Clicker, Blocked, Fingerprint and Settings are five icons at the bottom of the popup now.
 - **Every tool for everyone.** The "I am an advanced user" option is gone. The popup and the right-click menu always show all

@@ -57,6 +57,11 @@ trusted setter rule(s) could run as a safe twin`. Report only — the rule stays
 
 **Act when** that warning appears: widen the twin mapping (`TWIN_VALUE_RE`) for those values.
 
+## Next version — @adguard/scriptlets 3.0.0 → 3.0.2 (filter update 2027-01-01)
+
+Compared function by function (`dist/scriptlets.corelibs.json` of both npm tarballs): 114 scriptlets in both, no new or removed
+names, one changed: `googletagservices-gpt`. No other scriptlet differs, so nothing to decide. M1 and M2 stay as they are.
+
 ## 11.3.11 — @adguard/scriptlets 2.6.0 → 3.0.0 (owner's request 2026-12-11, filter update)
 
 **Scope.** The 2026-12-11 build; @adguard/scriptlets 3.0.0 (released 2026-12-10) against 2.6.0, function by function

@@ -61,7 +61,7 @@
     }
   },
   {
-    "id": 74,
+    "id": 75,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -79,7 +79,7 @@
     }
   },
   {
-    "id": 86,
+    "id": 87,
     "priority": 10001,
     "action": {
       "type": "redirect",

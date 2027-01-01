@@ -606,6 +606,7 @@
         "yastatic.net",
         "youtube.com",
         "ytimg.com",
+        "zdassets.com",
         "zencdn.net"
       ],
       "resourceTypes": [
@@ -890,6 +891,17 @@
   },
   {
     "id": 51,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||services.api.no/api/mnemonic/v*/render/?url=*scripts.contimo.app*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 52,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -903,27 +915,13 @@
     }
   },
   {
-    "id": 52,
+    "id": 53,
     "priority": 10000,
     "action": {
       "type": "block"
     },
     "condition": {
       "urlFilter": "||vg.no/vgc/cdn/vgno/assets/feature/_astro/gifthelperpymframe.",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 53,
-    "priority": 10002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "vegetarbloggen.no"
-      ],
-      "urlFilter": "||googletagservices.com/tag/js/gpt.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -937,12 +935,26 @@
       "initiatorDomains": [
         "vegetarbloggen.no"
       ],
-      "urlFilter": "||securepubads.g.doubleclick.net/gpt/pubads_impl_*.js",
+      "urlFilter": "||googletagservices.com/tag/js/gpt.js",
       "isUrlFilterCaseSensitive": false
     }
   },
   {
     "id": 55,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "vegetarbloggen.no"
+      ],
+      "urlFilter": "||securepubads.g.doubleclick.net/gpt/pubads_impl_*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 56,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -956,7 +968,7 @@
     }
   },
   {
-    "id": 56,
+    "id": 57,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -970,7 +982,7 @@
     }
   },
   {
-    "id": 57,
+    "id": 58,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -984,7 +996,7 @@
     }
   },
   {
-    "id": 58,
+    "id": 59,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -995,7 +1007,7 @@
     }
   },
   {
-    "id": 59,
+    "id": 60,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1006,7 +1018,7 @@
     }
   },
   {
-    "id": 60,
+    "id": 61,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1020,7 +1032,7 @@
     }
   },
   {
-    "id": 61,
+    "id": 62,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1031,27 +1043,13 @@
     }
   },
   {
-    "id": 62,
+    "id": 63,
     "priority": 10000,
     "action": {
       "type": "block"
     },
     "condition": {
       "urlFilter": "||nakenprat.com/adlast*.php^",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 63,
-    "priority": 10002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "e24.no"
-      ],
-      "urlFilter": "||advert.vg.no/1v*.js?v=",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -1065,7 +1063,7 @@
       "initiatorDomains": [
         "e24.no"
       ],
-      "urlFilter": "||advertisement.vg.no/1v*.js?v=",
+      "urlFilter": "||advert.vg.no/1v*.js?v=",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -1076,8 +1074,10 @@
       "type": "allow"
     },
     "condition": {
-      "domainType": "firstParty",
-      "urlFilter": "||advert.vg.no/1v*.js?v=",
+      "initiatorDomains": [
+        "e24.no"
+      ],
+      "urlFilter": "||advertisement.vg.no/1v*.js?v=",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -1089,12 +1089,24 @@
     },
     "condition": {
       "domainType": "firstParty",
-      "urlFilter": "||advertisement.vg.no/1v*.js?v=",
+      "urlFilter": "||advert.vg.no/1v*.js?v=",
       "isUrlFilterCaseSensitive": false
     }
   },
   {
     "id": 67,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "domainType": "firstParty",
+      "urlFilter": "||advertisement.vg.no/1v*.js?v=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 68,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1108,7 +1120,7 @@
     }
   },
   {
-    "id": 68,
+    "id": 69,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1122,7 +1134,7 @@
     }
   },
   {
-    "id": 69,
+    "id": 70,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1136,7 +1148,7 @@
     }
   },
   {
-    "id": 70,
+    "id": 71,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1150,7 +1162,7 @@
     }
   },
   {
-    "id": 71,
+    "id": 72,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1164,7 +1176,7 @@
     }
   },
   {
-    "id": 72,
+    "id": 73,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1178,7 +1190,7 @@
     }
   },
   {
-    "id": 73,
+    "id": 74,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1192,7 +1204,7 @@
     }
   },
   {
-    "id": 75,
+    "id": 76,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1203,7 +1215,7 @@
     }
   },
   {
-    "id": 76,
+    "id": 77,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1214,7 +1226,7 @@
     }
   },
   {
-    "id": 77,
+    "id": 78,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1225,7 +1237,7 @@
     }
   },
   {
-    "id": 78,
+    "id": 79,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1239,7 +1251,7 @@
     }
   },
   {
-    "id": 79,
+    "id": 80,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1253,7 +1265,7 @@
     }
   },
   {
-    "id": 80,
+    "id": 81,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1267,7 +1279,7 @@
     }
   },
   {
-    "id": 81,
+    "id": 82,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1281,7 +1293,7 @@
     }
   },
   {
-    "id": 82,
+    "id": 83,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1292,7 +1304,7 @@
     }
   },
   {
-    "id": 83,
+    "id": 84,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1303,7 +1315,7 @@
     }
   },
   {
-    "id": 84,
+    "id": 85,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1317,7 +1329,7 @@
     }
   },
   {
-    "id": 85,
+    "id": 86,
     "priority": 10003,
     "action": {
       "type": "block"
@@ -1331,7 +1343,7 @@
     }
   },
   {
-    "id": 87,
+    "id": 88,
     "priority": 10002,
     "action": {
       "type": "allow"
@@ -1345,7 +1357,7 @@
     }
   },
   {
-    "id": 88,
+    "id": 89,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1356,7 +1368,7 @@
     }
   },
   {
-    "id": 89,
+    "id": 90,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -1368,7 +1380,7 @@
     }
   },
   {
-    "id": 90,
+    "id": 91,
     "priority": 10000,
     "action": {
       "type": "block"

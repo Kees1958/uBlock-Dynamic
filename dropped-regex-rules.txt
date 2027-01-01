@@ -1,5 +1,5 @@
-Regex (regexFilter) rules — 2026-12-11
-Shipped: 223 in 22 ruleset(s): ruleset_adguard_base 121, ruleset_adguard_base_unsafe 1, ruleset_agbase_overflow_german 2, ruleset_agbase_overflow_polish 1, ruleset_agbase_overflow_czech_slovak 1, ruleset_agbase_overflow_bulgarian 1, ruleset_agbase_overflow_nordic 3, ruleset_agbase_overflow_other 1, ruleset_adguard_german 8, ruleset_adguard_french 2, ruleset_adguard_spanish 7, ruleset_easylist_italian 2, ruleset_easylist_polish 21, ruleset_easylist_portuguese 3, ruleset_easylist_latvian 3, ruleset_hungarian 1, ruleset_easylist_nordic 7, ruleset_easylist_bulgarian 7, ruleset_adguard_antiadblock 17, ruleset_english_outside_top1m 8, ruleset_english_outside_top1m_unsafe 1, ruleset_antiadmiral 5.
+Regex (regexFilter) rules — 2027-01-01
+Shipped: 233 in 22 ruleset(s): ruleset_adguard_base 125, ruleset_adguard_base_unsafe 1, ruleset_agbase_overflow_german 2, ruleset_agbase_overflow_polish 1, ruleset_agbase_overflow_czech_slovak 1, ruleset_agbase_overflow_bulgarian 1, ruleset_agbase_overflow_nordic 3, ruleset_agbase_overflow_other 1, ruleset_adguard_german 9, ruleset_adguard_french 2, ruleset_adguard_spanish 7, ruleset_easylist_italian 2, ruleset_easylist_polish 21, ruleset_easylist_portuguese 3, ruleset_easylist_latvian 3, ruleset_hungarian 1, ruleset_easylist_nordic 7, ruleset_easylist_bulgarian 7, ruleset_adguard_antiadblock 19, ruleset_english_outside_top1m 9, ruleset_english_outside_top1m_unsafe 1, ruleset_antiadmiral 7.
 Dropped: 78.
 
 [ruleset_annoyances] Chrome: memoryLimitExceeded
@@ -57,7 +57,7 @@ Dropped: 78.
 [ruleset_adguard_base] Chrome: memoryLimitExceeded (case-sensitive)
     /^https?:\/\/[0-9a-z]*\.?[-0-9a-z]{3,}\.[a-z]{2,11}\.?[a-z]{0,7}\/(?:[0-9a-z]{6,10}\/)?\/?(?:article\d{4}\.doc)?\?(?:cid=[0-9a-z]+&)?[ou]=[0-9a-z]{7}(?:&t=\d+)?&[ou]=[0-9a-z]{7}/
 [ruleset_adguard_base] Chrome: memoryLimitExceeded (case-sensitive)
-    /^https:\/\/[0-9a-z-]{4,}\.(?:com|org)\/\d{1,2}\/[0-9a-f]{32}$/
+    /^https:\/\/[0-9a-z-]{4,}\.(?:com|org)\/\d{1,2}\/[0-9a-f]{32}(?:\?[a-z]+=\d+)?$/
 [ruleset_adguard_base] Chrome: syntaxError (case-sensitive)
     /^https:\/\/[-a-z]{8,}\.com\/[f-j](?=[a-z]*[0-9A-Z_-])[0-9A-Z_a-z-]{3,}\/[0-9A-Za-z][-\/0-9A-Z_a-z]{115,132}$/
 [ruleset_adguard_base] Chrome: memoryLimitExceeded

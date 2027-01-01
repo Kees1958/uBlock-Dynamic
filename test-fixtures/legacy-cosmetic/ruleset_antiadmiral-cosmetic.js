@@ -61,5 +61,6 @@ a[href^="https://urlr.me/"]`,'dailydot.com':`.article-ad__top:style(min-height:0
 div#scomponentAdDiv_0_0_28_0_0_0_2_0`,'prydwen.gg':`div.custom-banner-header`,'sanfoundry.com':`.sf-desktop-ads`,'sporcle.com':`.unit-container.box:has(.new-temp-unit),
 div.row-unit-container.row:has(.new-temp-unit)`,'superherohype.com':`a.wp-block-button__link:is([href^="https://amzn.to/"], [href^="https://www.amazon.com/"])`,'thegatewaypundit.com':`.hide-for-admiral`,'usatoday.com':`.gnt_x_w,
 body > div.gnt_n_w_w:style(margin-bottom: 0 !important;)`,'walterfootball.com':`#block-7:has(#desktop_rail_1),
-.header-layout-banner-two`,'wordfinderx.com':`.svelte-w32ki7.mt-6:has(.ad-slot),
+.header-layout-banner-two`,'wcyb.com':`[class^="DisplayAd_"],
+div[class^="StoryPage_taboolaDeeperDive"]`,'wordfinderx.com':`.svelte-w32ki7.mt-6:has(.ad-slot),
 section.svelte-w32ki7.mb-6:has(.ad-slot)`});const h=location.hostname;let p=h;for(;;){const c=m[p];if(c){try{const s=new CSSStyleSheet();s.replaceSync(c+"{display:none!important}");document.adoptedStyleSheets=[...document.adoptedStyleSheets,s]}catch(e){}}const i=p.indexOf(".");if(i<0||!p.slice(i+1).includes("."))break;p=p.slice(i+1)}})();

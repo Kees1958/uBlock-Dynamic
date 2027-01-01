@@ -332,7 +332,7 @@
     }
   },
   {
-    "id": 1141482,
+    "id": 120944,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -470,6 +470,7 @@
         "yastatic.net",
         "youtube.com",
         "ytimg.com",
+        "zdassets.com",
         "zencdn.net"
       ],
       "resourceTypes": [
@@ -880,7 +881,7 @@
     }
   },
   {
-    "id": 1190858,
+    "id": 1592215,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -893,7 +894,41 @@
       "resourceTypes": [
         "script"
       ],
-      "regexFilter": "^https:\\/\\/[a-z0-9][a-z0-9][a-z0-9][a-z0-9][a-z0-9]\\.[a-z]+\\.[a-z]+\\/.+\\.js",
+      "regexFilter": "\\.com\\/[a-z0-9]+\\/",
+      "isUrlFilterCaseSensitive": true
+    }
+  },
+  {
+    "id": 1014963,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "domainType": "firstParty",
+      "initiatorDomains": [
+        "filecatchers.com"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "regexFilter": "^https:\\/\\/[a-z0-9][a-z0-9][a-z0-9][a-z0-9][a-z0-9]+\\.[a-z]+\\.[a-z]+\\/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1848616,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "fast-down.com",
+        "filecatchers.com",
+        "linegee.net"
+      ],
+      "urlFilter": "||gstatic.com^",
       "isUrlFilterCaseSensitive": false
     }
   },

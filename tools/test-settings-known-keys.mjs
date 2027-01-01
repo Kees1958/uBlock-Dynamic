@@ -86,7 +86,9 @@ async function main() {
     // (10.7.12) The settings handlers moved from background.js to js/workflow/settings-routes.js — this check reads them there.
     const bg = fs.readFileSync(path.join(ROOT, 'js/workflow/settings-routes.js'), 'utf8');
     const importFn = bg.slice(bg.indexOf('async function handleImportAllSettings'), bg.indexOf('async function handleResetAllSettings'));
-    check('restore merges securityConfig through pickKnownKeys', /Object\.assign\(securityConfig,\s*pickKnownKeys\(securityConfig,\s*payload\.securityConfig\)\)/.test(importFn));
+    // (11.5.0) Two statements since the kept "advanced user" answer: filter first, then merge ONLY the filtered copy.
+    check('restore filters securityConfig through pickKnownKeys', /const restored = pickKnownKeys\(securityConfig,\s*payload\.securityConfig\);/.test(importFn));
+    check('restore merges only the filtered copy', /Object\.assign\(securityConfig,\s*restored\);/.test(importFn) && !/Object\.assign\(securityConfig,\s*payload/.test(importFn));
     check('restore no longer touches the removed securityAllowlist', !/securityAllowlist\s*[,)=]|saveSecurityAllowlist/.test(importFn.replace(/\/\/.*$/gm, '')));
 
     console.log(failures === 0 ? '\nPASS' : `\n${failures} assertion(s) failed.`);

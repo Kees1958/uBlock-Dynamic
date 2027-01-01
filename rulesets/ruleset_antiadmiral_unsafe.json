@@ -137,5 +137,30 @@
       "urlFilter": "||web-kit.io^",
       "isUrlFilterCaseSensitive": false
     }
+  },
+  {
+    "id": 1023644,
+    "priority": 10000,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "a"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "||tetra-cube.com/app-",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ],
+      "isUrlFilterCaseSensitive": false
+    }
   }
 ]

@@ -1,6 +1,6 @@
 [
   {
-    "id": 38,
+    "id": 39,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -17,7 +17,7 @@
     }
   },
   {
-    "id": 89,
+    "id": 90,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -37,7 +37,7 @@
     }
   },
   {
-    "id": 97,
+    "id": 98,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -57,7 +57,7 @@
     }
   },
   {
-    "id": 99,
+    "id": 100,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -78,7 +78,7 @@
     }
   },
   {
-    "id": 102,
+    "id": 103,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -98,7 +98,7 @@
     }
   },
   {
-    "id": 110,
+    "id": 111,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -118,7 +118,7 @@
     }
   },
   {
-    "id": 119,
+    "id": 120,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -150,7 +150,7 @@
     }
   },
   {
-    "id": 123,
+    "id": 124,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -170,7 +170,7 @@
     }
   },
   {
-    "id": 144,
+    "id": 145,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -190,7 +190,7 @@
     }
   },
   {
-    "id": 149,
+    "id": 150,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -210,7 +210,7 @@
     }
   },
   {
-    "id": 150,
+    "id": 151,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -230,7 +230,7 @@
     }
   },
   {
-    "id": 228,
+    "id": 229,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -256,7 +256,7 @@
     }
   },
   {
-    "id": 229,
+    "id": 230,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -276,7 +276,7 @@
     }
   },
   {
-    "id": 234,
+    "id": 235,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -296,7 +296,7 @@
     }
   },
   {
-    "id": 268,
+    "id": 269,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -316,7 +316,7 @@
     }
   },
   {
-    "id": 269,
+    "id": 270,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -336,7 +336,7 @@
     }
   },
   {
-    "id": 271,
+    "id": 272,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -356,7 +356,7 @@
     }
   },
   {
-    "id": 279,
+    "id": 280,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -370,7 +370,7 @@
     }
   },
   {
-    "id": 280,
+    "id": 281,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -390,7 +390,7 @@
     }
   },
   {
-    "id": 292,
+    "id": 293,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -421,7 +421,7 @@
     }
   },
   {
-    "id": 327,
+    "id": 328,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -450,7 +450,7 @@
     }
   },
   {
-    "id": 328,
+    "id": 329,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -470,7 +470,7 @@
     }
   },
   {
-    "id": 329,
+    "id": 330,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -486,37 +486,6 @@
         "script"
       ],
       "urlFilter": "||googletagmanager.com/gtm.js?id=",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 330,
-    "priority": 10001,
-    "action": {
-      "type": "redirect",
-      "redirect": {
-        "extensionPath": "/web_accessible_resources/noop.js"
-      }
-    },
-    "condition": {
-      "initiatorDomains": [
-        "abczdrowie.pl",
-        "autocentrum.pl",
-        "autokult.pl",
-        "fotoblogia.pl",
-        "gadzetomania.pl",
-        "komorkomania.pl",
-        "money.pl",
-        "o2.pl",
-        "parenting.pl",
-        "pudelek.pl",
-        "videostar.pl",
-        "wp.pl"
-      ],
-      "resourceTypes": [
-        "script"
-      ],
-      "urlFilter": "||hit.gemius.pl/xgemius.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -547,7 +516,7 @@
       "resourceTypes": [
         "script"
       ],
-      "urlFilter": "||static.criteo.net/js/",
+      "urlFilter": "||hit.gemius.pl/xgemius.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -578,12 +547,43 @@
       "resourceTypes": [
         "script"
       ],
-      "urlFilter": "||connect.facebook.net/*/fbevents.js",
+      "urlFilter": "||static.criteo.net/js/",
       "isUrlFilterCaseSensitive": false
     }
   },
   {
     "id": 333,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "abczdrowie.pl",
+        "autocentrum.pl",
+        "autokult.pl",
+        "fotoblogia.pl",
+        "gadzetomania.pl",
+        "komorkomania.pl",
+        "money.pl",
+        "o2.pl",
+        "parenting.pl",
+        "pudelek.pl",
+        "videostar.pl",
+        "wp.pl"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||connect.facebook.net/*/fbevents.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 334,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -616,7 +616,7 @@
     }
   },
   {
-    "id": 339,
+    "id": 340,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -636,7 +636,7 @@
     }
   },
   {
-    "id": 340,
+    "id": 341,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -656,7 +656,7 @@
     }
   },
   {
-    "id": 341,
+    "id": 342,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -672,29 +672,6 @@
         "script"
       ],
       "urlFilter": "||lib.wtg-ads.com/publisher/legia.net/standard.publisher.config.min.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 393,
-    "priority": 10001,
-    "action": {
-      "type": "redirect",
-      "redirect": {
-        "extensionPath": "/web_accessible_resources/noop.js"
-      }
-    },
-    "condition": {
-      "initiatorDomains": [
-        "swipeto.pl",
-        "tvp.info",
-        "tvp.pl",
-        "tvpparlament.pl"
-      ],
-      "resourceTypes": [
-        "xmlhttprequest"
-      ],
-      "urlFilter": "||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -715,10 +692,9 @@
         "tvpparlament.pl"
       ],
       "resourceTypes": [
-        "script",
         "xmlhttprequest"
       ],
-      "urlFilter": "||hit.gemius.pl/gplayer.js",
+      "urlFilter": "||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -742,12 +718,36 @@
         "script",
         "xmlhttprequest"
       ],
+      "urlFilter": "||hit.gemius.pl/gplayer.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 396,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "swipeto.pl",
+        "tvp.info",
+        "tvp.pl",
+        "tvpparlament.pl"
+      ],
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest"
+      ],
       "urlFilter": "||hit.gemius.pl/gstream.js",
       "isUrlFilterCaseSensitive": false
     }
   },
   {
-    "id": 406,
+    "id": 407,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -768,7 +768,7 @@
     }
   },
   {
-    "id": 410,
+    "id": 411,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -792,7 +792,7 @@
     }
   },
   {
-    "id": 411,
+    "id": 412,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -826,7 +826,7 @@
     }
   },
   {
-    "id": 412,
+    "id": 413,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -843,7 +843,7 @@
     }
   },
   {
-    "id": 414,
+    "id": 415,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -863,7 +863,7 @@
     }
   },
   {
-    "id": 419,
+    "id": 420,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -883,7 +883,7 @@
     }
   },
   {
-    "id": 431,
+    "id": 432,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -903,7 +903,7 @@
     }
   },
   {
-    "id": 432,
+    "id": 433,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -923,7 +923,7 @@
     }
   },
   {
-    "id": 433,
+    "id": 434,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -943,7 +943,7 @@
     }
   },
   {
-    "id": 438,
+    "id": 439,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -963,7 +963,7 @@
     }
   },
   {
-    "id": 442,
+    "id": 443,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -980,7 +980,7 @@
     }
   },
   {
-    "id": 454,
+    "id": 455,
     "priority": 10001,
     "action": {
       "type": "redirect",
@@ -1000,7 +1000,7 @@
     }
   },
   {
-    "id": 460,
+    "id": 461,
     "priority": 10003,
     "action": {
       "type": "redirect",
@@ -1022,7 +1022,7 @@
     }
   },
   {
-    "id": 461,
+    "id": 462,
     "priority": 10003,
     "action": {
       "type": "redirect",

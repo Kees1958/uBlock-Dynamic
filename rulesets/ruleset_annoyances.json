@@ -212,17 +212,6 @@
     }
   },
   {
-    "id": 196986,
-    "priority": 10000,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||4wank.net/bump/",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
     "id": 10936,
     "priority": 10000,
     "action": {
@@ -520,17 +509,6 @@
     },
     "condition": {
       "urlFilter": "||api-esp.piano.io/publisher/unattended/",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 255191,
-    "priority": 10000,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||api.adultdeepfakes.cam/banners",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -843,17 +821,6 @@
     },
     "condition": {
       "urlFilter": "||bilder.augsburger-allgemeine.de/img/incoming/*/mobilportal-promo-smartphone-portrait-*x*px.png",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 332805,
-    "priority": 10000,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||bionestraff.pro/300x250.php",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -1565,6 +1532,21 @@
     }
   },
   {
+    "id": 292170,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "domainType": "thirdParty",
+      "resourceTypes": [
+        "sub_frame"
+      ],
+      "urlFilter": "||content.spmediacdn.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 971051,
     "priority": 10000,
     "action": {
@@ -2056,6 +2038,17 @@
     }
   },
   {
+    "id": 892074,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||embed.handelsblatt.com/api/embed?url=*3fnewsletter",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 697678,
     "priority": 10000,
     "action": {
@@ -2119,17 +2112,6 @@
     },
     "condition": {
       "urlFilter": "||empflix.com/mew.php",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 1435500,
-    "priority": 10000,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||enporn.org/system/theme/anyporn/js/popcode.min.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -2273,17 +2255,6 @@
     }
   },
   {
-    "id": 1135459,
-    "priority": 10000,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||exgirl.net/wp-content/themes/retrotube/assets/img/banners/",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
     "id": 451304,
     "priority": 10000,
     "action": {
@@ -2357,6 +2328,39 @@
     },
     "condition": {
       "urlFilter": "||fapclub.sex/js/hr.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1917112,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||fapfolder.club/includes/ajax/ads/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 818761,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||fapfolder.club/includes/ajax/users/vast_fetch.php",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 241738,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||fapnado.com/ads/",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -3054,17 +3058,6 @@
     }
   },
   {
-    "id": 1177464,
-    "priority": 10000,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||haes.tech/js/script_",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
     "id": 67571,
     "priority": 10000,
     "action": {
@@ -3410,6 +3403,17 @@
     }
   },
   {
+    "id": 547830,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||homeporn.cc/b4b8.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 1228067,
     "priority": 10000,
     "action": {
@@ -3729,6 +3733,17 @@
     },
     "condition": {
       "urlFilter": "||internshala.com/static/js/subscribe/popup.*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1123966,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||interplay.pl/content/plugins/popup-builder/public/js/popup.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -4393,17 +4408,6 @@
     }
   },
   {
-    "id": 857504,
-    "priority": 10000,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||marawaresearch.com/js/wosevu.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
     "id": 1128597,
     "priority": 10000,
     "action": {
@@ -4821,13 +4825,14 @@
     }
   },
   {
-    "id": 1255693,
+    "id": 130220,
     "priority": 10000,
     "action": {
       "type": "block"
     },
     "condition": {
       "initiatorDomains": [
+        "8bitdigi.com",
         "benguturk.com",
         "bianet.org",
         "fpsjp.net",
@@ -5011,17 +5016,6 @@
     },
     "condition": {
       "urlFilter": "||nylonsbeauty.com/med/",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 229315,
-    "priority": 10000,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||nylonsporno.com/ed/",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -5554,17 +5548,6 @@
     },
     "condition": {
       "urlFilter": "||pornktube.tv/js/kt.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 957863,
-    "priority": 10000,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||pornmix.org/cs/",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -6291,17 +6274,6 @@
     }
   },
   {
-    "id": 265219,
-    "priority": 10000,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||schoolasiagirls.net/ban/",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
     "id": 1641158,
     "priority": 10000,
     "action": {
@@ -6548,6 +6520,17 @@
     }
   },
   {
+    "id": 306692,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||sexvid.xxx/orca/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 356496,
     "priority": 10000,
     "action": {
@@ -6693,6 +6676,20 @@
     },
     "condition": {
       "urlFilter": "||starwank.com/api/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1376985,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "snusblast.co.uk"
+      ],
+      "urlFilter": "||static-forms.klaviyo.com^",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -8626,7 +8623,7 @@
     }
   },
   {
-    "id": 1505789,
+    "id": 1921638,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -8644,8 +8641,8 @@
         "abcnewspro.com",
         "achilles-ena.com",
         "ad.xxam.org",
-        "adf.uhn.cx",
         "adrotic.girlonthenet.com",
+        "adsg.everydayporn.com",
         "affiliates.goodvibes.com",
         "alaska.xhamster.com",
         "alaska.xhamster.desi",
@@ -8658,6 +8655,7 @@
         "ar.lesbianbliss.com",
         "ar.thepornstar.com",
         "ar.transhero.com",
+        "ar.trashreality.com",
         "as.hobby.porn",
         "asg.faperoni.com",
         "b8ms7gkwq7g.crocotube.com",
@@ -8699,6 +8697,8 @@
         "fontmenice.com",
         "forms.sonos.com",
         "fuwn782kk.alphaporno.com",
+        "gif.7mmtv.sx",
+        "gif.7tv066.com",
         "go.celebjihad.live",
         "go.pornav.net",
         "go.redgifs.com",
@@ -8741,6 +8741,7 @@
         "news.vuer.net",
         "newscaffe.net",
         "newsmagic.net",
+        "nf.cybar.xyz",
         "notifpush.com",
         "notify.premium-news.me",
         "notify.rocks",
@@ -8755,7 +8756,6 @@
         "port7.xhamster.desi",
         "port7.xhamster2.com",
         "port7.xhamster3.com",
-        "powe.asian-xxx-videos.com",
         "praght.tech",
         "pro-news.net",
         "pro-web.net",
@@ -8800,7 +8800,6 @@
         "speraspace.com",
         "static.javxxx.me",
         "sticky.news",
-        "support.streamjav.top",
         "swaptrap.live",
         "tel1mekar.com",
         "today.vuer.net",
@@ -8839,6 +8838,7 @@
         "collector.auth.xhamster19.com",
         "collector.xhamster.com",
         "collector.xhamster19.com",
+        "creative.xhamsterlive.com",
         "fido.xhamster.com",
         "go.stripchat.beeg.com",
         "go.xhamsterlive.com",
@@ -8857,6 +8857,7 @@
         "orderana6944.spankbang.com",
         "orderana7195.spankbang.com",
         "orderana7815.spankbang.com",
+        "orderana8308.spankbang.com",
         "orderana9927.spankbang.com",
         "rtb-3.xgroovy.com",
         "rtb-4.xgroovy.com",
@@ -8867,7 +8868,7 @@
     }
   },
   {
-    "id": 497679,
+    "id": 1396052,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -9013,6 +9014,7 @@
         "push.knd.ro",
         "push.webandname.com",
         "push.world",
+        "push.yayim.org",
         "push4site.com",
         "pushalert.co",
         "pushassist.com",

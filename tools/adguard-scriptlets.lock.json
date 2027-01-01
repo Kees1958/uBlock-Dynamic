@@ -1,6 +1,6 @@
 {
-  "version": "3.0.0",
-  "integrity": "sha512-eKLROqQArDS/xBR6FdN1A4d2tioSovf/jOzNHga/XVlxbGUWCrHwBnpa8NVEqyeDXzOOswu4/hXQY6BmdXVvUg==",
+  "version": "3.0.2",
+  "integrity": "sha512-pr3eY5iynvTbyioiKj7W+Tiavjsz1ew1axm7cN5lsPEfbH9IaLp4LpuQ0Icw4TMRd43vsPmdijpTM8ZAsPAW2A==",
   "scriptletNames": [
     "abort-current-inline-script",
     "abort-on-property-read",

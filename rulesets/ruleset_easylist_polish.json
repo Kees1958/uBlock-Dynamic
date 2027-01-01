@@ -2098,6 +2098,20 @@
     }
   },
   {
+    "id": 91291,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "resourceTypes": [
+        "image"
+      ],
+      "urlFilter": "||cdn.slots.baxter.olx.org^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 1362957,
     "priority": 10000,
     "action": {
@@ -12246,7 +12260,7 @@
     }
   },
   {
-    "id": 71168,
+    "id": 21615,
     "priority": 10000,
     "action": {
       "type": "block"
@@ -12332,6 +12346,10 @@
         "lovingflag.com",
         "curiousbirch.mobi",
         "parrotforest.biz",
+        "pixel-router.gazeta.pl",
+        "gtm.mediaexpert.pl",
+        "gtm.tezenis.com",
+        "sgtm.ikea.com",
         "aranzujemy.co.pl",
         "fkref.com",
         "raupsica.net",

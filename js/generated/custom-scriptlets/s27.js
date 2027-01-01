@@ -1,4 +1,4 @@
-/*! AdGuard Scriptlets 3.0.0 (https://github.com/AdguardTeam/Scriptlets) by the AdGuard team (AdguardTeam), GPL-3.0. Bundled unchanged by uBlock-Stripped-Dynamic; see THIRD_PARTY_LICENSES.md. */
+/*! AdGuard Scriptlets 3.0.2 (https://github.com/AdguardTeam/Scriptlets) by the AdGuard team (AdguardTeam), GPL-3.0. Bundled unchanged by uBlock-Stripped-Dynamic; see THIRD_PARTY_LICENSES.md. */
 (function(){
     var a = self.__uboCustomScriptletArgs;
     delete self.__uboCustomScriptletArgs;

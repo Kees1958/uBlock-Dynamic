@@ -9,13 +9,13 @@
     "id": "ruleset_annoyances",
     "specificDataFile": "rulesets/ruleset_annoyances-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_annoyances-cosmetic-loader.js",
-    "v": "zn4z6l"
+    "v": "9wirv8"
   },
   {
     "id": "ruleset_adguard_base",
     "specificDataFile": "rulesets/ruleset_adguard_base-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_adguard_base-cosmetic-loader.js",
-    "v": "glp2bh"
+    "v": "1na7dvu"
   },
   {
     "id": "ruleset_agbase_overflow_dutch",
@@ -27,25 +27,25 @@
     "id": "ruleset_agbase_overflow_german",
     "specificDataFile": "rulesets/ruleset_agbase_overflow_german-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_agbase_overflow_german-cosmetic-loader.js",
-    "v": "c6uk23"
+    "v": "12afesi"
   },
   {
     "id": "ruleset_agbase_overflow_french",
     "specificDataFile": "rulesets/ruleset_agbase_overflow_french-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_agbase_overflow_french-cosmetic-loader.js",
-    "v": "17o4xy0"
+    "v": "enp6iv"
   },
   {
     "id": "ruleset_agbase_overflow_spanish",
     "specificDataFile": "rulesets/ruleset_agbase_overflow_spanish-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_agbase_overflow_spanish-cosmetic-loader.js",
-    "v": "g33ff5"
+    "v": "12rju8i"
   },
   {
     "id": "ruleset_agbase_overflow_italian",
     "specificDataFile": "rulesets/ruleset_agbase_overflow_italian-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_agbase_overflow_italian-cosmetic-loader.js",
-    "v": "1uzu3hy"
+    "v": "nbslg4"
   },
   {
     "id": "ruleset_agbase_overflow_polish",
@@ -57,31 +57,31 @@
     "id": "ruleset_agbase_overflow_portuguese",
     "specificDataFile": "rulesets/ruleset_agbase_overflow_portuguese-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_agbase_overflow_portuguese-cosmetic-loader.js",
-    "v": "gfqt19"
+    "v": "q7rv2y"
   },
   {
     "id": "ruleset_agbase_overflow_latvian",
     "specificDataFile": "rulesets/ruleset_agbase_overflow_latvian-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_agbase_overflow_latvian-cosmetic-loader.js",
-    "v": "1xq208r"
+    "v": "1tsq6yi"
   },
   {
     "id": "ruleset_agbase_overflow_czech_slovak",
     "specificDataFile": "rulesets/ruleset_agbase_overflow_czech_slovak-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_agbase_overflow_czech_slovak-cosmetic-loader.js",
-    "v": "g64q1g"
+    "v": "1vzzdqz"
   },
   {
     "id": "ruleset_agbase_overflow_bulgarian",
     "specificDataFile": "rulesets/ruleset_agbase_overflow_bulgarian-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_agbase_overflow_bulgarian-cosmetic-loader.js",
-    "v": "yy2x27"
+    "v": "17e0sm2"
   },
   {
     "id": "ruleset_agbase_overflow_nordic",
     "specificDataFile": "rulesets/ruleset_agbase_overflow_nordic-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_agbase_overflow_nordic-cosmetic-loader.js",
-    "v": "1d66x6y"
+    "v": "1ox81q0"
   },
   {
     "id": "ruleset_agbase_overflow_hungarian",
@@ -99,49 +99,49 @@
     "id": "ruleset_adguard_dutch",
     "specificDataFile": "rulesets/ruleset_adguard_dutch-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_adguard_dutch-cosmetic-loader.js",
-    "v": "14lhyaq"
+    "v": "12lfc7r"
   },
   {
     "id": "ruleset_adguard_german",
     "specificDataFile": "rulesets/ruleset_adguard_german-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_adguard_german-cosmetic-loader.js",
-    "v": "1s3gain"
+    "v": "wjsh1d"
   },
   {
     "id": "ruleset_adguard_french",
     "specificDataFile": "rulesets/ruleset_adguard_french-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_adguard_french-cosmetic-loader.js",
-    "v": "1102azh"
+    "v": "1h90276"
   },
   {
     "id": "ruleset_adguard_spanish",
     "specificDataFile": "rulesets/ruleset_adguard_spanish-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_adguard_spanish-cosmetic-loader.js",
-    "v": "14s12ua"
+    "v": "8qi120"
   },
   {
     "id": "ruleset_easylist_italian",
     "specificDataFile": "rulesets/ruleset_easylist_italian-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_easylist_italian-cosmetic-loader.js",
-    "v": "wi31g2"
+    "v": "envjly"
   },
   {
     "id": "ruleset_easylist_polish",
     "specificDataFile": "rulesets/ruleset_easylist_polish-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_easylist_polish-cosmetic-loader.js",
-    "v": "1s365f8"
+    "v": "979mmk"
   },
   {
     "id": "ruleset_easylist_portuguese",
     "specificDataFile": "rulesets/ruleset_easylist_portuguese-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_easylist_portuguese-cosmetic-loader.js",
-    "v": "1ioi306"
+    "v": "1k06254"
   },
   {
     "id": "ruleset_easylist_latvian",
     "specificDataFile": "rulesets/ruleset_easylist_latvian-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_easylist_latvian-cosmetic-loader.js",
-    "v": "1sctz3y"
+    "v": "wg13h4"
   },
   {
     "id": "ruleset_hungarian",
@@ -153,36 +153,36 @@
     "id": "ruleset_easylist_czech_slovak",
     "specificDataFile": "rulesets/ruleset_easylist_czech_slovak-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_easylist_czech_slovak-cosmetic-loader.js",
-    "v": "zgo6e1"
+    "v": "1qb42vb"
   },
   {
     "id": "ruleset_easylist_nordic",
     "specificDataFile": "rulesets/ruleset_easylist_nordic-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_easylist_nordic-cosmetic-loader.js",
-    "v": "1d87j36"
+    "v": "h02dli"
   },
   {
     "id": "ruleset_easylist_bulgarian",
     "specificDataFile": "rulesets/ruleset_easylist_bulgarian-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_easylist_bulgarian-cosmetic-loader.js",
-    "v": "c777rn"
+    "v": "7akvs7"
   },
   {
     "id": "ruleset_adguard_antiadblock",
     "specificDataFile": "rulesets/ruleset_adguard_antiadblock-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_adguard_antiadblock-cosmetic-loader.js",
-    "v": "1vya83a"
+    "v": "2s5knc"
   },
   {
     "id": "ruleset_english_outside_top1m",
     "specificDataFile": "rulesets/ruleset_english_outside_top1m-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_english_outside_top1m-cosmetic-loader.js",
-    "v": "xl07l0"
+    "v": "1vqy5lu"
   },
   {
     "id": "ruleset_antiadmiral",
     "specificDataFile": "rulesets/ruleset_antiadmiral-cosmetic-specific.json",
     "loaderFile": "rulesets/ruleset_antiadmiral-cosmetic-loader.js",
-    "v": "bmttm9"
+    "v": "1voqfs6"
   }
 ]

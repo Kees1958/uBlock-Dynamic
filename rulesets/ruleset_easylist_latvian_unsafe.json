@@ -58,5 +58,25 @@
       "urlFilter": "||pubads.g.doubleclick.net/gampad/ads?*sanavelho",
       "isUrlFilterCaseSensitive": false
     }
+  },
+  {
+    "id": 1378865,
+    "priority": 10001,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/web_accessible_resources/noop.js"
+      }
+    },
+    "condition": {
+      "initiatorDomains": [
+        "telsu.fi"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest"
+      ],
+      "urlFilter": "||telsu.fi/mainos/t.gif",
+      "isUrlFilterCaseSensitive": false
+    }
   }
 ]

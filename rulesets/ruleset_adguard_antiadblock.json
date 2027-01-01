@@ -546,6 +546,150 @@
     }
   },
   {
+    "id": 1423739,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "aii.sh",
+        "clksz.com",
+        "fcportables.com",
+        "lnbzi.com",
+        "srnky.com"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest"
+      ],
+      "urlFilter": "||pagead2.googlesyndication.com/pagead/show_ads.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1950492,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "aii.sh",
+        "clksz.com",
+        "fcportables.com",
+        "lnbzi.com",
+        "srnky.com"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest"
+      ],
+      "urlFilter": "||securepubads.g.doubleclick.net/tag/js/gpt.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 333340,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "aii.sh",
+        "clksz.com",
+        "fcportables.com",
+        "lnbzi.com",
+        "srnky.com"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest"
+      ],
+      "urlFilter": "||googleadservices.com/pagead/conversion_async.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 334167,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "aii.sh",
+        "clksz.com",
+        "fcportables.com",
+        "lnbzi.com",
+        "srnky.com"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest"
+      ],
+      "urlFilter": "||s.amazon-adsystem.com/aax2/apstag.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 89443,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "aii.sh",
+        "clksz.com",
+        "fcportables.com",
+        "lnbzi.com",
+        "srnky.com"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest"
+      ],
+      "urlFilter": "||googletagservices.com/tag/js/gpt.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1820852,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "aii.sh",
+        "clksz.com",
+        "fcportables.com",
+        "lnbzi.com",
+        "srnky.com"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest"
+      ],
+      "urlFilter": "||googletagmanager.com/gtag/js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 141581,
+    "priority": 10002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "aii.sh",
+        "clksz.com",
+        "fcportables.com",
+        "lnbzi.com",
+        "srnky.com"
+      ],
+      "urlFilter": "||gstatic.com/recaptcha/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 71316,
     "priority": 10002,
     "action": {
@@ -1098,99 +1242,6 @@
         "wago.io"
       ],
       "urlFilter": "||s.nitropay.com/ads-437.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 783878,
-    "priority": 10002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "decrypt.day"
-      ],
-      "resourceTypes": [
-        "script"
-      ],
-      "urlFilter": "||fundingchoicesmessages.google.com^",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 1368631,
-    "priority": 10002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "decrypt.day"
-      ],
-      "urlFilter": "||googletagmanager.com/gtag/js?id=",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 1415473,
-    "priority": 10002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "decrypt.day"
-      ],
-      "resourceTypes": [
-        "sub_frame"
-      ],
-      "urlFilter": "||googleads.g.doubleclick.net/pagead/ads?gdpr=",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 1783550,
-    "priority": 10002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "decrypt.day"
-      ],
-      "resourceTypes": [
-        "sub_frame"
-      ],
-      "urlFilter": "||g.doubleclick.net/pagead/ads?gdpr=",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 552251,
-    "priority": 10002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "decrypt.day"
-      ],
-      "urlFilter": "||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 775982,
-    "priority": 10002,
-    "action": {
-      "type": "allow"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "decrypt.day"
-      ],
-      "urlFilter": "||pagead2.googlesyndication.com/pagead/managed/js/adsense/*/show_ads_impl_*.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -16230,6 +16281,50 @@
     }
   },
   {
+    "id": 203882,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||westernjournal.com/_scrybr/v*/display/modals.json",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1276069,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||playhdporn.com/payperview/js/ppv-track.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 753832,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||autoblog.com/.api/admiral",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1818296,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||netherlandswebcams.com/foto/adbl.webp",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 594954,
     "priority": 10003,
     "action": {
@@ -16237,6 +16332,42 @@
     },
     "condition": {
       "urlFilter": "||mega4upload.net/js/dlcheck.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1746791,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "domainType": "firstParty",
+      "initiatorDomains": [
+        "fcportables.com"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "regexFilter": "\\.com\\/[a-z0-9]+\\/",
+      "isUrlFilterCaseSensitive": true
+    }
+  },
+  {
+    "id": 217059,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "domainType": "firstParty",
+      "initiatorDomains": [
+        "fcportables.com"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "regexFilter": "^https:\\/\\/[a-z0-9][a-z0-9][a-z0-9][a-z0-9][a-z0-9]+\\.[a-z]+\\.[a-z]+\\/",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -16369,6 +16500,46 @@
     },
     "condition": {
       "urlFilter": "||app.diagnoseo.com/tools/common-js/dsn.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1073772,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "aii.sh",
+        "clksz.com",
+        "fcportables.com",
+        "lnbzi.com",
+        "srnky.com"
+      ],
+      "urlFilter": "||gstatic.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 817007,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||filecatchers.com/*/r/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 468711,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||clksz.com/*/r/",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -16896,6 +17067,17 @@
     }
   },
   {
+    "id": 552443,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||sfe.ad/assets/compat.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 950187,
     "priority": 10000,
     "action": {
@@ -17183,23 +17365,6 @@
     }
   },
   {
-    "id": 801401,
-    "priority": 10003,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "decrypt.day"
-      ],
-      "resourceTypes": [
-        "xmlhttprequest"
-      ],
-      "urlFilter": "||pagead2.googlesyndication.com/getconfig/sodar?",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
     "id": 1229782,
     "priority": 10000,
     "action": {
@@ -17474,17 +17639,6 @@
     },
     "condition": {
       "urlFilter": "||mad4wheels.com/plugins/js-b/js/js-b.min.js",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 103317,
-    "priority": 10000,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||sextb.*/js/brs.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -17940,23 +18094,6 @@
     },
     "condition": {
       "urlFilter": "||donnaglamour.it/adblock-tracking.html",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 399952,
-    "priority": 10000,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "initiatorDomains": [
-        "fcportables.com"
-      ],
-      "resourceTypes": [
-        "script"
-      ],
-      "urlFilter": ".fcportables.com/*.bundle.js|",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -19254,6 +19391,17 @@
     }
   },
   {
+    "id": 145568,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||sports-reference.com/immaculate-grid/freestarrecover.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 1773036,
     "priority": 10000,
     "action": {
@@ -19395,6 +19543,17 @@
     },
     "condition": {
       "urlFilter": "||wp-r.github.io/*/assets/js/cache-adsreplace-shortcodes.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1663063,
+    "priority": 10000,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||gethomebank.org/inc/js-adblocker-old.js",
       "isUrlFilterCaseSensitive": false
     }
   },

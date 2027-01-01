@@ -384,6 +384,20 @@
     }
   },
   {
+    "id": 558928,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "weverse.io"
+      ],
+      "urlFilter": "||nelo2-col.navercorp.com/_store",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 118647,
     "priority": 8002,
     "action": {
@@ -1246,6 +1260,48 @@
     }
   },
   {
+    "id": 1189424,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "consumerreports.org"
+      ],
+      "urlFilter": "||monetate.net/img/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 464230,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "consumerreports.org"
+      ],
+      "urlFilter": "||monetate.net/js/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 968352,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "consumerreports.org"
+      ],
+      "urlFilter": "||monetate.net/trk/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 877966,
     "priority": 8002,
     "action": {
@@ -1883,6 +1939,48 @@
     }
   },
   {
+    "id": 1602619,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "debenhams.com"
+      ],
+      "urlFilter": "||se.monetate.net/js/*/entry.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1090412,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "debenhams.com"
+      ],
+      "urlFilter": "||se.monetate.net/js/*/custom.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 623893,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "debenhams.com"
+      ],
+      "urlFilter": "||f.monetate.net/trk/",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 47713,
     "priority": 8002,
     "action": {
@@ -2106,6 +2204,20 @@
         "buffer.com"
       ],
       "urlFilter": "||cdn.mxpnl.com/libs/mixpanel-*-latest.min.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1743561,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "buffer.com"
+      ],
+      "urlFilter": "||assets.customer.io/assets/track.js",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -3929,6 +4041,20 @@
     }
   },
   {
+    "id": 562698,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "ukr.net"
+      ],
+      "urlFilter": "||partner.googleadservices.com/gpt/pubads_impl_",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 732447,
     "priority": 8002,
     "action": {
@@ -4028,6 +4154,20 @@
     }
   },
   {
+    "id": 1577728,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "pcmag.com"
+      ],
+      "urlFilter": "||cdn.static.zdbb.net/js/zd-email.min.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 1755004,
     "priority": 8002,
     "action": {
@@ -4115,6 +4255,20 @@
         "seattletimes.com"
       ],
       "urlFilter": "||b.scorecardresearch.com/r",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 652156,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "mlb.com"
+      ],
+      "urlFilter": "||partner.googleadservices.com/gpt/pubads_",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -4284,6 +4438,25 @@
         "ap.org"
       ],
       "urlFilter": "||ad.crwdcntrl.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1335897,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "couriermail.com.au",
+        "financialpost.com",
+        "wcpo.com"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||api.chartbeat.com^",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -4535,6 +4708,20 @@
         "script"
       ],
       "urlFilter": "||loadus.exelator.com/load/?p=",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1248909,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "nike.com"
+      ],
+      "urlFilter": "||monetate.net/js/",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -4837,6 +5024,61 @@
     }
   },
   {
+    "id": 799559,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "panorama.it"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||codicebusiness.shinystat.com/cgi-bin/getcod.cgi?user=panoramait&p=2",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 476445,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "3bmeteo.com",
+        "quotidiano.net",
+        "radioitalia.it"
+      ],
+      "resourceTypes": [
+        "script"
+      ],
+      "urlFilter": "||codicefl.shinystat.com/cgi-bin/getserver.cgi?",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1811189,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "corriereadriatico.it",
+        "ilgazzettino.it",
+        "ilmattino.it",
+        "ilmessaggero.it",
+        "leggo.it",
+        "quotidianodipuglia.it"
+      ],
+      "urlFilter": "||codicefl.shinystat.com/cgi-bin/getswf.cgi?*polymediashow",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
     "id": 1611097,
     "priority": 8002,
     "action": {
@@ -4847,6 +5089,50 @@
         "sky.it"
       ],
       "urlFilter": "||imrworldwide.com/novms/*/ggcm*.js",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 165544,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|https://api.attentivemobile.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1509585,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|http://api.attentivemobile.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1240560,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|https://assets.customer.io^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1416143,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|http://assets.customer.io^",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -4869,6 +5155,50 @@
     },
     "condition": {
       "urlFilter": "|http://blogroll.livedoor.net^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 859871,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|https://brand-sdk.kmsmep.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1811968,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|http://brand-sdk.kmsmep.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 1359345,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|https://brands.kmsmep.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 55792,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|http://brands.kmsmep.com^",
       "isUrlFilterCaseSensitive": false
     }
   },
@@ -5177,6 +5507,28 @@
     },
     "condition": {
       "urlFilter": "|http://rcom-eu.dynamicyield.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 36261,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|https://rcom.dynamicyield.com^",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 391680,
+    "priority": 8002,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "|http://rcom.dynamicyield.com^",
       "isUrlFilterCaseSensitive": false
     }
   },
