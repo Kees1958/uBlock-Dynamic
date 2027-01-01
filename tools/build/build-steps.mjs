@@ -409,11 +409,11 @@ export async function stepCompileLists(ctx) {
             const popunderCarriers = buildPopunderCarrierRules(popunderFirstId, popunderLines.entries);
             dnrRules = dnrRules.concat(popunderCarriers);
 
-            // (11.4.2) Hide-rule carrier: a full build ships it without differences, tied to the normal hide-rule file of this
-            // build; tools/build/run-safe.mjs fills it for a fast update. Same GUARD as above.
+            // (11.4.2) Hide-rule carrier, for all lists: a full build ships it empty; tools/build/run-safe.mjs fills it for a fast
+            // update. Same GUARD as above.
             if ( dnrRules.some(isHideRuleCarrier) ) { throw new Error(`${list.id}: a compiled rule has the hide-rule-carrier signature — change it in js/core/hide-rule-carrier.js`); }
             const carrierId = dnrRules.reduce((max, r) => Math.max(max, r.id), 0) + 1;
-            dnrRules = dnrRules.concat(buildHideRuleCarrier(carrierId, carriedListHideData[COSMETIC_SPECIFIC_CONFIG.VERSION_FIELD], {}));
+            dnrRules = dnrRules.concat(buildHideRuleCarrier(carrierId, {}));
 
             // Dates in the hand-written list: name old fixes, never drop one (quick-fix-dates.mjs).
             const { old, undated } = findOldFixes(text, Date.now());

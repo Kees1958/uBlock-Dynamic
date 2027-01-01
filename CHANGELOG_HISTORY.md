@@ -17,6 +17,16 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
+## Next version — fast update for the hide rules of every list (owner 2027-01-01)
+Source: 11.5.2. Extends 11.4.2 (Bad filter fixes only). Needs one full release; the updates after it can be fast.
+- **What.** A fast (skip-review) update carries, per list, the sites whose hide rules changed since the last full release. One carrier for
+  all lists, in the Bad filter fixes rule file (`js/core/hide-rule-carrier.js`, `tools/build/carry-hide-rules.mjs`); a full release
+  ships it empty. Still not carried: scriptlets, redirects and removeparam rules (owner 2026-12-25: first see how Google reacts).
+- **Measured** 11.3.11 -> 11.5.1 (three weeks): 967 changed sites, 156 KB, 4 sites not carriable (not ASCII or a "<"). Cap: 3,000 sites.
+- **Only some lists:** `tools/build-filters.mjs SAFE --baseline <zip> <list ids>`; the other lists keep what was published.
+- **Tested** with real data: 906 changed sites in 6 lists, `verify-safe-update.mjs` passes, and in Chrome 159 the stored hide rules equal those of
+  a full build except for the reported sites. Not known: whether Google accepts such an update without review.
+
 ## Next version — one filter per language (owner 2027-01-01)
 Source: 11.5.2. A full release (rulesets removed from the manifest).
 - **What.** AdGuard Base's rules for a language's countries are part of that language filter; they were 12 hidden companion rulesets plus

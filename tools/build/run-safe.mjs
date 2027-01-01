@@ -31,7 +31,8 @@
          cannot ship (and must not overwrite) — abort, change nothing.
       3. Run the REAL, full build (tools/build/run-full.mjs), unmodified — lists feed each other (AdGuard
          Base's side effects feed later lists), so skipping lists mid-run could silently corrupt output.
-      3b. (11.4.2) Put the changed hide rules of the Bad filter fixes list into its rule file (js/core/hide-rule-carrier.js).
+      3b. (11.4.2; next version: of every list, or only the named ones) Put the changed hide rules into the Bad filter fixes rule
+         file (js/core/hide-rule-carrier.js), which is therefore always among the rulesets to ship.
       4. Choose the rulesets to ship: every baseline rule_resources entry (or only the named ids) that is
          not an unsafe-rule companion and whose new file has only safe rules.
       5. Write the shipped tree: every baseline file back to its baseline bytes (manifest.json included —
@@ -189,11 +190,11 @@ function main() {
     execFileSync(process.execPath, [ path.join(ROOT, 'tools', 'build', 'run-full.mjs') ], { cwd: ROOT, stdio: 'inherit' });
     const postBuildRulesets = snapshotRulesetsDir(ROOT);
 
-    // 3b — (11.4.2) the Bad filter fixes list's changed hide rules go into its rule file, as the difference with the published
-    // normal file (which step 5 puts back)
+    // 3b — (11.4.2; next version: every list) changed hide rules go into the Bad filter fixes rule file, as the difference with the
+    // published normal files (which step 5 puts back)
     let carried;
     try {
-        carried = carryHideRuleChanges(path.join(ROOT, RULESETS_DIR), path.join(baseDir, RULESETS_DIR));
+        carried = carryHideRuleChanges(path.join(ROOT, RULESETS_DIR), path.join(baseDir, RULESETS_DIR), requestedIds);
     } catch (err) {
         restoreBaselineBytes(baseDir, baseFiles, new Set());   // GUARD: leave the published files, not a half-made update
         fail(`hide rules cannot be carried along — ${err.message}`);
@@ -204,7 +205,7 @@ function main() {
     const updated = [], unchanged = [], notSafe = [], leftOutCompanions = [];
     const shipPaths = new Set();
     for ( const res of declared ) {
-        if ( requestedIds.size > 0 && !requestedIds.has(res.id) ) { continue; }
+        if ( requestedIds.size > 0 && !requestedIds.has(res.id) && res.id !== QUICKFIXES_RULESET_ID ) { continue; }   // it holds the carrier (3b)
         const rel = res.path.replace(/^\//, '');
         const fresh = readRules(path.join(ROOT, rel));
         if ( UNSAFE_COMPANION_IDS.has(res.id) ) {
@@ -229,7 +230,7 @@ function main() {
     const leftOutItems = [];
     for ( const id of updated ) {
         const names = findLeftOutFiles(id, preBuildRulesets, postBuildRulesets)
-            .filter(n => (id === QUICKFIXES_RULESET_ID && carried.dataFile === n) === false);   // carried in the rule file, see 3b
+            .filter(n => carried.dataFiles.has(n) === false);   // carried along, see 3b
         if ( names.length > 0 ) {
             leftOutItems.push({ id, descriptions: names.map(n => describeLeftOutFile(n, postBuildRulesets.get(n))) });
         }
