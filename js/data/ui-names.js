@@ -83,7 +83,7 @@ export const UI_NAMES = Object.freeze({
     // (11.5.0) The popup's icon band: one short word under each icon …
     bandPicker: 'Element',
     bandCookieClicker: 'Clicker',
-    bandMatrix: 'Blocked',
+    bandMatrix: 'DNR rules',   // (11.5.2, owner) was 'Blocked'
     bandInspector: 'Fingerprint',
     bandSettings: 'Settings',
     // … and the full name (hover text, read by screen readers).

@@ -827,7 +827,7 @@ export const FILTER_LISTS = [
     // language is English (`firstLanguage`, js/core/language-auto-enable.js) — at install and once on update.
     {
         id:       'ruleset_english_outside_top1m',
-        name:     'English language filter for websites outside top 1 Million',
+        name:     'English language websites not in top 1 Million',
         // Display / trust check only (customFetch does the fetch): the AdGuard Base section that carries most of
         // these rules, and the anti-adblock sources.
         url: [

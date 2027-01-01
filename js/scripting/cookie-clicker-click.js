@@ -70,68 +70,6 @@
 // documents for the identical cross-file-agreement problem.
 const STORAGE_KEY = 'cookieClicker.rules';
 
-// (v8.6.16) Restored — a v8.6.15 correction removed this from the WRONG
-// system: DPG Media should stay OUT of Worry-free/auto-deny (removed
-// separately, staying removed — see CHANGELOG), but was always meant to
-// remain here, in the always-on manual cookie-clicker system, per
-// explicit clarification. This is NOT session-scoped — it's active
-// unconditionally, the same way a user-created picker rule would be,
-// independent of any Worry-free session state.
-//
-// Built-in rules — NOT user-created, never touch chrome.storage, never
-// appear in "Manage custom rules" (deliberately kept out of that storage
-// key entirely, so there's nothing there for the user to accidentally
-// edit or delete). Merged with user-stored rules at read time below
-// (siteRules computation) — built-ins first, then user rules, so a
-// user-created rule for the same site simply adds to, never replaces,
-// a built-in one.
-//
-// WHY THIS EXISTS: DPG Media's myprivacy.dpgmedia.nl consent wall was
-// previously handled by eval-snippets.js's EVAL_DPGMEDIA_REJECT/ACCEPT
-// (part of the Worry-free auto-deny system) — both removed (see
-// CHANGELOG), since that whole path is now DPG-Media-free. This built-in
-// entry is a separate, independent mechanism: clicks #pg-accept-btn
-// ("Akkoord") directly, no poll/verify/reload machinery — the button is
-// shown immediately on first load, so there's nothing to wait for.
-//
-// Locale-aware textFilter — DPG Media's own properties (AD.nl, NU.nl,
-// Volkskrant.nl) are Dutch-language ("Akkoord"); French only when the
-// browser itself reports a French locale, per explicit request.
-// #pg-accept-btn is already a unique ID selector on its own, so
-// textFilter here is a verification safeguard, not the primary match —
-// if the button's actual text ever stops containing the expected word,
-// this rule simply won't fire (findRuleTarget() below), rather than
-// blindly clicking whatever currently has that id.
-function resolveDpgMediaAcceptTextFilter() {
-    try {
-        const lang = (navigator.language || '').toLowerCase();
-        // Lowercase, no apostrophe — findRuleTarget()'s textContent.includes()
-        // match is case-sensitive and would break on an apostrophe-glyph
-        // mismatch ('J'accepte' vs 'J’accepte'); 'accepte' matches either
-        // typographic style as a plain substring. Not yet verified against
-        // a live French-locale render of this page — flagged here so a
-        // future report of this NOT matching has somewhere to start.
-        if ( lang.startsWith('fr') ) { return 'accepte'; }
-    } catch {
-    }
-    return 'Akkoord';
-}
-
-const BUILTIN_SITE_RULES = {
-    'myprivacy.dpgmedia.nl': [
-        {
-            frameHostname: 'myprivacy.dpgmedia.nl',
-            selector: '#pg-accept-btn',
-            // (11.2.0 fix, owner's report 2026-11-29) DPG Media moved the privacy gate into an OPEN shadow root
-            // (verified live 2026-11-29: #pg-dom-shadow-host > #pg-accept-btn "Akkoord", #pg-configure-btn "Instellen").
-            // (11.3.4) A random host id is found too — resolveRuleScope()'s fallback over <body>'s children.
-            shadowHostSelector: '#pg-dom-shadow-host',
-            textFilter: resolveDpgMediaAcceptTextFilter(),
-            enabled: true,
-        },
-    ],
-};
-
 // How long (ms) this frame keeps watching the DOM for a rule's target
 // element before giving up. Cookie banners are frequently injected
 // asynchronously (a CMP's own script fetching consent-category config
@@ -334,25 +272,7 @@ const loopSites = await localRead(LOOP_SITES_STORAGE_KEY);
 const isRememberedLoopSite = Array.isArray(loopSites) && loopSites.some(e =>
     e?.host === topHostname && typeof e.at === 'number' && Date.now() - e.at <= LOOP_SITE_TTL_MS);
 const userSiteRules = stored?.[topHostname];
-const builtinSiteRules = BUILTIN_SITE_RULES[topHostname] ?? [];
-// Collision guard — a site-scoped user rule alongside a built-in one for
-// the SAME site races it, with no visible signal otherwise. Debug-log
-// only here (cheap, always correct); the more useful, always-visible
-// warning lives in dashboard/custom-rules.js's own rendering.
-if ( builtinSiteRules.length > 0 && Array.isArray(userSiteRules) && userSiteRules.length > 0 ) {
-    logDebug('NOTE:', topHostname, 'has both a built-in rule and', userSiteRules.length,
-        'user-saved rule(s) — all are evaluated independently and the first one whose',
-        'target becomes available fires first; see dashboard \u2192 Manage custom rules for',
-        'a visible warning about this.');
-}
-// Built-ins first, user rules after — order only matters for debug-log
-// readability (both are evaluated independently by findRuleTarget()
-// below regardless of array position, not sequentially against each
-// other).
-const siteRules = [
-    ...builtinSiteRules,
-    ...( Array.isArray(userSiteRules) ? userSiteRules : [] ),
-];
+const siteRules = Array.isArray(userSiteRules) ? userSiteRules : [];
 if ( siteRules.length === 0 ) { return; }
 
 // Only rules whose recorded frameHostname matches the frame THIS

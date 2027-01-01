@@ -14,8 +14,8 @@
  *      (its own time zone, America/Puerto_Rico) Spanish and English.
  * Country data and the time-zone table: js/core/country-resolver.js (ported from 3P Matrix).
  *
- * (10.7.0, owner's rule) A filter that declares `firstLanguage` instead of `locales` (the "English language filter for
- * websites outside top 1 Million") follows a separate, stricter rule: on only when the browser's FIRST language is
+ * (10.7.0, owner's rule) A filter that declares `firstLanguage` instead of `locales` (the "English language
+ * websites not in top 1 Million") follows a separate, stricter rule: on only when the browser's FIRST language is
  * that language — not any language in the list, and never through the country fallback. Decided by
  * pickFirstLanguageFilters(); applied ONCE per install (at install and on the update that introduced it) through
  * FIRST_LANGUAGE_FILTERS_MARKER_KEY (js/workflow/background.js runVersionMigration()), so a user who switches it

@@ -17,6 +17,27 @@ exception: every tools version still gets at least a one-line
 Entries below 9.7.1 were all written under the older every-version
 convention and are kept as they are.
 
+## 11.5.2 — DPG Media's consent gate answered: "Alles weigeren" or "Akkoord" (owner 2027-01-01)
+Source: 11.5.1. Test version until the owner has seen it work on the live sites (not reachable from the build environment).
+- **Why.** The gate cancels every click with isTrusted false (one capture listener on its shadow root, read 2026-12-04), so the built-in
+  "Akkoord" rule had no effect; it also ran in Decline mode. Blocking the gate's script does not help: the site's server itself sends the
+  visitor to the gate page.
+- **How.** `js/data/dpg-gate.js` (hosts, titles, ids). `js/scripting/dpg-gate-key.js` (MAIN, document_start): a Proxy on addEventListener
+  leaves out a listener whose source holds isTrusted and, within 200 characters, stopImmediatePropagation; everything else is added
+  unchanged. `js/scripting/dpg-gate-answer.js` (ISOLATED): finds the gate in any shadow root (open or closed) on a <body> child and
+  presses #pg-reject-btn, or #pg-configure-btn first; in the accepting modes #pg-accept-btn. Registered in the cookie-banner pass, so
+  only during a Seamless surfing session; a saved Cookie consent clicker rule for the site still prevails.
+- **Why the reject of 8.6.13 failed (from the code, not proven):** two rules for one site armed "verify, then reload": 0.4 s after
+  "Instellen" the page was reloaded when that button was still there, before "Alles weigeren" could be pressed. This script never reloads.
+- **Loop guard:** after three answers in a row for one website (siteKey) within 30 s each, the gate is left to the user.
+- **Removed:** BUILTIN_SITE_RULES of the Cookie consent clicker with its "also has a built-in rule" warning. Without saved rules the
+  clicker is not registered at all now.
+- **Known limits:** if DPG checks isTrusted inside the buttons' own code, or writes the listener differently, the gate stays and the user
+  answers it. With Seamless surfing off nothing is answered.
+
+**tools 3.0.42:** `e2e-cookie-banners.mjs` has a DPG stand-in that refuses automatic clicks (own page, closed root, slow buttons, inside a
+news page, loop, session off); `test-cookie-notice-sets.mjs` checks the two registrations.
+
 ## 11.5.1 — full filter update (2027-01-01)
 Source: 11.5.0. All filter lists, tracker data and AdGuard scriptlets 3.0.2 refreshed; no code change in the extension.
 

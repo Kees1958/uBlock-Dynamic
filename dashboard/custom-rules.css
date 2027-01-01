@@ -330,16 +330,6 @@ section[data-pane="customrules"] {
     white-space: nowrap;
     }
 
-/* The ⚠️ glyph itself already carries the warning color natively
-   (rendered by the OS/browser's own emoji font, not affected by
-   `color`), so no text-color change is needed or attempted here — see
-   STYLE_GUIDE_LIGHT.md's own note that raw --color-amber fails text
-   contrast and is fill/border-only. Bold only, to make the row stand
-   out slightly in the list without touching color. */
-.rule-has-builtin-collision {
-    font-weight: 600;
-    }
-
 /* ══════════════════════════════════════════════════════════════
    5. DNR BLOCK RULE ROWS  —  type + domain rows
    ══════════════════════════════════════════════════════════════ */

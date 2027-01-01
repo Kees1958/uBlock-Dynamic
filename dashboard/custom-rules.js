@@ -257,12 +257,6 @@ async function loadCosmeticRules() {
 // blank.
 /******************************************************************************/
 
-// Duplicated from js/scripting/cookie-clicker-click.js's own
-// BUILTIN_SITE_RULES keys — see this file's own renderCookieClickerRules()
-// comment (collisionWarning) for why this is a duplicated constant, not
-// a shared import.
-const BUILTIN_COOKIE_CLICKER_SITES = new Set([ 'myprivacy.dpgmedia.nl' ]);
-
 function renderCookieClickerRules(rules) {
     const list = qs$('#cookieClickerRulesList');
     const emptyMsg = qs$('#cookieClickerEmpty');
@@ -307,30 +301,10 @@ function renderCookieClickerRules(rules) {
         // worth introducing.
         text.className = 'cosmetic-selector-text';
         const viaSuffix = rule.frameHostname !== rule.siteHostname ? ` (via ${rule.frameHostname})` : '';
-        // Collision guard — a real, previously-invisible confusion: a
-        // manually-saved rule for the same site as a BUILT-IN one
-        // (js/scripting/cookie-clicker-click.js's own BUILTIN_SITE_RULES)
-        // silently races it, with no signal anywhere that this was even
-        // possible. Duplicated list here rather than shared — cookie-
-        // clicker-click.js is a plain, non-module content script (no
-        // import/export at all, top-level await only), this file IS a
-        // module; same "independent copies, no shared import surface
-        // between execution contexts" posture already established for
-        // STORAGE_KEY/COOKIE_CLICKER_STORAGE_KEY (see cookie-clicker-
-        // click.js's own comment on that constant). Keep in sync by hand
-        // if BUILTIN_SITE_RULES's keys ever change.
-        const collisionWarning = BUILTIN_COOKIE_CLICKER_SITES.has(rule.siteHostname)
-            ? ' \u26A0\uFE0F also has a built-in rule'
-            : '';
-        text.textContent = rule.selector + viaSuffix + collisionWarning;
+        text.textContent = rule.selector + viaSuffix;
         text.title = rule.textFilter
             ? `${rule.selector}${viaSuffix} — text filter: "${rule.textFilter}"`
             : `${rule.selector}${viaSuffix}`;
-        if ( collisionWarning !== '' ) {
-            text.classList.add('rule-has-builtin-collision');
-            // (11.0.0, owner) No internal code references in user-facing hover text.
-            text.title += ' — this site also has a built-in Cookie consent clicker rule. Both work independently: whichever button appears first is clicked, so your rule may not be needed, or may click before the built-in one.';
-        }
 
         const dateEl = createRuleDateCell(rule.createdAt);
 

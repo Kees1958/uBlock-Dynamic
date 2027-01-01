@@ -1,5 +1,5 @@
 // ── tools/build/english-outside-top-sites.mjs ───────────────────────────────────────
-// (2026-11-09, owner's decision) Source of the "English language filter for websites outside top 1 Million"
+// (2026-11-09, owner's decision) Source of the "English language websites not in top 1 Million"
 // (ruleset_english_outside_top1m). It gathers site rules the other lists leave out or should not carry:
 //   1. AdGuard Base: rules for sites under an ENGLISH-SPEAKING country code (.uk, .ie, .mt, .ca, .us, .au, .nz …,
 //      see ENGLISH_SPEAKING_CCTLDS) that are NOT in the CrUX top 1M are MOVED out of AdGuard Base into this list

@@ -417,7 +417,7 @@ document).
 - **d) Module:** `tools/build/anti-admiral.mjs` — `buildAntiAdmiralSourceText()`, `selectAdmiralSiteRules()`, `selectUassetsSectionRules()`, `pruneForUbol()`. Test: `tools/test-anti-admiral-sections.mjs` (step 95).
 - **e) Build calls:** `customFetch: buildAntiAdmiralSourceText` → `parseList()`.
 
-### 2.13 English language filter for websites outside top 1 Million (`ruleset_english_outside_top1m`) — added 10.7.0
+### 2.13 English language websites not in top 1 Million (`ruleset_english_outside_top1m`) — added 10.7.0
 
 - **a) Sources (hand-offs, build-state.mjs):** AdGuard Base's rules for English-speaking-country sites
   (`ENGLISH_SPEAKING_CCTLDS`) outside the CrUX top 1M — MOVED out of AdGuard Base; and the anti-adblock list's

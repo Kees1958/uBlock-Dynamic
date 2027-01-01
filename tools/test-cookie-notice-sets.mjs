@@ -224,6 +224,22 @@ for ( const mode of [ A.DECLINE, PA, A.ACCEPT ] ) {
     check('no session: every cookie-notice block rule is released', sessionRules.filter(r => r.id >= 20_100_000).length === 0);
 }
 
+// (11.5.2) DPG Media's consent gate: key + answer script, only during a session, only where no saved clicker rule prevails.
+{
+    const gate = await import(path.join(ROOT, 'js/data/dpg-gate.js'));
+    function gateRegs() { return registered.filter(r => r.id === gate.DPG_GATE_KEY_CS_ID || r.id === gate.DPG_GATE_ANSWER_CS_ID); }
+    await runPass(A.DECLINE, true);
+    const key = gateRegs().find(r => r.id === gate.DPG_GATE_KEY_CS_ID), answer = gateRegs().find(r => r.id === gate.DPG_GATE_ANSWER_CS_ID);
+    check('DPG gate: key in the MAIN world before the page, answer ISOLATED', key?.world === 'MAIN' && key.runAt === 'document_start' && answer?.world === 'ISOLATED');
+    check('DPG gate: limited to its own pages and titles', [ key, answer ].every(r => r.matches.length > 0 && !r.matches.includes('<all_urls>')
+        && gate.DPG_GATE_HOSTS.every(h => r.matches.includes(`*://*.${h}/*`))));
+    check('DPG gate: a saved clicker rule prevails', [ key, answer ].every(r => r.excludeMatches.includes(ruleSitePattern)));
+    const bundle = registered.find(r => r.id === 'ubol-autodeny');
+    check('DPG gate: the generic click bundle stays off the gate\'s own pages', gate.DPG_GATE_HOSTS.every(h => bundle.excludeMatches.includes(`*://${h}/*`)));
+    await runPass(A.DECLINE, false);
+    check('DPG gate: released without a session', gateRegs().length === 0);
+}
+
 // (next version) The clicker itself runs only in the frames that have a rule (it ran in every frame of every page).
 {
     async function clickerMatches() {
@@ -231,14 +247,14 @@ for ( const mode of [ A.DECLINE, PA, A.ACCEPT ] ) {
         return registered.find(r => r.id === 'ubol-cookie-clicker')?.matches ?? [];
     }
     local.delete(CONFIG.COOKIE_CLICKER_STORAGE_KEY);
-    const builtin = await clickerMatches();
-    check('clicker without saved rules: only the built-in rule\'s host', JSON.stringify(builtin) === '["*://*.myprivacy.dpgmedia.nl/*"]', JSON.stringify(builtin));
+    const none = await clickerMatches();
+    check('clicker without saved rules: not registered at all (11.5.2, no built-in rule any more)', none.length === 0, JSON.stringify(none));
     local.set(CONFIG.COOKIE_CLICKER_STORAGE_KEY, { 'www.shop.example': [
         { frameHostname: 'consent.cmp.example', selector: '#x', enabled: true }, { frameHostname: 'off.example.net', selector: '#x', enabled: false },
         { frameHostname: 'bad host/*', selector: '#x', enabled: true } ] });
     const saved = await clickerMatches();
     check('clicker with a saved rule: + the frame the button is in; not a switched-off or malformed one',
-        saved.length === 2 && saved.includes('*://*.consent.cmp.example/*'), JSON.stringify(saved));
+        saved.length === 1 && saved.includes('*://*.consent.cmp.example/*'), JSON.stringify(saved));
 }
 
 console.log(failures === 0

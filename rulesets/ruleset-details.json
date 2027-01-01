@@ -1255,7 +1255,7 @@
   },
   {
     "id": "ruleset_english_outside_top1m",
-    "name": "English language filter for websites outside top 1 Million",
+    "name": "English language websites not in top 1 Million",
     "category": "language-filter",
     "locales": [],
     "firstLanguage": "en",
@@ -1273,7 +1273,7 @@
   },
   {
     "id": "ruleset_english_outside_top1m_unsafe",
-    "name": "English language filter for websites outside top 1 Million — unsafe-rule companion",
+    "name": "English language websites not in top 1 Million — unsafe-rule companion",
     "category": "hidden-overflow",
     "locales": [],
     "url": "https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/BaseFilter/sections/specific.txt + https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/BaseFilter/sections/antiadblock.txt + https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/AnnoyancesFilter/Popups/sections/antiadblock.txt + https://raw.githubusercontent.com/easylist/antiadblockfilters/master/antiadblockfilters/antiadblock_english.txt",

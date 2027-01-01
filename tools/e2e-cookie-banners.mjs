@@ -3,9 +3,9 @@
 // reports 2026-11-29 (the Ad & cookie leftover cleaner found no accept button on nu.nl's DPG Media gate or on bbc.com).
 // Local HTTPS pages stand in for the three hosts (no outside site is contacted); their markup copies what was read on the
 // live sites on 2026-11-29:
-//   1. DPG Media privacy gate (myprivacy.dpgmedia.nl): "Akkoord" (#pg-accept-btn) inside an OPEN shadow root on
-//      #pg-dom-shadow-host, rendered late (after the clicker's first pass) → the built-in rule clicks it by itself
-//      (failed before 11.1.8: no shadow host in the rule, and no observer inside the shadow root)
+//   1. DPG Media's consent gate (11.5.2, js/data/dpg-gate.js), on its own page and inside a news page: a shadow root with a
+//      random host id that cancels every click not made by a real mouse → "Akkoord" in the accepting modes, "Instellen" and
+//      "Alles weigeren" in Decline mode, nothing with Seamless surfing off
 //   1b. edition.cnn.com (owner's report 2026-11-29): OneTrust's global exists at load, its banner arrives later; with
 //      Seamless surfing in its default "accept, else decline" the banner's own "Accept All" is clicked (failed before:
 //      the global alone counted as a match, AllowAll() ran before the banner existed, and the retries stopped)
@@ -65,16 +65,34 @@ try {
 }
 
 // ── The local pages (shapes as read live on 2026-11-29) ───────────────────────────────────────────
-const DPG_PAGE = `<!doctype html><html><head><title>DPG Media Privacy Gate</title></head><body>
-<div id="pg-dom-shadow-host"></div>
-<script>setTimeout(() => {
-  const root = document.getElementById('pg-dom-shadow-host').attachShadow({ mode: 'open' });
-  root.innerHTML = '<div class="pg-modal"><h1>Jouw privacy-instellingen</h1>'
-    + '<button id="pg-accept-btn" class="pg-btn pg-btn-primary svelte-157vc5b">Akkoord</button>'
-    + '<button id="pg-configure-btn" class="pg-btn pg-btn-secondary svelte-157vc5b">Instellen</button></div>';
-  root.getElementById('pg-accept-btn').addEventListener('click', () => ${mark('dpg')});
-  root.getElementById('pg-configure-btn').addEventListener('click', () => ${mark('configure')});
-}, ${DPG_RENDER_DELAY_MS});</script></body></html>`;
+// (11.5.2) DPG Media's gate: the host id is random per load, the root can be closed, one capture listener cancels every
+// click not made by a real mouse, and "Alles weigeren" only exists after "Instellen" (or at once: first = true).
+// Every button that really acts is noted, in order, in ACCEPTED_ATTR.
+const DPG_SECOND_SCREEN_MS = 700;      // the settings screen is drawn a moment after "Instellen"
+function dpgGate({ mode = 'open', first = false, delay = 0, slowHandlers = 0, after = '' } = {}) {
+    return `<script>setTimeout(() => {
+  const host = document.createElement('div'); host.id = 'x' + Math.random().toString(36).slice(2, 12); document.body.append(host);
+  const root = host.attachShadow({ mode: '${mode}' });
+  root.addEventListener('click', e => { e.isTrusted || (e.stopImmediatePropagation(), e.preventDefault()); }, true);   // as DPG's consent.js
+  const html = document.documentElement;
+  function note(v) { html.setAttribute('${ACCEPTED_ATTR}', [ html.getAttribute('${ACCEPTED_ATTR}'), v ].filter(Boolean).join(' ')); }
+  function button(id, text, act) { const b = document.createElement('button'); b.id = id; b.textContent = text;
+    setTimeout(() => b.addEventListener('click', act), ${slowHandlers}); return b; }
+  function done(v) { note(v); host.remove(); document.body.removeAttribute('style'); ${after} }
+  const reject = () => button('pg-reject-btn', 'Alles weigeren', () => done('reject'));
+  root.append(button('pg-accept-btn', 'Akkoord', () => done('accept')));
+  root.append(button('pg-configure-btn', 'Instellen', () => { note('configure'); setTimeout(() => root.replaceChildren(reject()), ${DPG_SECOND_SCREEN_MS}); }));
+  if ( ${first} ) { root.append(reject()); }
+}, ${delay});</script>`;
+}
+function dpgPage(gate) { return `<!doctype html><html><head><title>DPG</title></head><body style="height: 100vh; overflow: hidden"><p>nieuws</p>${gate}</body></html>`; }
+const DPG_PAGES = Object.freeze({
+    '/consent': dpgPage(dpgGate({ delay: DPG_RENDER_DELAY_MS })),
+    '/closed':  dpgPage(dpgGate({ mode: 'closed' })),
+    '/first':   dpgPage(dpgGate({ first: true })),
+    '/slow':    dpgPage(dpgGate({ slowHandlers: 1000 })),
+    '/loop':    dpgPage(dpgGate({ first: true, after: "fetch('/count').finally(() => location.reload());" })),
+});
 const BBC_PAGE = `<!doctype html><html><head><title>BBC Home</title><script>window._sp_ = { config: {} };</script></head><body>
 <p>news</p>
 <div id="sp_message_container_1489022"><iframe id="sp_message_iframe_1489022" src="https://${HOSTS.SP}/index.html?message_id=1489022" style="width:600px;height:400px"></iframe></div>
@@ -159,19 +177,12 @@ const NYT_PAGES = Object.freeze({
     '/generic': fidesPage(`${FIDES_MANAGE}<button type="button" class="b2" onclick="${mark('generic-reject')}">Alle ablehnen</button>${FIDES_ACCEPT}`),
     '/noreject': fidesPage(`${FIDES_MANAGE}${FIDES_ACCEPT}`),
 });
-// (11.3.4) DPG Media's in-page privacy gate as read live on nu.nl / ad.nl 2026-12-04: an OPEN shadow root on a
-// body > div whose id is random per load; #pg-accept-btn "Akkoord", #pg-configure-btn "Instellen" (pay or accept).
-const DPG_INPAGE_PAGE = `<!doctype html><html><head><title>AD</title></head><body><p>nieuws</p><script>
-const host = document.createElement('div'); host.id = 'x' + Math.random().toString(36).slice(2, 12);
-document.body.appendChild(host); document.body.setAttribute('style', 'height: 100vh; overflow: hidden;');
-const root = host.attachShadow({ mode: 'open' });
-root.addEventListener('click', e => { if ( !e.isTrusted ) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);   // as DPG's consent.js
-root.innerHTML = '<div class="pg"><button id="pg-accept-btn" onclick="document.documentElement.setAttribute(\\'${ACCEPTED_ATTR}\\', \\'dpg-accept\\')">Akkoord</button>'
-    + '<button id="pg-configure-btn" onclick="document.documentElement.setAttribute(\\'${ACCEPTED_ATTR}\\', \\'dpg-configure\\')">Instellen</button></div>';
-</script></body></html>`;
-const PAGES = Object.freeze({ [HOSTS.DPG]: DPG_PAGE, [HOSTS.BBC]: BBC_PAGE, [HOSTS.SP]: SP_FRAME, [HOSTS.CNN]: CNN_PAGE, [HOSTS.SD]: SD_PAGE,
+// The same gate inside a news page (nu.nl / ad.nl, read live 2026-12-04).
+const DPG_INPAGE_PAGE = dpgPage(dpgGate());
+const PAGES = Object.freeze({ [HOSTS.BBC]: BBC_PAGE, [HOSTS.SP]: SP_FRAME, [HOSTS.CNN]: CNN_PAGE, [HOSTS.SD]: SD_PAGE,
     [HOSTS.CCM]: CCM_PAGE, [HOSTS.AM]: AM_PAGE, [HOSTS.MT]: MT_PAGE, [HOSTS.AD]: DPG_INPAGE_PAGE });
 
+let dpgLoopAnswers = 0;
 let server = null, browser = null;
 try {
     server = https.createServer({ key: fs.readFileSync(path.join(tmpDir, 'k.pem')), cert: fs.readFileSync(path.join(tmpDir, 'c.pem')) }, (req, res) => {
@@ -191,6 +202,13 @@ try {
         if ( host === HOSTS.CCM && String(req.url).startsWith(CCM_LOOP_PATH) ) {
             res.writeHead(200, { 'content-type': 'text/html' });
             res.end(CCM_LOOP_PAGE);
+            return;
+        }
+        if ( host === HOSTS.DPG ) {   // (11.5.2) the gate's own page, by path
+            if ( req.url === '/count' ) { dpgLoopAnswers += 1; res.writeHead(204); res.end(); return; }
+            const gate = DPG_PAGES[String(req.url).split('?')[0]];
+            res.writeHead(gate === undefined ? 404 : 200, { 'content-type': 'text/html' });
+            res.end(gate ?? '');
             return;
         }
         if ( host === HOSTS.NYT ) {   // (11.3.2) Fides stand-ins by path
@@ -221,7 +239,7 @@ try {
     const page = await browser.newPage();
     function accepted(frame) { return frame.evaluate(a => document.documentElement.getAttribute(a), ACCEPTED_ATTR); }
 
-    // 1. DPG Media gate — the built-in rule, by itself
+    // 1. DPG Media gate, default mode (accept) — Seamless surfing by itself
     if ( process.env.DEBUG_CLICKER ) {
         page.on('console', m => console.log('PAGE:', m.text()));
         await page.setCookie({ name: 'uBolCookieClickerDebug', value: '1', domain: HOSTS.DPG });
@@ -229,7 +247,7 @@ try {
     }
     await page.goto(`https://${HOSTS.DPG}/consent`, { waitUntil: 'load' });
     await sleep(DPG_RENDER_DELAY_MS + CLICK_WAIT_MS);
-    check('DPG Media gate: "Akkoord" in the late shadow root is clicked by itself', await accepted(page) === 'dpg', String(await accepted(page)));
+    check('DPG gate, accepting mode: "Akkoord" pressed although the gate refuses automatic clicks', await accepted(page) === 'accept', String(await accepted(page)));
 
     // 1b. CNN-like OneTrust, banner late — Seamless surfing on (default mode), nothing else
     await page.goto(`https://${HOSTS.CNN}/`, { waitUntil: 'load' });
@@ -244,6 +262,27 @@ try {
     // 1d. (11.3.1) Decline mode: the data-driven decline (EVAL_DECLINE_BY_SELECTORS) — the prompt's own route switches the mode
     await send({ what: 'cookieClickerAutoDenyStart', cookieBannerAction: 'decline' });
     await sleep(SETTING_SETTLE_MS);
+    // (11.5.2) DPG gate in Decline mode
+    async function dpgRun(url) {
+        await page.goto(url, { waitUntil: 'load' });
+        await sleep(DPG_RENDER_DELAY_MS + CLICK_WAIT_MS);
+        return accepted(page);
+    }
+    for ( const [ urlPath, want, what ] of [
+        [ '/consent', 'configure reject', '"Instellen", then "Alles weigeren"' ],
+        [ '/closed', 'configure reject', 'the same in a closed shadow root' ],
+        [ '/slow', 'configure reject', 'buttons that react a second later are pressed again, no reload' ],
+        [ '/first', 'reject', '"Alles weigeren" on the first screen is pressed at once' ],
+    ] ) {
+        // (each its own website, as the real gate page names it)
+        const got = await dpgRun(`https://${HOSTS.DPG}${urlPath}?siteKey=${urlPath.slice(1)}`);
+        check(`DPG gate, decline mode: ${what}`, got === want, String(got));
+    }
+    const inPage = await dpgRun(`https://${HOSTS.AD}/`);
+    check('DPG gate inside a news page (ad.nl), decline mode: rejected', inPage === 'configure reject', String(inPage));
+    dpgLoopAnswers = 0;
+    await dpgRun(`https://${HOSTS.DPG}/loop?siteKey=loop`);
+    check('DPG gate that keeps coming back: left alone after 3 answers', dpgLoopAnswers === 3, String(dpgLoopAnswers));
     await page.goto(`https://${HOSTS.CCM}/`, { waitUntil: 'load' });
     await sleep(CLICK_WAIT_MS);
     check('CCM19 (hm.edu), decline mode: "Ablehnen" clicked', await accepted(page) === 'ccm-decline', String(await accepted(page)));
@@ -318,29 +357,23 @@ try {
     const fNone = await fidesRun('/noreject');
     check('decline fallback: no "no" in the banner — nothing pressed (not settings, not accept), banner hidden', fNone.mark === null && fNone.hidden, JSON.stringify(fNone));
 
-    // 1h. (11.3.6, owner's decision 2026-12-06) DPG Media's in-page gate (random shadow-host id, drops untrusted clicks
-    // like the real one) is NOT handled by Seamless surfing any more (hiding it hung the site after a few visits): the
-    // gate stays as it is. Launching the Cookie consent clicker there does not start picking: it shows the owner's
-    // notice and logs why.
+    // 1h. (11.5.2) Seamless surfing OFF: uBD leaves the DPG gate alone, and the gate still refuses automatic clicks. Launching
+    // the Cookie consent clicker there does not start picking (11.3.6): it shows the owner's notice and logs why.
+    await send({ what: 'setSecurityConfig', key: 'seamlessSurfingEnabled', value: false });
+    await sleep(SETTING_SETTLE_MS);
     const pickerLogs = [];
     function onConsole(msg) { if ( /only takes real mouse clicks/.test(msg.text()) ) { pickerLogs.push(msg.text()); } }
     page.on('console', onConsole);
-    await page.goto(`https://${HOSTS.AD}/`, { waitUntil: 'load' });
-    await sleep(PAGE_SETTLE_MS);
-    const dpg = await page.evaluate(attr => {
-        const host = [ ...document.body.children ].find(h => h.shadowRoot);
-        return { mark: document.documentElement.getAttribute(attr), hidden: getComputedStyle(host).display === 'none',
-            locked: getComputedStyle(document.body).overflow === 'hidden' };
-    }, ACCEPTED_ATTR);
-    check('DPG in-page gate: left alone by Seamless surfing (not pressed, not hidden, page lock untouched)',
-        dpg.mark === null && dpg.hidden === false && dpg.locked, JSON.stringify(dpg));
+    const untouched = await dpgRun(`https://${HOSTS.AD}/`);
+    const leftAlone = await page.evaluate(() => [ ...document.body.children ].some(h => h.shadowRoot) && getComputedStyle(document.body).overflow === 'hidden');
+    check('DPG gate, Seamless surfing off: nothing pressed, nothing hidden', untouched === null && leftAlone, `${untouched} ${leftAlone}`);
     const adTabId = await ext.evaluate(async u => (await chrome.tabs.query({ url: `${u}*` }))[0]?.id, `https://${HOSTS.AD}/`);
     const launched = await send({ what: 'cookieClickerLaunchPicker', tabId: adTabId });
     await sleep(PAGE_SETTLE_MS);
     page.off('console', onConsole);
     // start-notice.js appends its (closed-shadow) popover host to <html>
     const noticeShown = await page.evaluate(() => [ ...document.documentElement.children ].some(h => h.hasAttribute('popover')));
-    check('DPG in-page gate: the Cookie consent clicker does not start — it shows "Website requires user click, can\'t automate"',
+    check('DPG gate: the Cookie consent clicker does not start — it shows "Website requires user click, can\'t automate"',
         launched?.ok !== false && pickerLogs.length === 1 && noticeShown, `logs ${pickerLogs.length} notice=${noticeShown} launch=${JSON.stringify(launched)}`);
 
     // 2. bbc.com — Seamless surfing OFF, so only the cleaner can act

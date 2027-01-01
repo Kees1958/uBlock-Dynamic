@@ -4,6 +4,13 @@ Short, per-release summary of what changed — no implementation detail.
 Lives in the project's docs (since 10.1.4 it is no longer shipped inside the
 extension). The full technical account is CHANGELOG_HISTORY.md.
 
+## 11.5.2
+- **DPG Media's consent window (nu.nl, volkskrant.nl, tweakers.net, ad.nl …) is answered again.** With Decline cookies
+  Seamless surfing presses "Alles weigeren", otherwise "Akkoord". Until now that window ignored every automatic click.
+- **uBD never presses "Akkoord" on DPG's page any more when you chose Decline cookies.**
+- **"DNR rules"** is the new word under the funnel icon in the popup (was "Blocked").
+- **Shorter name in the filter lists:** "English language websites not in top 1 Million".
+
 ## 11.5.1
 - **All filter lists refreshed** (full update, 1 January 2027).
 - **Tracker data refreshed:** DuckDuckGo Tracker Radar, Disconnect and Ghostery, used by the DNR tracking filter window.

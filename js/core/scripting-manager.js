@@ -163,6 +163,9 @@ import { buildSiteModeMatchScope } from './compiled-filters.js';
 import { registerJob } from '../data/alarms.js';
 import { securityConfig } from '../data/config.js';
 import { COOKIE_BANNER_ACTIONS, cookieBannerActionFor, cookieBannerBundleFor } from '../data/cookie-banner-action.js';
+import {
+    DPG_GATE_ANSWER_CS_ID, DPG_GATE_ANSWER_JS, DPG_GATE_HOSTS, DPG_GATE_KEY_CS_ID, DPG_GATE_KEY_JS, DPG_SITES,
+} from '../data/dpg-gate.js';
 import { syncCmpLoaderBlockRules } from './cmp-loader-block-manager.js';
 import {
     COOKIE_NOTICE_HIDE_CS_ID, COOKIE_NOTICE_HIDE_SHARDS, COOKIE_NOTICE_LIBRARY_END_FILE, COOKIE_NOTICE_LIBRARY_FILE,
@@ -944,12 +947,12 @@ const COOKIE_CLICKER_CS_ID = 'ubol-cookie-clicker';
 // exactly" comment already documents for the identical problem.
 const COOKIE_CLICKER_STORAGE_KEY = 'cookieClicker.rules';
 
-// (next version, owner 2026-12-26) The frame hosts that have a rule, built-in or saved and enabled. A rule only ever acts
+// (11.4.0, owner 2026-12-26) The frame hosts that have a saved and enabled rule. A rule only ever acts
 // in a frame of exactly its own frameHostname (cookie-clicker-click.js), so nothing has to be injected anywhere else.
 // Until now the script went into EVERY frame of every page, to find out there that it had nothing to do.
 // A malformed host is skipped here: in a match pattern it would make the whole registration fail.
 async function getCookieClickerFrameHosts() {
-    const hosts = new Set(BUILTIN_COOKIE_CLICKER_SITES);   // the built-in rules' site and frame are the same host
+    const hosts = new Set();
     const stored = await localRead(COOKIE_CLICKER_STORAGE_KEY).catch(catchExpected('read cookie clicker rules', []));
     for ( const rule of Object.values(stored ?? {}).flat() ) {
         if ( rule?.enabled !== false && isValidHostnamePattern(rule?.frameHostname) ) { hosts.add(rule.frameHostname); }
@@ -1104,10 +1107,6 @@ const AUTO_DENY_PRECEDENCE_CS_ID = 'ubol-autodeny-precedence';
 // surface between a content script and this file — same posture as COOKIE_CLICKER_STORAGE_KEY above).
 const COOKIE_CLICKER_RULE_SITES_KEY = 'cookieClicker.ruleSites';
 
-// Sites with a BUILT-IN rule — must match the keys of js/scripting/cookie-clicker-click.js's BUILTIN_SITE_RULES
-// (content script, no shared import surface).
-const BUILTIN_COOKIE_CLICKER_SITES = Object.freeze([ 'myprivacy.dpgmedia.nl' ]);
-
 // A hostname that can safely go into a match pattern (a malformed one would make the WHOLE registration fail).
 const MATCH_PATTERN_HOSTNAME_RE = PLAIN_HOSTNAME_RE;   // (11.0.2) shared shape, underscores allowed
 
@@ -1117,7 +1116,7 @@ const MATCH_PATTERN_HOSTNAME_RE = PLAIN_HOSTNAME_RE;   // (11.0.2) shared shape,
 // takes that site back (bundle, precedence, cookie-notice sets, CMP loader blocks) — e.g. XenForo's notice is hidden.
 export async function getCookieClickerRuleSites() {
     const loopSites = await getRememberedLoopHosts();
-    const sites = new Set(BUILTIN_COOKIE_CLICKER_SITES);
+    const sites = new Set();
     const stored = await localRead(COOKIE_CLICKER_STORAGE_KEY).catch(catchExpected('read cookie clicker rules', []));
     if ( typeof stored === 'object' && stored !== null ) {
         for ( const [ site, rules ] of Object.entries(stored) ) {
@@ -1156,6 +1155,19 @@ async function readCookieNoticeSites() {
         return { scriptlets: {}, hide: {} };
     }
     return cookieNoticeSitesCache;
+}
+// (11.5.2) DPG Media's consent gate (js/data/dpg-gate.js): the key and the answer script, limited to the gate's own pages
+// and DPG's titles. savedSitePatterns: sites with a saved clicker rule — that rule prevails, so neither script runs there.
+function dpgGateDirectives(siteModeScope, savedSitePatterns) {
+    const { matches, excludeMatches } = buildScriptletScope([ ...DPG_GATE_HOSTS, ...DPG_SITES ], siteModeScope);
+    if ( matches.length === 0 ) { return []; }
+    const scope = { matches };
+    const excludes = [ ...excludeMatches, ...savedSitePatterns ];
+    if ( excludes.length > 0 ) { scope.excludeMatches = excludes; }
+    return [
+        { id: DPG_GATE_KEY_CS_ID, js: [ DPG_GATE_KEY_JS ], ...scope, world: 'MAIN', allFrames: false, runAt: 'document_start' },
+        { id: DPG_GATE_ANSWER_CS_ID, js: [ DPG_GATE_ANSWER_JS ], ...scope, world: 'ISOLATED', allFrames: false, runAt: 'document_end' },
+    ];
 }
 // The directives of one mode (an empty list when the mode's files name no site in this site-mode scope).
 async function cookieNoticeDirectives(modeFiles, siteModeScope, ruleSitePatterns) {
@@ -1196,7 +1208,7 @@ export async function registerCookieClickerAutoDenyContentScripts() {
 async function registerCookieClickerAutoDenyContentScriptsImpl(precomputedScope) {
     const siteModeScope = precomputedScope ?? await buildSiteModeMatchScope();
     const { matches: siteModeMatches, excludeMatches: siteModeExcludes } = siteModeScope;
-    const ownIds = [ AUTO_DENY_CS_ID, AUTO_DENY_PRECEDENCE_CS_ID, ...COOKIE_NOTICE_OWN_IDS ];
+    const ownIds = [ AUTO_DENY_CS_ID, AUTO_DENY_PRECEDENCE_CS_ID, DPG_GATE_KEY_CS_ID, DPG_GATE_ANSWER_CS_ID, ...COOKIE_NOTICE_OWN_IDS ];
 
     // RELEASE guard (D11) — checked BEFORE anything else touches
     // browser.scripting, so the overwhelmingly common case (feature never
@@ -1217,7 +1229,9 @@ async function registerCookieClickerAutoDenyContentScriptsImpl(precomputedScope)
     }
 
     // Layer 1 + the list layer 2 reads (written before registering, so a frame can never read a stale list).
-    const ruleSites = await getCookieClickerRuleSites();
+    // (11.5.2) The DPG gate's own pages count as answered already (dpg-gate-answer.js): no other banner script presses there.
+    const savedRuleSites = await getCookieClickerRuleSites();
+    const ruleSites = [ ...new Set([ ...savedRuleSites, ...DPG_GATE_HOSTS ]) ].sort();
     const storedSites = await localRead(COOKIE_CLICKER_RULE_SITES_KEY).catch(catchExpected('read cookie clicker rule sites', []));
     if ( JSON.stringify(storedSites) !== JSON.stringify(ruleSites) ) {   // write only on change (no storage churn)
         await localWrite(COOKIE_CLICKER_RULE_SITES_KEY, ruleSites);
@@ -1260,7 +1274,11 @@ async function registerCookieClickerAutoDenyContentScriptsImpl(precomputedScope)
     }
     // (11.0.0) The mode's cookie-notice scriptlet and hide registrations (same site-mode scope, saved-rule sites excluded).
     const ruleSitePatterns = ruleSites.map(h => `*://${h}/*`);
-    const directives = [ directive, precedenceDirective, ...await cookieNoticeDirectives(modeFiles, siteModeScope, ruleSitePatterns) ];
+    const directives = [
+        directive, precedenceDirective,
+        ...await cookieNoticeDirectives(modeFiles, siteModeScope, ruleSitePatterns),
+        ...dpgGateDirectives(siteModeScope, savedRuleSites.map(h => `*://${h}/*`)),
+    ];
 
     let existing = [];
     try {
