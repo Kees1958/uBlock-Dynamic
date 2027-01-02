@@ -10,3 +10,9 @@ Thumbs.db
 
 # Build results: release zips, and the separate copy of another scope (tools/build-filters.mjs)
 dist/
+
+# Made by Chrome when it loads the unpacked folder
+_metadata/
+
+# Test coverage output
+coverage/
