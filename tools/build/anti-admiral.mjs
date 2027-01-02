@@ -6,7 +6,7 @@
 // build-state.mjs, and two data-file URLs. A replayed build is byte-identical
 // (tools/verify-build-unchanged.mjs).
 //
-// Public interface: buildAntiAdmiralSourceText, selectAdmiralSiteRules, selectUassetsSectionRules, pruneForUbol
+// Public interface: buildAntiAdmiralSourceText, buildAdmiralOnlyText, buildAdShieldOnlyText, selectAdmiralSiteRules, selectUassetsSectionRules, pruneForUbol
 // Dependencies: see the imports below (strictly acyclic; no module imports one that imports it).
 import { withRetry, fetchWithTimeout } from '../lib/fetch-with-retry.mjs';
 import { applyScriptletTrustGate, fetchList, fetchListText } from './fetch-helpers.mjs';
@@ -21,6 +21,11 @@ import { LIST_DIRECTIVES_CONFIG } from './list-directives.mjs';
 
 // Every tunable for this one list lives here, in one place, per this
 // project's own "magic values declared once" convention.
+// (next version) Two vendors, one list in WEST; Dynamic Ad Shield (WORLD) ships them apart, as its Log-in mode only wants
+// Ad-Shield's part. `admiral: true` = the source names Admiral's domains only. HaGeZi's file mixes both vendors: what the
+// Admiral sources do not name counts as Ad-Shield's.
+const VENDOR = Object.freeze({ ADMIRAL: 'Admiral', AD_SHIELD: 'Ad-Shield' });   // = the names of uAssets' sections
+const ALL_VENDORS = Object.freeze(Object.values(VENDOR));
 const ANTI_ADMIRAL_SOURCES = [
     {
         name:   'HaGeZi ad-shield.txt',
@@ -33,6 +38,7 @@ const ANTI_ADMIRAL_SOURCES = [
     },
     {
         name:   'EasyList easyprivacy_trackingservers_admiral.txt',
+        admiral: true,
         url:    'https://raw.githubusercontent.com/easylist/easylist/master/easyprivacy/easyprivacy_trackingservers_admiral.txt',
         // Standard ABP network-rule syntax ("||domain^$third-party" etc.),
         // same family as every other easyprivacy_trackingservers_*.txt file.
@@ -40,6 +46,7 @@ const ANTI_ADMIRAL_SOURCES = [
     },
     {
         name:   'LanikSJ getadmiral-domains.txt',
+        admiral: true,
         url:    'https://raw.githubusercontent.com/LanikSJ/ubo-filters/master/filters/getadmiral-domains.txt',
         // Standard ABP network-rule syntax ("||domain^"), confirmed against
         // the real file (LanikSJ/ubo-filters ships plain uBO filter lists).
@@ -70,7 +77,7 @@ const ANTI_ADMIRAL_SITE_RULE_SOURCES = Object.freeze([
 const ANTI_ADMIRAL_SECTION_SOURCES = Object.freeze([
     Object.freeze({
         url:      'https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-general.txt',
-        sections: Object.freeze([ 'Admiral', 'Ad-Shield' ]),
+        sections: ALL_VENDORS,
     }),
 ]);
 // How uAssets marks a section (start / end line, followed by the section name).
@@ -172,8 +179,13 @@ async function fetchPlainDomainListOnce(url, signal) {
     return text;
 }
 
-export async function buildAntiAdmiralSourceText() {
+export async function buildAntiAdmiralSourceText() { return buildVendorText(ALL_VENDORS); }
+export async function buildAdmiralOnlyText() { return buildVendorText([ VENDOR.ADMIRAL ]); }
+export async function buildAdShieldOnlyText() { return buildVendorText([ VENDOR.AD_SHIELD ]); }
+
+async function buildVendorText(vendors) {
     const seenDomains = new Set(); // INIT guard — fresh Set every build run
+    const admiralDomains = new Set();
     const perSourceCounts = [];
 
     for ( const src of ANTI_ADMIRAL_SOURCES ) {
@@ -186,6 +198,7 @@ export async function buildAntiAdmiralSourceText() {
             const domain = extractDomainFromLine(line, src.format);
             if ( domain === null ) { continue; }
             extracted++;
+            if ( src.admiral === true ) { admiralDomains.add(domain); }
             seenDomains.add(domain); // Set — duplicate domains across all
                                       // three sources collapse automatically,
                                       // this IS the dedup step.
@@ -196,14 +209,17 @@ export async function buildAntiAdmiralSourceText() {
     process.stdout.write(
         `[${perSourceCounts.map(c => `${c.name}: ${c.extracted} lines, ${c.newDomains} new`).join(' | ')}] `
     );
-    process.stdout.write(`(deduplicated to ${seenDomains.size} unique domains) `);
+    for ( const domain of [ ...seenDomains ] ) {   // one vendor wanted: the other one's domains go
+        if ( vendors.includes(admiralDomains.has(domain) ? VENDOR.ADMIRAL : VENDOR.AD_SHIELD) === false ) { seenDomains.delete(domain); }
+    }
+    process.stdout.write(`(${vendors.join(' + ')}: ${seenDomains.size} unique domains) `);
 
     // Admiral site rules from uBO's own lists (see ANTI_ADMIRAL_SITE_RULE_SOURCES). Same download guards as every
     // list (fetchListText); the scriptlet trust gate runs on the SELECTED lines only, so its report names only rules
     // this list would actually have used. A Set drops duplicates across files. The CrUX top-1M limit for these site
     // rules is applied later in the build, by this list's popularityFilter (filter-lists.mjs).
     const siteRules = new Set();   // INIT guard — fresh every build run
-    for ( const url of ANTI_ADMIRAL_SITE_RULE_SOURCES ) {
+    for ( const url of vendors.includes(VENDOR.ADMIRAL) ? ANTI_ADMIRAL_SITE_RULE_SOURCES : [] ) {
         const selected = selectAdmiralSiteRules(await fetchListText(url)).join('\n');
         for ( const rule of applyScriptletTrustGate(url, selected).split('\n') ) {
             if ( rule !== '' ) { siteRules.add(rule); }
@@ -214,7 +230,7 @@ export async function buildAntiAdmiralSourceText() {
     // (a rule both selections find is kept once).
     for ( const src of ANTI_ADMIRAL_SECTION_SOURCES ) {
         const pruned = pruneForUbol(await fetchListText(src.url));
-        for ( const section of src.sections ) {
+        for ( const section of src.sections.filter(name => vendors.includes(name)) ) {
             const selected = selectUassetsSectionRules(pruned, section).join('\n');
             for ( const rule of applyScriptletTrustGate(src.url, selected).split('\n') ) {
                 if ( rule !== '' ) { siteRules.add(rule); }

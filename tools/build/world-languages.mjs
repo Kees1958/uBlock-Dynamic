@@ -6,7 +6,7 @@
 // Left out of every list here: hide rules that name a script's address (script[src…]). A script is never visible, so such a
 // rule hides nothing, and the address looks like remote code to the Chrome Web Store.
 //
-// Public interface: WORLD_LANGUAGES, WORLD_UNSAFE_COMPANIONS, worldLanguageLists()
+// Public interface: WORLD_LANGUAGES, WORLD_SPLIT_LISTS, WORLD_UNSAFE_COMPANIONS, worldLanguageLists()
 // Dependencies: fetch-helpers.mjs, list-directives.mjs, npm-package.mjs. No state.
 import { applyScriptletTrustGate, fetchListText } from './fetch-helpers.mjs';
 import { fetchLatestPackageMeta, fetchPackageTarball, readPackageFile } from './npm-package.mjs';
@@ -44,9 +44,16 @@ export const WORLD_LANGUAGES = Object.freeze([
     { id: 'russian',    language: 'Russian',    by: 'AdGuard',         locales: [ 'ru', 'be', 'kk' ], source: SOURCE.adguard('filter_1_Russian') },
 ].map(l => Object.freeze({ ...l, rulesetId: `ruleset_world_${l.id}` })));
 
+// (next version) Not languages: the two halves that uBlock Dynamic ships inside another list (filter-lists.mjs).
+export const WORLD_SPLIT_LISTS = Object.freeze({
+    AD_SHIELD:   Object.freeze({ id: 'ruleset_world_adshield', name: 'Block Ad-Shield anti-adblock (HaGeZi and uBlock Origin)' }),
+    ADULT_SITES: Object.freeze({ id: 'ruleset_world_adult_sites', name: 'Advertisements on the top 25 adult sites' }),
+});
+
 // ruleset id -> its unsafe-rule companion, as js/data/ruleset-companions.js UNSAFE_RULE_COMPANIONS has it for the other lists.
 // An extension that ships WORLD adds these pairs there, so switching a filter switches its companion too.
-export const WORLD_UNSAFE_COMPANIONS = Object.freeze(Object.fromEntries(WORLD_LANGUAGES.map(l => [ l.rulesetId, `${l.rulesetId}${COMPANION_SUFFIX}` ])));
+export const WORLD_UNSAFE_COMPANIONS = Object.freeze(Object.fromEntries(
+    [ ...WORLD_LANGUAGES.map(l => l.rulesetId), ...Object.values(WORLD_SPLIT_LISTS).map(l => l.id) ].map(id => [ id, `${id}${COMPANION_SUFFIX}` ])));
 
 async function fetchSource({ url, npm, file, judgedAs }) {
     if ( npm === undefined ) { return applyScriptletTrustGate(judgedAs ?? url, await fetchListText(url)); }

@@ -9,9 +9,9 @@
 // Public interface: FILTER_LISTS
 // Dependencies: see the imports below (strictly acyclic; no module imports one that imports it).
 import { WORRY_FREE_EXTRA_LISTS_PRIORITY, WORRY_FREE_EXTRA_LISTS_ALLOWLIST_PRIORITY, WORRY_FREE_ADGUARD_REMOVEPARAM_PRIORITY, BADFILTER_QUICKFIXES_PRIORITY } from '../../js/core/dnr-budgets.js';
-import { buildAntiAdmiralSourceText } from './anti-admiral.mjs';
+import { buildAdmiralOnlyText, buildAdShieldOnlyText, buildAntiAdmiralSourceText } from './anti-admiral.mjs';
 import { SCOPES, buildOptions } from './build-options.mjs';
-import { worldLanguageLists } from './world-languages.mjs';
+import { WORLD_SPLIT_LISTS, worldLanguageLists } from './world-languages.mjs';
 import { ANTIADBLOCK_SPLIT_CONFIG, antiadblockGeneralText } from './antiadblock-country-split.mjs';
 import { agBaseBelgianText, setAgBaseBelgianText, setAgBaseLanguageBucketText, setAgBaseEnglishText, setAntiadblockEnglishText } from './build-state.mjs';
 import { englishOutsideTopSitesText, splitAntiadblockEnglish, splitBaseEnglish } from './english-outside-top-sites.mjs';
@@ -33,6 +33,7 @@ import { buildAnnoyancesSourceText } from './annoyances-sources.mjs';
 // Anti-adblock list sources besides AdGuard Base's section (see the ruleset_adguard_antiadblock entry).
 const ANTIADBLOCK_POPUPS_URL = 'https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/AnnoyancesFilter/Popups/sections/antiadblock.txt';
 const ANTIADBLOCK_EASYLIST_ENGLISH_URL = 'https://raw.githubusercontent.com/easylist/antiadblockfilters/master/antiadblockfilters/antiadblock_english.txt';
+const IS_WORLD = buildOptions.scope === SCOPES.WORLD;
 const SPANISH_SECTIONS_BASE_URL = 'https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/SpanishFilter/sections/';
 const SPANISH_SECTION_FILES = Object.freeze([ 'adservers', 'adservers_firstparty', 'allowlist', 'antiadblock', 'general_extensions', 'general_url', 'specific' ]);
 // EasyList Portuguese: the 7 relevant sub-files (of 14; ~213 real lines).
@@ -203,7 +204,8 @@ export const FILTER_LISTS = [
         // 10.5.1 (owner's decision): also carries every top-25 adult-site rule (ex hidden ruleset_adguard_base_adult,
         // removed) plus HaGeZi light's hosts on those sites — see tools/build/adult-site-rules.mjs. Appended AFTER
         // the annoyances gates on purpose: those rules are path-only / site-scoped and the gates would drop them.
-        customFetch: async () => [ await buildAnnoyancesSourceText(), await buildTop25AdultSiteRulesText() ].join('\n'),
+        // (next version) In WORLD the adult-site rules are a list of their own (the WORLD entries at the end of this file).
+        customFetch: async () => IS_WORLD ? buildAnnoyancesSourceText() : [ await buildAnnoyancesSourceText(), await buildTop25AdultSiteRulesText() ].join('\n'),
         enabled: true,
     },
     // HaGeZi's Multi LIGHT (v9.7.3) — RESTORED, this time as a normal,
@@ -820,7 +822,7 @@ export const FILTER_LISTS = [
         // (11.1.3, owner's decision) + uBlock Origin's whole Admiral and Ad-Shield sections; Ad-Shield named. The id
         // stays (a contract), so a user's on/off choice for this row carries over.
         name:    'Block Admiral and Ad-Shield anti-adblock (EasyList, HaGeZi, LanikSJ and uBlock Origin)',
-        customFetch: buildAntiAdmiralSourceText,
+        customFetch: IS_WORLD ? buildAdmiralOnlyText : buildAntiAdmiralSourceText,   // WORLD: Ad-Shield is a list of its own
         enabled: true,
         // (2026-11-09, owner's decision) Same limit as the anti-adblock list. Only the uBO site rules are affected:
         // the Admiral and Ad-Shield server domains carry no site, and blocked servers are never limited (build-steps.mjs).
@@ -833,5 +835,10 @@ export const FILTER_LISTS = [
     // "Block suspicious 3P-requests" domain list) were REMOVED with the Privacy & Security extra protections,
     // which moved to 3P-Matrix. tools/build/suspicious-hosting.mjs went with them.
     // (11.5.2) The language filters of the WORLD scope (world-languages.mjs); none in WEST.
-    ...(buildOptions.scope === SCOPES.WORLD ? worldLanguageLists() : []),
+    // (next version) And the two lists WORLD ships apart, because Dynamic Ad Shield's modes need only one half of each.
+    ...(IS_WORLD ? [
+        { ...WORLD_SPLIT_LISTS.AD_SHIELD, customFetch: buildAdShieldOnlyText, enabled: true, popularityFilter: true },
+        { ...WORLD_SPLIT_LISTS.ADULT_SITES, customFetch: buildTop25AdultSiteRulesText, enabled: true },
+        ...worldLanguageLists(),
+    ] : []),
 ];
